@@ -482,6 +482,7 @@ export default function AdminScreen() {
     { key: 'meetups', icon: 'airplane-outline', title: 'Meet-ups', sub: 'Send a networking planner to anyone going', testID: 'admin-meetups', onPress: () => router.push('/meetups-admin' as any) },
     // Visitors from another office (the Owner, 15 Nov 2026).
     { key: 'visitors', icon: 'people-circle-outline', title: 'Visitors', sub: 'Leaders visiting from another office', testID: 'admin-visitors', onPress: () => router.push('/visitors-admin' as any) },
+    { key: 'academy-home', icon: 'sparkles-outline', title: 'New start Home', sub: 'Your note, tomorrow’s times and first week stories', testID: 'admin-academy-home', onPress: () => router.push('/academy-home-admin' as any) },
     usesExternalBadgeMaker
       ? { key: 'badges', icon: 'ribbon-outline', title: 'Badges', sub: 'Opens your badge maker in a new tab', testID: 'admin-badges', onPress: openBadgeMaker }
       : { key: 'badges', icon: 'ribbon-outline', title: 'Badges', sub: 'Make, edit and print ID badges', testID: 'admin-badges', onPress: () => router.push('/badges' as any) },

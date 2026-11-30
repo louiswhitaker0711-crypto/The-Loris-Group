@@ -11,6 +11,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
 import { useColors, fonts } from '../../theme/ThemeContext';
+import { brand } from '../../theme/brand';
 import { api } from '../../api/client';
 import { day1Progress, quizScores } from '../../academy/day1';
 import { day2Progress, DAY2_QUIZZES } from '../../academy/day2';
@@ -33,6 +34,15 @@ export default function AcademyClassCard() {
     <View style={s.card} testID="home-academy-class">
       <Text style={s.kicker}>BA Academy · {people.every((p) => p.academy_day === 2) ? 'Day 2' : people.every((p) => p.academy_day !== 2) ? 'Day 1' : 'Days 1–2'} workbooks</Text>
       <Text style={s.title}>{people.length} new start{people.length === 1 ? '' : 's'}</Text>
+      <View style={s.actions}>
+        <Pressable onPress={() => router.push('/quiz-live' as never)} style={s.quizBtn} accessibilityRole="button" testID="class-quiz-time">
+          <Ionicons name="flash" size={16} color={brand.deep} />
+          <Text style={s.quizText}>Quiz time</Text>
+        </Pressable>
+        <Pressable onPress={() => router.push('/academy-home-admin' as never)} style={s.editBtn} accessibilityRole="button" testID="class-edit-home">
+          <Text style={s.editText}>Their Home</Text>
+        </Pressable>
+      </View>
       {people.map((p) => {
         const day = p.academy_day === 2 ? 2 : 1;
         const wb = p.workbooks?.[String(day)];
@@ -87,5 +97,10 @@ const styles = (c: any) => StyleSheet.create({
   ok: { color: c.yellow, borderColor: c.yellow, backgroundColor: c.yellowBg },
   low: { color: c.red, borderColor: c.red, backgroundColor: c.redBg },
   q: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
+  actions: { flexDirection: 'row', gap: 8, marginBottom: 6 },
+  quizBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: brand.lime, borderRadius: 12, paddingHorizontal: 14, minHeight: 44 },
+  quizText: { fontFamily: fonts.bodyBold, fontSize: 15, color: brand.deep },
+  editBtn: { borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
+  editText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   qText: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.text },
 });
