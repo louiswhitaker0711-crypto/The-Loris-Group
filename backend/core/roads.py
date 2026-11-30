@@ -114,6 +114,28 @@ def _rdp(pts: list, eps: float) -> list:
     return [p for p, k in zip(pts, keep) if k]
 
 
+def _drop_spurs(pts: list, max_len: float = 40.0, near: float = 1.5) -> list:
+    """Take out short out-and-back detours: where the line pops into a side
+    road (or a corner) and comes straight back to where it was. A real
+    turn back at the end of a street is longer and stays."""
+    out = list(pts)
+    i = 0
+    while i < len(out) - 2:
+        run = 0.0
+        cut = None
+        for j in range(i + 1, len(out)):
+            run += math.hypot(out[j][0] - out[j - 1][0], out[j][1] - out[j - 1][1])
+            if run > max_len:
+                break
+            if j > i + 1 and math.hypot(out[j][0] - out[i][0], out[j][1] - out[i][1]) < near:
+                cut = j
+        if cut is not None:
+            del out[i + 1:cut + 1]
+            continue
+        i += 1
+    return out
+
+
 def smooth(pts: list[tuple[float, float]], passes: int = 2) -> list[tuple[float, float]]:
     """A light moving average, ends kept: takes the wobble out of freehand."""
     out = list(pts)
@@ -344,6 +366,7 @@ def match_line(latlngs: list, nodes: dict, ways: list, tol_m: float = 25.0) -> d
     for p in out[1:]:
         if math.hypot(p[0] - clean[-1][0], p[1] - clean[-1][1]) > 0.3:
             clean.append(p)
+    clean = _drop_spurs(clean)
     eps = 0.5
     while True:
         simp = _rdp(clean, eps)
