@@ -289,7 +289,6 @@ export default function AcademyHome() {
     return (
       <>
         {doneHero}
-        <QuizLiveBanner />
         {tomorrow}
         {academyDay === 1 && wednesday}
         {pitch}
@@ -306,7 +305,6 @@ export default function AcademyHome() {
   return (
     <>
       {welcome}
-      <QuizLiveBanner />
       {pitch}
       {timeline}
       <AcademyWorkbookCard />
