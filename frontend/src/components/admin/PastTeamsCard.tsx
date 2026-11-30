@@ -19,6 +19,7 @@ function ukDate(iso: string) {
 export default function PastTeamsCard() {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
+  const [shown, setShown] = useState(false);
   const qc = useQueryClient();
   const q = useQuery({ queryKey: ['exited-teams'], queryFn: () => apiService.exitedTeams().then((r) => r.data), retry: false });
   const [openId, setOpenId] = useState<string | null>(null);
@@ -50,10 +51,13 @@ export default function PastTeamsCard() {
 
   return (
     <View style={s.card} testID="admin-past-teams">
-      <View style={s.head}>
+      <Pressable style={s.head} onPress={() => setShown((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: shown }}>
         <Ionicons name="git-branch-outline" size={18} color={c.primary} />
         <Text style={s.title}>Exited leaders' teams</Text>
-      </View>
+        <Text style={{ flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textMuted, textAlign: 'right' }}>{exited.length}</Text>
+        <Ionicons name={shown ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
+      </Pressable>
+      {shown && (<>
       <Text style={s.muted}>
         Past weeks on Bells show teams as they were. Tick who was directly on someone's team when they left, so
         weeks before their exit show that team. Anyone sub-teamed under those people comes with them.
@@ -98,13 +102,14 @@ export default function PastTeamsCard() {
           )}
         </View>
       ))}
+      </>)}
     </View>
   );
 }
 
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10, marginBottom: 14 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
