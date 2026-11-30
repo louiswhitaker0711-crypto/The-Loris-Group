@@ -13,6 +13,7 @@ import { showAlert } from '../../utils/showAlert';
 export default function ViewersCard() {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
+  const [shown, setShown] = useState(false);
   const q = useQuery({ queryKey: ['viewers'], queryFn: () => apiService.listViewers().then((r) => r.data.viewers), retry: false });
   const [open, setOpen] = useState(false);
   const [name, setName] = useState('');
@@ -40,10 +41,13 @@ export default function ViewersCard() {
 
   return (
     <View style={s.card} testID="admin-viewers">
-      <View style={s.head}>
+      <Pressable style={s.head} onPress={() => setShown((v) => !v)} accessibilityRole="button" accessibilityState={{ expanded: shown }}>
         <Ionicons name="eye-outline" size={18} color={c.primary} />
         <Text style={s.title}>Read-only viewers</Text>
-      </View>
+        <Text style={{ flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textMuted, textAlign: 'right' }}>{viewers.length}</Text>
+        <Ionicons name={shown ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
+      </Pressable>
+      {shown && (<>
       <Text style={s.muted}>
         Someone who sees everything you see in the office (your own coach, say) but can't change anything. They log
         in with the email and password you set here; tell them the password yourself.
@@ -80,13 +84,14 @@ export default function ViewersCard() {
           <Text style={s.ghostText}>Add a viewer</Text>
         </Pressable>
       )}
+      </>)}
     </View>
   );
 }
 
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10, marginBottom: 14 },
-  head: { flexDirection: 'row', alignItems: 'center', gap: 8 },
+  head: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44 },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },

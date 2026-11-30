@@ -60,6 +60,7 @@ export default function AdminScreen() {
   const [selectedOffice, setSelectedOffice] = useState<string | undefined>(undefined);
   const [roleFilter, setRoleFilter] = useState<'all' | 'admin' | 'leader' | 'trainee'>('all');
   const [search, setSearch] = useState('');
+  const [showAllAccounts, setShowAllAccounts] = useState(false);
   // Accounts are thin rows; one at a time opens to show and edit its details.
   const [openId, setOpenId] = useState<string | null>(null);
   const [listW, setListW] = useState(0);
@@ -501,11 +502,6 @@ export default function AdminScreen() {
     >
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: tabBarClearance + 20 + kbInset }]} keyboardShouldPersistTaps="handled" onScroll={onScroll} scrollEventThrottle={16}>
         <View style={styles.shell}>
-        {/* Send announcement (the Owner, 11 Nov 2026): a push + Inbox row to the office. */}
-        {tab === 'users' && <AnnouncementCard />}
-        {/* The Owner: read-only viewers (e.g. their own coach). */}
-        {isSuperAdmin && tab === 'users' && <ViewersCard />}
-        {tab === 'users' && <PastTeamsCard />}
         {/* Users | Offices, and (for the Owner) which office: quiet pills, not
             page-wide rails. A plain admin has neither choice, so sees neither. */}
         {(tabItems.length > 1 || showOfficeFilter) && (
@@ -572,6 +568,9 @@ export default function AdminScreen() {
               ))}
             </View>
 
+            {/* Send announcement (the Owner, 11 Nov 2026): a push + Inbox row to the office. */}
+            <View style={{ marginTop: 18 }}><AnnouncementCard /></View>
+
             <View style={[styles.kickerRow, { marginTop: 22 }]}>
               <View style={styles.kickerBar} />
               <Text style={styles.kicker}>Accounts</Text>
@@ -630,7 +629,14 @@ export default function AdminScreen() {
             </View>
             <Text style={styles.accountsHint}>Tap a name for that person's full breakdown and badge. Tap the row to edit their account.</Text>
 
-            {uL ? <Skeleton.List kind="card" count={4} /> : (
+            {/* Not a long list straight away (the Owner, 30 Nov 2026): the
+                accounts show when you search, pick a role, or ask for them. */}
+            {!uL && !showAllAccounts && !search.trim() && roleFilter === 'all' ? (
+              <TouchableOpacity style={styles.showAllBtn} onPress={() => setShowAllAccounts(true)} accessibilityRole="button" testID="admin-show-accounts">
+                <Text style={styles.showAllText}>Show all {filteredUsers.length} accounts</Text>
+                <Ionicons name="chevron-down" size={16} color={colors.primary} />
+              </TouchableOpacity>
+            ) : uL ? <Skeleton.List kind="card" count={4} /> : (
               filteredUsers.length === 0 ? (
                 <EmptyState
                   compact
@@ -974,6 +980,11 @@ export default function AdminScreen() {
                 </View>
               )
             )}
+            {/* Kept out of the way, folded (the Owner, 30 Nov 2026). */}
+            <View style={{ marginTop: 22 }}>
+              {isSuperAdmin && <ViewersCard />}
+              <PastTeamsCard />
+            </View>
           </>
         )}
 
@@ -1329,6 +1340,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   userName: { flexShrink: 1, fontFamily: fonts.bodySemibold, fontSize: 14.5, color: colors.text },
   nameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   nameLink: { flexDirection: 'row', alignItems: 'center', gap: 3, minHeight: 22, alignSelf: 'flex-start', maxWidth: '100%' },
+  showAllBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 48, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
+  showAllText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.primary },
   accountsHint: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginBottom: 10, marginLeft: 2 },
   editNameBtn: { padding: 4 },
   editNameRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
