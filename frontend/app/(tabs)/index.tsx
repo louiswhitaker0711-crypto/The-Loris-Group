@@ -59,6 +59,7 @@ import PrimetimeCard from '../../src/components/home/PrimetimeCard';
 import CoachingTodayCard from '../../src/components/home/CoachingTodayCard';
 import AcademyWorkbookCard from '../../src/components/home/AcademyWorkbookCard';
 import AcademyClassCard from '../../src/components/home/AcademyClassCard';
+import AcademyHome from '../../src/components/home/AcademyHome';
 import NewStartsButton from '../../src/components/home/NewStartsButton';
 import PitchCard from '../../src/components/home/PitchCard';
 import MeetupCard from '../../src/components/home/MeetupCard';
@@ -1647,23 +1648,9 @@ export default function HomeScreen() {
   // BA Academy Days 1-2 (the Owner, 2 Nov 2026): a new start's Home is their
   // new-start journey, nothing of the team's day (no resets, Primetime, sectors).
   const academyHome = isTrainee && !!nextPending && nextPending.day_number <= 2;
-  const pAcademy = (
-    <>
-      <AcademyWorkbookCard />
-      <PitchCard place="top" />
-      {pStartHere}
-      <PressableScale onPress={() => router.push('/welcome' as never)} testID="home-welcome">
-        <DepthCard style={styles.card}>
-          <View style={styles.cardHeaderRow}>
-            <Text style={styles.cardTitle}>Welcome to the team</Text>
-            <Ionicons name="chevron-forward" size={16} color={colors.textMuted} />
-          </View>
-          <Text style={styles.cardLead}>What we look for in people, and our six core values.</Text>
-        </DepthCard>
-      </PressableScale>
-      {pJourney}
-    </>
-  );
+  // The Owner's redesign (30 Nov 2026): welcome, pitch, first week,
+  // workbook, earnings and stories; from 17:30, tomorrow first.
+  const pAcademy = <AcademyHome />;
 
   return (
     <>
@@ -1768,7 +1755,7 @@ export default function HomeScreen() {
       {!(user as any)?.is_viewer && <AiCoachCard />}
 
       {/* ── Quick actions: the four things for this time of day, at the top ── */}
-      <View style={styles.actionsGrid}>
+      {!academyHome && <View style={styles.actionsGrid}>
         {quickActions.map((a) => (
           <PressableScale
             key={a.label}
@@ -1784,7 +1771,7 @@ export default function HomeScreen() {
             <Text style={styles.actionSub} numberOfLines={1}>{a.sub}</Text>
           </PressableScale>
         ))}
-      </View>
+      </View>}
 
       {/* Today first. On a wide screen the rest sits alongside; on a phone it
           folds away under "More". */}
