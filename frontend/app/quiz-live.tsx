@@ -38,7 +38,7 @@ const SWATCH = [
   { bg: brand.amber, fg: brand.deep },
   { bg: brand.rose, fg: brand.deep },
 ];
-const SECONDS = 20;
+const SECONDS = 15;
 
 const quizOf = (day?: number, id?: string): Quiz | undefined =>
   (day === 2 ? DAY2_QUIZZES : DAY1_QUIZZES).find((q) => q.id === id);
