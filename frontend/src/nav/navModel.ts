@@ -45,6 +45,8 @@ const ROUTE_TITLES: Record<string, [string, IconName]> = {
   'sector-recap': ['Sector recap', 'reader-outline'],
   academy: ['BA Academy', 'school-outline'],
   'new-starts': ['New starts', 'qr-code-outline'],
+  'quiz-live': ['Quiz time', 'flash-outline'],
+  'academy-home-admin': ['New start Home', 'sparkles-outline'],
   welcome: ['Welcome', 'sparkles-outline'],
   'earnings-plan': ['Plan your earnings', 'calculator-outline'],
   pitch: ['Your pitch', 'mic-outline'],

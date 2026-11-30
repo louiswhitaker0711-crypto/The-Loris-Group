@@ -59,7 +59,7 @@ import PrimetimeCard from '../../src/components/home/PrimetimeCard';
 import CoachingTodayCard from '../../src/components/home/CoachingTodayCard';
 import AcademyWorkbookCard from '../../src/components/home/AcademyWorkbookCard';
 import AcademyClassCard from '../../src/components/home/AcademyClassCard';
-import AcademyHome from '../../src/components/home/AcademyHome';
+import AcademyHome, { QuizLiveBanner } from '../../src/components/home/AcademyHome';
 import NewStartsButton from '../../src/components/home/NewStartsButton';
 import PitchCard from '../../src/components/home/PitchCard';
 import MeetupCard from '../../src/components/home/MeetupCard';
@@ -1719,7 +1719,8 @@ export default function HomeScreen() {
           )}
         </TouchableOpacity>
       </View>
-      <MyWeekCard hero hideWhenEmpty={isAdmin} />
+      {/* Not on Academy days: "0 sign-ups · Red" on Day 1 says the wrong thing (the Owner, 30 Nov 2026). */}
+      {!academyHome && <MyWeekCard hero hideWhenEmpty={isAdmin} />}
       {surface.team ? (
         <View style={styles.poweredRow}>
           <Image source={require('../../assets/logo.png')} style={styles.poweredLogo} resizeMode="contain" />
@@ -1752,6 +1753,9 @@ export default function HomeScreen() {
       {/* ── The AI coach: one bar at the very top, above the quick actions (the Owner, 5 Nov 2026).
           Everyone, new starts on their Academy days too (the Owner, 24 Nov 2026); not
           read-only accounts; hidden until the AI key is added. ── */}
+      {/* Quiz time, right at the top while it's on (the Owner, 30 Nov 2026). */}
+      {academyHome && <View style={{ marginTop: 12 }}><QuizLiveBanner /></View>}
+
       {!(user as any)?.is_viewer && <AiCoachCard />}
 
       {/* ── Quick actions: the four things for this time of day, at the top ── */}
