@@ -17,23 +17,36 @@ type Pt = { x: number; y: number };
 
 function offsetPts(pts: Pt[], px: number): Pt[] {
   if (!px || pts.length < 2) return pts;
-  const out: Pt[] = [];
-  for (let i = 0; i < pts.length; i++) {
-    // The normal to the LEFT of the way it was drawn (screen y points down).
-    const norm = (a: Pt, b: Pt) => {
-      const dx = b.x - a.x, dy = b.y - a.y;
-      const l = Math.hypot(dx, dy) || 1;
-      return { x: dy / l, y: -dx / l };
-    };
-    const n1 = i > 0 ? norm(pts[i - 1], pts[i]) : null;
-    const n2 = i < pts.length - 1 ? norm(pts[i], pts[i + 1]) : null;
-    let nx = (n1?.x || 0) + (n2?.x || 0), ny = (n1?.y || 0) + (n2?.y || 0);
-    const l = Math.hypot(nx, ny);
-    if (l < 1e-6) { nx = (n2 || n1)!.x; ny = (n2 || n1)!.y; } else { nx /= l; ny /= l; }
-    // Keep corners tidy: don't push a sharp corner miles out.
-    const cos = n1 && n2 ? Math.max(0.5, nx * n1.x + ny * n1.y) : 1;
-    out.push({ x: pts[i].x + (nx * px) / cos, y: pts[i].y + (ny * px) / cos });
+  // Drop repeated points, then offset each piece to the LEFT of the way it
+  // was drawn (screen y points down). Gentle bends get a mitred corner; sharp
+  // ones (a turn back at the end of a street) a straight cut across, so the
+  // line never spikes out (the Owner, 30 Nov 2026).
+  const p: Pt[] = [pts[0]];
+  for (const q of pts.slice(1)) if (Math.hypot(q.x - p[p.length - 1].x, q.y - p[p.length - 1].y) > 0.5) p.push(q);
+  if (p.length < 2) return pts;
+  const norms = p.slice(1).map((b, i) => {
+    const a = p[i];
+    const dx = b.x - a.x, dy = b.y - a.y;
+    const l = Math.hypot(dx, dy) || 1;
+    return { x: dy / l, y: -dx / l };
+  });
+  const out: Pt[] = [{ x: p[0].x + norms[0].x * px, y: p[0].y + norms[0].y * px }];
+  for (let i = 1; i < p.length - 1; i++) {
+    const n1 = norms[i - 1], n2 = norms[i];
+    const cos = n1.x * n2.x + n1.y * n2.y;
+    if (cos > 0.5) {
+      let nx = n1.x + n2.x, ny = n1.y + n2.y;
+      const l = Math.hypot(nx, ny) || 1;
+      nx /= l; ny /= l;
+      const k = px / Math.max(0.5, nx * n1.x + ny * n1.y);
+      out.push({ x: p[i].x + nx * k, y: p[i].y + ny * k });
+    } else {
+      out.push({ x: p[i].x + n1.x * px, y: p[i].y + n1.y * px });
+      out.push({ x: p[i].x + n2.x * px, y: p[i].y + n2.y * px });
+    }
   }
+  const last = norms[norms.length - 1];
+  out.push({ x: p[p.length - 1].x + last.x * px, y: p[p.length - 1].y + last.y * px });
   return out;
 }
 

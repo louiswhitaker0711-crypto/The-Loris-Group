@@ -193,3 +193,13 @@ def test_vector_tile_roads_are_read_and_joined():
     assert len(main) == 3
     assert any(main[1] in way for way in net["ways"] if way is not main)
     assert all(i < 0 for i in nodes)
+
+
+def test_short_detours_into_side_roads_are_taken_out():
+    # Along a street, a 10 m pop into a side road and back, then on.
+    pts = [(0, 0), (50, 0), (50, 10), (50, 0.5), (120, 0)]
+    out = roads._drop_spurs(pts)
+    assert (50, 10) not in out and out[0] == (0, 0) and out[-1] == (120, 0)
+    # A real turn back at the end of a long street stays.
+    long = [(0, 0), (200, 0), (0, 0.5)]
+    assert roads._drop_spurs(long) == long
