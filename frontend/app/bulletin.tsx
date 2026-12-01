@@ -1,3 +1,5 @@
+import { Asset } from 'expo-asset';
+import { IS_BLOSSOM } from '../src/theme/look';
 /**
  * Weekly Bulletin — Monday-morning leaderboard generator.
  *
@@ -42,7 +44,8 @@ import {
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL
   || (Constants.expoConfig?.extra as any)?.EXPO_PUBLIC_BACKEND_URL
   || '';
-const LOGO_URL = `${BACKEND_URL}/api/logo.png`;
+// Phthalo & Blossom trial look: the cyan-to-blossom logo, from the app's own files.
+const LOGO_URL = IS_BLOSSOM ? Asset.fromModule(require('../assets/logo-blossom.png')).uri : `${BACKEND_URL}/api/logo.png`;
 // Inlined base64 logo for the PDF (remote <img> prints as a broken blue square).
 let _logoUri: string | null = null;
 
@@ -229,7 +232,7 @@ export default function BulletinScreen() {
         <View style={styles.bannerWrap}>
           <View style={styles.bannerInner}>
             <Aurora />
-            <Image source={{ uri: '/api/logo.png' }} style={styles.bannerLogo} resizeMode="contain" />
+            <Image source={IS_BLOSSOM ? require('../assets/logo-blossom.png') : { uri: '/api/logo.png' }} style={styles.bannerLogo} resizeMode="contain" />
             <View style={{ flex: 1, marginLeft: 12 }}>
               <Text style={styles.bannerLabel}>{ORG_NAME} Bulletin</Text>
               <Text style={styles.bannerWeek}>w/e {prettyDate(weekEnding)} · All offices</Text>

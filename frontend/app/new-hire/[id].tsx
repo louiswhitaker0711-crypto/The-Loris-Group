@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 import React, { useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { promptText } from '../../src/utils/promptText';
@@ -616,7 +617,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontWeight: '600',
   },
   actionButtonAccent: {
-    backgroundColor: '#dbe9f6',
+    backgroundColor: lk('#dbe9f6'),
     borderWidth: 1,
     borderColor: colors.accent,
   },

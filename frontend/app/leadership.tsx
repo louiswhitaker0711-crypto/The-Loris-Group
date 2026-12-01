@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Leadership Hub — Stage 3 (and later, Stage 4) module browser.
  *
@@ -51,7 +52,7 @@ import CodCalendarWatch from '../src/components/cod/CodCalendarWatch';
 // display sequence lives in stageOrder.ts (COD_STAGE_ORDER).
 const STAGE_META: Record<number, { toggle: string; sub: string; title: string; icon: any; iconBg?: string; body: string }> = {
   1: {
-    toggle: 'Stage 1', sub: 'STAGE 1 · FOUNDATION', title: 'Build Your Core Competencies', icon: 'flag', iconBg: '#0ea5e9',
+    toggle: 'Stage 1', sub: 'STAGE 1 · FOUNDATION', title: 'Build Your Core Competencies', icon: 'flag', iconBg: lk('#0ea5e9'),
     body: 'Foundation — the core competencies every BA runs on: the 5-step sign-up, SEE, impulses, reliability, Field IQ and quality. Each capability climbs Know → Do → Deliver on the proof ladder. As a coach you sign new starters off on this stage (COD 1), so know it cold.',
   },
   2: {

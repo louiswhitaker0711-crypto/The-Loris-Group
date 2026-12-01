@@ -1236,7 +1236,7 @@ function NotificationsSection() {
           value={enabled}
           onValueChange={toggle}
           disabled={!loaded || saving}
-          trackColor={{ false: '#8ea8c8', true: colors.primary }}
+          trackColor={{ false: lk('#8ea8c8'), true: colors.primary }}
           thumbColor="#fff"
         />
       </View>

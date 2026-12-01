@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Checks — the coach's sign-off queue.
  *
@@ -95,7 +96,7 @@ export default function CodChecksScreen() {
               <View key={skey} style={styles.card}>
                 <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
                   <Text style={styles.who}>{c.target_name}</Text>
-                  <View style={[styles.rungChip, { backgroundColor: '#0ea5e9' }]}>
+                  <View style={[styles.rungChip, { backgroundColor: lk('#0ea5e9') }]}>
                     <Text style={styles.rungChipText}>{c.level_name}</Text>
                   </View>
                 </View>

@@ -307,7 +307,7 @@ export default function TraineeProgressScreen() {
             ]}>
               <Text style={[
                 styles.roleBadgeText,
-                { color: isHireMode ? '#d97706' : targetIsLeader ? lk('#225bc3') : '#0ea5e9' },
+                { color: isHireMode ? '#d97706' : targetIsLeader ? lk('#225bc3') : lk('#0ea5e9') },
               ]}>
                 {isHireMode ? 'UNASSIGNED' : targetIsLeader ? 'COACH' : 'BA'}
               </Text>

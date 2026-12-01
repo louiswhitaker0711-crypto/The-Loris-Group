@@ -60,7 +60,7 @@ export default function MySectorScreen() {
       </NavyCard>
       {(user?.role === 'leader' || user?.role === 'admin' || !!st.data?.can_plan) && (
         <Pressable onPress={() => router.push('/sector-recap' as never)} style={s.recap} accessibilityRole="button" testID="ms-recap">
-          <View style={s.recapIcon}><Ionicons name="reader-outline" size={19} color="#0a8fb0" /></View>
+          <View style={s.recapIcon}><Ionicons name="reader-outline" size={19} color={lk("#0a8fb0")} /></View>
           <Text style={s.recapText}>Last field day's recap: map, hops and breakdowns</Text>
           <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
         </Pressable>

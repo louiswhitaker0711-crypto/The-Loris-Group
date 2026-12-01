@@ -389,7 +389,7 @@ export default function AssessmentScreen() {
         {/* ── Hero ── */}
         <ParallaxHero scrollY={scrollY} style={styles.heroWrap}>
           <LinearGradient
-            colors={isDark ? GRADIENT_PANEL : (['#ccdff2', '#e4eef8', '#f8fbfd'] as const)}
+            colors={isDark ? GRADIENT_PANEL : ([lk('#ccdff2'), lk('#e4eef8'), lk('#f8fbfd')] as const)}
             start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }}
             style={styles.hero}
           >

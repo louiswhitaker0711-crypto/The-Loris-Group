@@ -31,13 +31,13 @@ import { showAlert } from '../../utils/showAlert';
 import { shareAvailability } from './availabilityPdf';
 
 const H = {
-  canvas: '#07121e',
-  panel: '#0c1c31',
+  canvas: lk('#07121e'),
+  panel: lk('#0c1c31'),
   tile: lk('#0c2340'),
-  raised: '#10315d',
+  raised: lk('#10315d'),
   line: 'rgba(34,208,236,0.14)',
   lineSoft: 'rgba(231,240,249,0.07)',
-  text: '#e7f0f9',
+  text: lk('#e7f0f9'),
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',

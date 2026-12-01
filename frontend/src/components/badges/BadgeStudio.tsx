@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { createElement, useEffect, useMemo, useState } from 'react';
 import { showAlert } from '../../utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, TextInput, ActivityIndicator, Modal, Pressable, Platform, useWindowDimensions,  } from 'react-native';
@@ -781,7 +782,7 @@ export function CreateBadgeModal({ onClose, onCreated, editBadge, prefill }: {
               {activePhotoUri ? (
                 <Image source={{ uri: activePhotoUri }} style={{ width: '100%', height: '100%' }} resizeMode="cover" />
               ) : (
-                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: '#e4eef8' }}>
+                <View style={{ flex: 1, alignItems: 'center', justifyContent: 'center', backgroundColor: lk('#e4eef8') }}>
                   <Ionicons name="person-outline" size={48} color={colors.textMuted} />
                 </View>
               )}
@@ -1193,7 +1194,7 @@ export function ExportOptionsModal({ badges, onClose, onDone }: {
                 style={{
                   width: previewWidth,
                   padding: 10,
-                  backgroundColor: '#f4f8fc',
+                  backgroundColor: lk('#f4f8fc'),
                   borderRadius: 10,
                   borderWidth: 1,
                   borderColor: colors.border,

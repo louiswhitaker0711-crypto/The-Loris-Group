@@ -1,4 +1,5 @@
-import { lk } from '../src/theme/look';
+import { Asset } from 'expo-asset';
+import { IS_BLOSSOM, lk } from '../src/theme/look';
 /**
  * Team Bulletin — weekly cross-office team power rankings.
  * Teams ranked by total sign-ups. Admins and leaders can share the locally
@@ -38,7 +39,8 @@ import {
 const BACKEND_URL = process.env.EXPO_PUBLIC_BACKEND_URL
   || (Constants.expoConfig?.extra as any)?.EXPO_PUBLIC_BACKEND_URL
   || '';
-const LOGO_URL = `${BACKEND_URL}/api/logo.png`;
+// Phthalo & Blossom trial look: the cyan-to-blossom logo, from the app's own files.
+const LOGO_URL = IS_BLOSSOM ? Asset.fromModule(require('../assets/logo-blossom.png')).uri : `${BACKEND_URL}/api/logo.png`;
 // Inlined base64 logo for the PDF (remote <img> prints as a broken blue square).
 let _logoUri: string | null = null;
 

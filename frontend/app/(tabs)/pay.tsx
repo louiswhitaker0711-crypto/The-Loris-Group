@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Earnings Calculator — what a BA's week is worth, and when it is paid.
  *
@@ -58,11 +59,11 @@ type TabKey = 'week' | 'quality' | 'rates';
 const EC = {
   ink: brand.deep,
   surface: brand.forest,
-  raised: '#10315d',
+  raised: lk('#10315d'),
   line: 'rgba(34,208,236,0.16)',
   lime: brand.lime,
-  green: '#0ea5d7',
-  text: '#e7f0f9',
+  green: lk('#0ea5d7'),
+  text: lk('#e7f0f9'),
   muted: '#a8b6c7',
   red: '#f1928c',
   teal: '#4ade80',
@@ -752,11 +753,11 @@ const createStyles = (colors: any) => StyleSheet.create({
   heroRing: { position: 'absolute', width: 280, height: 280, right: -78, top: -92, borderRadius: 140, borderWidth: 1,
     borderColor: 'rgba(34,208,236,0.14)', boxShadow: '0 0 0 42px rgba(34,208,236,0.04), 0 0 0 88px rgba(34,208,236,0.025)' } as any,
   kicker: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.8, textTransform: 'uppercase', color: EC.green },
-  heroTitle: { fontFamily: fonts.display, fontSize: 22, color: '#dfe8f1', marginTop: 14 },
+  heroTitle: { fontFamily: fonts.display, fontSize: 22, color: lk('#dfe8f1'), marginTop: 14 },
   heroTotal: { fontFamily: fonts.display, fontSize: 76, lineHeight: 86, letterSpacing: -3.5, color: EC.lime, fontVariant: ['tabular-nums'] as any },
   heroBottom: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 24, rowGap: 6, marginTop: 16, paddingTop: 16,
     borderTopWidth: 1, borderTopColor: 'rgba(34,208,236,0.18)' },
-  heroMeta: { fontFamily: fonts.body, fontSize: 12.5, color: '#b8c5d6' },
+  heroMeta: { fontFamily: fonts.body, fontSize: 12.5, color: lk('#b8c5d6') },
   heroMetaStrong: { fontFamily: fonts.bodyBold, color: EC.text },
 
   // Panels

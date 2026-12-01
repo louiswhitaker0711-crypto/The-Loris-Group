@@ -56,11 +56,11 @@ export type SummaryBoxConfig = {
  * never text in dark — the dark labels use primary #0c8eb9 / #5fe1f5.
  */
 export const GOOD_STYLE: SummaryBoxStyle = {
-  bg: '#dbe9f6', border: lk('#225bc3'), dot: lk('#225bc3'), text: lk('#1d4fa8'),
-  editBg: '#d6e6f5', editBorder: '#2dd7f2', hairline: '#5be0f5',
+  bg: lk('#dbe9f6'), border: lk('#225bc3'), dot: lk('#225bc3'), text: lk('#1d4fa8'),
+  editBg: lk('#d6e6f5'), editBorder: '#2dd7f2', hairline: '#5be0f5',
 };
 export const GREAT_STYLE: SummaryBoxStyle = {
-  bg: '#d6e6f5', border: '#1f53ad', dot: '#1f53ad', text: '#153c74',
+  bg: lk('#d6e6f5'), border: lk('#1f53ad'), dot: lk('#1f53ad'), text: '#153c74',
   editBg: '#bfd7ef', editBorder: lk('#0a9bcb'), hairline: '#47dcf3',
 };
 export const GOOD_STYLE_DARK: SummaryBoxStyle = {

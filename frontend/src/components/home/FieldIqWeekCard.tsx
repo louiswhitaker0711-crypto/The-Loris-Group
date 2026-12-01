@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * FieldIqWeekCard — this week from OwnerIQ / Field IQ's Performance Hub.
  *
@@ -55,7 +56,7 @@ export default function FieldIqWeekCard() {
 
   const statusColour = (s?: string | null) =>
     s === 'present' ? colors.green : s === 'absent' ? colors.red : s === 'not_present' ? colors.textMuted
-      : s === 'in_office' ? '#0891b2'
+      : s === 'in_office' ? lk('#0891b2')
       : 'transparent';
   const k = me?.kpis || {};
   const target = k.sales_target;

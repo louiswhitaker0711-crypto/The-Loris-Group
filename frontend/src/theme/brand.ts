@@ -98,7 +98,7 @@ export const GRADIENT_INK_DARK = [lk('#0b1e38'), lk('#08172b'), lk('#040b15')] a
 // Phthalo & Blossom trial look: cyan into blossom.
 export const GRADIENT_XP = (IS_BLOSSOM
   ? ['#0aa5b5', '#22d0ec', '#f4a7bf']
-  : ['#2864d9', '#0a9bcb', '#22d0ec']) as readonly [string, string, string];
+  : [lk('#2864d9'), lk('#0a9bcb'), '#22d0ec']) as readonly [string, string, string];
 // Coin metals
 export const GRADIENT_GOLD = ['#fff1a8', '#f0c53d', '#b8860b'] as const;
 export const GRADIENT_STEEL = ['#e8e8f0', '#a9a9bd', '#6b6b80'] as const;

@@ -1,5 +1,4 @@
-import { lk } from '../../theme/look';
-import { IS_BLOSSOM } from '../../theme/look';
+import { IS_BLOSSOM, lk } from '../../theme/look';
 /**
  * The brand mark as numbers: the TLG monogram (a ring that forms the G, with
  * the T and L inside it), traced from the owner's logo artwork into a

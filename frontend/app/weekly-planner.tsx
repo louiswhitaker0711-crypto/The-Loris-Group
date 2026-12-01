@@ -939,7 +939,7 @@ export default function WeeklyPlannerScreen() {
 
         {!canEdit && (
           <View style={styles.roBanner}>
-            <Ionicons name="eye-outline" size={14} color="#0c4a6e" />
+            <Ionicons name="eye-outline" size={14} color={lk("#0c4a6e")} />
             <Text style={styles.roBannerText}>Viewing {targetName}'s planner — read-only</Text>
           </View>
         )}
@@ -1743,8 +1743,8 @@ export default function WeeklyPlannerScreen() {
                       si === i ? (cs === 'ab' ? 'pc' : cs === 'pc' ? 'off' : 'ab') : cs))}
                     accessibilityLabel={`${l}: ${ab ? 'not scheduled' : office ? 'in office' : 'in the field'}`}
                   >
-                    <Text style={[styles.sheetDayChipText, { color: ab ? '#475569' : office ? '#0e7490' : '#fff' }]}>{l}</Text>
-                    <Text style={[styles.sheetDayChipState, { color: ab ? '#475569' : office ? '#0e7490' : 'rgba(255,255,255,0.9)' }]}>
+                    <Text style={[styles.sheetDayChipText, { color: ab ? '#475569' : office ? lk('#0e7490') : '#fff' }]}>{l}</Text>
+                    <Text style={[styles.sheetDayChipState, { color: ab ? '#475569' : office ? lk('#0e7490') : 'rgba(255,255,255,0.9)' }]}>
                       {ab ? 'OFF' : office ? 'OFFICE' : 'IN'}
                     </Text>
                   </TouchableOpacity>
@@ -2085,8 +2085,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   saveDot: { width: 22, height: 22, alignItems: 'center', justifyContent: 'center' },
   shareIconBtn: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
 
-  roBanner: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: '#e0f2fe', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 10, borderWidth: 1, borderColor: '#7dd3fc' },
-  roBannerText: { fontSize: 11, color: '#0c4a6e', fontWeight: '700', flex: 1 },
+  roBanner: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: lk('#e0f2fe'), borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 10, borderWidth: 1, borderColor: lk('#7dd3fc') },
+  roBannerText: { fontSize: 11, color: lk('#0c4a6e'), fontWeight: '700', flex: 1 },
 
   tabRow: { flexDirection: 'row', gap: 4, padding: 3, marginBottom: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   tabChip: { minHeight: 32, paddingHorizontal: 14, borderRadius: 9, justifyContent: 'center' },
