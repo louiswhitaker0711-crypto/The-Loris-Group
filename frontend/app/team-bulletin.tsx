@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Team Bulletin — weekly cross-office team power rankings.
  * Teams ranked by total sign-ups. Admins and leaders can share the locally
@@ -387,7 +388,7 @@ export default function TeamBulletinScreen() {
                     <View style={[styles.statPill, { backgroundColor: POSTER.lime }]}>
                       <Text style={[styles.statPillText, { color: POSTER.forest }]}>Gold {t.pct_gold.toFixed(1)}%</Text>
                     </View>
-                    <View style={[styles.statPill, { backgroundColor: 'rgba(238,244,250,0.10)' }]}>
+                    <View style={[styles.statPill, { backgroundColor: lk('rgba(238,244,250,0.10)') }]}>
                       <Text style={[styles.statPillText, { color: colors.inkMuted }]}>P/A {t.piece_average.toFixed(1)}</Text>
                     </View>
                   </View>

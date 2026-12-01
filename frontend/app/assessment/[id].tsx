@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * End-of-day assessment — the coach's fast grader.
  *
@@ -393,7 +394,7 @@ export default function AssessmentScreen() {
             style={styles.hero}
           >
             <Aurora dim={!isDark} />
-            <GlowOrb size={180} color="#0a9bcb" opacity={isDark ? 0.45 : 0.22} style={{ top: -70, right: -50 }} />
+            <GlowOrb size={180} color={lk("#0a9bcb")} opacity={isDark ? 0.45 : 0.22} style={{ top: -70, right: -50 }} />
             <View style={styles.heroRow}>
               <View style={{ flex: 1, minWidth: 0 }}>
                 <Text style={styles.traineeName} numberOfLines={1}>{assessment.new_hire_name}</Text>
@@ -780,7 +781,7 @@ const createStyles2 = (colors: any) => StyleSheet.create({
   // Hero
   heroWrap: {
     borderRadius: 20, marginBottom: 18,
-    shadowColor: '#225bc3', shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.28, shadowRadius: 14, elevation: 5,
+    shadowColor: lk('#225bc3'), shadowOffset: { width: 0, height: 6 }, shadowOpacity: 0.28, shadowRadius: 14, elevation: 5,
   },
   hero: { borderRadius: 20, padding: 16, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },

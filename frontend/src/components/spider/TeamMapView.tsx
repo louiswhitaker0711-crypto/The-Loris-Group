@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * TeamMapView — the team as a spider diagram: you in the centre, each
  * generation on its own ring (Gen 1 = the people you coach directly, Gen 2 =
@@ -53,7 +54,7 @@ type Placed = {
 };
 
 // One colour per generation (ring shading, avatar rings, legend).
-export const GEN_COLOURS = ['#22d0ec', '#22d0ec', '#4ade80', '#e7b65c', '#e0607e', '#a78bfa', '#60a5fa'];
+export const GEN_COLOURS = ['#22d0ec', '#22d0ec', '#4ade80', lk('#e7b65c'), '#e0607e', '#a78bfa', '#60a5fa'];
 const genColour = (g: number) => GEN_COLOURS[Math.min(g, GEN_COLOURS.length - 1)];
 const genLabel = (g: number) => (g === 0 ? 'You' : `Gen ${g}`);
 
@@ -66,7 +67,7 @@ const PAD = 90;
 const MIN_SCALE = 0.12;
 const MAX_SCALE = 2.5;
 const OPEN_SCALE = 0.6;
-const CANVAS = '#040b15';
+const CANVAS = lk('#040b15');
 // The map is dark in both themes, so its controls never use the theme's text colour.
 const INK_TEXT = '#e7f0f9';
 const HOLD_MS = 220;         // touch: hold a person this long, then drag

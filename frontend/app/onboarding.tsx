@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Start Here — the all-in-one onboarding hub for new starters.
  *
@@ -138,7 +139,7 @@ const MONEY_RE = /(£[\d,]+(?:\.\d{1,2})?)/g;
 /** Coin diameter on the rail (spec §4: HexCoin 28). */
 const NODE = 28;
 /** Plum ink for glyphs on the green (done) and silver (upcoming) metals. */
-const NODE_INK = '#081a30';
+const NODE_INK = lk('#081a30');
 /** Halo loop (spec §5 "skill-tree halo / current journey node"). */
 const HALO_MS = 1600;
 

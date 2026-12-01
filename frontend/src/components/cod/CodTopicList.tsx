@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * CodTopicList — the PDF's capability list, live.
  *
@@ -57,7 +58,7 @@ const PILLAR_COLORS: Record<string, string> = {
   'Digital & Data': '#ef4444',
 };
 const PILLAR_COLORS_LIGHT: Record<string, string> = {
-  'The Standard': '#225bc3',        // brand green, 6.2:1 on the card
+  'The Standard': lk('#225bc3'),        // brand green, 6.2:1 on the card
   'Commercial Craft': '#0284C7',    // 4.1:1 (bright #0ea5e9 was 2.8:1)
   'Self Leadership': '#C2740A',     // 3.6:1 (bright #f59e0b was 2.2:1)
   'People Leadership': '#059669',   // 3.8:1 (bright #10b981 was 2.6:1)
@@ -65,7 +66,7 @@ const PILLAR_COLORS_LIGHT: Record<string, string> = {
 };
 
 // Deepest brand green — the direction every gradient end is darkened toward.
-const SHADE_INK = '#040b15';
+const SHADE_INK = lk('#040b15');
 
 /**
  * Opaque blend of two 6-digit hex colours (t = 0 → a, 1 → b). Tokens are read,

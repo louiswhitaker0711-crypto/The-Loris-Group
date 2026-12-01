@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Modal, Pressable, TextInput, ScrollView, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -399,23 +400,23 @@ const f = StyleSheet.create({
   title: { fontFamily: fonts.bodySemibold, fontSize: 22, color: CAL.text, paddingVertical: 8, outlineStyle: 'none' } as any,
   titleRule: { height: 2, backgroundColor: CAL.lime, opacity: 0.7, borderRadius: 1, marginBottom: 12 },
   seg: { flexDirection: 'row', gap: 6, marginBottom: 8 },
-  segItem: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: 'rgba(238,244,250,0.06)', minHeight: 36 },
+  segItem: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: lk('rgba(238,244,250,0.06)'), minHeight: 36 },
   segOn: { backgroundColor: CAL.lime },
   segText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: CAL.muted },
 
   row: { flexDirection: 'row', gap: 10, paddingVertical: 8 },
   whenRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
-  pill: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, backgroundColor: 'rgba(238,244,250,0.06)', minHeight: 36, justifyContent: 'center' },
+  pill: { paddingHorizontal: 10, paddingVertical: 8, borderRadius: 8, backgroundColor: lk('rgba(238,244,250,0.06)'), minHeight: 36, justifyContent: 'center' },
   pillText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: CAL.text },
   inlineCal: { padding: 10, borderRadius: 12, backgroundColor: CAL.canvas, maxWidth: 300 },
   check: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 },
   checkText: { fontFamily: fonts.body, fontSize: 13.5, color: CAL.text },
 
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(238,244,250,0.14)', minHeight: 34, justifyContent: 'center' },
+  chip: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: lk('rgba(238,244,250,0.14)'), minHeight: 34, justifyContent: 'center' },
   chipOn: { backgroundColor: CAL.lime, borderColor: CAL.lime },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: CAL.text },
-  input: { fontFamily: fonts.body, fontSize: 14, color: CAL.text, backgroundColor: 'rgba(238,244,250,0.06)', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 9, outlineStyle: 'none' } as any,
+  input: { fontFamily: fonts.body, fontSize: 14, color: CAL.text, backgroundColor: lk('rgba(238,244,250,0.06)'), borderRadius: 8, paddingHorizontal: 10, paddingVertical: 9, outlineStyle: 'none' } as any,
   swatch: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   swatchOn: { borderWidth: 2, borderColor: CAL.text },
   error: { fontFamily: fonts.bodySemibold, color: '#f59e9e', fontSize: 13, marginTop: 6 },

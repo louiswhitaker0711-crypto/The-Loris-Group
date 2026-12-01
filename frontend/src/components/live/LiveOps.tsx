@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * Live Operations — OwnerIQ's Live Operations, in the app. Three screens that
  * read the same OwnerIQ data and are laid out the way OwnerIQ has them:
@@ -30,7 +31,7 @@ import { useTabBarClearance } from '../../customization/CustomTabBar';
 const L = {
   canvas: '#07121e',
   panel: '#0c1c31',
-  tile: '#0c2340',
+  tile: lk('#0c2340'),
   raised: '#10315d',
   line: 'rgba(34,208,236,0.14)',
   lineSoft: 'rgba(231,240,249,0.07)',
@@ -38,11 +39,11 @@ const L = {
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
+  onLime: lk('#0c2340'),
   green: '#34d399',
   red: '#f87171',
   redText: '#fca5a5',
-  amber: '#e7b65c',
+  amber: lk('#e7b65c'),
 };
 type Icon = React.ComponentProps<typeof Ionicons>['name'];
 

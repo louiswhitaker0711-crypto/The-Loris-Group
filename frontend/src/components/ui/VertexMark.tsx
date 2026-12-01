@@ -1,10 +1,11 @@
+import { lk } from '../../theme/look';
 /**
  * VertexMark — the app's live brand object (masthead, heroes, login, sidebar).
  * The component keeps its original name so no screen needs editing; it now
  * draws the TLG monogram from brandMarkGeometry.ts with react-native-svg.
  *
  *   <VertexMark size={44} kick={pageMarkKick} />      one colour, follows the theme
- *   <VertexMark size={150} color="rgba(29,79,168,0.62)" />
+ *   <VertexMark size={150} color={lk("rgba(29,79,168,0.62)")} />
  *   <VertexMark size={200} gradient glow />           the logo's own cyan-to-blue gradient
  *
  * The mark sits centred in a size × size box, about 72 % of the box wide, so

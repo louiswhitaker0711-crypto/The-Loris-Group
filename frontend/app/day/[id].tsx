@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Day detail — the trainee's view of one of their first 8 days.
  *
@@ -61,7 +62,7 @@ type ScoreTones = (typeof SCORE_TONES)[keyof typeof SCORE_TONES];
  * measured 2.74:1 and read as dimmed-out placeholder text. These measure
  * 8.6:1 (light, on white) and 8.9:1 (dark, on the raised card).
  */
-const COACH_LABEL_TONE = { light: '#1d4fa8', dark: '#5fe1f5' } as const;
+const COACH_LABEL_TONE = { light: lk('#1d4fa8'), dark: '#5fe1f5' } as const;
 
 /** One graded dimension as an XP bar: label + count-up numeral over the track. */
 function ScoreBar({ label, value, colors, tones }: { label: string; value: number | null | undefined; colors: any; tones: ScoreTones }) {

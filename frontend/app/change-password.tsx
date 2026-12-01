@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Choose your own password — the first screen for anyone who signed in with
  * the shared starter password. Nothing else in the app opens until it is done
@@ -137,7 +138,7 @@ function Rule({ ok, text }: { ok: boolean; text: string }) {
 const s = StyleSheet.create({
   container: { flex: 1, backgroundColor: GRADIENT_INK_DARK[2] },
   scroll: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16 },
-  card: { width: '100%', maxWidth: 440, alignItems: 'center', padding: 24, borderRadius: 24, backgroundColor: 'rgba(12,35,64,0.92)',
+  card: { width: '100%', maxWidth: 440, alignItems: 'center', padding: 24, borderRadius: 24, backgroundColor: lk('rgba(12,35,64,0.92)'),
     borderWidth: 1, borderColor: 'rgba(34,208,236,0.18)', boxShadow: '0 30px 70px rgba(0,0,0,0.5)' } as any,
   kicker: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.6, textTransform: 'uppercase', color: brand.lime, marginTop: 14 },
   title: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, color: '#e7f0f9', textAlign: 'center', marginTop: 8 },

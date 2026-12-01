@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Set up today's new starts (route: /new-starts). The Owner's call
  * (26 Oct 2026): on BA Academy days the Owner shows ONE QR code to the room.
@@ -125,7 +126,7 @@ export default function NewStartsScreen() {
         <View style={s.card}>
           <Text style={s.step}>Everyone scans this</Text>
           {codeQ.isLoading ? <ActivityIndicator color={c.primary} /> : code && origin() ? (
-            <View style={s.qrBox}><QRCode value={signupLink(code)} size={240} color="#0c2340" backgroundColor="#ffffff" /></View>
+            <View style={s.qrBox}><QRCode value={signupLink(code)} size={240} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
           ) : (
             <Text style={s.error}>{codeQ.error ? errText(codeQ.error) : 'Open this on the web app to show the QR code.'}</Text>
           )}
@@ -193,7 +194,7 @@ export default function NewStartsScreen() {
               {!!origin() && (
                 <>
                   <Text style={s.hint}>Or they scan their own code to sign straight in:</Text>
-                  <View style={s.qrBox}><QRCode value={joinLink(issued.join_token)} size={200} color="#0c2340" backgroundColor="#ffffff" /></View>
+                  <View style={s.qrBox}><QRCode value={joinLink(issued.join_token)} size={200} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
                 </>
               )}
               <Text style={s.hint}>Either way, they choose their own password first. Their code works once, for 3 days.</Text>

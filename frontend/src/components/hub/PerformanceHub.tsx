@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * Performance Hub — OwnerIQ's Performance Hub, in the app.
  *
@@ -32,7 +33,7 @@ import { shareAvailability } from './availabilityPdf';
 const H = {
   canvas: '#07121e',
   panel: '#0c1c31',
-  tile: '#0c2340',
+  tile: lk('#0c2340'),
   raised: '#10315d',
   line: 'rgba(34,208,236,0.14)',
   lineSoft: 'rgba(231,240,249,0.07)',
@@ -40,13 +41,13 @@ const H = {
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
+  onLime: lk('#0c2340'),
   green: '#34d399',
   greenBg: 'rgba(52,211,153,0.14)',
   red: '#f87171',
   redText: '#fca5a5',
   redBg: 'rgba(248,113,113,0.14)',
-  amber: '#e7b65c',
+  amber: lk('#e7b65c'),
 };
 
 type Icon = React.ComponentProps<typeof Ionicons>['name'];
@@ -822,7 +823,7 @@ const s = StyleSheet.create({
   dtRed: { backgroundColor: H.redBg, borderColor: 'rgba(248,113,113,0.55)' },
   dtGrey: { backgroundColor: 'rgba(148,163,184,0.22)', borderColor: 'rgba(148,163,184,0.40)' },
   dtBlack: { backgroundColor: '#000000', borderColor: 'rgba(255,255,255,0.35)' },
-  dtAmber: { backgroundColor: 'rgba(231,182,92,0.12)', borderColor: 'rgba(231,182,92,0.5)' },
+  dtAmber: { backgroundColor: lk('rgba(231,182,92,0.12)'), borderColor: lk('rgba(231,182,92,0.5)') },
   dtNum: { fontFamily: fonts.bodyBold, fontSize: 15, lineHeight: 17 },
   dtLabel: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: H.text },
 

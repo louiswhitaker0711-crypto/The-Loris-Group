@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Skill Grading — one day's delivery checklist, graded topic by topic.
  *
@@ -47,7 +48,7 @@ const GRADE_TONES = {
 const confColor = (c: string) => {
   if (c === 'Independent') return { bg: '#DCFCE7', text: '#16A34A' };
   if (c === 'Assisted') return { bg: '#FEF9C3', text: '#CA8A04' };
-  return { bg: '#dbe9f6', text: '#086381' };
+  return { bg: '#dbe9f6', text: lk('#086381') };
 };
 
 export default function ChecklistScreen() {

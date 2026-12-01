@@ -1,3 +1,4 @@
+import { lk } from './look';
 /**
  * Theme system — light/dark palettes + a context provider so screens can
  * react live to theme changes.
@@ -38,7 +39,7 @@ export { fonts, GRADIENT, GRADIENT_FULL, GRADIENT_SOFT, GRADIENT_PANEL, GRADIENT
 export const lightColors = {
   // Primary — the brand green; white text on it 9.7:1, 8.7:1 on the paper page
   primary: brand.mid,           // #1d4fa8
-  primaryLight: '#245dca',      // 4.5:1+ on every light surface
+  primaryLight: lk('#245dca'),      // 4.5:1+ on every light surface
   primaryDark: brand.forest,    // #0c2340
   // Text/icons ON a solid `primary` / `accent` fill. White in light; in dark
   // the fills are light greens, so the type flips to deep forest.
@@ -47,18 +48,18 @@ export const lightColors = {
 
   // Page field — the ONE owner of the page colour (painted by PageField,
   // mounted once in app/_layout.tsx). "Ink on paper."
-  page: '#f3f6fb',              // soft tonal blue-grey field (Nov 2026 restyle)
+  page: lk('#f3f6fb'),              // soft tonal blue-grey field (Nov 2026 restyle)
   // background = CARD face, surface = secondary/inset panel + sheets + sticky
   // chrome (near-white so surface-filled cards still float on the field),
   // surfaceAlt = tracks / chips / tiles. All three MUST stay 6-digit hex —
   // 64 sites concatenate a hex alpha onto them (`colors.surface + 'CC'`).
   background: '#ffffff',        // white cards
-  surface: '#f6f8fc',
-  surfaceAlt: '#e6edf6',
+  surface: lk('#f6f8fc'),
+  surfaceAlt: lk('#e6edf6'),
 
   // Text — forest ink (contrast measured on the page field, not on the card)
   text: brand.ink,              // #12294a 11.8:1
-  textSecondary: '#2a425e',     // 8.7:1
+  textSecondary: lk('#2a425e'),     // 8.7:1
   textMuted: brand.muted,       // #51657f 5.5:1 on page, 5.8:1 on card
   textLight: '#FFFFFF',
 
@@ -70,15 +71,15 @@ export const lightColors = {
   // Glass — chips/rows sitting ON ink or pop blocks only (never on the page).
   // House rule on light glass: `text` / `textSecondary` only — never
   // textMuted or primary as body type.
-  glass: 'rgba(238,244,250,0.80)',
+  glass: lk('rgba(238,244,250,0.80)'),
   glassBorder: 'rgba(255,255,255,0.85)',
   // Glow — text glow, focus rings, XP tip halo
-  glow: 'rgba(10,155,203,0.45)',
-  trackBg: '#e3e9f1',
+  glow: lk('rgba(10,155,203,0.45)'),
+  trackBg: lk('#e3e9f1'),
   // Depth — layered forest shadow (boxShadow string: rnw → CSS, RN 0.81 new-arch → native)
   depthShadow: '0 1px 2px rgba(16,32,58,0.06)',
   // The Vertex X / loader dots: forest on light surfaces; markOnInk on dark blocks.
-  markColor: '#1d4fa8',
+  markColor: lk('#1d4fa8'),
   markOnInk: '#22d0ec',
   // Title / section-head type on light surfaces: solid brand green (8.7:1 on
   // the page). Three identical stops so every GradientText call site keeps working.
@@ -99,34 +100,34 @@ export const lightColors = {
   redBg: '#FEE2E2',
 
   // Neutrals — hairlines that read on the card AND on the field
-  border: '#e3e9f1',            // soft hairline
-  borderDark: '#c3cfdd',
-  shadow: 'rgba(12, 35, 64, 0.22)',
+  border: lk('#e3e9f1'),            // soft hairline
+  borderDark: lk('#c3cfdd'),
+  shadow: lk('rgba(12, 35, 64, 0.22)'),
 
   // Accent
-  accent: '#086381',            // olive lime — text-safe on light (4.5:1+)
-  info: '#2563A8',
+  accent: lk('#086381'),            // olive lime — text-safe on light (4.5:1+)
+  info: lk('#2563A8'),
 };
 
 // Dark — deep forest surfaces, lime accent. Avoids true #000.
 export const darkColors: typeof lightColors = {
-  primary: '#0c8eb9',           // 4.9:1 on the card, 6.3:1 on the page
+  primary: lk('#0c8eb9'),           // 4.9:1 on the card, 6.3:1 on the page
   primaryLight: brand.lime,     // #22d0ec 9.6:1 on the card
-  primaryDark: '#225bc3',       // fills with white text (6.4:1)
+  primaryDark: lk('#225bc3'),       // fills with white text (6.4:1)
   onPrimary: brand.deep,        // 5.6:1 on the dark primary (white would be 3.0:1)
   onAccent: brand.deep,         // 11:1 on lime
 
   // Abyss page + RAISED forest cards (cards lift above the field like in light mode).
   // Still 6-digit hex: ~64 sites concatenate an alpha onto them.
-  page: '#060e1a',
+  page: lk('#060e1a'),
   background: brand.forest,     // #0c2340 card, raised
-  surface: '#0b1c30',           // secondary panel / sheet / sticky chrome
-  surfaceAlt: '#11325f',
+  surface: lk('#0b1c30'),           // secondary panel / sheet / sticky chrome
+  surfaceAlt: lk('#11325f'),
 
   // Text — paper + sage
   text: brand.paper,            // 13.2:1 on card
-  textSecondary: '#c0cfdd',     // 9.7:1 on card
-  textMuted: '#9cabbe',         // 6.4:1 on card
+  textSecondary: lk('#c0cfdd'),     // 9.7:1 on card
+  textMuted: lk('#9cabbe'),         // 6.4:1 on card
   textLight: '#FFFFFF',
 
   // Ink block sits BELOW the raised card and a hair above the abyss page; the
@@ -137,7 +138,7 @@ export const darkColors: typeof lightColors = {
   glass: 'rgba(255,255,255,0.06)',
   glassBorder: 'rgba(255,255,255,0.14)',
   glow: 'rgba(34,208,236,0.55)',
-  trackBg: '#091727',
+  trackBg: lk('#091727'),
   depthShadow: '0 18px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(34,208,236,0.16)',
   markColor: '#22d0ec',
   markOnInk: '#22d0ec',
@@ -156,13 +157,13 @@ export const darkColors: typeof lightColors = {
   redBg: 'rgba(239, 68, 68, 0.15)',
 
   // Neutrals — forest lines
-  border: '#1a4a96',
-  borderDark: '#375880',
+  border: lk('#1a4a96'),
+  borderDark: lk('#375880'),
   shadow: 'rgba(0, 0, 0, 0.6)',
 
   // Accent
   accent: brand.lime,
-  info: '#7FB2E5',
+  info: lk('#7FB2E5'),
 };
 
 export type ColorPalette = typeof lightColors;

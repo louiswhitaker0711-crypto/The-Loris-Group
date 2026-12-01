@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * The app frame: a left sidebar and closable tabs along the top (VS Code /
  * OwnerIQ style), replacing the old floating bottom bar.
@@ -49,14 +50,14 @@ const MAX_TABS = 8;
 const HOME_KEY = 'home';
 
 const C = {
-  side: '#081a30',
+  side: lk('#081a30'),
   sideEdge: 'rgba(34,208,236,0.10)',
   text: '#e4ecf4',
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.6)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
-  hover: 'rgba(238,244,250,0.06)',
+  onLime: lk('#0c2340'),
+  hover: lk('rgba(238,244,250,0.06)'),
   activeBg: 'rgba(34,208,236,0.12)',
 };
 
@@ -420,7 +421,7 @@ function TabChip({ t, active, pinned, phone, page, text, onPress, onClose, onLay
       testID={`tab-${t.key}`}
     >
       {active && <View style={s.tabTopLine} />}
-      <Ionicons name={active ? filledIcon(t.icon) : t.icon} size={15} color={active ? (isDarkHex(page) ? C.lime : '#1d4fa8') : C.muted} />
+      <Ionicons name={active ? filledIcon(t.icon) : t.icon} size={15} color={active ? (isDarkHex(page) ? C.lime : lk('#1d4fa8')) : C.muted} />
       <Text style={[s.tabText, { color: active ? text : C.muted }]} numberOfLines={1}>{t.label}</Text>
       {!pinned && (
         <Pressable
@@ -484,7 +485,7 @@ const s = StyleSheet.create({
   railItem: { alignItems: 'center', justifyContent: 'center', height: 56, borderRadius: 12, marginBottom: 4, gap: 3 },
   railLabel: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: C.muted, maxWidth: RAIL_W - 14 },
   railRule: { height: 1, backgroundColor: C.sideEdge, marginVertical: 6, marginHorizontal: 8 },
-  tip: { position: 'absolute', left: RAIL_W - 4, top: 14, backgroundColor: '#163e7a', paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(34,208,236,0.25)', zIndex: 99, boxShadow: '0 8px 20px rgba(0,0,0,0.35)' } as any,
+  tip: { position: 'absolute', left: RAIL_W - 4, top: 14, backgroundColor: lk('#163e7a'), paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: 'rgba(34,208,236,0.25)', zIndex: 99, boxShadow: '0 8px 20px rgba(0,0,0,0.35)' } as any,
   tipText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: C.text, whiteSpace: 'nowrap' } as any,
   foot: { borderTopWidth: 1, borderTopColor: C.sideEdge, padding: 10, gap: 4 },
   me: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8, borderRadius: 12 },

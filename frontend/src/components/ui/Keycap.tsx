@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * Keycap — a raised, bevelled tile that presses down like a keyboard key.
  *
@@ -66,7 +67,7 @@ function keycapShadows(tone: KeycapTone, isDark: boolean): ShadowPair {
       };
   }
   // Coloured faces: white top edge, black lip, a tinted drop shadow.
-  const glow = tone === 'green' ? 'rgba(16,185,129,.55)' : 'rgba(40,100,217,.55)';
+  const glow = tone === 'green' ? 'rgba(16,185,129,.55)' : lk('rgba(40,100,217,.55)');
   return {
     up: `inset 0 1px 0 rgba(255,255,255,.45), inset 0 -3px 0 rgba(0,0,0,.35), 0 6px 12px -6px ${glow}`,
     down: `inset 0 1px 0 rgba(255,255,255,.3), inset 0 -1px 0 rgba(0,0,0,.35), 0 2px 6px -4px ${glow}`,

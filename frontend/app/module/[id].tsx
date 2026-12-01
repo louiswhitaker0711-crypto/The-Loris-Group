@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Module Detail screen — stages 2/3/4 (rich, narrative training content).
  * Shows trainee_content, what_good_looks_like, how_measured, leader_coaching_notes,
@@ -881,7 +882,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   completedPillText: { color: '#fff', fontSize: 11, fontWeight: '800', letterSpacing: 0.4 },
   gradingBanner: {
     flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start',
-    backgroundColor: colors.primary || '#1d4fa8', paddingHorizontal: 10, paddingVertical: 5,
+    backgroundColor: colors.primary || lk('#1d4fa8'), paddingHorizontal: 10, paddingVertical: 5,
     borderRadius: 14, marginTop: 8,
   },
   gradingBannerText: { color: colors.onPrimary, fontSize: 11, fontWeight: '700', letterSpacing: 0.3 },
@@ -962,8 +963,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   // Self-rate-Stage-3 explainer banner
   selfRateBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 8,
-    backgroundColor: (colors.primary || '#1d4fa8') + '14',
-    borderWidth: 1, borderColor: (colors.primary || '#1d4fa8') + '33',
+    backgroundColor: (colors.primary || lk('#1d4fa8')) + '14',
+    borderWidth: 1, borderColor: (colors.primary || lk('#1d4fa8')) + '33',
     padding: 10, borderRadius: 10, marginBottom: 12,
   },
   selfRateBannerText: { flex: 1, fontSize: 12, lineHeight: 17, color: colors.primary, fontWeight: '600' },

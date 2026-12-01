@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * StageVideo — the "watch this first" briefing at the top of a COD stage.
  *
@@ -50,7 +51,7 @@ const POSTER_PLATE =
 
 // Soft amber→green bloom raked across the poster plate (the ink hero's own
 // light). Raw rgba, never a concatenated token.
-const BLOOM = ['rgba(231,182,92,0.30)', 'rgba(40,100,217,0.16)', 'rgba(5,12,21,0)'] as const;
+const BLOOM = [lk('rgba(231,182,92,0.30)'), lk('rgba(40,100,217,0.16)'), 'rgba(5,12,21,0)'] as const;
 
 export function useCodVideos() {
   return useQuery({

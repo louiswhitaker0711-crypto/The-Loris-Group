@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * NavyCard — the navy hero card of the Nov 2026 look: a navy gradient with a
  * cyan glow in the top-right corner and soft 24px corners. Screens put their
@@ -14,8 +15,8 @@ import { useSurface } from '../../theme/teamTheme';
 /** Colours for anything placed on a NavyCard (or the Home hero). */
 export const ON_NAVY = {
   text: '#ffffff',
-  soft: '#d6e3f1',     // secondary lines
-  muted: '#b3c5da',    // labels and kickers
+  soft: lk('#d6e3f1'),     // secondary lines
+  muted: lk('#b3c5da'),    // labels and kickers
   cyan: '#22d0ec',     // the one accent
   gold: '#ffd60a',
   green: '#6ee794',
@@ -26,10 +27,10 @@ export const ON_NAVY = {
   track: 'rgba(255,255,255,0.14)',
 } as const;
 
-export const NAVY_TOP = '#081a30';
-export const NAVY_LOW = '#12305c';
+export const NAVY_TOP = lk('#081a30');
+export const NAVY_LOW = lk('#12305c');
 /** The progress-bar gradient used on navy (blue into cyan). */
-export const NAVY_BAR = ['#2864d9', '#22d0ec'] as const;
+export const NAVY_BAR = [lk('#2864d9'), '#22d0ec'] as const;
 
 export function NavyCard({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
   // Loris navy, or a team leader's own colours (src/theme/teamTheme.tsx).

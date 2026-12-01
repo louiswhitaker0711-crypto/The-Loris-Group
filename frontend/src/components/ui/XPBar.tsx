@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * XPBar — the gamified progress bar (spec §3.9).
  *
@@ -103,7 +104,7 @@ const SAFETY_MS = 4000;                      // screens that don't feed pageScro
 /** expo-linear-gradient wants a ≥2-stop tuple; tolerate a 1-stop array. */
 function toStops(stops: readonly string[]): readonly [string, string, ...string[]] {
   if (stops.length >= 2) return stops as unknown as readonly [string, string, ...string[]];
-  const c = stops[0] ?? '#0a9bcb';
+  const c = stops[0] ?? lk('#0a9bcb');
   return [c, c];
 }
 

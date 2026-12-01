@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * GradientText — gradient-filled type (web).
  *
@@ -83,7 +84,7 @@ export function GradientText({
   const { layout, text } = useMemo(() => splitStyle(style), [style]);
   const label = String(children);
   const baseFontSize = text.fontSize ?? 14;
-  const stops = colors.length >= 2 ? colors : [colors[0] ?? '#225bc3', colors[0] ?? '#225bc3'];
+  const stops = colors.length >= 2 ? colors : [colors[0] ?? lk('#225bc3'), colors[0] ?? lk('#225bc3')];
   const glowHue = stops[Math.floor(stops.length / 2)];
 
   const textAlign = text.textAlign;

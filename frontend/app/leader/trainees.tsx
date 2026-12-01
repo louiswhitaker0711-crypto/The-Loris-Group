@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Grading roster — picker screen for leaders & admins.
  *
@@ -98,7 +99,7 @@ export default function MyTraineesScreen() {
       onPress={() => router.push(`/leader/trainee/${t.id}`)}
       testID={`trainee-row-${t.id}`}
     >
-      <View style={[styles.avatar, t.role === 'leader' && { backgroundColor: '#225bc3' }]}>
+      <View style={[styles.avatar, t.role === 'leader' && { backgroundColor: lk('#225bc3') }]}>
         <Text style={styles.avatarText}>
           {(t.name || t.email || '?').charAt(0).toUpperCase()}
         </Text>
@@ -113,7 +114,7 @@ export default function MyTraineesScreen() {
           ]}>
             <Text style={[
               styles.roleBadgeText,
-              { color: t.role === 'leader' ? '#225bc3' : '#0ea5e9' },
+              { color: t.role === 'leader' ? lk('#225bc3') : '#0ea5e9' },
             ]}>
               {t.role === 'leader' ? 'COACH' : 'BA'}
             </Text>
