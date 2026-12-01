@@ -153,6 +153,15 @@ const HEX: Record<string, string> = {
   '#f1f4f8': '#f0f5f3',
   '#0b223e': '#072220',
   '#8fa7c4': '#8fb0a9',
+  '#a0b1c6': '#a0b8b2',
+  '#3b4e66': '#3b5651',
+  '#445f81': '#44665f',
+  '#2f5fb3': '#0f7574',
+  '#060e19': '#04100f',
+  '#a8b6c7': '#a8bdb8',
+  '#4f6e94': '#4f7570',
+  '#184589': '#0f5f60',
+  '#eaf2fa': '#e8f2ef',
   // Warm accent → blossom
   '#e7b65c': '#f4a7bf',
 };
@@ -167,6 +176,18 @@ const RGB: Record<string, string> = {
   '10,155,203': '10,165,181',
   '238,244,250': '238,244,242',
   '231,182,92': '244,167,191',
+  '231,240,249': '229,240,237',
+  '5,12,21': '3,12,11',
+  '160,177,198': '160,184,178',
+  '9,22,38': '6,22,21',
+  '9,29,53': '7,30,29',
+  '8,20,34': '5,19,18',
+  '6,14,24': '4,14,13',
+  '7,17,29': '5,17,16',
+  '11,27,47': '8,28,27',
+  '37,99,168': '15,111,112',
+  '8,19,33': '5,19,18',
+  '36,94,206': '17,128,127',
 };
 
 /**
@@ -183,4 +204,16 @@ export function lk(color: string): string {
     if (swap) return m[4] ? `rgba(${swap}${m[4]})` : `rgb(${swap})`;
   }
   return color;
+}
+
+/**
+ * Every brand colour inside a longer piece of text (a CSS string such as
+ * "1px solid #0c2340", a gradient, or an HTML template for a bulletin or PDF)
+ * in this device's look. In the Loris look it comes back unchanged.
+ */
+export function lks(text: string): string {
+  if (!IS_BLOSSOM || typeof text !== 'string') return text;
+  return text
+    .replace(/#[0-9a-fA-F]{6}\b/g, (h) => HEX[h.toLowerCase()] ?? h)
+    .replace(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,[^()]*)?\)/gi, (c) => lk(c));
 }

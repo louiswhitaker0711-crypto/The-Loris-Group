@@ -1,4 +1,4 @@
-import { lk } from '../../../src/theme/look';
+import { lk, lks } from '../../../src/theme/look';
 // Public read-only Bells weekly snapshot — accessible without login.
 // URL: /public/bells/{office-slug}?code=<share-code>&week=<YYYY-MM-DD (optional)>
 // - Requires the office's unlock code (set by super admin from Admin → Offices).
@@ -416,7 +416,7 @@ export default function PublicBellsScreen() {
 function hexToRgba(hex: string, alpha: number): string {
   const h = (hex || '').replace('#', '');
   const full = h.length === 3 ? h.split('').map((c) => c + c).join('') : h;
-  if (full.length !== 6) return `rgba(40, 100, 217, ${alpha})`;
+  if (full.length !== 6) return lks(`rgba(40, 100, 217, ${alpha})`);
   const r = parseInt(full.substring(0, 2), 16);
   const g = parseInt(full.substring(2, 4), 16);
   const b = parseInt(full.substring(4, 6), 16);

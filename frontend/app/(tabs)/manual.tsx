@@ -1,4 +1,4 @@
-import { lk } from '../../src/theme/look';
+import { lk, lks } from '../../src/theme/look';
 import React, { useState, useCallback, useRef, useMemo, useEffect } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { showAlert } from '../../src/utils/showAlert';
@@ -1181,7 +1181,7 @@ const createStyles = (colors: any) => {
   const purpleDot    = isDark ? lk('#0a9bcb') : lk('#225bc3');
   // Spec 2.1: the new rgba tokens are never concatenated. This is the literal
   // glow lift shadow (same 0.45 / 0.65 alpha the glow token carries per theme).
-  const glowLift = isDark ? '0 6px 14px -6px rgba(10, 155, 203, 0.65)' : '0 6px 14px -6px rgba(10, 155, 203, 0.45)';
+  const glowLift = isDark ? lks('0 6px 14px -6px rgba(10, 155, 203, 0.65)') : lks('0 6px 14px -6px rgba(10, 155, 203, 0.45)');
   return StyleSheet.create({
   container: { flex: 1 },
   // Top chrome rides the page field (no white band) — the ink rails carry it.

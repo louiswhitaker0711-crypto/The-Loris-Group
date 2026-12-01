@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { showAlert } from '../../utils/showAlert';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Modal, Pressable, TextInput } from 'react-native';
@@ -299,7 +299,7 @@ export default function WeeklyPlanGridView({
       const topicFontPt = squeeze ? 6 : 7;
       const rowLabelFontPt = squeeze ? 6.5 : 7.5;
 
-      const html = `<!doctype html>
+      const html = lks(`<!doctype html>
 <html><head><meta charset="utf-8" />
 <style>
   /* Force single-page landscape A4. iOS ignores @page but still respects
@@ -363,7 +363,7 @@ export default function WeeklyPlanGridView({
     <tbody>${gridRowsHtml}</tbody>
   </table>
   <div class="footer">Generated ${new Date().toLocaleString(APP_LOCALE)}</div>
-</body></html>`;
+</body></html>`);
       // Release the busy flag before the share sheet (iOS can leave shareAsync
       // pending on Cancel). Native: A4 landscape (842×595) → share; web prints
       // the HTML directly via the browser dialog.

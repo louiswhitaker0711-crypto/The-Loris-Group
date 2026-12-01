@@ -1,4 +1,4 @@
-import { lk } from '../src/theme/look';
+import { lk, lks } from '../src/theme/look';
 // @ts-nocheck
 import { ScrollViewStyleReset } from "expo-router/html";
 import type { PropsWithChildren } from "react";
@@ -39,7 +39,7 @@ export default function Root({ children }: PropsWithChildren) {
         <ScrollViewStyleReset />
         <style
           dangerouslySetInnerHTML={{
-            __html: `
+            __html: lks(`
               /* Fill the safe areas (status bar above, home indicator below)
                  with the page field colour so the whole screen reads as one
                  continuous background — no black bands framing the app.
@@ -122,7 +122,7 @@ export default function Root({ children }: PropsWithChildren) {
                  and a star selector here would defeat that too (the Masthead
                  title). */
               [role="heading"] { overflow: visible !important; }
-            `,
+            `),
           }}
         />
       </head>

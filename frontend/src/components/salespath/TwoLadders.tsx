@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 /**
  * TwoLadders — the "Two ladders. One person." slide as a live card: the
  * development ladder (COD stages) and the sales ladder (proficiency levels)
@@ -352,7 +352,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   node: { width: GUTTER, height: ROW_H, alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute', width: COIN, height: COIN, borderRadius: COIN / 2 },
   coinEmoji: { fontSize: 12 },
-  dotDone: { width: 10, height: 10, borderRadius: 5, boxShadow: '0 0 6px rgba(10,155,203,0.7)' },
+  dotDone: { width: 10, height: 10, borderRadius: 5, boxShadow: lks('0 0 6px rgba(10,155,203,0.7)') },
   dotUpcoming: {
     width: 8, height: 8, borderRadius: 4, borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.35)', backgroundColor: 'transparent',
@@ -409,7 +409,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   goChip: {
     alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 3,
     marginTop: 6, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999,
-    boxShadow: '0 4px 10px rgba(40,100,217,0.35)',
+    boxShadow: lks('0 4px 10px rgba(40,100,217,0.35)'),
   },
   nextGo: { fontSize: 11, fontFamily: fonts.bodyBold, color: '#fff' },
 });

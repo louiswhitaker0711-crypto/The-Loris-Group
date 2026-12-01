@@ -1,3 +1,4 @@
+import { lks } from '../../theme/look';
 /**
  * Team availability for a week, as a one-page PDF to print or share
  * (WhatsApp, Files, AirDrop…).
@@ -83,7 +84,7 @@ export function buildAvailabilityHtml(rows: Row[], weekStart: string, scopeName?
   const head = DAYS.map((d, i) => `<th><div class="d">${d}</div><div class="dt">${dayDate(addDays(weekStart, i))}</div></th>`).join('');
   const foot = totals.map((n) => `<td class="c tot">${n}</td>`).join('');
 
-  return `<!doctype html><html><head><meta charset="utf-8"><style>
+  return lks(`<!doctype html><html><head><meta charset="utf-8"><style>
 * { box-sizing: border-box; -webkit-print-color-adjust: exact; print-color-adjust: exact; }
 body { margin: 0; background: #ffffff; color: #12294a; font-family: 'Inter', -apple-system, 'Segoe UI', Roboto, Arial, sans-serif; }
 .page { width: 595pt; padding: 22pt 24pt 18pt; }
@@ -137,7 +138,7 @@ td.tot { font-family: 'Unbounded-SemiBold', 'Inter', sans-serif; font-size: 12pt
     ${CELL.in} planned in ${CELL.out} planned out ${CELL.absent} planned in, did not go out ${CELL.notset} no plan set
     <span class="sp"></span><span>From Field IQ · ${esc(new Date().toLocaleDateString(APP_LOCALE, { day: 'numeric', month: 'short', year: 'numeric' }))}</span>
   </div>
-</div></body></html>`;
+</div></body></html>`);
 }
 
 /** Build the page and hand it to the share sheet / print dialog. */

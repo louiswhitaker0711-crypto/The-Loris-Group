@@ -1,4 +1,4 @@
-import { lk } from '../../src/theme/look';
+import { lk, lks } from '../../src/theme/look';
 /**
  * Earnings Calculator — what a BA's week is worth, and when it is paid.
  *
@@ -64,7 +64,7 @@ const EC = {
   lime: brand.lime,
   green: lk('#0ea5d7'),
   text: lk('#e7f0f9'),
-  muted: '#a8b6c7',
+  muted: lk('#a8b6c7'),
   red: '#f1928c',
   teal: '#4ade80',
   amber: brand.amber,
@@ -310,7 +310,7 @@ function WeekCalculator({ fees, weekEnding, bells, hasBells, saved, update }: {
             value={keep}
             onValueChange={(v) => update({ keep: Math.round(v) })}
             minimumTrackTintColor={onTarget ? EC.lime : EC.red}
-            maximumTrackTintColor="rgba(231,240,249,0.18)"
+            maximumTrackTintColor={lk("rgba(231,240,249,0.18)")}
             thumbTintColor={onTarget ? EC.lime : EC.red}
             accessibilityLabel="Customers still ordering in week 4, percent"
             testID="input-fourth-week-rate"
@@ -749,7 +749,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Hero
   hero: { overflow: 'hidden', borderRadius: 24, padding: 26, backgroundColor: EC.ink, borderWidth: 1, borderColor: 'rgba(34,208,236,0.22)',
-    boxShadow: '0 22px 45px -28px rgba(11,27,47,0.55)' } as any,
+    boxShadow: lks('0 22px 45px -28px rgba(11,27,47,0.55)') } as any,
   heroRing: { position: 'absolute', width: 280, height: 280, right: -78, top: -92, borderRadius: 140, borderWidth: 1,
     borderColor: 'rgba(34,208,236,0.14)', boxShadow: '0 0 0 42px rgba(34,208,236,0.04), 0 0 0 88px rgba(34,208,236,0.025)' } as any,
   kicker: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.8, textTransform: 'uppercase', color: EC.green },
@@ -790,10 +790,10 @@ const createStyles = (colors: any) => StyleSheet.create({
   rateNote: { fontFamily: fonts.bodySemibold, fontSize: 12.5, lineHeight: 18, color: '#ffd9d6', backgroundColor: 'rgba(241,146,140,0.12)',
     borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, marginTop: 6, overflow: 'hidden' },
   rateNoteClear: { color: EC.lime, backgroundColor: 'rgba(34,208,236,0.10)' },
-  rateNoteIdle: { color: EC.text, backgroundColor: 'rgba(231,240,249,0.07)' },
+  rateNoteIdle: { color: EC.text, backgroundColor: lk('rgba(231,240,249,0.07)') },
 
   gates: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingHorizontal: 20, paddingTop: 14, paddingBottom: 6, borderTopWidth: 1, borderTopColor: EC.line },
-  gate: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: 'rgba(231,240,249,0.16)' },
+  gate: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: lk('rgba(231,240,249,0.16)') },
   gateMet: { borderColor: 'rgba(34,208,236,0.5)', backgroundColor: 'rgba(34,208,236,0.08)' },
   gateText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: EC.muted },
   monthLine: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingHorizontal: 20, paddingTop: 12, paddingBottom: 18 },
@@ -809,7 +809,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   composition: { paddingHorizontal: 20, paddingTop: 6, paddingBottom: 20 },
   compositionLabel: { flexDirection: 'row', justifyContent: 'space-between', flexWrap: 'wrap', gap: 6, marginBottom: 8 },
   compositionText: { fontFamily: fonts.body, fontSize: 11.5, color: EC.muted },
-  track: { flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: 'rgba(231,240,249,0.10)' },
+  track: { flexDirection: 'row', height: 12, borderRadius: 6, overflow: 'hidden', backgroundColor: lk('rgba(231,240,249,0.10)') },
   key: { flexDirection: 'row', flexWrap: 'wrap', gap: 14, marginTop: 9 },
   keyItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   keyDot: { width: 9, height: 9, borderRadius: 5 },

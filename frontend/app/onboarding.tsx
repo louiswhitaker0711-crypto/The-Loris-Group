@@ -321,7 +321,7 @@ export default function OnboardingScreen() {
   // the AA floor); darkening the plate takes white back to ~8:1.
   const onGlass = isDark ? '#ffffff' : colors.text;
   const popChip = isDark
-    ? { backgroundColor: 'rgba(7,17,29,0.34)', borderColor: 'rgba(255,255,255,0.36)' }
+    ? { backgroundColor: lk('rgba(7,17,29,0.34)'), borderColor: 'rgba(255,255,255,0.36)' }
     : null;
   // Proof-ladder chips sit on the INK card, so they use the glass recipe: the
   // light theme's near-white glass takes plum text, the dark theme's 6%-white

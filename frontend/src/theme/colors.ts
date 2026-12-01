@@ -1,4 +1,4 @@
-import { lk } from './look';
+import { lk, lks } from './look';
 // Legacy static palette — kept for the few modules that import it directly
 // (app/_layout.tsx fallback, app/login.tsx). Mirrors the light brand palette
 // in ThemeContext (Vertex brand system).
@@ -29,7 +29,7 @@ export const colors = {
   glassBorder: 'rgba(255,255,255,0.85)',
   glow: lk('rgba(10,155,203,0.45)'),
   trackBg: lk('#d1deeb'),
-  depthShadow: '0 14px 30px -10px rgba(12,35,64,0.28), 0 2px 6px rgba(12,35,64,0.10), inset 0 1px 0 rgba(255,255,255,0.7)',
+  depthShadow: lks('0 14px 30px -10px rgba(12,35,64,0.28), 0 2px 6px rgba(12,35,64,0.10), inset 0 1px 0 rgba(255,255,255,0.7)'),
   // The Vertex X / loader dots: forest on light surfaces; markOnInk on dark blocks.
   markColor: lk('#1d4fa8'),
   markOnInk: '#22d0ec',

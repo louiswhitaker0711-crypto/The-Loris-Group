@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 /**
  * SalesPathPanel — the Sales Development Path rendered anywhere it's needed:
  * the trainee's own COD tab, the leadership hub, and the per-person drill-in.
@@ -620,7 +620,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   introLink: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 12 },
   introLinkWell: {
     width: 24, height: 24, borderRadius: 8, alignItems: 'center', justifyContent: 'center',
-    boxShadow: '0 4px 10px -3px rgba(40,100,217,0.55)',
+    boxShadow: lks('0 4px 10px -3px rgba(40,100,217,0.55)'),
   },
   introLinkText: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.primary },
 

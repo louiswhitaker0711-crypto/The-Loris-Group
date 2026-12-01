@@ -426,7 +426,7 @@ const createMapStyles = (colors: any) => StyleSheet.create({
   badgeMappedText: { fontSize: 10, fontWeight: '600', color: '#0f766e' },
   pickBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, borderWidth: 1, borderColor: lk('rgba(40, 100, 217,0.3)'), backgroundColor: lk('rgba(40, 100, 217,0.06)') },
   pickBtnText: { fontSize: 11, fontWeight: '700', color: colors.primary },
-  pickerBackdrop: { flex: 1, backgroundColor: 'rgba(5, 12, 21,0.55)', alignItems: 'center', justifyContent: 'center', padding: 20 },
+  pickerBackdrop: { flex: 1, backgroundColor: lk('rgba(5, 12, 21,0.55)'), alignItems: 'center', justifyContent: 'center', padding: 20 },
   pickerCard: { width: '100%', maxWidth: 380, backgroundColor: colors.surface, borderRadius: 14, padding: 14, gap: 8, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 24, shadowOffset: { width: 0, height: 8 } },
   pickerHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   pickerTitle: { fontSize: 14, fontWeight: '900', color: colors.text, flex: 1 },

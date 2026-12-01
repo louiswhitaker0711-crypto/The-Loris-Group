@@ -24,7 +24,7 @@ import React, { useMemo } from 'react';
 import { PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { GRADIENT, fonts } from '../../theme/ThemeContext';
-import { BLOSSOM, IS_BLOSSOM } from '../../theme/look';
+import { BLOSSOM, IS_BLOSSOM, lks } from '../../theme/look';
 import { Breathe } from './Breathe';
 import PressableScale from './PressableScale';
 import { ShineSweep } from './ShineSweep';
@@ -72,7 +72,7 @@ function onBlossom(node: React.ReactNode): React.ReactNode {
 }
 // Kept for reference; buttons are flat since the Nov 2026 restyle.
 export const GLOW_SHADOW: Record<GlowButtonTone, string> = {
-  gradient: '0 8px 18px rgba(40,100,217,0.45)',
+  gradient: lks('0 8px 18px rgba(40,100,217,0.45)'),
   green: '0 8px 18px rgba(16,185,129,0.45)',
 };
 const DEFAULT_RADIUS = 14;

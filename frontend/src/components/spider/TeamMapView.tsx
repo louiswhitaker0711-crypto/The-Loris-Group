@@ -538,7 +538,7 @@ export default function TeamMapView({
             const g = i + 1;
             const on = highlight?.kind === 'gen' && highlight.value === g;
             return (
-              <TouchableOpacity key={g} style={[styles.genChip, { borderColor: genColour(g) }, on && { backgroundColor: 'rgba(231,240,249,0.14)' }]}
+              <TouchableOpacity key={g} style={[styles.genChip, { borderColor: genColour(g) }, on && { backgroundColor: lk('rgba(231,240,249,0.14)') }]}
                 onPress={() => { setSelected(null); setHighlight(on ? null : { kind: 'gen', value: g }); }}
                 accessibilityLabel={`Generation ${g}: ${n} people`} testID={`spider-gen-${g}`}>
                 <View style={[styles.genDot, { backgroundColor: genColour(g), marginHorizontal: 0 }]} />
@@ -578,7 +578,7 @@ export default function TeamMapView({
                 value={findText}
                 onChangeText={setFindText}
                 placeholder="Type a name"
-                placeholderTextColor="rgba(160,177,198,0.7)"
+                placeholderTextColor={lk("rgba(160,177,198,0.7)")}
                 style={styles.findInput}
                 autoFocus
                 autoCorrect={false}
@@ -734,7 +734,7 @@ const createStyles = (c: any) => StyleSheet.create({
   pillText: { fontFamily: fonts.body, fontWeight: '600', fontSize: 11.5, color: lk('#e7f0f9') },
   controls: { position: 'absolute', top: 10, right: 10, flexDirection: 'row', gap: 6 },
   find: { position: 'absolute', top: 52, right: 10, width: 280, maxWidth: '94%', padding: 8, borderRadius: 14, backgroundColor: 'rgba(7,18,30,0.96)', borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', zIndex: 20 },
-  findBox: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, paddingHorizontal: 10, borderRadius: 10, backgroundColor: 'rgba(231,240,249,0.07)' },
+  findBox: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, paddingHorizontal: 10, borderRadius: 10, backgroundColor: lk('rgba(231,240,249,0.07)') },
   findInput: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: INK_TEXT, padding: 0, outlineStyle: 'none' } as any,
   findRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 8, borderRadius: 10 },
   findName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: INK_TEXT },

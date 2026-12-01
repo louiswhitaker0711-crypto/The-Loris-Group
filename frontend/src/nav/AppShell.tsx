@@ -53,8 +53,8 @@ const C = {
   side: lk('#081a30'),
   sideEdge: 'rgba(34,208,236,0.10)',
   text: '#e4ecf4',
-  muted: '#a0b1c6',
-  faint: 'rgba(160,177,198,0.6)',
+  muted: lk('#a0b1c6'),
+  faint: lk('rgba(160,177,198,0.6)'),
   lime: '#22d0ec',
   onLime: lk('#0c2340'),
   hover: lk('rgba(238,244,250,0.06)'),
@@ -509,6 +509,6 @@ const s = StyleSheet.create({
   tabText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, flexShrink: 1 },
   tabClose: { width: 22, height: 22, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
 
-  backdrop: { backgroundColor: 'rgba(6,14,24,0.55)' },
+  backdrop: { backgroundColor: lk('rgba(6,14,24,0.55)') },
   drawer: { position: 'absolute', left: 0, top: 0, bottom: 0, boxShadow: '12px 0 40px rgba(0,0,0,0.45)' } as any,
 });
