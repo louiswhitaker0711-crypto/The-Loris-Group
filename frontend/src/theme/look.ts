@@ -21,10 +21,16 @@ export type Look = 'loris' | 'blossom';
 
 export const LOOK_KEY = 'loris.look';
 
+/** The office's look, as this device last heard it from the server (Profile → Appearance → Launch). */
+export const OFFICE_LOOK_KEY = 'loris.look.office';
+
 function readLook(): Look {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
-      return window.localStorage.getItem(LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
+      // This device's own choice wins; otherwise the office's look; otherwise Loris.
+      const own = window.localStorage.getItem(LOOK_KEY);
+      if (own === 'blossom' || own === 'loris') return own;
+      return window.localStorage.getItem(OFFICE_LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
     }
   } catch {
     // storage blocked: the default look
@@ -39,12 +45,29 @@ export const IS_BLOSSOM = LOOK === 'blossom';
 /** Switch this device's look and reload so every screen picks it up. */
 export function setLook(next: Look) {
   try {
-    if (next === 'blossom') window.localStorage.setItem(LOOK_KEY, 'blossom');
-    else window.localStorage.removeItem(LOOK_KEY);
+    window.localStorage.setItem(LOOK_KEY, next);
   } catch {
     return;
   }
   try { window.location.reload(); } catch { /* native: takes effect next launch */ }
+}
+
+/**
+ * The office's look from the server (settings.look). Kept on the device so the
+ * next load starts in it; when it changes and this device has no choice of its
+ * own, the app reloads once to show it.
+ */
+export function syncOfficeLook(officeLook: unknown) {
+  if (typeof window === 'undefined') return;
+  const next: Look = officeLook === 'blossom' ? 'blossom' : 'loris';
+  try {
+    const had = window.localStorage.getItem(OFFICE_LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
+    if (had === next) return;
+    if (next === 'blossom') window.localStorage.setItem(OFFICE_LOOK_KEY, 'blossom');
+    else window.localStorage.removeItem(OFFICE_LOOK_KEY);
+    const own = window.localStorage.getItem(LOOK_KEY);
+    if (own !== 'blossom' && own !== 'loris' && next !== LOOK) window.location.reload();
+  } catch { /* storage blocked */ }
 }
 
 // ── Phthalo & Blossom ────────────────────────────────────────────────────────
@@ -162,6 +185,9 @@ const HEX: Record<string, string> = {
   '#4f6e94': '#4f7570',
   '#184589': '#0f5f60',
   '#eaf2fa': '#e8f2ef',
+  // Highlights on dark: cyan → blossom (the Owner, 1 Dec 2026)
+  '#22d0ec': '#f4a7bf',
+  '#22d3ee': '#f4a7bf',
   // Warm accent → blossom
   '#e7b65c': '#f4a7bf',
 };
@@ -176,6 +202,8 @@ const RGB: Record<string, string> = {
   '10,155,203': '10,165,181',
   '238,244,250': '238,244,242',
   '231,182,92': '244,167,191',
+  '34,208,236': '244,167,191',
+  '34,211,238': '244,167,191',
   '231,240,249': '229,240,237',
   '5,12,21': '3,12,11',
   '160,177,198': '160,184,178',

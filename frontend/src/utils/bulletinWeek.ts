@@ -78,7 +78,7 @@ export const POSTER = {
   forest: lk('#0c2340'),
   deep: lk('#081a30'),
   mid: lk('#1d4fa8'),
-  lime: '#22d0ec',
+  lime: lk('#22d0ec'),
   limeDark: lk('#0a9bcb'),
   paper: lk('#eef4fa'),
   card: lk('#f8fbfe'),

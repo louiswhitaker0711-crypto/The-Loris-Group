@@ -1,3 +1,6 @@
+import { apiService } from '../src/api/client';
+import { Asset } from 'expo-asset';
+import { IS_BLOSSOM, syncOfficeLook } from '../src/theme/look';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -102,6 +105,22 @@ function RootNavigator() {
   const { user, realUser, loading } = useAuth();
   const segments = useSegments();
   const router = useRouter();
+
+  // The office's look (Profile → Appearance → Launch the new look): picked up
+  // from the office settings once signed in, so everyone's app follows it.
+  useEffect(() => {
+    if (!realUser?.office_id) return;
+    apiService.getSettings(realUser.office_id).then((r) => syncOfficeLook(r?.data?.look)).catch(() => {});
+  }, [realUser?.office_id]);
+
+  // The browser tab's icon follows the look.
+  useEffect(() => {
+    if (Platform.OS !== 'web' || !IS_BLOSSOM || typeof document === 'undefined') return;
+    try {
+      const href = Asset.fromModule(require('../assets/images/favicon-blossom.png')).uri;
+      document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']").forEach((l) => l.setAttribute('href', href));
+    } catch { /* keep the default icon */ }
+  }, []);
 
   // Hold splash for at least 2 s so the tab bar and data have time to settle
   // before the user sees the UI — avoids the jank of a half-loaded screen.

@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * A new start's BA Academy workbook on their Home (Days 1-2): one tap opens
  * today's workbook (Day 1 on their first day, Day 2 from the next), with how
@@ -70,5 +71,5 @@ const styles = (c: any) => StyleSheet.create({
   title: { fontFamily: fonts.display, fontSize: 17, color: c.inkText },
   sub: { fontFamily: fonts.body, fontSize: 13.5, color: c.inkMuted },
   track: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden', marginTop: 4 },
-  fill: { height: '100%', backgroundColor: '#22d0ec' },
+  fill: { height: '100%', backgroundColor: lk('#22d0ec') },
 });

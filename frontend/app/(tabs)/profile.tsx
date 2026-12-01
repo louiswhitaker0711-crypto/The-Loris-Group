@@ -1,4 +1,4 @@
-import { LOOK, lk, lks, setLook } from '../../src/theme/look';
+import { LOOK, LOOK_KEY, lk, lks, setLook, syncOfficeLook } from '../../src/theme/look';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch, Modal } from 'react-native';
@@ -710,7 +710,7 @@ export default function ProfileScreen() {
 
         {/* Appearance — System / Light / Dark */}
         <ScrollReveal scrollY={scrollY}>
-          <AppearanceSection isAdmin={isAdmin} />
+          <AppearanceSection isAdmin={isAdmin} officeId={user?.office_id} />
         </ScrollReveal>
 
         {/* Customise Tab Bar — pick which items appear on the bottom bar
@@ -1690,8 +1690,32 @@ const createStyles3 = (colors: any) => StyleSheet.create({
 });
 
 // ── Appearance section — System / Light / Dark theme picker ────────────────
-function AppearanceSection({ isAdmin = false }: { isAdmin?: boolean }) {
+function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; officeId?: string }) {
   const colors = useColors();
+  // The office's look (settings.look): an Admin launches Phthalo & Blossom
+  // for everyone, or switches everyone back (the Owner, 1 Dec 2026).
+  const queryClient = useQueryClient();
+  const officeLookQ = useQuery({
+    queryKey: ['settings', officeId, 'look'],
+    queryFn: () => apiService.getSettings(officeId).then((r) => r.data),
+    enabled: isAdmin && !!officeId,
+  });
+  const officeLook = officeLookQ.data?.look === 'blossom' ? 'blossom' : 'loris';
+  const launch = useMutation({
+    mutationFn: (look: 'blossom' | 'loris') => apiService.updateSettings({ look }, officeId),
+    onSuccess: (_r, look) => {
+      queryClient.invalidateQueries({ queryKey: ['settings'] });
+      try { window.localStorage.removeItem(LOOK_KEY); } catch { /* ignore */ }
+      syncOfficeLook(look);
+      setLook(look);
+    },
+  });
+  const askLaunch = (look: 'blossom' | 'loris') => {
+    const msg = look === 'blossom'
+      ? 'Launch Phthalo & Blossom for everyone? Everyone\'s app switches to the new look the next time they open it.'
+      : 'Switch everyone back to the Loris look?';
+    if (typeof window !== 'undefined' && window.confirm(msg)) launch.mutate(look);
+  };
   const styles = useMemo(() => createAppearanceStyles(colors), [colors]);
   const { mode, effective, setMode } = useTheme();
 
@@ -1763,6 +1787,23 @@ function AppearanceSection({ isAdmin = false }: { isAdmin?: boolean }) {
             })}
           </View>
           <Text style={styles.statusHint}>Only changes this phone or browser. Tap Loris to go back.</Text>
+          <Text style={styles.schemeHead}>For everyone</Text>
+          <Text style={styles.statusHint}>
+            {officeLook === 'blossom'
+              ? 'Phthalo & Blossom is the office look. Everyone sees it unless they switch their own device back.'
+              : 'Everyone is on the Loris look.'}
+          </Text>
+          <TouchableOpacity
+            style={[styles.launchBtn, officeLook === 'blossom' && styles.launchBtnQuiet]}
+            onPress={() => askLaunch(officeLook === 'blossom' ? 'loris' : 'blossom')}
+            disabled={launch.isPending || !officeId}
+            testID="look-launch"
+            accessibilityRole="button"
+          >
+            <Text style={[styles.launchText, officeLook === 'blossom' && styles.launchTextQuiet]}>
+              {launch.isPending ? 'Saving…' : officeLook === 'blossom' ? 'Switch everyone back to Loris' : 'Launch the new look for everyone'}
+            </Text>
+          </TouchableOpacity>
         </>
       )}
     </DepthCard>
@@ -1803,6 +1844,10 @@ const createAppearanceStyles = (colors: any) => StyleSheet.create({
   optionHint: { fontSize: 10, lineHeight: 13, color: colors.textMuted, fontWeight: '500', textAlign: 'center' },
   schemeHead: { marginTop: 16, marginBottom: 8, fontSize: 13, fontWeight: '700', color: colors.textSecondary },
   swatchRow: { flexDirection: 'row', gap: 4, marginBottom: 2 },
+  launchBtn: { marginTop: 10, minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, backgroundColor: '#f4a7bf' },
+  launchBtnQuiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
+  launchText: { fontSize: 15, fontWeight: '800', color: '#0b2b2a' },
+  launchTextQuiet: { color: colors.textSecondary, fontWeight: '700' },
   swatch: { width: 16, height: 16, borderRadius: 5 },
   statusHint: {
     marginTop: 10,

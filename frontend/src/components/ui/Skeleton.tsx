@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * Skeleton — animated shimmering placeholder for loading states.
  *
@@ -57,7 +58,7 @@ export function Skeleton({ width = '100%', height = 14, borderRadius = 6, style 
     }],
   }));
 
-  const shine = isDark ? 'rgba(34,208,236,0.16)' : 'rgba(255,255,255,0.65)';
+  const shine = isDark ? lk('rgba(34,208,236,0.16)') : 'rgba(255,255,255,0.65)';
 
   return (
     <Animated.View

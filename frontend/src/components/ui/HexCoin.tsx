@@ -100,7 +100,7 @@ const METALS: Record<HexCoinTint, Metal> = {
   silver: { face: GRADIENT_STEEL,  edge: '#4b4b5e', rim: '#ffffff', glow: '#c7c7dc', text: INK },
   bronze: { face: GRADIENT_BRONZE, edge: '#5e3210', rim: '#fbe3cc', glow: '#cd7f32', text: INK },
   purple: { face: GRADIENT,        edge: lk('#081a30'), rim: '#c6eff7', glow: lk('#0a9bcb'), text: '#ffffff' },
-  teal:   { face: ['#a5f3fc', '#22d3ee', lk('#0e7490')], edge: lk('#0b4f63'), rim: '#e0fbff', glow: '#22d3ee', text: INK },
+  teal:   { face: ['#a5f3fc', lk('#22d3ee'), lk('#0e7490')], edge: lk('#0b4f63'), rim: '#e0fbff', glow: lk('#22d3ee'), text: INK },
   green:  { face: ['#a7f3d0', '#10b981', '#047857'], edge: '#03533c', rim: '#d7fbe9', glow: '#10b981', text: INK },
 };
 

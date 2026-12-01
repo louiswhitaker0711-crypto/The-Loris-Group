@@ -80,7 +80,7 @@ export const lightColors = {
   depthShadow: lks('0 1px 2px rgba(16,32,58,0.06)'),
   // The Vertex X / loader dots: forest on light surfaces; markOnInk on dark blocks.
   markColor: lk('#1d4fa8'),
-  markOnInk: '#22d0ec',
+  markOnInk: lk('#22d0ec'),
   // Title / section-head type on light surfaces: solid brand green (8.7:1 on
   // the page). Three identical stops so every GradientText call site keeps working.
   titleGradient: [brand.forest, brand.forest, brand.forest] as readonly string[],
@@ -137,11 +137,11 @@ export const darkColors: typeof lightColors = {
   inkMuted: brand.sage,         // 9.6:1 on dark ink
   glass: 'rgba(255,255,255,0.06)',
   glassBorder: 'rgba(255,255,255,0.14)',
-  glow: 'rgba(34,208,236,0.55)',
+  glow: lk('rgba(34,208,236,0.55)'),
   trackBg: lk('#091727'),
-  depthShadow: '0 18px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(34,208,236,0.16)',
-  markColor: '#22d0ec',
-  markOnInk: '#22d0ec',
+  depthShadow: lks('0 18px 40px -12px rgba(0,0,0,0.7), 0 0 0 1px rgba(34,208,236,0.16)'),
+  markColor: lk('#22d0ec'),
+  markOnInk: lk('#22d0ec'),
   // Titles take the lime itself at night: 9.6:1 on a card, 11:1+ on the page.
   titleGradient: [brand.lime, brand.lime, brand.lime] as readonly string[],
 

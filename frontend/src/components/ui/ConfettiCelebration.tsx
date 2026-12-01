@@ -57,7 +57,7 @@ export const ConfettiCelebration = forwardRef<ConfettiCelebrationHandle, Props>(
           fadeOut
           autoStart
           fallSpeed={2800}
-          colors={['#22d0ec', lk('#0a9bcb'), lk('#2864d9'), lk('#e7b65c'), lk('#eef4fa'), '#22d3ee']}
+          colors={[lk('#22d0ec'), lk('#0a9bcb'), lk('#2864d9'), lk('#e7b65c'), lk('#eef4fa'), lk('#22d3ee')]}
           ref={cannonRef}
         />
       )}

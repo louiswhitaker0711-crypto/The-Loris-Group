@@ -1,4 +1,4 @@
-import { lk } from '../../src/theme/look';
+import { lk, lks } from '../../src/theme/look';
 import { useLocalSearchParams } from 'expo-router';
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Platform, ScrollView, useWindowDimensions } from 'react-native';
@@ -466,7 +466,7 @@ export default function ScheduleScreen() {
 
 const st = StyleSheet.create({
   container: { flex: 1, paddingHorizontal: 10, paddingTop: 10 },
-  toolbar: { marginBottom: 10, backgroundColor: CAL.panel, borderRadius: 14, padding: 8, borderWidth: 1, borderColor: 'rgba(34,208,236,0.10)' },
+  toolbar: { marginBottom: 10, backgroundColor: CAL.panel, borderRadius: 14, padding: 8, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.10)') },
   toolRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   todayBtn: { paddingHorizontal: 14, minHeight: 36, borderRadius: 999, borderWidth: 1, borderColor: lk('rgba(238,244,250,0.22)'), justifyContent: 'center' },
   todayText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: CAL.text },
@@ -484,8 +484,8 @@ const st = StyleSheet.create({
   editBanner: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8, backgroundColor: CAL.lime, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7 },
   editBannerText: { flex: 0, fontFamily: fonts.bodySemibold, fontSize: 12, color: CAL.onLime, flexShrink: 1 },
 
-  sidebar: { width: 248, flexGrow: 0, backgroundColor: CAL.panel, borderRadius: 14, borderWidth: 1, borderColor: 'rgba(34,208,236,0.10)' },
-  createBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: CAL.lime, paddingLeft: 14, paddingRight: 20, minHeight: 48, borderRadius: 16, boxShadow: '0 8px 20px rgba(34,208,236,0.25)' } as any,
+  sidebar: { width: 248, flexGrow: 0, backgroundColor: CAL.panel, borderRadius: 14, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.10)') },
+  createBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', backgroundColor: CAL.lime, paddingLeft: 14, paddingRight: 20, minHeight: 48, borderRadius: 16, boxShadow: lks('0 8px 20px rgba(34,208,236,0.25)') } as any,
   createText: { fontFamily: fonts.bodyBold, fontSize: 15, color: CAL.onLime },
   taskBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: -8, paddingHorizontal: 6, minHeight: 32 },
   taskText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: CAL.lime },
@@ -498,15 +498,15 @@ const st = StyleSheet.create({
   nextBar: { width: 4, alignSelf: 'stretch', borderRadius: 2 },
   nextTitle: { fontFamily: fonts.bodySemibold, fontSize: 13, color: CAL.text },
   nextTime: { fontFamily: fonts.mono, fontSize: 10.5, color: CAL.muted, marginTop: 2 },
-  laneCard: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, borderWidth: 1, borderColor: 'rgba(34,208,236,0.2)' },
+  laneCard: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, borderRadius: 10, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.2)') },
   laneText: { fontFamily: fonts.body, fontSize: 13, color: CAL.text },
   adminBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, minHeight: 38, borderRadius: 10, backgroundColor: lk('rgba(238,244,250,0.06)') },
   adminBtnOn: { backgroundColor: CAL.lime },
   adminText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: CAL.text },
   hint: { fontFamily: fonts.mono, fontSize: 9.5, lineHeight: 15, color: CAL.faint },
 
-  fab: { position: 'absolute', right: 18, width: 58, height: 58, borderRadius: 20, backgroundColor: CAL.lime, alignItems: 'center', justifyContent: 'center', boxShadow: '0 10px 24px rgba(0,0,0,0.35), 0 0 18px rgba(34,208,236,0.35)' } as any,
-  fabSmall: { position: 'absolute', right: 26, width: 42, height: 42, borderRadius: 14, backgroundColor: CAL.panel, borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', alignItems: 'center', justifyContent: 'center' },
+  fab: { position: 'absolute', right: 18, width: 58, height: 58, borderRadius: 20, backgroundColor: CAL.lime, alignItems: 'center', justifyContent: 'center', boxShadow: lks('0 10px 24px rgba(0,0,0,0.35), 0 0 18px rgba(34,208,236,0.35)') } as any,
+  fabSmall: { position: 'absolute', right: 26, width: 42, height: 42, borderRadius: 14, backgroundColor: CAL.panel, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.3)'), alignItems: 'center', justifyContent: 'center' },
   empty: { alignItems: 'center', padding: 36, gap: 8 },
   emptyText: { fontSize: 13, textAlign: 'center' },
 });

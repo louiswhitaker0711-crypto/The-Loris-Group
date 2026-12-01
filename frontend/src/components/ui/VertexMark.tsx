@@ -50,7 +50,7 @@ const MARK_WIDTH = 0.72; // of the box
 function MarkSvg({ size, fill, gradient }: { size: number; fill: string; gradient: boolean }) {
   // Phthalo & Blossom trial look: every in-app mark sits on a dark surface, so
   // the gradient and the one-colour cyan mark both become cyan into blossom.
-  const inkMark = IS_BLOSSOM && (gradient || fill.toLowerCase() === '#22d0ec');
+  const inkMark = IS_BLOSSOM && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()));
   const stops = inkMark ? MARK_GRADIENT_INK : MARK_GRADIENT;
   gradient = gradient || inkMark;
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
