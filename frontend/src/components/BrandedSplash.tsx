@@ -1,5 +1,5 @@
 import { lk } from '../theme/look';
-import React, { useEffect, useRef, useMemo } from 'react';
+import React, { useEffect, useRef, useMemo, useState } from 'react';
 import {
   View, Text, StyleSheet, Animated, Platform,
 } from 'react-native';
@@ -41,8 +41,14 @@ export function BrandedSplash() {
 
   const styles = useMemo(() => createStyles(dark), [dark]);
 
+  // The web build pre-renders this screen before the device's look is known
+  // (src/theme/look.ts), and the browser keeps those first colours. Redraw it
+  // once on the device so the Phthalo & Blossom trial look shows here too.
+  const [onDevice, setOnDevice] = useState(false);
+  useEffect(() => { setOnDevice(true); }, []);
+
   return (
-    <Animated.View style={[styles.root, { opacity }]}>
+    <Animated.View key={onDevice ? 'device' : 'prerender'} style={[styles.root, { opacity }]}>
       {/* Lime glow + the logo's halftone dots fading in from two corners */}
       <View style={styles.glow} pointerEvents="none" />
       <DotField size={240} opacity={dark ? 0.22 : 0.16} corner="top-right" style={{ top: 0, right: 0 }} />
