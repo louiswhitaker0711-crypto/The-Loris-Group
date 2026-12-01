@@ -1,4 +1,4 @@
-import { lk } from './look';
+import { lk, lks } from './look';
 /**
  * Theme system — light/dark palettes + a context provider so screens can
  * react live to theme changes.
@@ -77,7 +77,7 @@ export const lightColors = {
   glow: lk('rgba(10,155,203,0.45)'),
   trackBg: lk('#e3e9f1'),
   // Depth — layered forest shadow (boxShadow string: rnw → CSS, RN 0.81 new-arch → native)
-  depthShadow: '0 1px 2px rgba(16,32,58,0.06)',
+  depthShadow: lks('0 1px 2px rgba(16,32,58,0.06)'),
   // The Vertex X / loader dots: forest on light surfaces; markOnInk on dark blocks.
   markColor: lk('#1d4fa8'),
   markOnInk: '#22d0ec',

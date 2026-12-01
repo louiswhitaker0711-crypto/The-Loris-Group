@@ -36,10 +36,10 @@ const H = {
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
   line: 'rgba(34,208,236,0.14)',
-  lineSoft: 'rgba(231,240,249,0.07)',
+  lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
-  muted: '#a0b1c6',
-  faint: 'rgba(160,177,198,0.55)',
+  muted: lk('#a0b1c6'),
+  faint: lk('rgba(160,177,198,0.55)'),
   lime: '#22d0ec',
   onLime: lk('#0c2340'),
   green: '#34d399',
@@ -647,7 +647,7 @@ function BaTable({ rows, totals, wide, sort, onSort, showTeam, appUsers, onOpenP
         const open = app && onOpenPerson ? () => onOpenPerson(app.id) : undefined;
         return (
           <Pressable key={String(r.user.id)} onPress={open} disabled={!open}
-            style={(st: any) => [s.tr, !wide && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }, st.hovered && open && { backgroundColor: 'rgba(231,240,249,0.04)' }]}
+            style={(st: any) => [s.tr, !wide && { flexDirection: 'column', alignItems: 'stretch', gap: 8 }, st.hovered && open && { backgroundColor: lk('rgba(231,240,249,0.04)') }]}
             testID={`hub-ba-${r.user.id}`}>
             <View style={[{ flexDirection: 'row', alignItems: 'center' }, wide && { flex: 1 }]}>
               <View style={[s.person, { minWidth: wide ? 200 : 0 }]}>
@@ -740,7 +740,7 @@ const s = StyleSheet.create({
   tileBottom: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   tileValue: { fontFamily: fonts.display, fontSize: 28, letterSpacing: -0.8, color: H.text, fontVariant: ['tabular-nums'] as any },
   backValue: { fontFamily: fonts.display, fontSize: 20, color: H.text, fontVariant: ['tabular-nums'] as any },
-  trend: { flexDirection: 'row', alignItems: 'center', gap: 3, alignSelf: 'flex-start', marginTop: 5, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, backgroundColor: 'rgba(231,240,249,0.07)' },
+  trend: { flexDirection: 'row', alignItems: 'center', gap: 3, alignSelf: 'flex-start', marginTop: 5, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, backgroundColor: lk('rgba(231,240,249,0.07)') },
   trendUp: { backgroundColor: 'rgba(52,211,153,0.12)' },
   trendDown: { backgroundColor: 'rgba(248,113,113,0.12)' },
   trendText: { fontFamily: fonts.mono, fontSize: 10.5, color: H.muted },
@@ -807,7 +807,7 @@ const s = StyleSheet.create({
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4, overflow: 'hidden' },
   leadTag: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999, backgroundColor: H.text },
   leadTagText: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: H.onLime },
-  teamTag: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, backgroundColor: 'rgba(231,240,249,0.08)', maxWidth: '100%' },
+  teamTag: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, backgroundColor: lk('rgba(231,240,249,0.08)'), maxWidth: '100%' },
   teamTagText: { fontFamily: fonts.bodySemibold, fontSize: 9.5, letterSpacing: 0.3, color: H.text },
   kcol: { width: 54, alignItems: 'center', gap: 2 },
   kcolCap: { fontFamily: fonts.mono, fontSize: 8.5, color: H.muted },
@@ -817,8 +817,8 @@ const s = StyleSheet.create({
   dheadLetter: { fontFamily: fonts.bodyBold, fontSize: 12, color: H.text },
   dheadCount: { fontFamily: fonts.mono, fontSize: 9.5, color: H.muted, marginTop: 2 },
   dt: { flex: 1, minWidth: 0, height: 50, borderRadius: 9, alignItems: 'center', justifyContent: 'center', gap: 2, borderWidth: 1 },
-  dtPlan: { backgroundColor: 'rgba(231,240,249,0.10)', borderColor: 'rgba(231,240,249,0.10)' },
-  dtDim: { backgroundColor: 'rgba(231,240,249,0.03)', borderColor: 'rgba(231,240,249,0.05)' },
+  dtPlan: { backgroundColor: lk('rgba(231,240,249,0.10)'), borderColor: lk('rgba(231,240,249,0.10)') },
+  dtDim: { backgroundColor: lk('rgba(231,240,249,0.03)'), borderColor: lk('rgba(231,240,249,0.05)') },
   dtGreen: { backgroundColor: H.greenBg, borderColor: 'rgba(52,211,153,0.55)' },
   dtRed: { backgroundColor: H.redBg, borderColor: 'rgba(248,113,113,0.55)' },
   dtGrey: { backgroundColor: 'rgba(148,163,184,0.22)', borderColor: 'rgba(148,163,184,0.40)' },

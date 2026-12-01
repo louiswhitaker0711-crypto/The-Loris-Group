@@ -34,10 +34,10 @@ const L = {
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
   line: 'rgba(34,208,236,0.14)',
-  lineSoft: 'rgba(231,240,249,0.07)',
+  lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
-  muted: '#a0b1c6',
-  faint: 'rgba(160,177,198,0.55)',
+  muted: lk('#a0b1c6'),
+  faint: lk('rgba(160,177,198,0.55)'),
   lime: '#22d0ec',
   onLime: lk('#0c2340'),
   green: '#34d399',
@@ -370,7 +370,7 @@ export function LiveSector({ id, initialDate }: { id: string; initialDate?: stri
               {members.length === 0 ? <Text style={[s.note, { padding: 18 }]}>Nobody in this sector yet.</Text> : null}
               {members.map((m) => (
                 <Pressable key={String(m.id)} onPress={() => router.push(`/live-ba?id=${m.id}&date=${date}&sector=${id}` as never)}
-                  style={(st: any) => [s.tr, !wide && { flexDirection: 'column', alignItems: 'stretch', gap: 10 }, st.hovered && { backgroundColor: 'rgba(231,240,249,0.04)' }]}
+                  style={(st: any) => [s.tr, !wide && { flexDirection: 'column', alignItems: 'stretch', gap: 10 }, st.hovered && { backgroundColor: lk('rgba(231,240,249,0.04)') }]}
                   testID={`live-ba-${m.id}`}>
                   <View style={[s.person, wide && { flex: 1 }]}>
                     <Avatar p={m} size={38} />
@@ -551,7 +551,7 @@ const s = StyleSheet.create({
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   campaign: { flex: 1, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 1, textTransform: 'uppercase', color: L.muted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12, minHeight: 26 },
-  chip: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, backgroundColor: 'rgba(231,240,249,0.06)', borderWidth: 1, borderColor: 'transparent' },
+  chip: { paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999, backgroundColor: lk('rgba(231,240,249,0.06)'), borderWidth: 1, borderColor: 'transparent' },
   chipOn: { backgroundColor: 'rgba(52,211,153,0.08)', borderColor: 'rgba(52,211,153,0.6)' },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: L.muted },
   cardName: { fontFamily: fonts.display, fontSize: 23, lineHeight: 28, color: L.text, marginTop: 14 },
@@ -593,7 +593,7 @@ const s = StyleSheet.create({
   tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 4 },
   leadTag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: L.text },
   leadTagText: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: L.onLime },
-  sharedTag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: 'rgba(231,240,249,0.1)' },
+  sharedTag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, backgroundColor: lk('rgba(231,240,249,0.1)') },
   sharedTagText: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: L.text },
   cells: { flexDirection: 'row' },
   cell: { flex: 1, alignItems: 'center', gap: 4, minWidth: 0 },

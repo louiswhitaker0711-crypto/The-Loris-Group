@@ -1,3 +1,4 @@
+import { lks } from '../../src/theme/look';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { openBadgeMaker, usesExternalBadgeMaker } from '../../src/utils/openBadgeMaker';
@@ -135,7 +136,7 @@ export default function AdminScreen() {
   };
   const setTeamColoursFor = async (u: any) => {
     const cur = u.team_colors || u.team_colors_auto || {};
-    const v = await promptText('Team colours', 'Main colour, then accent, as hex codes: e.g. #2f5fb3, #f2c230. Type "logo" to use the colours from their logo.',
+    const v = await promptText('Team colours', lks('Main colour, then accent, as hex codes: e.g. #2f5fb3, #f2c230. Type "logo" to use the colours from their logo.'),
       [cur.primary, cur.accent].filter(Boolean).join(', '));
     if (v === null) return;
     const parts = v.toLowerCase() === 'logo' ? ['', ''] : v.split(/[\s,]+/).filter(Boolean);
@@ -1241,7 +1242,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.primary, paddingVertical: 12, paddingHorizontal: 14,
     borderRadius: 14, gap: 8,
     // Raw rgba shadow string (never a token concat) — the info-blue lift.
-    boxShadow: '0 8px 18px -6px rgba(37,99,168,0.5)',
+    boxShadow: lks('0 8px 18px -6px rgba(37,99,168,0.5)'),
   },
   syncBundleText: { fontFamily: fonts.bodySemibold, color: colors.onPrimary, fontSize: 13, fontWeight: '700' },
   content: { padding: 16 },
@@ -1360,7 +1361,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   sectionTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '600', color: colors.text, marginBottom: 16 },
   gmCard: { borderRadius: 20, marginBottom: 14 },
   gmPress: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 15 },
-  gmIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', boxShadow: '0 6px 14px -6px rgba(12,35,64,0.75)' },
+  gmIcon: { width: 42, height: 42, borderRadius: 13, alignItems: 'center', justifyContent: 'center', boxShadow: lks('0 6px 14px -6px rgba(12,35,64,0.75)') },
   gmTitle: { fontFamily: fonts.display, fontSize: 14.5, fontWeight: '800', color: colors.text },
   gmSub: { fontSize: 11.5, color: colors.textMuted, marginTop: 2 },
   pendingBadge: {

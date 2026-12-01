@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * CenterNotice — a standalone confirmation bubble that lands in the MIDDLE of
  * the screen rather than as an edge toast. Used for actions that are easy to
@@ -118,7 +119,7 @@ export function CenterNoticeHost() {
 const styles = StyleSheet.create({
   backdrop: {
     flex: 1,
-    backgroundColor: 'rgba(5, 12, 21, 0.45)',
+    backgroundColor: lk('rgba(5, 12, 21, 0.45)'),
     alignItems: 'center',
     justifyContent: 'center',
     padding: 32,

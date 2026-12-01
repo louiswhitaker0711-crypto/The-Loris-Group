@@ -1,4 +1,4 @@
-import { LOOK, lk, setLook } from '../../src/theme/look';
+import { LOOK, lk, lks, setLook } from '../../src/theme/look';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch, Modal } from 'react-native';
@@ -1122,14 +1122,14 @@ const createMyBadgesStyles = (colors: any, isDark: boolean) => StyleSheet.create
     flex: 1,
     borderRadius: 15.5,
     padding: 1.5,
-    boxShadow: isDark ? '0 8px 18px -8px rgba(0,0,0,0.75)' : '0 7px 15px -7px rgba(12,35,64,0.45)',
+    boxShadow: isDark ? '0 8px 18px -8px rgba(0,0,0,0.75)' : lks('0 7px 15px -7px rgba(12,35,64,0.45)'),
   },
   tile: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: colors.background },
   tileLocked: {
     backgroundColor: colors.trackBg,
     borderWidth: 1,
     borderColor: colors.borderDark,
-    boxShadow: isDark ? 'inset 0 3px 7px rgba(0,0,0,0.65)' : 'inset 0 3px 7px rgba(12,35,64,0.30)',
+    boxShadow: isDark ? 'inset 0 3px 7px rgba(0,0,0,0.65)' : lks('inset 0 3px 7px rgba(12,35,64,0.30)'),
   },
   hex: { marginBottom: 4 },
   emoji: { fontSize: 26, marginBottom: 4 },
@@ -1417,7 +1417,7 @@ function TeamNameSection() {
   const editColour = async (which: 'primary' | 'accent') => {
     const now = (teamCols?.[which] as string) || '';
     const v = await promptText(which === 'primary' ? 'Main colour' : 'Accent colour',
-      'A hex code, like #2f5fb3.', now);
+      lks('A hex code, like #2f5fb3.'), now);
     if (v === null) return;
     const next = { primary: teamCols?.primary || '', accent: teamCols?.accent || '', [which]: v };
     try {

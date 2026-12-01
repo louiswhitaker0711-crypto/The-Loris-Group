@@ -385,7 +385,7 @@ export function DayLabelsEditor({ labels, wide, onClose, onSave }: {
 }
 
 const f = StyleSheet.create({
-  backdrop: { flex: 1, backgroundColor: 'rgba(6,14,24,0.55)' },
+  backdrop: { flex: 1, backgroundColor: lk('rgba(6,14,24,0.55)') },
   backdropWide: { justifyContent: 'center', alignItems: 'center', padding: 24 },
   backdropSheet: { justifyContent: 'flex-end' },
   card: { backgroundColor: CAL.panel, borderWidth: 1, borderColor: 'rgba(34,208,236,0.16)', boxShadow: '0 24px 60px rgba(0,0,0,0.5)' } as any,

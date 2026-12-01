@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, lk } from '../../src/theme/look';
+import { IS_BLOSSOM, lk, lks } from '../../src/theme/look';
 /**
  * Home — the role-aware landing dashboard.
  *
@@ -2047,7 +2047,7 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
     alignItems: 'center', justifyContent: 'center',
   },
   // The lit face — a gradient well throwing the brand drop shadow.
-  checkWellLit: { boxShadow: '0 6px 14px -6px rgba(29,79,168,0.55)' },
+  checkWellLit: { boxShadow: lks('0 6px 14px -6px rgba(29,79,168,0.55)') },
   // The "nothing on today" face of the same well: a muted brand tint with a
   // primary glyph and no drop (quiet reads as unlit, not as heavy).
   checkWellQuiet: {

@@ -1,3 +1,4 @@
+import { lks } from '../../theme/look';
 /**
  * Monthly Planner — Print/PDF helper.
  *
@@ -66,7 +67,7 @@ const goalsV2Html = (goals: any): string => {
     const terms = ['short', 'medium', ...(list.some((x) => x.horizon === 'long') ? ['long'] : [])];
     const body = terms.map((t) => {
       const items = list.filter((x) => x && x.name && (x.horizon || 'short') === t);
-      return `<tr><td colspan="4" style="background:#f4f8fc;font-weight:800">${TERM_PDF[t]}</td></tr>`
+      return lks(`<tr><td colspan="4" style="background:#f4f8fc;font-weight:800">${TERM_PDF[t]}</td></tr>`)
         + (items.length ? items.map(row).join('') : '<tr><td colspan="4" class="muted">—</td></tr>');
     }).join('');
     return `<div class="subsection"><h3>${title}</h3><table class="data"><thead>${head}</thead><tbody>${body}</tbody></table></div>`;
@@ -329,7 +330,7 @@ export function buildPlannerHtml({ ownerName, month, draft, traits, fieldTraits,
       </table>` : '<p class="muted">No new starts due this month.</p>'}
     </section>`;
 
-  return `<!doctype html>
+  return lks(`<!doctype html>
 <html lang="en">
 <head>
   <meta charset="utf-8"/>
@@ -400,7 +401,7 @@ export function buildPlannerHtml({ ownerName, month, draft, traits, fieldTraits,
   ${focusHtml}
   ${growthHtml}
 </body>
-</html>`;
+</html>`);
 }
 
 // ── Public: trigger Print/Share PDF ───────────────────────────────────────

@@ -37,12 +37,12 @@ const T = {
   canvas: lk('#07121e'),
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
-  inset: 'rgba(5,12,21,0.45)',
+  inset: lk('rgba(5,12,21,0.45)'),
   line: 'rgba(34,208,236,0.14)',
-  lineSoft: 'rgba(231,240,249,0.07)',
+  lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
-  muted: '#a0b1c6',
-  faint: 'rgba(160,177,198,0.55)',
+  muted: lk('#a0b1c6'),
+  faint: lk('rgba(160,177,198,0.55)'),
   lime: '#22d0ec',
   onLime: lk('#0c2340'),
   amber: lk('#e7b65c'),
@@ -542,7 +542,7 @@ function Strip({ ba, hours }: { ba: Ba; hours: Hour[] }) {
         const cell = ba.hours[String(h.hour)];
         const n = cell?.sales || 0;
         return (
-          <View key={h.hour} style={[st.stripCell, cell ? { backgroundColor: 'rgba(231,240,249,0.07)' } : null,
+          <View key={h.hour} style={[st.stripCell, cell ? { backgroundColor: lk('rgba(231,240,249,0.07)') } : null,
             n > 0 ? { backgroundColor: `rgba(34,208,236,${0.3 + 0.7 * (n / most)})` } : null]}>
             <Text style={[st.stripText, n > 0 && { color: T.onLime }]}>{n > 0 ? n : ''}</Text>
           </View>
@@ -631,7 +631,7 @@ const st = StyleSheet.create({
   chart: { flexDirection: 'row', alignItems: 'flex-end', height: 172 },
   col: { flex: 1, minWidth: 0, alignItems: 'center', height: '100%', justifyContent: 'flex-end' },
   barValue: { fontFamily: fonts.bodyBold, fontSize: 12, color: T.muted, minHeight: 17, ...tab },
-  barTrack: { width: '86%', maxWidth: 96, height: 124, justifyContent: 'flex-end', borderRadius: 6, backgroundColor: 'rgba(231,240,249,0.03)' },
+  barTrack: { width: '86%', maxWidth: 96, height: 124, justifyContent: 'flex-end', borderRadius: 6, backgroundColor: lk('rgba(231,240,249,0.03)') },
   bar: { width: '100%', borderRadius: 6, backgroundColor: 'rgba(34,208,236,0.34)' },
   barOn: { backgroundColor: T.lime },
   barLabel: { fontFamily: fonts.mono, fontSize: 10, color: T.muted, marginTop: 7, height: 14 },
@@ -650,7 +650,7 @@ const st = StyleSheet.create({
   whoN: { minWidth: 22, height: 22, borderRadius: 11, textAlign: 'center', lineHeight: 22, overflow: 'hidden', fontFamily: fonts.bodyBold, fontSize: 12, color: T.onLime, backgroundColor: T.lime },
   more: { fontFamily: fonts.body, fontSize: 12, color: T.muted },
 
-  seg: { flexDirection: 'row', padding: 3, borderRadius: 11, backgroundColor: 'rgba(5,12,21,0.55)', borderWidth: 1, borderColor: T.lineSoft },
+  seg: { flexDirection: 'row', padding: 3, borderRadius: 11, backgroundColor: lk('rgba(5,12,21,0.55)'), borderWidth: 1, borderColor: T.lineSoft },
   segBtn: { minHeight: 30, paddingHorizontal: 12, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   segOn: { backgroundColor: T.lime },
   segText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: T.muted },
@@ -666,7 +666,7 @@ const st = StyleSheet.create({
   big: { fontFamily: fonts.display, fontSize: 18, color: T.text, ...tab },
   cell: { fontFamily: fonts.body, fontSize: 13, color: T.muted, ...tab },
   strip: { flexDirection: 'row', gap: 2 },
-  stripCell: { flex: 1, minWidth: 0, height: 20, borderRadius: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(231,240,249,0.025)' },
+  stripCell: { flex: 1, minWidth: 0, height: 20, borderRadius: 4, alignItems: 'center', justifyContent: 'center', backgroundColor: lk('rgba(231,240,249,0.025)') },
   stripText: { fontFamily: fonts.bodyBold, fontSize: 10.5, color: T.muted },
   axisText: { flex: 1, minWidth: 0, textAlign: 'center', fontFamily: fonts.mono, fontSize: 9, color: T.faint },
   axisPhone: { paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: T.lineSoft },
