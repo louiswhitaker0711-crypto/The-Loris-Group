@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * avatarColor — stable, pleasant color per person derived from their name.
  *
@@ -15,7 +16,7 @@ const HUES = [
   { fg: '#059669', bg: 'rgba(5, 150, 105, 0.14)' },   // emerald
   { fg: '#0891B2', bg: 'rgba(8, 145, 178, 0.14)' },   // cyan
   { fg: '#3A7A56', bg: 'rgba(58, 122, 86, 0.16)' },    // leaf (brand)
-  { fg: '#B7791F', bg: 'rgba(231, 182, 92, 0.18)' },  // amber (brand)
+  { fg: '#B7791F', bg: lk('rgba(231, 182, 92, 0.18)') },  // amber (brand)
 ];
 
 export function avatarColor(name: string | null | undefined): { fg: string; bg: string } {

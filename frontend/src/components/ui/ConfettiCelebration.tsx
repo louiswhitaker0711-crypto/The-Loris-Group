@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * ConfettiCelebration — fire-and-forget confetti burst from the top.
  * Backed by react-native-confetti-cannon, but works on web too via a
@@ -56,7 +57,7 @@ export const ConfettiCelebration = forwardRef<ConfettiCelebrationHandle, Props>(
           fadeOut
           autoStart
           fallSpeed={2800}
-          colors={['#22d0ec', '#0a9bcb', '#2864d9', '#e7b65c', '#eef4fa', '#22d3ee']}
+          colors={['#22d0ec', lk('#0a9bcb'), lk('#2864d9'), lk('#e7b65c'), lk('#eef4fa'), '#22d3ee']}
           ref={cannonRef}
         />
       )}

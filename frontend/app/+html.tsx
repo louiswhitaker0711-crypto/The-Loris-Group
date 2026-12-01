@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 // @ts-nocheck
 import { ScrollViewStyleReset } from "expo-router/html";
 import type { PropsWithChildren } from "react";
@@ -24,7 +25,7 @@ export default function Root({ children }: PropsWithChildren) {
             no browser chrome). iOS reads the apple-* tags + apple-touch-icon;
             Android/Chrome reads the web manifest. No push (web can't). */}
         <link rel="manifest" href="/manifest.json" />
-        <meta name="theme-color" content="#eef4fa" />
+        <meta name="theme-color" content={lk("#eef4fa")} />
         <meta name="mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-capable" content="yes" />
         <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />

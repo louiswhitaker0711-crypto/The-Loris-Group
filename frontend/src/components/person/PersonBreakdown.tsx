@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * One person, on one page — what an Admin gets by tapping a name.
  *
@@ -34,7 +35,7 @@ import DateField from '../ui/DateField';
 
 const P = {
   canvas: '#07121e',
-  tile: '#0c2340',
+  tile: lk('#0c2340'),
   raised: '#10315d',
   line: 'rgba(34,208,236,0.14)',
   lineSoft: 'rgba(231,240,249,0.07)',
@@ -42,13 +43,13 @@ const P = {
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
+  onLime: lk('#0c2340'),
   green: '#34d399',
   greenBg: 'rgba(52,211,153,0.14)',
   redText: '#fca5a5',
   redBg: 'rgba(248,113,113,0.14)',
-  amber: '#e7b65c',
-  amberBg: 'rgba(231,182,92,0.14)',
+  amber: lk('#e7b65c'),
+  amberBg: lk('rgba(231,182,92,0.14)'),
 };
 
 type Icon = React.ComponentProps<typeof Ionicons>['name'];
@@ -742,7 +743,7 @@ const s = StyleSheet.create({
   kpiSub: { fontFamily: fonts.body, fontSize: 11, color: P.faint, marginTop: 2 },
   dayRow: { flexDirection: 'row', gap: 6, marginTop: 12 },
   day: { flex: 1, minWidth: 0, alignItems: 'center', paddingVertical: 8, borderRadius: 12, borderWidth: 1, borderColor: P.lineSoft, backgroundColor: 'rgba(5,12,21,0.45)' },
-  dayIn: { borderColor: 'rgba(231,182,92,0.45)' },
+  dayIn: { borderColor: lk('rgba(231,182,92,0.45)') },
   dayGood: { borderColor: 'rgba(52,211,153,0.5)', backgroundColor: P.greenBg },
   dayToday: { borderColor: P.lime, borderWidth: 1.5 },
   dayName: { fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.8, textTransform: 'uppercase', color: P.muted },

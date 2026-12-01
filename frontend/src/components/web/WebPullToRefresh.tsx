@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * WebPullToRefresh — pull-to-refresh for the web app / installed PWA.
  *
@@ -95,12 +96,12 @@ export default function WebPullToRefresh() {
     >
       <View
         style={{
-          width: 36, height: 36, borderRadius: 18, backgroundColor: '#081a30',
+          width: 36, height: 36, borderRadius: 18, backgroundColor: lk('#081a30'),
           alignItems: 'center', justifyContent: 'center', opacity: 0.55 + progress * 0.45,
           shadowColor: '#000', shadowOpacity: 0.35, shadowRadius: 6, shadowOffset: { width: 0, height: 2 },
         }}
       >
-        <ActivityIndicator size="small" color="#e7b65c" animating={refreshing || progress >= 1} />
+        <ActivityIndicator size="small" color={lk("#e7b65c")} animating={refreshing || progress >= 1} />
       </View>
     </View>
   );

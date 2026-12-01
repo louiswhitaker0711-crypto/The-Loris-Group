@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 /**
  * Home — the role-aware landing dashboard.
  *
@@ -1858,7 +1859,7 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // it holds the whole cube so the block is never a slice of one.
   hero: {},
   heroBand: { marginHorizontal: -16, paddingHorizontal: 16, paddingBottom: 18, gap: 14, marginBottom: 16,
-    borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: 'hidden', backgroundColor: '#081a30' },
+    borderBottomLeftRadius: 28, borderBottomRightRadius: 28, overflow: 'hidden', backgroundColor: lk('#081a30') },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   headerText: { flex: 1, minWidth: 0, paddingRight: 4 },
   greeting: { fontFamily: fonts.body, fontSize: 13, color: surface.kicker, marginBottom: 2 },

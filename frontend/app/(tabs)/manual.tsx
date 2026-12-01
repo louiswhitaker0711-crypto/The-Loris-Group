@@ -1,3 +1,4 @@
+import { lk } from '../../src/theme/look';
 import React, { useState, useCallback, useRef, useMemo, useEffect } from 'react';
 import { useLocalSearchParams } from 'expo-router';
 import { showAlert } from '../../src/utils/showAlert';
@@ -683,7 +684,7 @@ export default function ManualScreen() {
             <Reveal key={`kpi-las-${kpiSelectedDay}`} index={3}>
             <DepthCard sheen={false} style={styles.kpiCard}>
               <View style={styles.kpiCardHeader}>
-                <Ionicons name="shield-checkmark" size={18} color="#225bc3" />
+                <Ionicons name="shield-checkmark" size={18} color={lk("#225bc3")} />
                 <Text style={styles.kpiCardTitle}>Coach Assisted Sign-ups</Text>
               </View>
               <View style={styles.kpiFieldRow}>
@@ -1167,17 +1168,17 @@ export default function ManualScreen() {
 const createStyles = (colors: any) => {
   const isDark = String(colors.background).toLowerCase() !== '#ffffff';
   // Tinted card backgrounds — light pastels in light mode, translucent in dark
-  const blueBg    = isDark ? 'rgba(10, 155, 203, 0.12)' : '#f4f8fc';
-  const blueBdr   = isDark ? 'rgba(10, 155, 203, 0.30)' : '#c5ecf4';
-  const blueText  = isDark ? '#a0edf9' : '#225bc3';
-  const blueChip  = isDark ? 'rgba(10, 155, 203, 0.20)' : '#dbe9f6';
-  const blueChipText = isDark ? '#c5ecf4' : '#086381';
-  const purpleBg    = isDark ? 'rgba(40, 100, 217, 0.18)' : '#dbe9f6';
-  const purpleBdr   = isDark ? 'rgba(10, 155, 203, 0.40)' : '#2dd7f2';
-  const purpleText  = isDark ? '#2dd7f2' : '#225bc3';
-  const purpleDeepText = isDark ? '#a7eef9' : '#1d4fa8';
-  const purpleInputBg = isDark ? 'rgba(40, 100, 217, 0.10)' : '#d6e6f5';
-  const purpleDot    = isDark ? '#0a9bcb' : '#225bc3';
+  const blueBg    = isDark ? lk('rgba(10, 155, 203, 0.12)') : '#f4f8fc';
+  const blueBdr   = isDark ? lk('rgba(10, 155, 203, 0.30)') : '#c5ecf4';
+  const blueText  = isDark ? '#a0edf9' : lk('#225bc3');
+  const blueChip  = isDark ? lk('rgba(10, 155, 203, 0.20)') : '#dbe9f6';
+  const blueChipText = isDark ? '#c5ecf4' : lk('#086381');
+  const purpleBg    = isDark ? lk('rgba(40, 100, 217, 0.18)') : '#dbe9f6';
+  const purpleBdr   = isDark ? lk('rgba(10, 155, 203, 0.40)') : '#2dd7f2';
+  const purpleText  = isDark ? '#2dd7f2' : lk('#225bc3');
+  const purpleDeepText = isDark ? '#a7eef9' : lk('#1d4fa8');
+  const purpleInputBg = isDark ? lk('rgba(40, 100, 217, 0.10)') : '#d6e6f5';
+  const purpleDot    = isDark ? lk('#0a9bcb') : lk('#225bc3');
   // Spec 2.1: the new rgba tokens are never concatenated. This is the literal
   // glow lift shadow (same 0.45 / 0.65 alpha the glow token carries per theme).
   const glowLift = isDark ? '0 6px 14px -6px rgba(10, 155, 203, 0.65)' : '0 6px 14px -6px rgba(10, 155, 203, 0.45)';

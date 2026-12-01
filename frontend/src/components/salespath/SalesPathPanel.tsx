@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * SalesPathPanel — the Sales Development Path rendered anywhere it's needed:
  * the trainee's own COD tab, the leadership hub, and the per-person drill-in.
@@ -550,7 +551,7 @@ export function SalesPathPanel({ path, meta, viewerIsCoach, viewerIsAdmin, targe
                       >
                         <DepthCard
                           style={[styles.boardRow, isMe && styles.boardRowMe]}
-                          fill={isMe ? (colors.primary || '#1d4fa8') + '1F' : colors.surfaceAlt}
+                          fill={isMe ? (colors.primary || lk('#1d4fa8')) + '1F' : colors.surfaceAlt}
                         >
                           <Text style={styles.boardRank}>{RANK_MEDALS[r.rank - 1] || `#${r.rank}`}</Text>
                           <Text style={[styles.boardName, isMe && { color: colors.primary }]} numberOfLines={1}>
@@ -642,8 +643,8 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   nextBox: {
     marginTop: 12, padding: 12, paddingLeft: 15, borderRadius: 14, overflow: 'hidden',
-    backgroundColor: (colors.primary || '#1d4fa8') + '12',
-    borderWidth: 1, borderColor: (colors.primary || '#1d4fa8') + '30',
+    backgroundColor: (colors.primary || lk('#1d4fa8')) + '12',
+    borderWidth: 1, borderColor: (colors.primary || lk('#1d4fa8')) + '30',
   },
   nextAccent: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 3 },
   nextTitle: { fontFamily: fonts.display, fontSize: 13.5, color: colors.primary, letterSpacing: -0.1 },
@@ -692,7 +693,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   // `fill` carries the face colour (DepthCard strips backgroundColor), so the
   // "you" row only has to say so on the rim.
-  boardRowMe: { borderColor: (colors.primary || '#1d4fa8') + '66' },
+  boardRowMe: { borderColor: (colors.primary || lk('#1d4fa8')) + '66' },
   podiumRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', gap: 10, marginBottom: 12, marginTop: 6 },
   podiumCol: { alignItems: 'center', width: 92 },
   podiumEmoji: { fontSize: 16 },

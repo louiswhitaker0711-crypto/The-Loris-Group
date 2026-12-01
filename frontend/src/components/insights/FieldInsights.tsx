@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * Timeline — sign-ups hour by hour, who brings them in, and what the best
  * weeks have in common.
@@ -34,7 +35,7 @@ import DateField from '../ui/DateField';
 
 const T = {
   canvas: '#07121e',
-  tile: '#0c2340',
+  tile: lk('#0c2340'),
   raised: '#10315d',
   inset: 'rgba(5,12,21,0.45)',
   line: 'rgba(34,208,236,0.14)',
@@ -43,8 +44,8 @@ const T = {
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
-  amber: '#e7b65c',
+  onLime: lk('#0c2340'),
+  amber: lk('#e7b65c'),
 };
 
 type Icon = React.ComponentProps<typeof Ionicons>['name'];

@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * TwoLadders — the "Two ladders. One person." slide as a live card: the
  * development ladder (COD stages) and the sales ladder (proficiency levels)
@@ -295,7 +296,7 @@ export function TwoLadders({ devSteps, salesSteps, devNext, salesNext, scrollY, 
   // NEXT UP rides a DepthCard, which is white in light mode and a raised plum
   // card in dark — so its accent has to flip; the ink block's never does.
   const dev: Accent = { ink: '#67e8f9', paper: isDark ? '#67e8f9' : '#0E7490', glow: '#22d3ee', tint: 'teal' };
-  const sales: Accent = { ink: '#a0edf9', paper: isDark ? '#a0edf9' : colors.primary, glow: '#0a9bcb', tint: 'purple' };
+  const sales: Accent = { ink: '#a0edf9', paper: isDark ? '#a0edf9' : colors.primary, glow: lk('#0a9bcb'), tint: 'purple' };
 
   return (
     <EditorialHero

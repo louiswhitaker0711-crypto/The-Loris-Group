@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Sales Development Path — intro page ("how the path works").
  *
@@ -120,7 +121,7 @@ const MEASURED = [
 const HERO_LEDE = 'There are two ladders here. The Cycle of Development ladder — the COD — is about leading — and you can climb that one fast. This one is about selling: how good you actually are at the doors, from your first sign-up to the very top. It never stops, whatever your title is.';
 
 // Ink glyph colour on light coin metals (HexCoin's numeral contrast rule).
-const COIN_INK = '#081a30';
+const COIN_INK = lk('#081a30');
 
 // Hero cube (spec §1.2 "the brand cube is a live 3D object", §3.3 "Sales Path
 // intro hero — 150 rubik").

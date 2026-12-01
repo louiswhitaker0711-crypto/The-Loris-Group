@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { showAlert } from '../../utils/showAlert';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Modal, Pressable, TextInput } from 'react-native';
@@ -79,7 +80,7 @@ const THEME_FIELDS: { key: string; label: string; icon: any; color: string }[] =
 
 const STATS_FIELDS: { key: string; label: string; icon: any; color: string }[] = [
   { key: 'weekly_goal',       label: 'Weekly Goal',       icon: 'flag',               color: '#ef4444' },
-  { key: 'promotions',        label: 'Advancements',      icon: 'rocket-outline',     color: '#0a9bcb' },
+  { key: 'promotions',        label: 'Advancements',      icon: 'rocket-outline',     color: lk('#0a9bcb') },
   { key: 'personal_recruits', label: 'Personal Recruits', icon: 'person-add-outline', color: '#22c55e' },
 ];
 
@@ -1075,7 +1076,7 @@ const createStyles = (colors: any, isDark = false) => {
   // Light: ink on the pastel wash (≥12:1). Dark: the card's own text colour on
   // a translucent wash over the raised face (≥11:1) — never the pastel ink.
   dayHeaderText: {
-    fontSize: 11, fontWeight: '900', color: isDark ? colors.text : '#081a30',
+    fontSize: 11, fontWeight: '900', color: isDark ? colors.text : lk('#081a30'),
     letterSpacing: 0.6, textTransform: 'uppercase',
   },
   dataCell: {

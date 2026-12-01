@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * GradientText — gradient-filled type (native: iOS + Android).
  *
@@ -75,7 +76,7 @@ function splitStyle(style: StyleProp<TextStyle>): { layout: ViewStyle; text: Tex
 /** expo-linear-gradient wants a ≥2-stop tuple; tolerate a 1-stop array. */
 function toStops(colors: readonly string[]): readonly [string, string, ...string[]] {
   if (colors.length >= 2) return colors as unknown as readonly [string, string, ...string[]];
-  const c = colors[0] ?? '#225bc3';
+  const c = colors[0] ?? lk('#225bc3');
   return [c, c];
 }
 

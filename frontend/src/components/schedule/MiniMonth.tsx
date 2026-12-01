@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { useEffect, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -74,7 +75,7 @@ const s = StyleSheet.create({
   selWeek: { backgroundColor: 'rgba(34,208,236,0.12)' },
   dow: { flex: 1, textAlign: 'center', fontFamily: fonts.mono, fontSize: 9.5, color: CAL.faint, paddingVertical: 3 },
   cell: { flex: 1, alignItems: 'center', paddingVertical: 1, borderRadius: 14 },
-  cellHover: { backgroundColor: 'rgba(238,244,250,0.06)' },
+  cellHover: { backgroundColor: lk('rgba(238,244,250,0.06)') },
   num: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
   numSel: { borderWidth: 1, borderColor: CAL.lime },
   numToday: { backgroundColor: CAL.lime },

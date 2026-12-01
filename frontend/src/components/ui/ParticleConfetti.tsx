@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * ParticleConfetti — cross-platform confetti burst built on reanimated, so
  * the PWA celebrates too (react-native-confetti-cannon renders nothing
@@ -12,7 +13,7 @@ import Animated, {
   Easing, useAnimatedStyle, useSharedValue, withDelay, withRepeat, withTiming,
 } from 'react-native-reanimated';
 
-const COLORS = ['#22d0ec', '#0a9bcb', '#2864d9', '#e7b65c', '#eef4fa', '#22d3ee', '#f59e0b', '#ec4899'];
+const COLORS = ['#22d0ec', lk('#0a9bcb'), lk('#2864d9'), lk('#e7b65c'), lk('#eef4fa'), '#22d3ee', '#f59e0b', '#ec4899'];
 
 function Piece({ index, durationMs }: { index: number; durationMs: number }) {
   const { width, height } = Dimensions.get('window');

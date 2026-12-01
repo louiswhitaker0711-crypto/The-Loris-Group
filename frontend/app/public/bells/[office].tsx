@@ -1,3 +1,4 @@
+import { lk } from '../../../src/theme/look';
 // Public read-only Bells weekly snapshot — accessible without login.
 // URL: /public/bells/{office-slug}?code=<share-code>&week=<YYYY-MM-DD (optional)>
 // - Requires the office's unlock code (set by super admin from Admin → Offices).
@@ -571,7 +572,7 @@ function TableView({ entries }: { entries: Entry[] }) {
                   tvStyles.bodyRow,
                   tlBg
                     ? { backgroundColor: tlBg }
-                    : (i % 2 === 1 ? { backgroundColor: '#f4f8fc' } : (isLeader ? { backgroundColor: 'rgba(40, 100, 217, 0.05)' } : {})),
+                    : (i % 2 === 1 ? { backgroundColor: '#f4f8fc' } : (isLeader ? { backgroundColor: lk('rgba(40, 100, 217, 0.05)') } : {})),
                 ]}
               >
                 <View style={[tvStyles.nameCol, tvStyles.bodyCell, stickyNameCol, { backgroundColor: tlBg ?? (isWeb ? colors.surface : undefined) }]}>
@@ -651,7 +652,7 @@ function TableView({ entries }: { entries: Entry[] }) {
 const createStyles = (colors: any) => StyleSheet.create({
   container: { flex: 1 },
   unlockBox: { alignSelf: 'center', maxWidth: 440, width: '100%', padding: 20, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  unlockIconWrap: { alignSelf: 'center', padding: 12, borderRadius: 50, backgroundColor: 'rgba(40, 100, 217, 0.1)', marginBottom: 12 },
+  unlockIconWrap: { alignSelf: 'center', padding: 12, borderRadius: 50, backgroundColor: lk('rgba(40, 100, 217, 0.1)'), marginBottom: 12 },
   unlockTitle: { fontSize: 20, fontWeight: '800', color: colors.text, textAlign: 'center', marginBottom: 6 },
   unlockSubtitle: { fontSize: 13, color: colors.textMuted, textAlign: 'center', marginBottom: 20, lineHeight: 18 },
   unlockInput: { backgroundColor: '#fff', borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, color: colors.text, marginBottom: 10, textAlign: 'center', letterSpacing: 1 },

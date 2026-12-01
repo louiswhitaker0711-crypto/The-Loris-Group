@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * Renders the "What Good / Great Looks Like" summary cards for the current
  * day — one card per audience (Leader / New Hire). Edits are gated to
@@ -55,15 +56,15 @@ export type SummaryBoxConfig = {
  * never text in dark — the dark labels use primary #0c8eb9 / #5fe1f5.
  */
 export const GOOD_STYLE: SummaryBoxStyle = {
-  bg: '#dbe9f6', border: '#225bc3', dot: '#225bc3', text: '#1d4fa8',
+  bg: '#dbe9f6', border: lk('#225bc3'), dot: lk('#225bc3'), text: lk('#1d4fa8'),
   editBg: '#d6e6f5', editBorder: '#2dd7f2', hairline: '#5be0f5',
 };
 export const GREAT_STYLE: SummaryBoxStyle = {
   bg: '#d6e6f5', border: '#1f53ad', dot: '#1f53ad', text: '#153c74',
-  editBg: '#bfd7ef', editBorder: '#0a9bcb', hairline: '#47dcf3',
+  editBg: '#bfd7ef', editBorder: lk('#0a9bcb'), hairline: '#47dcf3',
 };
 export const GOOD_STYLE_DARK: SummaryBoxStyle = {
-  bg: '#0a192b', border: '#0c8eb9', dot: '#0c8eb9', text: '#bed7ef',
+  bg: '#0a192b', border: lk('#0c8eb9'), dot: lk('#0c8eb9'), text: '#bed7ef',
   editBg: '#07111d', editBorder: 'rgba(34,208,236,0.38)',
   hairline: 'rgba(34,208,236,0.28)',
 };

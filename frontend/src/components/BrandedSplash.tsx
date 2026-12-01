@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 import React, { useEffect, useRef, useMemo } from 'react';
 import {
   View, Text, StyleSheet, Animated, Platform,
@@ -11,8 +12,8 @@ import { BrandLoader } from './ui/BrandLoader';
 
 // Brand splash — the logo on a dark (or paper) surface, halftone
 // dot fields in the corners, gradient organisation pill.
-const DARK_BG  = '#060e1a';   // = darkColors.page (the abyss the PageField paints)
-const LIGHT_BG = '#eef4fa';   // = lightColors.page — no colour jump when the app mounts
+const DARK_BG  = lk('#060e1a');   // = darkColors.page (the abyss the PageField paints)
+const LIGHT_BG = lk('#eef4fa');   // = lightColors.page — no colour jump when the app mounts
 
 export function BrandedSplash() {
   const { effective } = useTheme();

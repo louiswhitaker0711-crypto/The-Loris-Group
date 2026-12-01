@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Admin → Visitors (route: /visitors-admin) — the Owner, 15 Nov 2026. Show the
  * visitor QR: a visitor from another office scans it and makes their own
@@ -88,7 +89,7 @@ export default function VisitorsAdminScreen() {
           ) : (
             <>
               {codeQ.isLoading ? <ActivityIndicator color={c.primary} /> : code && origin() ? (
-                <View style={s.qrBox}><QRCode value={visitorLink(code)} size={240} color="#0c2340" backgroundColor="#ffffff" /></View>
+                <View style={s.qrBox}><QRCode value={visitorLink(code)} size={240} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
               ) : (
                 <Text style={s.error}>{codeQ.error ? errText(codeQ.error, 'Couldn’t load the code') : 'Open this on the web app to show the QR code.'}</Text>
               )}

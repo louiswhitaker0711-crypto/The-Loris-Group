@@ -1,3 +1,4 @@
+import { lk } from './look';
 /**
  * Team look (the Owner, 2 Nov 2026): someone who leads a team and has set a
  * team logo or team colours sees the app in their team's colours, "powered by
@@ -57,20 +58,20 @@ export type Surface = {
 };
 
 export const LORIS_SURFACE: Surface = {
-  deep: '#081a30',
-  mid: '#12305c',
+  deep: lk('#081a30'),
+  mid: lk('#12305c'),
   accent: '#22d0ec',
   glow: 'rgba(34,208,236,0.30)',
   glowClear: 'rgba(34,208,236,0)',
-  onAccent: '#0c2340',
-  soft: '#d6e3f1',
-  muted: '#b3c5da',
+  onAccent: lk('#0c2340'),
+  soft: lk('#d6e3f1'),
+  muted: lk('#b3c5da'),
   team: null,
   light: false,
-  bar: '#081a30',
+  bar: lk('#081a30'),
   barAccent: '#22d0ec',
   text: '#ffffff',
-  kicker: '#9fd8ea',
+  kicker: lk('#9fd8ea'),
   glass: 'rgba(255,255,255,0.07)',
   glassBorder: 'rgba(255,255,255,0.12)',
   track: 'rgba(255,255,255,0.12)',
@@ -132,7 +133,7 @@ export type TeamColors = { primary?: string | null; accent?: string | null; ligh
 
 /** The team's surface and primary from its two colours. */
 export function deriveTeamLook(colors: TeamColors) {
-  const p = toRgb(isHex(colors.primary) ? colors.primary : '#1d4fa8');
+  const p = toRgb(isHex(colors.primary) ? colors.primary : lk('#1d4fa8'));
   const deep = toLum(p, 0.012);
   const mid = toLum(p, 0.04);
   // One colour only (a single-colour logo): a light tint of it is the accent.

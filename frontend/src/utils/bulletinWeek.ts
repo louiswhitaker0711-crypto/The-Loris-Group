@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * Shared helpers for the weekly bulletin screens (/bulletin, /team-bulletin,
  * /weekly-share, /share-bulletins): which week a bulletin covers, how that
@@ -74,23 +75,23 @@ export function todayLong(): string {
  * Contrast: paper/rule text on forest/deep, forest text on lime.
  */
 export const POSTER = {
-  forest: '#0c2340',
-  deep: '#081a30',
-  mid: '#1d4fa8',
+  forest: lk('#0c2340'),
+  deep: lk('#081a30'),
+  mid: lk('#1d4fa8'),
   lime: '#22d0ec',
-  limeDark: '#0a9bcb',
-  paper: '#eef4fa',
-  card: '#f8fbfe',
-  ink: '#12294a',
-  muted: '#51657f',
-  rule: '#cbd8e6',
-  amber: '#e7b65c',
+  limeDark: lk('#0a9bcb'),
+  paper: lk('#eef4fa'),
+  card: lk('#f8fbfe'),
+  ink: lk('#12294a'),
+  muted: lk('#51657f'),
+  rule: lk('#cbd8e6'),
+  amber: lk('#e7b65c'),
   font: "'Fraunces', Georgia, 'Times New Roman', serif",
   mono: "ui-monospace, 'SF Mono', Menlo, Consolas, monospace",
 } as const;
 
 /** Initials-avatar backgrounds — all dark enough for white initials. */
-export const AVATAR_PALETTE = ['#096c8d', '#1d4fa8', '#2259c0', '#5a4a1f', '#1f4d5c', '#4a3a5c', '#6b3a2a', '#2057b8'];
+export const AVATAR_PALETTE = ['#096c8d', lk('#1d4fa8'), lk('#2259c0'), '#5a4a1f', '#1f4d5c', '#4a3a5c', '#6b3a2a', '#2057b8'];
 
 export function colorForName(name: string): string {
   let h = 0;

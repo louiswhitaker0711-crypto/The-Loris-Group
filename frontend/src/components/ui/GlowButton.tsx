@@ -24,6 +24,7 @@ import React, { useMemo } from 'react';
 import { PressableProps, StyleProp, StyleSheet, Text, View, ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { GRADIENT, fonts } from '../../theme/ThemeContext';
+import { BLOSSOM, IS_BLOSSOM } from '../../theme/look';
 import { Breathe } from './Breathe';
 import PressableScale from './PressableScale';
 import { ShineSweep } from './ShineSweep';
@@ -50,6 +51,25 @@ export type GlowButtonProps = {
 // ── Tones ────────────────────────────────────────────────────────────────────
 // White 16px bold label is "large text" → needs ≥3:1; every stop here clears it.
 const GREEN_GRADIENT = ['#0d9f6e', '#059669', '#047857'] as const;
+const BLOSSOM_GRADIENT = [BLOSSOM.blossomSoft, BLOSSOM.blossom, BLOSSOM.blossomDeep] as const;
+
+const WHITES = new Set(['#fff', '#ffffff', 'white', '#fffffe']);
+const isWhite = (c: unknown) => typeof c === 'string' && (WHITES.has(c.toLowerCase()) || /^rgba?\(\s*255\s*,\s*255\s*,\s*255/.test(c));
+/** Blossom buttons: white type and icons inside become phthalo so they read. */
+function onBlossom(node: React.ReactNode): React.ReactNode {
+  return React.Children.map(node, (child) => {
+    if (!React.isValidElement(child)) return child;
+    const props: any = child.props || {};
+    const next: any = {};
+    if (isWhite(props.color)) next.color = BLOSSOM.onBlossom;
+    if (props.style) {
+      const flat: any = StyleSheet.flatten(props.style) || {};
+      if (isWhite(flat.color)) next.style = [props.style, { color: BLOSSOM.onBlossom }];
+    }
+    if (props.children !== undefined && typeof props.children !== 'function') next.children = onBlossom(props.children);
+    return Object.keys(next).length ? React.cloneElement(child, next) : child;
+  });
+}
 // Kept for reference; buttons are flat since the Nov 2026 restyle.
 export const GLOW_SHADOW: Record<GlowButtonTone, string> = {
   gradient: '0 8px 18px rgba(40,100,217,0.45)',
@@ -64,7 +84,9 @@ export function GlowButton({
   // Match the gradient/sheen corners to whatever radius the caller asked for.
   const flat = useMemo(() => (StyleSheet.flatten(style) || {}) as ViewStyle, [style]);
   const radius = typeof flat.borderRadius === 'number' ? flat.borderRadius : DEFAULT_RADIUS;
-  const stops = tone === 'green' ? GREEN_GRADIENT : GRADIENT;
+  // Phthalo & Blossom trial look: the main buttons are blossom with phthalo type.
+  const blossom = IS_BLOSSOM && tone !== 'green';
+  const stops = tone === 'green' ? GREEN_GRADIENT : blossom ? BLOSSOM_GRADIENT : GRADIENT;
 
   const button = (
     <PressableScale
@@ -98,8 +120,8 @@ export function GlowButton({
       </View>
       {/* Copy — a bare string gets the house label; nodes render untouched. */}
       {typeof children === 'string' || typeof children === 'number'
-        ? <Text style={styles.label} numberOfLines={1}>{children}</Text>
-        : children}
+        ? <Text style={[styles.label, blossom && { color: BLOSSOM.onBlossom }]} numberOfLines={1}>{children}</Text>
+        : blossom ? onBlossom(children) : children}
     </PressableScale>
   );
 

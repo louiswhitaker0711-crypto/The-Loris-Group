@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * Constants for the Training Manual editor — preset grade types, day
  * groupings (Orientation vs Field), and the colour palette used for the
@@ -19,8 +20,8 @@ export const PRESET_LABELS: Record<string, string> = {
 /* Visual colour for each preset label (badge dot + chip border). Falls back
  * to neutral text colour for unknown presets. */
 export const PRESET_COLORS: Record<string, string> = {
-  '1-10': '#225bc3',
-  'Not Learnt / Know / Do / Deliver': '#0a9bcb',
+  '1-10': lk('#225bc3'),
+  'Not Learnt / Know / Do / Deliver': lk('#0a9bcb'),
   'Competent / Learnt / Not Learnt': '#059669',
   'Learnt / Not Learnt': '#2563EB',
   'Excellent / Average / Needs Work': '#D97706',

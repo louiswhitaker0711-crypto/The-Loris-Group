@@ -1,3 +1,4 @@
+import { LOOK, lk, setLook } from '../../src/theme/look';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch, Modal } from 'react-native';
@@ -434,7 +435,7 @@ export default function ProfileScreen() {
                 <Ionicons
                   name={roleCoinIcon(user?.role)}
                   size={14}
-                  color={user?.role === 'admin' ? '#ffffff' : '#081a30'}
+                  color={user?.role === 'admin' ? '#ffffff' : lk('#081a30')}
                 />
               </HexCoin>
             </TouchableOpacity>
@@ -709,7 +710,7 @@ export default function ProfileScreen() {
 
         {/* Appearance — System / Light / Dark */}
         <ScrollReveal scrollY={scrollY}>
-          <AppearanceSection />
+          <AppearanceSection isAdmin={isAdmin} />
         </ScrollReveal>
 
         {/* Customise Tab Bar — pick which items appear on the bottom bar
@@ -1551,7 +1552,7 @@ const createTeamStyles = (colors: any) => StyleSheet.create({
   helper: { fontSize: 11, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
   valueRow: { flexDirection: 'row', alignItems: 'center', gap: 10, backgroundColor: colors.surfaceAlt, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 10 },
   valueText: { flex: 1, fontSize: 15, fontWeight: '700', color: colors.text },
-  editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.primary, backgroundColor: 'rgba(40, 100, 217, 0.06)' },
+  editBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.primary, backgroundColor: lk('rgba(40, 100, 217, 0.06)') },
   editBtnText: { color: colors.primary, fontSize: 13, fontWeight: '700' },
   editWrap: { gap: 10 },
   input: { backgroundColor: colors.surfaceAlt, borderRadius: 10, borderWidth: 1, borderColor: colors.border, paddingHorizontal: 14, paddingVertical: 12, fontSize: 15, color: colors.text },
@@ -1689,7 +1690,7 @@ const createStyles3 = (colors: any) => StyleSheet.create({
 });
 
 // ── Appearance section — System / Light / Dark theme picker ────────────────
-function AppearanceSection() {
+function AppearanceSection({ isAdmin = false }: { isAdmin?: boolean }) {
   const colors = useColors();
   const styles = useMemo(() => createAppearanceStyles(colors), [colors]);
   const { mode, effective, setMode } = useTheme();
@@ -1733,6 +1734,37 @@ function AppearanceSection() {
           Currently following your phone — looks {effective === 'dark' ? 'dark' : 'light'} now.
         </Text>
       )}
+      {/* Colour scheme trial (the Owner, 1 Dec 2026): Admins only, this device
+          only (src/theme/look.ts). Everyone else keeps the Loris look. */}
+      {isAdmin && Platform.OS === 'web' && (
+        <>
+          <Text style={styles.schemeHead}>Colour scheme (trial, just you on this device)</Text>
+          <View style={styles.row}>
+            {([
+              { key: 'loris', label: 'Loris', hint: 'Navy, blue, cyan', swatch: ['#0c2340', '#1d4fa8', '#22d0ec'] },
+              { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#0b2b2a', '#22d0ec', '#f4a7bf'] },
+            ] as const).map((opt) => {
+              const active = LOOK === opt.key;
+              return (
+                <TouchableOpacity
+                  key={opt.key}
+                  style={[styles.option, active && styles.optionActive]}
+                  onPress={() => { if (!active) setLook(opt.key); }}
+                  testID={`look-${opt.key}`}
+                  accessibilityLabel={`${opt.label} colour scheme`}
+                >
+                  <View style={styles.swatchRow}>
+                    {opt.swatch.map((c) => <View key={c} style={[styles.swatch, { backgroundColor: c }]} />)}
+                  </View>
+                  <Text style={[styles.optionLabel, active && styles.optionLabelActive]}>{opt.label}</Text>
+                  <Text style={styles.optionHint} numberOfLines={2}>{opt.hint}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
+          <Text style={styles.statusHint}>Only changes this phone or browser. Tap Loris to go back.</Text>
+        </>
+      )}
     </DepthCard>
   );
 }
@@ -1769,6 +1801,9 @@ const createAppearanceStyles = (colors: any) => StyleSheet.create({
   },
   optionLabelActive: { color: colors.primary },
   optionHint: { fontSize: 10, lineHeight: 13, color: colors.textMuted, fontWeight: '500', textAlign: 'center' },
+  schemeHead: { marginTop: 16, marginBottom: 8, fontSize: 13, fontWeight: '700', color: colors.textSecondary },
+  swatchRow: { flexDirection: 'row', gap: 4, marginBottom: 2 },
+  swatch: { width: 16, height: 16, borderRadius: 5 },
   statusHint: {
     marginTop: 10,
     fontSize: 11,

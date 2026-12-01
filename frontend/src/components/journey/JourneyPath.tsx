@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * JourneyPath — the trainee's 8-day plan as a winding node path (the
  * Duolingo pattern): completed nodes are hexagonal rank coins strung along
@@ -71,7 +72,7 @@ const NODE_COL = 76;
 const PAD = 6;
 const ROW_GAP = 10;
 const CARD_PAD_X = 12;
-const INK = '#081a30';
+const INK = lk('#081a30');
 const HALO_MS = 1600;
 /**
  * Meta line box (10 px mono): the row grows by exactly one line when the meta
@@ -103,7 +104,7 @@ function TodayHalo() {
   return (
     <Animated.View pointerEvents="none" style={[StyleSheet.absoluteFill, style]}>
       <Svg width={NODE} height={NODE}>
-        <Polygon points={HEX} fill="none" stroke="#0a9bcb" strokeWidth={2.5} strokeLinejoin="round" />
+        <Polygon points={HEX} fill="none" stroke={lk("#0a9bcb")} strokeWidth={2.5} strokeLinejoin="round" />
       </Svg>
     </Animated.View>
   );
@@ -281,8 +282,8 @@ export function JourneyPath({ nodes }: { nodes: JourneyNode[] }) {
             s.travelled ? (
               <React.Fragment key={i}>
                 {/* wide neon bloom + soft glow under the lit trail (static paths, no loop) */}
-                <Path d={s.d} stroke="#e7b65c" strokeOpacity={isDark ? 0.16 : 0.10} strokeWidth={26} fill="none" strokeLinecap="round" />
-                <Path d={s.d} stroke="#0a9bcb" strokeOpacity={isDark ? 0.34 : 0.22} strokeWidth={14} fill="none" strokeLinecap="round" />
+                <Path d={s.d} stroke={lk("#e7b65c")} strokeOpacity={isDark ? 0.16 : 0.10} strokeWidth={26} fill="none" strokeLinecap="round" />
+                <Path d={s.d} stroke={lk("#0a9bcb")} strokeOpacity={isDark ? 0.34 : 0.22} strokeWidth={14} fill="none" strokeLinecap="round" />
                 <Path d={s.d} stroke={`url(#${trailId})`} strokeWidth={5} fill="none" strokeLinecap="round" />
                 <Path d={s.d} stroke="#ffffff" strokeOpacity={0.35} strokeWidth={1.2} fill="none" strokeLinecap="round" />
               </React.Fragment>

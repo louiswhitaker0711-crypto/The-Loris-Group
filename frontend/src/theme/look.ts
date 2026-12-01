@@ -1,0 +1,145 @@
+/**
+ * Look (the Owner, 1 Dec 2026): a trial of a new colour scheme, "Phthalo &
+ * Blossom", that the Owner can switch on for their own device only (Profile →
+ * Appearance) and switch off again. Everyone else keeps the Loris look.
+ *
+ * How it works: the choice is kept on this device (web localStorage) and read
+ * once when the app loads, before any screen's styles are built. Every brand
+ * colour in the app goes through `lk()`, which returns the colour unchanged in
+ * the Loris look and its Phthalo & Blossom match in the trial look. Switching
+ * reloads the app so every screen picks it up.
+ *
+ * Phthalo & Blossom: deep phthalo green in place of the navy, teal in place of
+ * the blue, the same cyan, and soft blossom pink in place of the warm amber
+ * (main buttons, Gold, wins). Status colours (traffic lights, Bells statuses)
+ * never change.
+ *
+ * This file imports nothing, so anything can use it.
+ */
+
+export type Look = 'loris' | 'blossom';
+
+export const LOOK_KEY = 'loris.look';
+
+function readLook(): Look {
+  try {
+    if (typeof window !== 'undefined' && window.localStorage) {
+      return window.localStorage.getItem(LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
+    }
+  } catch {
+    // storage blocked: the default look
+  }
+  return 'loris';
+}
+
+/** The look this device loaded with. */
+export const LOOK: Look = readLook();
+export const IS_BLOSSOM = LOOK === 'blossom';
+
+/** Switch this device's look and reload so every screen picks it up. */
+export function setLook(next: Look) {
+  try {
+    if (next === 'blossom') window.localStorage.setItem(LOOK_KEY, 'blossom');
+    else window.localStorage.removeItem(LOOK_KEY);
+  } catch {
+    return;
+  }
+  try { window.location.reload(); } catch { /* native: takes effect next launch */ }
+}
+
+// ── Phthalo & Blossom ────────────────────────────────────────────────────────
+export const BLOSSOM = {
+  phthalo: '#0b2b2a',
+  teal: '#0f6f70',
+  blossom: '#f4a7bf',
+  blossomDeep: '#e98fae',
+  blossomSoft: '#f8c3d3',
+  onBlossom: '#0b2b2a',
+} as const;
+
+/** Loris colour (lower case) → its Phthalo & Blossom match. */
+const HEX: Record<string, string> = {
+  // Navy surfaces → phthalo
+  '#0c2340': '#0b2b2a', // forest
+  '#081a30': '#061a19', // deep
+  '#12305c': '#0f3f3d',
+  '#0e2748': '#0a2e2c',
+  '#163e7a': '#0f4a48',
+  '#0f2d57': '#0b3331',
+  '#12356f': '#0b3b39',
+  '#0b1e38': '#072120',
+  '#08172b': '#061a19',
+  '#040b15': '#020a0a',
+  // Brand blues → teal
+  '#1d4fa8': '#0f6f70', // mid / primary
+  '#2864d9': '#11807f', // leaf
+  '#245dca': '#11807f',
+  '#2259c0': '#0f7574',
+  '#225bc3': '#0f7a79',
+  '#2563a8': '#11807f', // info
+  '#0a9bcb': '#0aa5b5', // cyan for graphics on light
+  '#086381': '#0d6461', // text-safe accent
+  '#0c8eb9': '#0c9aa0', // dark-mode primary
+  '#7fb2e5': '#7fd0cc',
+  // Ink and text
+  '#12294a': '#0e2c2a',
+  '#2a425e': '#2b4542',
+  '#51657f': '#52665f',
+  // Light surfaces and lines
+  '#eef4fa': '#eef4f2',
+  '#f8fbfe': '#f8fbfa',
+  '#f3f6fb': '#f1f5f4',
+  '#f6f8fc': '#f5f8f7',
+  '#f0f5fa': '#eff5f3',
+  '#e6edf6': '#e4eeec',
+  '#e3e9f1': '#e1e9e7',
+  '#dbe6f0': '#d9e7e4',
+  '#d1deeb': '#d0e0dc',
+  '#ddeaf6': '#dcece9',
+  '#cbd8e6': '#cbdcd8',
+  '#c3cfdd': '#c2d2ce',
+  '#9eb4ce': '#9ebdb7',
+  // Soft text on dark
+  '#b3c5da': '#b3cdc8', // sage
+  '#d6e3f1': '#d5e7e3',
+  '#9fd8ea': '#a6e3e8',
+  '#c0cfdd': '#c0d6d2',
+  '#9cabbe': '#9cb6b1',
+  // Dark mode surfaces
+  '#060e1a': '#04100f',
+  '#0b1c30': '#082120',
+  '#11325f': '#0f3a38',
+  '#091727': '#071816',
+  '#1a4a96': '#1a5a57',
+  '#375880': '#3a6b66',
+  // Warm accent → blossom
+  '#e7b65c': '#f4a7bf',
+};
+
+/** Loris "r,g,b" → its Phthalo & Blossom match (for rgba() strings). */
+const RGB: Record<string, string> = {
+  '12,35,64': '11,43,42',
+  '8,26,48': '6,26,25',
+  '16,32,58': '9,34,33',
+  '29,79,168': '15,111,112',
+  '40,100,217': '17,128,127',
+  '10,155,203': '10,165,181',
+  '238,244,250': '238,244,242',
+  '231,182,92': '244,167,191',
+};
+
+/**
+ * A brand colour in this device's look. Pass the Loris colour (a hex or an
+ * rgba() string); in the Loris look it comes back unchanged.
+ */
+export function lk(color: string): string {
+  if (!IS_BLOSSOM || typeof color !== 'string') return color;
+  const hex = HEX[color.toLowerCase()];
+  if (hex) return hex;
+  const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,.*)?\)$/i.exec(color.trim());
+  if (m) {
+    const swap = RGB[`${m[1]},${m[2]},${m[3]}`];
+    if (swap) return m[4] ? `rgba(${swap}${m[4]})` : `rgb(${swap})`;
+  }
+  return color;
+}

@@ -1,3 +1,4 @@
+import { IS_BLOSSOM, lk } from './look';
 /**
  * Brand tokens — the single source of truth for the app's identity.
  *
@@ -40,21 +41,21 @@ export const BADGE_MAKER_URL = 'https://tmm-badge-maker.replit.app';
 // ── Raw brand palette ────────────────────────────────────────────────────────
 export const brand = {
   // Core palette
-  forest: '#0c2340',   // primary dark surface (ink blocks, dark cards)
-  deep: '#081a30',     // deepest navy
-  mid: '#1d4fa8',      // brand blue that carries white text / reads on paper (7.7:1)
+  forest: lk('#0c2340'),   // primary dark surface (ink blocks, dark cards)
+  deep: lk('#081a30'),     // deepest navy
+  mid: lk('#1d4fa8'),      // brand blue that carries white text / reads on paper (7.7:1)
   lime: '#22d0ec',     // the accent (cyan) — dark text on it, accent text only on forest
-  limeDark: '#0a9bcb', // accent for graphics on light surfaces (not for text)
-  paper: '#eef4fa',    // light page
-  card: '#f8fbfe',     // light card face
-  ink: '#12294a',      // body text on light surfaces
-  muted: '#51657f',    // secondary text on light surfaces
-  rule: '#cbd8e6',     // hairlines on light surfaces
-  amber: '#e7b65c',    // warm secondary accent
+  limeDark: lk('#0a9bcb'), // accent for graphics on light surfaces (not for text)
+  paper: lk('#eef4fa'),    // light page
+  card: lk('#f8fbfe'),     // light card face
+  ink: lk('#12294a'),      // body text on light surfaces
+  muted: lk('#51657f'),    // secondary text on light surfaces
+  rule: lk('#cbd8e6'),     // hairlines on light surfaces
+  amber: lk('#e7b65c'),    // warm secondary accent
 
   // Derived
-  sage: '#b3c5da',     // muted text on forest/ink (9.0:1)
-  leaf: '#2864d9',     // the logo's blue: lightest brand shade that still carries white text (5.4:1)
+  sage: lk('#b3c5da'),     // muted text on forest/ink (9.0:1)
+  leaf: lk('#2864d9'),     // the logo's blue: lightest brand shade that still carries white text (5.4:1)
 
   // Status (shared across the app — deliberately not brand colours)
   green: '#10B981',
@@ -66,44 +67,47 @@ export const brand = {
 
   // Accent washes
   accentDim: 'rgba(34,208,236,0.14)',
-  accentGlow: 'rgba(10,155,203,0.30)',
-  amberGlow: 'rgba(231,182,92,0.22)',
+  accentGlow: lk('rgba(10,155,203,0.30)'),
+  amberGlow: lk('rgba(231,182,92,0.22)'),
 };
 
 // ── Brand gradient (leaf → mid → forest) ─────────────────────────────────────
 // Use with expo-linear-gradient: <LinearGradient colors={GRADIENT} .../>
 // White text/icons sit on it everywhere (≥5.1:1 on the lightest stop).
-export const GRADIENT = ['#2864d9', '#2259c0', '#12356f'] as const;
+export const GRADIENT = [lk('#2864d9'), lk('#2259c0'), lk('#12356f')] as const;
 // Full-spectrum poster gradient (lime → leaf → forest) — cube faces, orbit rings
-export const GRADIENT_FULL = ['#9beaf7', '#22d0ec', '#0a9bcb', '#2864d9', '#1d4fa8'] as const;
+export const GRADIENT_FULL = ['#9beaf7', '#22d0ec', lk('#0a9bcb'), lk('#2864d9'), lk('#1d4fa8')] as const;
 // Soft translucent gradient for backdrops / glass cards
-export const GRADIENT_SOFT = ['rgba(34,208,236,0.16)', 'rgba(29,79,168,0.16)'] as const;
+export const GRADIENT_SOFT = ['rgba(34,208,236,0.16)', lk('rgba(29,79,168,0.16)')] as const;
 // Deep panel gradient — hero cards / headers on dark surfaces
-export const GRADIENT_PANEL = ['#163e7a', '#0f2d57', '#081a30'] as const;
+export const GRADIENT_PANEL = [lk('#163e7a'), lk('#0f2d57'), lk('#081a30')] as const;
 
 // ── Visual system v2 ("Ink & Cube") ─────────────────────────────────────────
 // Title text on INK blocks, in both themes: solid lime (9.6:1 on forest).
 // Three identical stops keep every GradientText call site unchanged.
 export const GRADIENT_TEXT = ['#22d0ec', '#22d0ec', '#22d0ec'] as const;
 // Pop heroes — white text ≥4.5:1 on the lightest stop
-export const GRADIENT_HERO = ['#2864d9', '#1d4fa8', '#0c2340'] as const;
+export const GRADIENT_HERO = [lk('#2864d9'), lk('#1d4fa8'), lk('#0c2340')] as const;
 // Ink block base — light theme / dark theme (dark ink must stay below the card)
 // Nov 2026 look: the same navy as the masthead band and the NavyCard.
-export const GRADIENT_INK = ['#081a30', '#0e2748', '#12305c'] as const;
+export const GRADIENT_INK = [lk('#081a30'), lk('#0e2748'), lk('#12305c')] as const;
 // Dark theme: the ink block runs BELOW the raised forest card (DepthCard adds
 // a lime rim on dark ink faces so the pair still reads as two surfaces).
-export const GRADIENT_INK_DARK = ['#0b1e38', '#08172b', '#040b15'] as const;
+export const GRADIENT_INK_DARK = [lk('#0b1e38'), lk('#08172b'), lk('#040b15')] as const;
 // XP bars, neon ring arcs, lit skill-tree rails
-export const GRADIENT_XP = ['#2864d9', '#0a9bcb', '#22d0ec'] as const;
+// Phthalo & Blossom trial look: cyan into blossom.
+export const GRADIENT_XP = (IS_BLOSSOM
+  ? ['#0aa5b5', '#22d0ec', '#f4a7bf']
+  : ['#2864d9', '#0a9bcb', '#22d0ec']) as readonly [string, string, string];
 // Coin metals
 export const GRADIENT_GOLD = ['#fff1a8', '#f0c53d', '#b8860b'] as const;
 export const GRADIENT_STEEL = ['#e8e8f0', '#a9a9bd', '#6b6b80'] as const;
 export const GRADIENT_BRONZE = ['#f1c9a3', '#cd7f32', '#8a4b1a'] as const;
 // Holographic sheen that slides across depth cards on scroll (dark theme).
-export const GRADIENT_HOLO = ['rgba(255,255,255,0)', 'rgba(34,208,236,0.07)', 'rgba(231,182,92,0.05)', 'rgba(255,255,255,0)'] as const;
+export const GRADIENT_HOLO = ['rgba(255,255,255,0)', 'rgba(34,208,236,0.07)', lk('rgba(231,182,92,0.05)'), 'rgba(255,255,255,0)'] as const;
 // The same sheen for LIGHT cards — roughly a third of the alpha, so it reads
 // as a highlight raking the face rather than a colour cast.
-export const GRADIENT_HOLO_LIGHT = ['rgba(255,255,255,0)', 'rgba(34,208,236,0.06)', 'rgba(231,182,92,0.04)', 'rgba(255,255,255,0)'] as const;
+export const GRADIENT_HOLO_LIGHT = ['rgba(255,255,255,0)', 'rgba(34,208,236,0.06)', lk('rgba(231,182,92,0.04)'), 'rgba(255,255,255,0)'] as const;
 
 // ── Fonts ────────────────────────────────────────────────────────────────────
 // Family names here MUST match the keys registered in useFonts() in _layout.tsx.

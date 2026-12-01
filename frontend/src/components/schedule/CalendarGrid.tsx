@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -24,14 +25,14 @@ import {
 
 export const CAL = {
   canvas: '#0a1e37',
-  panel: '#0c2340',
-  line: 'rgba(238,244,250,0.07)',
-  lineStrong: 'rgba(238,244,250,0.13)',
-  text: '#eef4fa',
+  panel: lk('#0c2340'),
+  line: lk('rgba(238,244,250,0.07)'),
+  lineStrong: lk('rgba(238,244,250,0.13)'),
+  text: lk('#eef4fa'),
   muted: '#a0b1c6',
   faint: 'rgba(160,177,198,0.55)',
   lime: '#22d0ec',
-  onLime: '#0c2340',
+  onLime: lk('#0c2340'),
   todayCol: 'rgba(34,208,236,0.05)',
 };
 
@@ -255,7 +256,7 @@ function EventChip({ it, iso, top, height, dim, onPress, onToggleDone }: {
         {
           top: top + 1, height: height - 2,
           left: `${it.left * 100}%` as any, width: `${it.width * 100}%` as any,
-          backgroundColor: personal ? 'rgba(12,35,64,0.92)' : fill,
+          backgroundColor: personal ? lk('rgba(12,35,64,0.92)') : fill,
           borderColor: personal ? fill : 'rgba(255,255,255,0.10)',
           borderLeftColor: personal ? fill : 'rgba(255,255,255,0.35)',
         },
@@ -309,7 +310,7 @@ const s = StyleSheet.create({
   col: { flex: 1, position: 'relative', minWidth: 0 },
   colSep: { borderLeftWidth: 1, borderLeftColor: CAL.line },
   hLine: { position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: CAL.line },
-  hHalf: { position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: 'rgba(238,244,250,0.03)' },
+  hHalf: { position: 'absolute', left: 0, right: 0, height: 1, backgroundColor: lk('rgba(238,244,250,0.03)') },
 
   chip: {
     position: 'absolute', borderRadius: 6, paddingHorizontal: 4, paddingVertical: 2,
