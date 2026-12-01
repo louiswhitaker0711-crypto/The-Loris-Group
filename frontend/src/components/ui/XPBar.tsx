@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 /**
  * XPBar — the gamified progress bar (spec §3.9).
  *
@@ -95,7 +95,7 @@ export type XPBarProps = {
 };
 
 const TIP_SIZE = 8;
-const TIP_COLOR = '#22d0ec';
+const TIP_COLOR = lk('#22d0ec');
 const TIP_PERIOD_MS = 2400;                  // 1 → 1.4 → 1 (1200 ms each way)
 const CHARGE = { duration: MOTION.dur.charge, easing: MOTION.easeOut } as const;
 const VIEW_FRACTION = 0.9;                   // start when y < scroll + 90 % of the window
@@ -311,7 +311,7 @@ const styles = StyleSheet.create({
     height: TIP_SIZE,
     borderRadius: TIP_SIZE / 2,
     backgroundColor: TIP_COLOR,
-    boxShadow: '0 0 8px rgba(34,208,236,0.6)',
+    boxShadow: lks('0 0 8px rgba(34,208,236,0.6)'),
   },
 });
 

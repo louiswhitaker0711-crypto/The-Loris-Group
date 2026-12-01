@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, Pressable, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -31,9 +31,9 @@ export const CAL = {
   text: lk('#eef4fa'),
   muted: lk('#a0b1c6'),
   faint: lk('rgba(160,177,198,0.55)'),
-  lime: '#22d0ec',
+  lime: lk('#22d0ec'),
   onLime: lk('#0c2340'),
-  todayCol: 'rgba(34,208,236,0.05)',
+  todayCol: lk('rgba(34,208,236,0.05)'),
 };
 
 const GUTTER = 50;
@@ -291,19 +291,19 @@ function EventChip({ it, iso, top, height, dim, onPress, onToggleDone }: {
 }
 
 const s = StyleSheet.create({
-  canvas: { flex: 1, backgroundColor: CAL.canvas, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: 'rgba(34,208,236,0.10)' },
+  canvas: { flex: 1, backgroundColor: CAL.canvas, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: lk('rgba(34,208,236,0.10)') },
   headRow: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: CAL.lineStrong, backgroundColor: CAL.panel },
   headCell: { flex: 1, alignItems: 'center', paddingTop: 6, minWidth: 0 },
   headCellSep: { borderLeftWidth: 1, borderLeftColor: CAL.line },
   headTap: { alignItems: 'center', paddingHorizontal: 8, borderRadius: 10 },
   headDow: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.2, color: CAL.muted },
   headNum: { width: 30, height: 30, borderRadius: 15, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
-  headNumToday: { backgroundColor: CAL.lime, boxShadow: '0 0 14px rgba(34,208,236,0.45)' } as any,
+  headNumToday: { backgroundColor: CAL.lime, boxShadow: lks('0 0 14px rgba(34,208,236,0.45)') } as any,
   headNumText: { fontFamily: fonts.bodyBold, fontSize: 16, color: CAL.text, fontVariant: ['tabular-nums'] as any },
   headLabel: { fontFamily: fonts.bodySemibold, fontSize: 10, color: CAL.lime, marginTop: 1, height: 14, paddingHorizontal: 4 },
   laneHeadRow: { flexDirection: 'row', alignSelf: 'stretch', marginTop: 4, borderTopWidth: 1, borderTopColor: CAL.line },
   laneHead: { flex: 1, alignItems: 'center', paddingVertical: 4, minWidth: 0 },
-  laneHeadMine: { backgroundColor: 'rgba(34,208,236,0.10)', borderBottomWidth: 2, borderBottomColor: CAL.lime },
+  laneHeadMine: { backgroundColor: lk('rgba(34,208,236,0.10)'), borderBottomWidth: 2, borderBottomColor: CAL.lime },
   laneHeadText: { fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.4, color: CAL.muted },
 
   hour: { position: 'absolute', right: 8, fontFamily: fonts.mono, fontSize: 10, color: CAL.faint },
@@ -318,7 +318,7 @@ const s = StyleSheet.create({
     boxShadow: '0 2px 6px rgba(0,0,0,0.25)',
   } as any,
   chipPersonal: { borderStyle: 'dashed', borderLeftWidth: 3 },
-  chipHover: { boxShadow: '0 0 0 1px rgba(34,208,236,0.6), 0 6px 16px rgba(0,0,0,0.35)', zIndex: 5 } as any,
+  chipHover: { boxShadow: lks('0 0 0 1px rgba(34,208,236,0.6), 0 6px 16px rgba(0,0,0,0.35)'), zIndex: 5 } as any,
   chipTitle: { fontFamily: fonts.bodyBold, fontSize: 11.5, lineHeight: 14 },
   chipTitleSmall: { fontSize: 10.5, lineHeight: 12.5 },
   chipTime: { fontFamily: fonts.mono, fontSize: 9.5, opacity: 0.85, marginTop: 1 },
@@ -327,6 +327,6 @@ const s = StyleSheet.create({
   absent: { position: 'absolute', top: 12, left: 0, right: 0, alignItems: 'center', gap: 4 },
   absentText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: CAL.muted },
 
-  nowLine: { position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: CAL.lime, zIndex: 10, boxShadow: '0 0 8px rgba(34,208,236,0.7)' } as any,
+  nowLine: { position: 'absolute', left: 0, right: 0, height: 2, backgroundColor: CAL.lime, zIndex: 10, boxShadow: lks('0 0 8px rgba(34,208,236,0.7)') } as any,
   nowDot: { position: 'absolute', left: -5, top: -4, width: 10, height: 10, borderRadius: 5, backgroundColor: CAL.lime },
 });

@@ -32,7 +32,7 @@ export const colors = {
   depthShadow: lks('0 14px 30px -10px rgba(12,35,64,0.28), 0 2px 6px rgba(12,35,64,0.10), inset 0 1px 0 rgba(255,255,255,0.7)'),
   // The Vertex X / loader dots: forest on light surfaces; markOnInk on dark blocks.
   markColor: lk('#1d4fa8'),
-  markOnInk: '#22d0ec',
+  markOnInk: lk('#22d0ec'),
   titleGradient: [lk('#1d4fa8'), lk('#1d4fa8'), lk('#1d4fa8')] as readonly string[],
 
   // Status colors

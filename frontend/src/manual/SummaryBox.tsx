@@ -65,8 +65,8 @@ export const GREAT_STYLE: SummaryBoxStyle = {
 };
 export const GOOD_STYLE_DARK: SummaryBoxStyle = {
   bg: '#0a192b', border: lk('#0c8eb9'), dot: lk('#0c8eb9'), text: '#bed7ef',
-  editBg: '#07111d', editBorder: 'rgba(34,208,236,0.38)',
-  hairline: 'rgba(34,208,236,0.28)',
+  editBg: '#07111d', editBorder: lk('rgba(34,208,236,0.38)'),
+  hairline: lk('rgba(34,208,236,0.28)'),
 };
 export const GREAT_STYLE_DARK: SummaryBoxStyle = {
   bg: '#0a203b', border: '#5fe1f5', dot: '#5fe1f5', text: '#d3e4f4',

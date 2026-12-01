@@ -1,4 +1,4 @@
-import { cta, lk } from '../../theme/look';
+import { cta, lk, lks } from '../../theme/look';
 /**
  * Live Operations — OwnerIQ's Live Operations, in the app. Three screens that
  * read the same OwnerIQ data and are laid out the way OwnerIQ has them:
@@ -33,12 +33,12 @@ const L = {
   panel: lk('#0c1c31'),
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
-  line: 'rgba(34,208,236,0.14)',
+  line: lk('rgba(34,208,236,0.14)'),
   lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
   muted: lk('#a0b1c6'),
   faint: lk('rgba(160,177,198,0.55)'),
-  lime: '#22d0ec',
+  lime: lk('#22d0ec'),
   onLime: lk('#0c2340'),
   green: '#34d399',
   red: '#f87171',
@@ -547,7 +547,7 @@ const s = StyleSheet.create({
   kpiValue: { fontFamily: fonts.display, fontSize: 18, color: L.text, fontVariant: ['tabular-nums'] as any },
 
   card: { backgroundColor: L.tile, borderRadius: 18, borderWidth: 1, borderColor: 'rgba(52,211,153,0.28)', padding: 18, minHeight: 400 },
-  cardHover: { borderColor: L.lime, boxShadow: '0 0 0 1px rgba(34,208,236,0.35), 0 12px 30px rgba(0,0,0,0.35)' } as any,
+  cardHover: { borderColor: L.lime, boxShadow: lks('0 0 0 1px rgba(34,208,236,0.35), 0 12px 30px rgba(0,0,0,0.35)') } as any,
   cardTop: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
   campaign: { flex: 1, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 1, textTransform: 'uppercase', color: L.muted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12, minHeight: 26 },

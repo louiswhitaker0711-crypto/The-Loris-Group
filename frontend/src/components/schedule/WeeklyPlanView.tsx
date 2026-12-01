@@ -1522,7 +1522,7 @@ const WARN_FG = (isDark: boolean) => (isDark ? '#FCD68A' : '#92400e');
 const createStyles = (colors: any, isDark = false) => {
   // Hairlines inside a card face: a black wash disappears on the dark card.
   const hair = isDark ? 'rgba(255,255,255,0.10)' : 'rgba(0,0,0,0.06)';
-  const fillWash = isDark ? 'rgba(34,208,236,0.10)' : lk('rgba(40,100,217,0.05)');
+  const fillWash = isDark ? lk('rgba(34,208,236,0.10)') : lk('rgba(40,100,217,0.05)');
   return StyleSheet.create({
   // The screen root never paints page colour (spec §2.5) — the loader sits on
   // the PageField like everything else.

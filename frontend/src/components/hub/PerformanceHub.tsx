@@ -1,4 +1,4 @@
-import { cta, lk } from '../../theme/look';
+import { cta, lk, lks } from '../../theme/look';
 /**
  * Performance Hub — OwnerIQ's Performance Hub, in the app.
  *
@@ -35,12 +35,12 @@ const H = {
   panel: lk('#0c1c31'),
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
-  line: 'rgba(34,208,236,0.14)',
+  line: lk('rgba(34,208,236,0.14)'),
   lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
   muted: lk('#a0b1c6'),
   faint: lk('rgba(160,177,198,0.55)'),
-  lime: '#22d0ec',
+  lime: lk('#22d0ec'),
   onLime: lk('#0c2340'),
   green: '#34d399',
   greenBg: 'rgba(52,211,153,0.14)',
@@ -736,7 +736,7 @@ const s = StyleSheet.create({
   face: { position: 'absolute', left: 0, right: 0, top: 0, bottom: 0, backfaceVisibility: 'hidden' },
   tileHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
   tileLabel: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 12.5, color: H.muted },
-  tileIcon: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(34,208,236,0.08)' },
+  tileIcon: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center', backgroundColor: lk('rgba(34,208,236,0.08)') },
   tileBottom: { flexDirection: 'row', alignItems: 'flex-end', gap: 8 },
   tileValue: { fontFamily: fonts.display, fontSize: 28, letterSpacing: -0.8, color: H.text, fontVariant: ['tabular-nums'] as any },
   backValue: { fontFamily: fonts.display, fontSize: 20, color: H.text, fontVariant: ['tabular-nums'] as any },
@@ -778,7 +778,7 @@ const s = StyleSheet.create({
   teamSlimSub: { fontFamily: fonts.body, fontSize: 11.5, color: H.muted, marginTop: 2 },
   teamSlimSales: { fontFamily: fonts.display, fontSize: 20, color: H.text, fontVariant: ['tabular-nums'] as any },
   teamSlimTarget: { fontFamily: fonts.mono, fontSize: 10, color: H.muted },
-  teamHover: { borderColor: H.lime, boxShadow: '0 0 0 1px rgba(34,208,236,0.35), 0 12px 30px rgba(0,0,0,0.35)' } as any,
+  teamHover: { borderColor: H.lime, boxShadow: lks('0 0 0 1px rgba(34,208,236,0.35), 0 12px 30px rgba(0,0,0,0.35)') } as any,
   teamTop: { flexDirection: 'row', alignItems: 'flex-start', justifyContent: 'space-between' },
   teamLogo: { width: 46, height: 46, borderRadius: 23 },
   teamName: { fontFamily: fonts.displayWide, fontSize: 13.5, letterSpacing: 0.4, color: H.text, marginTop: 12, textTransform: 'uppercase' },

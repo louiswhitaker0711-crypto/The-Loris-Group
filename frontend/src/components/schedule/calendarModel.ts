@@ -124,4 +124,4 @@ export function reminderLabel(v: number | null | undefined): string {
 
 // Office palette (the Owner's sheet) first, then brighter personal colours.
 export const OFFICE_COLOURS = ['#9a7600', '#4a2c10', '#4a2236', '#1d4468', '#2a6197', '#13284f', '#4f420a', '#2c5a26', '#22d3e6', '#3d2f63'];
-export const PERSONAL_COLOURS = ['#22d0ec', '#4ade80', '#60a5fa', '#a78bfa', '#e0607e', lk('#e7b65c'), '#f97316', '#94a3b8'];
+export const PERSONAL_COLOURS = [lk('#22d0ec'), '#4ade80', '#60a5fa', '#a78bfa', '#e0607e', lk('#e7b65c'), '#f97316', '#94a3b8'];

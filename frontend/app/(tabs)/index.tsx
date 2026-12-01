@@ -138,7 +138,7 @@ const heroMinHeight = (insetTop: number) =>
 // line in the light theme runs this darker stop instead (5.0:1 on white,
 // 4.6:1 on greenBg). Icons, dots and chip fills keep colors.green.
 const GREEN_TEXT_LIGHT = '#047857';
-const brandLime = '#22d0ec';
+const brandLime = lk('#22d0ec');
 
 // "This week" row wells — a 44px gradient tile per state (spec §4 Home 11:
 // the flat glyph rows get the same lit icon well the Quick actions grid uses).
@@ -2005,7 +2005,7 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11 },
   // Card title with a lit lime tick and a mono count, HUD style.
   hudTitle: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
-  hudTick: { width: 4, height: 14, borderRadius: 2, backgroundColor: brandLime, boxShadow: '0 0 8px rgba(34,208,236,0.8)' },
+  hudTick: { width: 4, height: 14, borderRadius: 2, backgroundColor: brandLime, boxShadow: lks('0 0 8px rgba(34,208,236,0.8)') },
   hudCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, borderWidth: 1, borderColor: colors.border },
   // COD 1 / COD 2: how much is marked off.
   codRow: { flexDirection: 'row', gap: 10, marginTop: 7 },

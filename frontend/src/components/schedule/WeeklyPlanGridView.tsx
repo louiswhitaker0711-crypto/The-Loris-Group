@@ -58,13 +58,13 @@ function todayColumn(weekEnding?: string): number {
   return dow - 1;
 }
 /** Spec §4 P1 schedule — the today column wears a lime wash, never lime text. */
-const TODAY_TINT = 'rgba(34,208,236,0.10)';
+const TODAY_TINT = lk('rgba(34,208,236,0.10)');
 /**
  * Dark theme only: today's HEADER cell takes the lime wash INSTEAD of its day
  * tint rather than on top of it — stacking both drops the day label under the
  * 7:1 the frozen header row has to hold.
  */
-const TODAY_TINT_HEAD_DARK = 'rgba(34,208,236,0.13)';
+const TODAY_TINT_HEAD_DARK = lk('rgba(34,208,236,0.13)');
 
 const THEME_FIELDS: { key: string; label: string; icon: any; color: string }[] = [
   { key: 'expectations_1',         label: 'Expectations · 1',       icon: 'person-circle',  color: lk('#0ea5e9') },

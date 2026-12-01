@@ -16,7 +16,7 @@ import { weekBand, WEEK_BAND_LABELS, AMBER_WEEK_MIN, GREEN_WEEK_MIN, SUPER_GREEN
 const DAY_SHORT = ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
 
 // On the navy Home hero (Nov 2026 restyle): what each traffic light reads as.
-const ON_NAVY: { red: string; amber: string; green: string; muted: string; soft: string; text: string; cyan: string } = { red: '#ff8178', amber: '#ffc35c', green: '#6ee794', muted: lk('#8fa7c4'), soft: lk('#b3c5da'), text: '#ffffff', cyan: '#22d0ec' };
+const ON_NAVY: { red: string; amber: string; green: string; muted: string; soft: string; text: string; cyan: string } = { red: '#ff8178', amber: '#ffc35c', green: '#6ee794', muted: lk('#8fa7c4'), soft: lk('#b3c5da'), text: '#ffffff', cyan: lk('#22d0ec') };
 // A day's sign-ups on the Owner's daily lights: 0–1 red, 2 amber, 3 light green, 4+ green.
 // The white team look (src/theme/teamTheme.tsx) swaps these for shades that read on white.
 type OnBand = typeof ON_NAVY & { strong: string; best: string; glass: string; glassBorder: string; track: string; day: string };

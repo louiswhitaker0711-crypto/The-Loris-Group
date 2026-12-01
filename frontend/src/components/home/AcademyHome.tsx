@@ -1,4 +1,4 @@
-import { cta } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 /**
  * A new start's Home on their BA Academy days (Days 1-2), the Owner's
  * design, 30 Nov 2026: make them feel welcome and give them a reason to
@@ -330,7 +330,7 @@ const styles = (c: any) => StyleSheet.create({
   noteRole: { fontFamily: fonts.body, fontSize: 12, color: c.inkMuted },
   noteText: { fontFamily: fonts.body, fontSize: 14, lineHeight: 21, color: c.inkText, marginTop: 12 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
-  chip: { fontFamily: fonts.bodySemibold, fontSize: 13, color: brand.lime, backgroundColor: 'rgba(34,208,236,0.14)', borderRadius: 10, paddingHorizontal: 11, paddingVertical: 6, overflow: 'hidden' },
+  chip: { fontFamily: fonts.bodySemibold, fontSize: 13, color: brand.lime, backgroundColor: lk('rgba(34,208,236,0.14)'), borderRadius: 10, paddingHorizontal: 11, paddingVertical: 6, overflow: 'hidden' },
   heroBtn: { marginTop: 16, backgroundColor: cta(brand.lime), borderRadius: 14, paddingHorizontal: 16, minHeight: 50, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   heroBtnText: { fontFamily: fonts.bodyBold, fontSize: 15, color: brand.deep },
   segs: { flexDirection: 'row', gap: 6, marginTop: 16 },

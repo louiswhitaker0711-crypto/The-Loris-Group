@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { lk, lks } from '../../theme/look';
 /**
  * Timeline — sign-ups hour by hour, who brings them in, and what the best
  * weeks have in common.
@@ -38,12 +38,12 @@ const T = {
   tile: lk('#0c2340'),
   raised: lk('#10315d'),
   inset: lk('rgba(5,12,21,0.45)'),
-  line: 'rgba(34,208,236,0.14)',
+  line: lk('rgba(34,208,236,0.14)'),
   lineSoft: lk('rgba(231,240,249,0.07)'),
   text: lk('#e7f0f9'),
   muted: lk('#a0b1c6'),
   faint: lk('rgba(160,177,198,0.55)'),
-  lime: '#22d0ec',
+  lime: lk('#22d0ec'),
   onLime: lk('#0c2340'),
   amber: lk('#e7b65c'),
 };
@@ -543,7 +543,7 @@ function Strip({ ba, hours }: { ba: Ba; hours: Hour[] }) {
         const n = cell?.sales || 0;
         return (
           <View key={h.hour} style={[st.stripCell, cell ? { backgroundColor: lk('rgba(231,240,249,0.07)') } : null,
-            n > 0 ? { backgroundColor: `rgba(34,208,236,${0.3 + 0.7 * (n / most)})` } : null]}>
+            n > 0 ? { backgroundColor: lks(`rgba(34,208,236,${0.3 + 0.7 * (n / most)})`) } : null]}>
             <Text style={[st.stripText, n > 0 && { color: T.onLime }]}>{n > 0 ? n : ''}</Text>
           </View>
         );
@@ -632,10 +632,10 @@ const st = StyleSheet.create({
   col: { flex: 1, minWidth: 0, alignItems: 'center', height: '100%', justifyContent: 'flex-end' },
   barValue: { fontFamily: fonts.bodyBold, fontSize: 12, color: T.muted, minHeight: 17, ...tab },
   barTrack: { width: '86%', maxWidth: 96, height: 124, justifyContent: 'flex-end', borderRadius: 6, backgroundColor: lk('rgba(231,240,249,0.03)') },
-  bar: { width: '100%', borderRadius: 6, backgroundColor: 'rgba(34,208,236,0.34)' },
+  bar: { width: '100%', borderRadius: 6, backgroundColor: lk('rgba(34,208,236,0.34)') },
   barOn: { backgroundColor: T.lime },
   barLabel: { fontFamily: fonts.mono, fontSize: 10, color: T.muted, marginTop: 7, height: 14 },
-  hourBox: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: 'rgba(34,208,236,0.06)', borderWidth: 1, borderColor: T.line },
+  hourBox: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: lk('rgba(34,208,236,0.06)'), borderWidth: 1, borderColor: T.line },
   hourHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   hourTitle: { fontFamily: fonts.display, fontSize: 17, color: T.text },
   tag: { paddingHorizontal: 8, height: 20, borderRadius: 10, justifyContent: 'center', backgroundColor: T.lime },
@@ -682,7 +682,7 @@ const st = StyleSheet.create({
   pBand: { fontFamily: fonts.bodyBold, fontSize: 13, color: T.text },
   pBandSub: { fontFamily: fonts.mono, fontSize: 9.5, color: T.faint, marginTop: 1 },
   pValue: { textAlign: 'right', fontFamily: fonts.body, fontSize: 13, color: T.muted, ...tab },
-  diffBox: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: 'rgba(34,208,236,0.06)', borderWidth: 1, borderColor: T.line, gap: 6 },
+  diffBox: { marginTop: 12, padding: 12, borderRadius: 12, backgroundColor: lk('rgba(34,208,236,0.06)'), borderWidth: 1, borderColor: T.line, gap: 6 },
   diffTitle: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.2, textTransform: 'uppercase', color: T.muted, marginBottom: 2 },
   diffRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   diffText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13, color: T.text },

@@ -1,5 +1,5 @@
 import { Asset } from 'expo-asset';
-import { IS_BLOSSOM } from '../src/theme/look';
+import { IS_BLOSSOM, lk } from '../src/theme/look';
 /**
  * Weekly Bulletin — Monday-morning leaderboard generator.
  *
@@ -574,7 +574,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     paddingHorizontal: 12, paddingVertical: 10,
     borderBottomWidth: 0.5, borderBottomColor: colors.border,
   },
-  boardRowFirst: { backgroundColor: 'rgba(34,208,236,0.10)' },
+  boardRowFirst: { backgroundColor: lk('rgba(34,208,236,0.10)') },
   rankBadge: {
     backgroundColor: POSTER.mid, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4,
     minWidth: 30, alignItems: 'center',

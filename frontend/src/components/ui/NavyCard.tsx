@@ -17,7 +17,7 @@ export const ON_NAVY = {
   text: '#ffffff',
   soft: lk('#d6e3f1'),     // secondary lines
   muted: lk('#b3c5da'),    // labels and kickers
-  cyan: '#22d0ec',     // the one accent
+  cyan: lk('#22d0ec'),     // the one accent
   gold: '#ffd60a',
   green: '#6ee794',
   amber: '#ffc35c',
@@ -30,7 +30,7 @@ export const ON_NAVY = {
 export const NAVY_TOP = lk('#081a30');
 export const NAVY_LOW = lk('#12305c');
 /** The progress-bar gradient used on navy (blue into cyan). */
-export const NAVY_BAR = [lk('#2864d9'), '#22d0ec'] as const;
+export const NAVY_BAR = [lk('#2864d9'), lk('#22d0ec')] as const;
 
 export function NavyCard({ children, style }: { children: React.ReactNode; style?: StyleProp<ViewStyle> }) {
   // Loris navy, or a team leader's own colours (src/theme/teamTheme.tsx).

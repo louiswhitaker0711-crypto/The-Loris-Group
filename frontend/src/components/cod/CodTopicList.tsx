@@ -51,7 +51,7 @@ import { DepthCard } from '../ui/DepthCard';
 // 3:1 a meaningful graphic needs, so the strip marking a rep's pillar was
 // effectively invisible (review R2).
 const PILLAR_COLORS: Record<string, string> = {
-  'The Standard': '#22d0ec',        // brand lime (9.6:1 on the forest card)
+  'The Standard': lk('#22d0ec'),        // brand lime (9.6:1 on the forest card)
   'Commercial Craft': lk('#0ea5e9'),
   'Self Leadership': '#f59e0b',
   'People Leadership': '#10b981',

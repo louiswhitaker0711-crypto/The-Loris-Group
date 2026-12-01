@@ -1,4 +1,4 @@
-import { cta, lk } from '../../theme/look';
+import { cta, lk, lks } from '../../theme/look';
 /**
  * TeamMapView — the team as a spider diagram: you in the centre, each
  * generation on its own ring (Gen 1 = the people you coach directly, Gen 2 =
@@ -54,7 +54,7 @@ type Placed = {
 };
 
 // One colour per generation (ring shading, avatar rings, legend).
-export const GEN_COLOURS = ['#22d0ec', '#22d0ec', '#4ade80', lk('#e7b65c'), '#e0607e', '#a78bfa', '#60a5fa'];
+export const GEN_COLOURS = [lk('#22d0ec'), lk('#22d0ec'), '#4ade80', lk('#e7b65c'), '#e0607e', '#a78bfa', '#60a5fa'];
 const genColour = (g: number) => GEN_COLOURS[Math.min(g, GEN_COLOURS.length - 1)];
 const genLabel = (g: number) => (g === 0 ? 'You' : `Gen ${g}`);
 
@@ -701,7 +701,7 @@ const PANEL = 'rgba(10,25,44,0.95)';
 const createStyles = (c: any) => StyleSheet.create({
   wrap: { flex: 1 },
   viewport: { flex: 1, overflow: 'hidden', backgroundColor: CANVAS, marginHorizontal: 12, marginBottom: 8, borderRadius: 18,
-    borderWidth: 1, borderColor: 'rgba(34,208,236,0.14)' },
+    borderWidth: 1, borderColor: lk('rgba(34,208,236,0.14)') },
   empty: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 10 },
   emptyText: { fontFamily: fonts.body, color: c.textMuted },
   node: { position: 'absolute', width: NODE_W, alignItems: 'center' },
@@ -712,7 +712,7 @@ const createStyles = (c: any) => StyleSheet.create({
   pillDrop: { backgroundColor: brand.lime, borderColor: brand.lime },
   ghost: { position: 'absolute', left: 0, top: 0, width: NODE_W, alignItems: 'center', zIndex: 50 },
   ghostPill: { flexDirection: 'row', alignItems: 'center', gap: 5, maxWidth: NODE_W, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
-    backgroundColor: brand.lime, boxShadow: '0 8px 22px rgba(0,0,0,0.45), 0 0 18px rgba(34,208,236,0.5)' } as any,
+    backgroundColor: brand.lime, boxShadow: lks('0 8px 22px rgba(0,0,0,0.45), 0 0 18px rgba(34,208,236,0.5)') } as any,
   ghostText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 12, color: brand.deep },
   hint: { position: 'absolute', top: 10, left: 10, right: 250, alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 6,
     height: 32, paddingHorizontal: 10, borderRadius: 10, backgroundColor: PANEL, borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)', maxWidth: 420 },
@@ -733,7 +733,7 @@ const createStyles = (c: any) => StyleSheet.create({
     backgroundColor: lk('#0b223e'), borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
   pillText: { fontFamily: fonts.body, fontWeight: '600', fontSize: 11.5, color: lk('#e7f0f9') },
   controls: { position: 'absolute', top: 10, right: 10, flexDirection: 'row', gap: 6 },
-  find: { position: 'absolute', top: 52, right: 10, width: 280, maxWidth: '94%', padding: 8, borderRadius: 14, backgroundColor: 'rgba(7,18,30,0.96)', borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', zIndex: 20 },
+  find: { position: 'absolute', top: 52, right: 10, width: 280, maxWidth: '94%', padding: 8, borderRadius: 14, backgroundColor: 'rgba(7,18,30,0.96)', borderWidth: 1, borderColor: lk('rgba(34,208,236,0.3)'), zIndex: 20 },
   findBox: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, paddingHorizontal: 10, borderRadius: 10, backgroundColor: lk('rgba(231,240,249,0.07)') },
   findInput: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: INK_TEXT, padding: 0, outlineStyle: 'none' } as any,
   findRow: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 8, borderRadius: 10 },
@@ -760,7 +760,7 @@ const createStyles = (c: any) => StyleSheet.create({
   ranksSection: { fontFamily: fonts.body, fontWeight: '700', fontSize: 10, letterSpacing: 1, color: brand.sage,
     textTransform: 'uppercase', paddingHorizontal: 12, paddingTop: 8, paddingBottom: 4 },
   rankRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 6 },
-  rankRowOn: { backgroundColor: 'rgba(34,208,236,0.12)' },
+  rankRowOn: { backgroundColor: lk('rgba(34,208,236,0.12)') },
   rankBadge: { minWidth: 26, height: 20, borderRadius: 10, borderWidth: 1.25, borderColor: brand.lime,
     alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   rankBadgeText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 10, color: lk('#e7f0f9') },
@@ -768,7 +768,7 @@ const createStyles = (c: any) => StyleSheet.create({
   rankLabel: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: lk('#e7f0f9') },
   rankCount: { fontFamily: fonts.mono, fontSize: 12, color: brand.lime },
   card: { position: 'absolute', left: 10, right: 10, bottom: 10, padding: 12, borderRadius: 16,
-    backgroundColor: PANEL, borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', gap: 10 },
+    backgroundColor: PANEL, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.3)'), gap: 10 },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   cardName: { fontFamily: fonts.display, fontSize: 16, color: lk('#e7f0f9') },
   cardMeta: { fontFamily: fonts.body, fontSize: 12, color: brand.sage, marginTop: 2 },

@@ -1,3 +1,4 @@
+import { lk } from '../theme/look';
 /**
  * BA Academy workbook — the building blocks the day pages are made of:
  * numbered sections, fill-in gaps, notes boxes, key points, quizzes and the
@@ -395,6 +396,6 @@ function makeStyles(c: any) {
     optText: { fontFamily: fonts.body, fontSize: 15, color: c.inkText },
     why: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.inkMuted },
     quizFoot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-    score: { fontFamily: fonts.display, fontSize: 18, color: '#22d0ec' },
+    score: { fontFamily: fonts.display, fontSize: 18, color: lk('#22d0ec') },
   });
 }
