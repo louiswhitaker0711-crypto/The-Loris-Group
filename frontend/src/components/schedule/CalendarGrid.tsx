@@ -24,7 +24,7 @@ import {
 // on brand). Tapping an empty slot creates an item there.
 
 export const CAL = {
-  canvas: '#0a1e37',
+  canvas: lk('#0a1e37'),
   panel: lk('#0c2340'),
   line: lk('rgba(238,244,250,0.07)'),
   lineStrong: lk('rgba(238,244,250,0.13)'),

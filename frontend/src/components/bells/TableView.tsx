@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React, { useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Modal, TextInput, KeyboardAvoidingView, LayoutChangeEvent, useWindowDimensions, Image } from 'react-native';
@@ -141,7 +142,7 @@ const blockLeft = (c: any) => ({ borderLeftWidth: BLOCK_RULE, borderLeftColor: c
 const blockRight = (c: any) => ({ borderRightWidth: BLOCK_RULE, borderRightColor: c.text });
 // A clear line between Goal and LW, and a heavier one between days.
 const goalLwRule = (c: any) => ({ borderLeftWidth: 1.5, borderLeftColor: c.textMuted });
-const dayRule = (c: any, dark: boolean, z = 1) => ({ borderLeftWidth: Math.max(2, 2.5 * z), borderLeftColor: dark ? '#3d5a85' : '#9fb3cc' });
+const dayRule = (c: any, dark: boolean, z = 1) => ({ borderLeftWidth: Math.max(2, 2.5 * z), borderLeftColor: dark ? lk('#3d5a85') : lk('#9fb3cc') });
 
 /** A team's (or the office's) week, summed from its rows. */
 type Tally = {
@@ -1485,7 +1486,7 @@ function PhoneSheet({ groups, office, entries, colors, isDark, styles, showMc, w
                   const cellStyle = sd.kind === 'block'
                     ? { backgroundColor: sd.bg }
                     : sd.kind === 'nums' && sd.n >= 4 ? { backgroundColor: '#1f9d4c' }
-                    : sd.kind === 'off' ? { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : '#f1f4f8' } : null;
+                    : sd.kind === 'off' ? { backgroundColor: isDark ? 'rgba(255,255,255,0.05)' : lk('#f1f4f8') } : null;
                   return (
                     <TouchableOpacity key={i} style={[styles.nDayW, styles.nGrid, { alignItems: 'center', justifyContent: 'center', height: 52 }]}
                       onPress={() => onCellPress?.(e, i)} activeOpacity={0.6}

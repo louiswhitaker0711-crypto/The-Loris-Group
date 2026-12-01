@@ -183,7 +183,7 @@ export default function TimePickerSheet({
 const createStyles = (colors: any) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: lk('rgba(8, 26, 48,0.45)'), justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 24, borderTopRightRadius: 24, paddingTop: 8 },
-  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 999, backgroundColor: '#8ea8c8', marginBottom: 6 },
+  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 999, backgroundColor: lk('#8ea8c8'), marginBottom: 6 },
   header: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 18, paddingVertical: 8 },
   title: { fontSize: 16, fontWeight: '800', color: colors.text },
   cancel: { fontSize: 14, fontWeight: '700', color: colors.textMuted },

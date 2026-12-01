@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * WebPushToggle — Profile row to enable/disable push notifications for the
  * installed PWA (iOS Home Screen + Android/Chrome). Web-only; renders nothing
@@ -135,7 +136,7 @@ export default function WebPushToggle() {
             disabled={status === 'denied'}
             // Same off-track as the Schedule Reminders switch above it —
             // colors.border is too faint against the white card face.
-            trackColor={{ false: '#8ea8c8', true: colors.primary }}
+            trackColor={{ false: lk('#8ea8c8'), true: colors.primary }}
             thumbColor="#fff"
           />
         )}

@@ -1,4 +1,4 @@
-import { lk } from '../../src/theme/look';
+import { IS_BLOSSOM, lk } from '../../src/theme/look';
 /**
  * Home — the role-aware landing dashboard.
  *
@@ -576,9 +576,9 @@ export default function HomeScreen() {
 
   // Accent icon squares (Nov 2026 restyle): a soft tint behind a coloured glyph.
   const tintColor = (t?: QuickAction['tint']) =>
-    t === 'green' ? '#1f9d4c' : t === 'accent' ? '#0a8fb0' : t === 'yellow' ? '#d97a00' : colors.primary;
+    t === 'green' ? '#1f9d4c' : t === 'accent' ? lk('#0a8fb0') : t === 'yellow' ? '#d97a00' : colors.primary;
   const tintBg = (t?: QuickAction['tint']) =>
-    t === 'green' ? '#e0f5e7' : t === 'accent' ? '#dcf6fb' : t === 'yellow' ? '#fff1dc' : '#e6eefc';
+    t === 'green' ? '#e0f5e7' : t === 'accent' ? '#dcf6fb' : t === 'yellow' ? '#fff1dc' : lk('#e6eefc');
 
   // Home, piece by piece: today first, the rest under "More".
   const pSectorPrompt = (
@@ -1724,7 +1724,7 @@ export default function HomeScreen() {
       {!academyHome && <MyWeekCard hero hideWhenEmpty={isAdmin} />}
       {surface.team ? (
         <View style={styles.poweredRow}>
-          <Image source={require('../../assets/logo.png')} style={styles.poweredLogo} resizeMode="contain" />
+          <Image source={IS_BLOSSOM ? require('../../assets/logo-blossom.png') : require('../../assets/logo.png')} style={styles.poweredLogo} resizeMode="contain" />
           <Text style={[styles.poweredText, { color: surface.muted }]}>{poweredBy(APP_SHORT_NAME)}</Text>
         </View>
       ) : null}

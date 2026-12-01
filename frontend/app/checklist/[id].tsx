@@ -48,7 +48,7 @@ const GRADE_TONES = {
 const confColor = (c: string) => {
   if (c === 'Independent') return { bg: '#DCFCE7', text: '#16A34A' };
   if (c === 'Assisted') return { bg: '#FEF9C3', text: '#CA8A04' };
-  return { bg: '#dbe9f6', text: lk('#086381') };
+  return { bg: lk('#dbe9f6'), text: lk('#086381') };
 };
 
 export default function ChecklistScreen() {

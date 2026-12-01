@@ -69,7 +69,7 @@ const MAX_SCALE = 2.5;
 const OPEN_SCALE = 0.6;
 const CANVAS = lk('#040b15');
 // The map is dark in both themes, so its controls never use the theme's text colour.
-const INK_TEXT = '#e7f0f9';
+const INK_TEXT = lk('#e7f0f9');
 const HOLD_MS = 220;         // touch: hold a person this long, then drag
 
 /** OwnerIQ's stage key → the short label it shows ("stage_3_plus" → "3+"). */
@@ -723,15 +723,15 @@ const createStyles = (c: any) => StyleSheet.create({
   teamTagText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 8.5, letterSpacing: 0.6, color: brand.deep, textTransform: 'uppercase' },
   ring: { alignItems: 'center', justifyContent: 'center', backgroundColor: CANVAS, shadowOffset: { width: 0, height: 0 } },
   avatar: { alignItems: 'center', justifyContent: 'center' },
-  avatarCoach: { backgroundColor: '#10315d' },
-  avatarBa: { backgroundColor: '#0a1e37' },
-  avatarText: { fontFamily: fonts.body, fontWeight: '700', fontSize: 13, color: '#e7f0f9', letterSpacing: 0.3 },
+  avatarCoach: { backgroundColor: lk('#10315d') },
+  avatarBa: { backgroundColor: lk('#0a1e37') },
+  avatarText: { fontFamily: fonts.body, fontWeight: '700', fontSize: 13, color: lk('#e7f0f9'), letterSpacing: 0.3 },
   stage: { position: 'absolute', right: -6, bottom: -4, minWidth: 20, height: 18, paddingHorizontal: 4, borderRadius: 9,
     backgroundColor: CANVAS, borderWidth: 1.25, alignItems: 'center', justifyContent: 'center' },
-  stageText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 9.5, color: '#e7f0f9' },
+  stageText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 9.5, color: lk('#e7f0f9') },
   pill: { marginTop: 7, maxWidth: NODE_W - 4, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999,
-    backgroundColor: '#0b223e', borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
-  pillText: { fontFamily: fonts.body, fontWeight: '600', fontSize: 11.5, color: '#e7f0f9' },
+    backgroundColor: lk('#0b223e'), borderWidth: 1, borderColor: 'rgba(255,255,255,0.14)' },
+  pillText: { fontFamily: fonts.body, fontWeight: '600', fontSize: 11.5, color: lk('#e7f0f9') },
   controls: { position: 'absolute', top: 10, right: 10, flexDirection: 'row', gap: 6 },
   find: { position: 'absolute', top: 52, right: 10, width: 280, maxWidth: '94%', padding: 8, borderRadius: 14, backgroundColor: 'rgba(7,18,30,0.96)', borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', zIndex: 20 },
   findBox: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 42, paddingHorizontal: 10, borderRadius: 10, backgroundColor: 'rgba(231,240,249,0.07)' },
@@ -763,16 +763,16 @@ const createStyles = (c: any) => StyleSheet.create({
   rankRowOn: { backgroundColor: 'rgba(34,208,236,0.12)' },
   rankBadge: { minWidth: 26, height: 20, borderRadius: 10, borderWidth: 1.25, borderColor: brand.lime,
     alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
-  rankBadgeText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 10, color: '#e7f0f9' },
+  rankBadgeText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 10, color: lk('#e7f0f9') },
   genDot: { width: 12, height: 12, borderRadius: 6, marginHorizontal: 7 },
-  rankLabel: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: '#e7f0f9' },
+  rankLabel: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: lk('#e7f0f9') },
   rankCount: { fontFamily: fonts.mono, fontSize: 12, color: brand.lime },
   card: { position: 'absolute', left: 10, right: 10, bottom: 10, padding: 12, borderRadius: 16,
     backgroundColor: PANEL, borderWidth: 1, borderColor: 'rgba(34,208,236,0.3)', gap: 10 },
   cardTop: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  cardName: { fontFamily: fonts.display, fontSize: 16, color: '#e7f0f9' },
+  cardName: { fontFamily: fonts.display, fontSize: 16, color: lk('#e7f0f9') },
   cardMeta: { fontFamily: fonts.body, fontSize: 12, color: brand.sage, marginTop: 2 },
-  cardNum: { fontFamily: fonts.body, fontWeight: '700', fontSize: 17, color: '#e7f0f9' },
+  cardNum: { fontFamily: fonts.body, fontWeight: '700', fontSize: 17, color: lk('#e7f0f9') },
   cardNumT: { fontWeight: '400', fontSize: 12, color: brand.sage },
   cardNumL: { fontFamily: fonts.body, fontSize: 10, color: brand.sage },
   cardActions: { flexDirection: 'row', gap: 8 },

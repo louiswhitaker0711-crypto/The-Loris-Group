@@ -432,7 +432,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
     const s = draft.status;
     if (s === 'published') return { bg: '#dcfce7', fg: '#166534', label: 'Published' };
     if (s === 'preview') return { bg: '#fef3c7', fg: '#92400e', label: 'Preview' };
-    return { bg: '#dbe9f6', fg: '#1e51a8', label: 'Draft' };
+    return { bg: lk('#dbe9f6'), fg: '#1e51a8', label: 'Draft' };
   })();
 
   const onPublish = () => {
@@ -607,7 +607,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
 
           {fellBack && isPublished && (
             <View style={styles.fallbackBanner}>
-              <Ionicons name="information-circle" size={16} color={isDark ? '#7DD3FC' : '#0369a1'} />
+              <Ionicons name="information-circle" size={16} color={isDark ? lk('#7DD3FC') : '#0369a1'} />
               <Text style={styles.fallbackText} numberOfLines={2}>
                 Showing the most recent published plan. Your admin hasn't published this week's plan yet.
               </Text>
@@ -753,7 +753,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
           <>
             {draft.status !== 'published' && (
               <View style={styles.previewBanner}>
-                <Ionicons name="information-circle" size={14} color={isDark ? '#7DD3FC' : '#0c4a6e'} />
+                <Ionicons name="information-circle" size={14} color={isDark ? lk('#7DD3FC') : lk('#0c4a6e')} />
                 <Text style={styles.previewBannerText}>
                   This is what coaches will see once you Publish. Right now they see a "Not yet published" message.
                 </Text>
@@ -1507,7 +1507,7 @@ function StructureRowCard({
 // Full-width info banners: a pale-blue paper strip is right on the lavender
 // field but reads as a lit paper island on the dark abyss, so dark gets a
 // translucent wash of the same hue with a pale-blue (never cyan) label.
-const infoBannerBg = (isDark: boolean) => (isDark ? 'rgba(56,189,248,0.12)' : '#E0F2FE');
+const infoBannerBg = (isDark: boolean) => (isDark ? 'rgba(56,189,248,0.12)' : lk('#E0F2FE'));
 const infoBannerBorder = (isDark: boolean) => (isDark ? 'rgba(125,211,252,0.32)' : '#BAE6FD');
 const infoBannerFg = (isDark: boolean) => (isDark ? '#CFE9FB' : '#075985');
 // "Done" green: a pale mint chip is right on the lavender field but a lit
@@ -1572,7 +1572,7 @@ const createStyles = (colors: any, isDark = false) => {
   modeToggle: { marginBottom: 12 },
 
   previewBanner: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: infoBannerBg(isDark), borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, marginBottom: 12, borderWidth: 1, borderColor: infoBannerBorder(isDark) },
-  previewBannerText: { fontSize: 11, color: isDark ? infoBannerFg(true) : '#0c4a6e', fontWeight: '600', flex: 1, lineHeight: 15 },
+  previewBannerText: { fontSize: 11, color: isDark ? infoBannerFg(true) : lk('#0c4a6e'), fontWeight: '600', flex: 1, lineHeight: 15 },
 
   notPublishedCard: { alignItems: 'center', padding: 28, gap: 10, backgroundColor: colors.surface, borderRadius: 14, borderWidth: 1, borderColor: colors.border, marginTop: 12 },
   fallbackBanner: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 10, marginTop: 8, marginBottom: 4, borderRadius: 10, backgroundColor: infoBannerBg(isDark), borderWidth: 1, borderColor: infoBannerBorder(isDark) },
@@ -1713,7 +1713,7 @@ const createStyles = (colors: any, isDark = false) => {
 const createMat = (colors: any) => StyleSheet.create({
   backdrop: { flex: 1, backgroundColor: lk('rgba(8, 26, 48,0.45)'), justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 18 },
-  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 999, backgroundColor: '#8ea8c8', marginBottom: 8 },
+  grip: { alignSelf: 'center', width: 40, height: 5, borderRadius: 999, backgroundColor: lk('#8ea8c8'), marginBottom: 8 },
   title: { fontSize: 15, fontWeight: '800', color: colors.text, marginBottom: 4 },
   sub: { fontSize: 11, color: colors.textMuted, lineHeight: 16, marginBottom: 12 },
   opt: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10, paddingHorizontal: 10, borderRadius: 8, marginBottom: 4, borderWidth: 1, borderColor: 'transparent' },

@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 import React from 'react';
 import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
 import { useAlertStore } from '../../utils/alertStore';
@@ -92,7 +93,7 @@ const styles = StyleSheet.create({
   btnRow: {
     flexDirection: 'row',
     borderTopWidth: 1,
-    borderTopColor: '#d3e0ed',
+    borderTopColor: lk('#d3e0ed'),
   },
   btnRowStacked: {
     flexDirection: 'column',

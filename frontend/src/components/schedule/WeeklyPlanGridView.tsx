@@ -33,7 +33,7 @@ const DAY_FULL = ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Satur
 
 // Soft pastel fills + slightly stronger borders per day for a colorful but
 // professional look (and to differentiate columns when scrolled side-to-side)
-const DAY_TINTS = ['#fef3c7', '#e0f2fe', '#dcfce7', '#ede9fe', '#ccfbf1', '#fee2e2'];
+const DAY_TINTS = ['#fef3c7', lk('#e0f2fe'), '#dcfce7', '#ede9fe', '#ccfbf1', '#fee2e2'];
 // Dark theme: the same hues as translucent washes over the raised card face,
 // so the header row still reads as six distinct columns without six bright
 // paper islands on the abyss.
@@ -43,7 +43,7 @@ const DAY_TINTS_DARK = [
   'rgba(245,158,11,0.13)', 'rgba(14,165,233,0.18)', 'rgba(34,197,94,0.16)',
   'rgba(139,92,246,0.20)', 'rgba(20,184,166,0.18)', 'rgba(239,68,68,0.18)',
 ];
-const DAY_BARS = ['#f59e0b', '#0ea5e9', '#22c55e', '#8b5cf6', '#14b8a6', '#ef4444'];
+const DAY_BARS = ['#f59e0b', lk('#0ea5e9'), '#22c55e', '#8b5cf6', '#14b8a6', '#ef4444'];
 /** Today's column (0 = Mon … 5 = Sat), or -1 when the shown week isn't this one. */
 function todayColumn(weekEnding?: string): number {
   const d = new Date();
@@ -67,14 +67,14 @@ const TODAY_TINT = 'rgba(34,208,236,0.10)';
 const TODAY_TINT_HEAD_DARK = 'rgba(34,208,236,0.13)';
 
 const THEME_FIELDS: { key: string; label: string; icon: any; color: string }[] = [
-  { key: 'expectations_1',         label: 'Expectations · 1',       icon: 'person-circle',  color: '#0ea5e9' },
+  { key: 'expectations_1',         label: 'Expectations · 1',       icon: 'person-circle',  color: lk('#0ea5e9') },
   { key: 'expectations_2',         label: 'Expectations · 2',       icon: 'person-circle',  color: '#06b6d4' },
   { key: 'leaders',                label: 'Coaches Theme',          icon: 'star',           color: '#2f6a4b' },
   { key: 'topic_theme',            label: 'Topic Theme',            icon: 'bulb',           color: '#f59e0b' },
   { key: 'customer_service_theme', label: 'Customer Service',       icon: 'heart',          color: '#e0607e' },
   { key: 'competition',            label: 'Competition',            icon: 'trophy',         color: '#dc2626' },
   { key: 'concentration',          label: 'Concentration',          icon: 'flame',          color: '#f97316' },
-  { key: 'news',                   label: 'News',                   icon: 'newspaper',      color: '#0284c7' },
+  { key: 'news',                   label: 'News',                   icon: 'newspaper',      color: lk('#0284c7') },
   { key: 'social',                 label: 'Social',                 icon: 'happy',          color: '#8caf38' },
 ];
 
@@ -979,7 +979,7 @@ const createMRStyles = (colors: any) => StyleSheet.create({
   // Open at ~80% of the screen so the drag list has room — prevents the
   // "tiny sheet at the bottom that can't be dragged up" UX problem.
   sheet: { backgroundColor: colors.surface, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 14, paddingBottom: 24, height: '82%' },
-  handle: { alignSelf: 'center', width: 38, height: 4, backgroundColor: '#8ea8c8', borderRadius: 2, marginBottom: 8 },
+  handle: { alignSelf: 'center', width: 38, height: 4, backgroundColor: lk('#8ea8c8'), borderRadius: 2, marginBottom: 8 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   title: { fontSize: 17, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
   sub: { fontSize: 11, color: colors.textMuted, marginVertical: 8, lineHeight: 16 },

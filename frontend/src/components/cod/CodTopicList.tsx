@@ -52,14 +52,14 @@ import { DepthCard } from '../ui/DepthCard';
 // effectively invisible (review R2).
 const PILLAR_COLORS: Record<string, string> = {
   'The Standard': '#22d0ec',        // brand lime (9.6:1 on the forest card)
-  'Commercial Craft': '#0ea5e9',
+  'Commercial Craft': lk('#0ea5e9'),
   'Self Leadership': '#f59e0b',
   'People Leadership': '#10b981',
   'Digital & Data': '#ef4444',
 };
 const PILLAR_COLORS_LIGHT: Record<string, string> = {
   'The Standard': lk('#225bc3'),        // brand green, 6.2:1 on the card
-  'Commercial Craft': '#0284C7',    // 4.1:1 (bright #0ea5e9 was 2.8:1)
+  'Commercial Craft': lk('#0284C7'),    // 4.1:1 (bright #0ea5e9 was 2.8:1)
   'Self Leadership': '#C2740A',     // 3.6:1 (bright #f59e0b was 2.2:1)
   'People Leadership': '#059669',   // 3.8:1 (bright #10b981 was 2.6:1)
   'Digital & Data': '#DC2626',      // 4.9:1

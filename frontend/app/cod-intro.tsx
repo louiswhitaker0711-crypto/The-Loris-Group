@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Cycle of Development — intro page (COD 2026).
  *
@@ -47,7 +48,7 @@ const RHYTHM = [
 
 const PILLARS = [
   {
-    name: 'Commercial Craft', icon: 'briefcase' as const, color: '#0ea5e9',
+    name: 'Commercial Craft', icon: 'briefcase' as const, color: lk('#0ea5e9'),
     desc: 'The technical skills of the role. How you execute the sign-up process, engage customers, handle questions, close confidently, and maintain quality under pressure. This is the foundation of performance.',
   },
   {

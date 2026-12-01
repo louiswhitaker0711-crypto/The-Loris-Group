@@ -1,3 +1,4 @@
+import { lk } from '../../theme/look';
 /**
  * ImpactSummary — the grouped read view of a day's Primetime, shared by the
  * Home tile and the Weekly Planner's day page so both read identically.
@@ -40,7 +41,7 @@ export const MODE_ICON: Record<string, any> = {
 // A stable colour per PERSON RUNNING the session, not per topic. Two people
 // can run the same topic at the same time and those are genuinely separate
 // sessions — keying on the topic made them look like one thing.
-const HUES = ['#2f6a4b', '#ec4899', '#0ea5e9', '#16a34a', '#f59e0b', '#6366f1', '#ef4444'];
+const HUES = ['#2f6a4b', '#ec4899', lk('#0ea5e9'), '#16a34a', '#f59e0b', '#6366f1', '#ef4444'];
 
 export function hueFor(key: string): string {
   const k = (key || 'x').trim().toLowerCase();

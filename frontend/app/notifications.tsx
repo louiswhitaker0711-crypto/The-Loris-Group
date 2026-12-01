@@ -1,3 +1,4 @@
+import { lk } from '../src/theme/look';
 /**
  * Inbox — the in-app history of every notification we've sent this user.
  *
@@ -329,7 +330,7 @@ export default function NotificationsScreen() {
                       <Switch
                         value={c.enabled}
                         onValueChange={(next) => togglePref(c.key, next)}
-                        trackColor={{ false: '#8ea8c8', true: colors.primary }}
+                        trackColor={{ false: lk('#8ea8c8'), true: colors.primary }}
                         thumbColor="#fff"
                         testID={`pref-switch-${c.key}`}
                       />

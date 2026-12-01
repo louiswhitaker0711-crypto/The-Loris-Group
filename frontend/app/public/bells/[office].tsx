@@ -453,11 +453,11 @@ function TableView({ entries }: { entries: Entry[] }) {
     if (d.status === 'ab') return { text: 'NS', color: '#64748b' };
     if (d.status === 'ns') return { text: 'X', color: '#111111' };
     if (d.status === 'nc') return { text: 'nc', color: '#6b7280' };
-    if (d.status === 'pc') return { text: 'io', color: '#0891b2' };
+    if (d.status === 'pc') return { text: 'io', color: lk('#0891b2') };
     const tot = (d.over30 || 0) + (d.under30 || 0);
     if (d.status === 'rt') return { text: tot > 0 ? `rt ${tot}` : 'rt', color: '#d97706' };
     if (d.status === 'sd') return { text: 'SD', color: '#6d28d9' };
-    if (d.status !== 'in' && tot === 0) return { text: '0', color: '#8ea8c8' };
+    if (d.status !== 'in' && tot === 0) return { text: '0', color: lk('#8ea8c8') };
     // 0–1 red, 2 amber, 3 light green, 4+ dark green (utils/dayBands).
     return { text: String(tot), color: dayBandText(tot) };
   };
@@ -572,7 +572,7 @@ function TableView({ entries }: { entries: Entry[] }) {
                   tvStyles.bodyRow,
                   tlBg
                     ? { backgroundColor: tlBg }
-                    : (i % 2 === 1 ? { backgroundColor: '#f4f8fc' } : (isLeader ? { backgroundColor: lk('rgba(40, 100, 217, 0.05)') } : {})),
+                    : (i % 2 === 1 ? { backgroundColor: lk('#f4f8fc') } : (isLeader ? { backgroundColor: lk('rgba(40, 100, 217, 0.05)') } : {})),
                 ]}
               >
                 <View style={[tvStyles.nameCol, tvStyles.bodyCell, stickyNameCol, { backgroundColor: tlBg ?? (isWeb ? colors.surface : undefined) }]}>

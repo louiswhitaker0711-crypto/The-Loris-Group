@@ -316,7 +316,7 @@ export default function MonthlyPlannerScreen() {
           {savingState === 'saving' && <View style={s.savePill}><Text style={s.savePillText}>Saving…</Text></View>}
           {savingState === 'saved' && <View style={[s.savePill, { backgroundColor: '#dcfce7' }]}><Text style={[s.savePillText, { color: '#166534' }]}>Saved</Text></View>}
           {!canEdit && q.data?.exists && (
-            <View style={[s.savePill, { backgroundColor: '#e4eef8' }]}>
+            <View style={[s.savePill, { backgroundColor: lk('#e4eef8') }]}>
               <Ionicons name="lock-closed" size={12} color={colors.textMuted} />
               <Text style={[s.savePillText, { color: colors.textMuted }]}>{isOwner ? 'Locked' : 'Read only'}</Text>
             </View>

@@ -114,7 +114,7 @@ export default function MyTraineesScreen() {
           ]}>
             <Text style={[
               styles.roleBadgeText,
-              { color: t.role === 'leader' ? lk('#225bc3') : '#0ea5e9' },
+              { color: t.role === 'leader' ? lk('#225bc3') : lk('#0ea5e9') },
             ]}>
               {t.role === 'leader' ? 'COACH' : 'BA'}
             </Text>

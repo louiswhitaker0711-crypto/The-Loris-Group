@@ -43,7 +43,7 @@ const TINTS: Record<RankRibbonTint, { stops: readonly string[]; text: string }> 
   gold:   { stops: GRADIENT_GOLD,                     text: INK },       // ink 16.7 / 11.6 / 5.9
   green:  { stops: ['#0b8457', '#047857', '#065f46'], text: '#ffffff' }, // white 4.7 / 5.5 / 7.7
   amber:  { stops: ['#fcd34d', '#f59e0b', '#d97706'], text: INK },       // ink 13.2 / 8.9 / 6.0
-  cyan:   { stops: ['#107a94', '#0e7490', '#0d6a86'], text: '#ffffff' }, // white 5.0 / 5.4 / 6.1
+  cyan:   { stops: [lk('#107a94'), lk('#0e7490'), lk('#0d6a86')], text: '#ffffff' }, // white 5.0 / 5.4 / 6.1
 };
 
 export function RankRibbon({ tint, size = 'md', children, style }: RankRibbonProps) {
