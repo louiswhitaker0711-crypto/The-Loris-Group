@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Modal, Pressable, TextInput, ScrollView, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -424,7 +424,7 @@ const f = StyleSheet.create({
   footer: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, padding: 14, paddingTop: 10 },
   ghostBtn: { paddingHorizontal: 16, minHeight: 40, borderRadius: 999, justifyContent: 'center' },
   ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: CAL.muted },
-  saveBtn: { backgroundColor: CAL.lime, paddingHorizontal: 22, minHeight: 40, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
+  saveBtn: { backgroundColor: cta(CAL.lime), paddingHorizontal: 22, minHeight: 40, borderRadius: 999, alignItems: 'center', justifyContent: 'center' },
   saveText: { fontFamily: fonts.bodyBold, fontSize: 14, color: CAL.onLime },
 
   dot: { width: 14, height: 14, borderRadius: 4, marginTop: 6 },

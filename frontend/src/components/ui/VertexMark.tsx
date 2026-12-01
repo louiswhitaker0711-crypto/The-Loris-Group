@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { IS_BLOSSOM, MARK_GRADIENT_INK, lk } from '../../theme/look';
 /**
  * VertexMark — the app's live brand object (masthead, heroes, login, sidebar).
  * The component keeps its original name so no screen needs editing; it now
@@ -48,15 +48,20 @@ const MARK_WIDTH = 0.72; // of the box
 
 /** The monogram itself, `size` px square. */
 function MarkSvg({ size, fill, gradient }: { size: number; fill: string; gradient: boolean }) {
+  // Phthalo & Blossom trial look: every in-app mark sits on a dark surface, so
+  // the gradient and the one-colour cyan mark both become cyan into blossom.
+  const inkMark = IS_BLOSSOM && (gradient || fill.toLowerCase() === '#22d0ec');
+  const stops = inkMark ? MARK_GRADIENT_INK : MARK_GRADIENT;
+  gradient = gradient || inkMark;
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`}>
       {gradient ? (
         <Defs>
           <LinearGradient id={`mark${id}`} x1="0" y1="0" x2="0" y2="1">
-            <Stop offset="0" stopColor={MARK_GRADIENT[0]} />
-            <Stop offset="0.5" stopColor={MARK_GRADIENT[1]} />
-            <Stop offset="1" stopColor={MARK_GRADIENT[2]} />
+            <Stop offset="0" stopColor={stops[0]} />
+            <Stop offset="0.5" stopColor={stops[1]} />
+            <Stop offset="1" stopColor={stops[2]} />
           </LinearGradient>
         </Defs>
       ) : null}

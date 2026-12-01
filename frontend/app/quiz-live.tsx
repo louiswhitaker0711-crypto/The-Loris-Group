@@ -1,3 +1,4 @@
+import { cta } from '../src/theme/look';
 /**
  * Quiz time (route: /quiz-live), the Owner, 30 Nov 2026: a live quiz in the
  * Academy room, Kahoot style.
@@ -315,7 +316,7 @@ const styles = (c: any, wide: boolean) => StyleSheet.create({
   optCount: { position: 'absolute', right: 14, top: 12, fontFamily: fonts.displayBlack, fontSize: 22 },
   why: { fontFamily: fonts.body, fontSize: 16, lineHeight: 23, color: c.inkMuted, marginTop: 16 },
   btnRow: { flexDirection: 'row', gap: 10, marginTop: 20, flexWrap: 'wrap' },
-  cta: { minHeight: 52, borderRadius: 14, backgroundColor: brand.lime, paddingHorizontal: 22, alignItems: 'center', justifyContent: 'center', marginTop: 16 },
+  cta: { minHeight: 52, borderRadius: 14, backgroundColor: cta(brand.lime), paddingHorizontal: 22, alignItems: 'center', justifyContent: 'center', marginTop: 16 },
   ctaText: { fontFamily: fonts.bodyBold, fontSize: 16, color: brand.deep },
   ghost: { minHeight: 52, borderRadius: 14, borderWidth: 1, borderColor: brand.mid, paddingHorizontal: 18, alignItems: 'center', justifyContent: 'center', marginTop: 16 },
   ghostText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.inkMuted },

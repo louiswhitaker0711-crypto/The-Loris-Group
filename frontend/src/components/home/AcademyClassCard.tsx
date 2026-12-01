@@ -1,3 +1,4 @@
+import { cta } from '../../theme/look';
 /**
  * The BA Academy class on the Owner's Home (Admin, Days 1-2): each new
  * start's progress through today's workbook (Day 1 or Day 2), their quiz scores, and any
@@ -98,7 +99,7 @@ const styles = (c: any) => StyleSheet.create({
   low: { color: c.red, borderColor: c.red, backgroundColor: c.redBg },
   q: { flexDirection: 'row', gap: 6, alignItems: 'flex-start' },
   actions: { flexDirection: 'row', gap: 8, marginBottom: 6 },
-  quizBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: brand.lime, borderRadius: 12, paddingHorizontal: 14, minHeight: 44 },
+  quizBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: cta(brand.lime), borderRadius: 12, paddingHorizontal: 14, minHeight: 44 },
   quizText: { fontFamily: fonts.bodyBold, fontSize: 15, color: brand.deep },
   editBtn: { borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, minHeight: 44, justifyContent: 'center' },
   editText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },

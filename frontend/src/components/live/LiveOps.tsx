@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 /**
  * Live Operations — OwnerIQ's Live Operations, in the app. Three screens that
  * read the same OwnerIQ data and are laid out the way OwnerIQ has them:
@@ -530,7 +530,7 @@ const s = StyleSheet.create({
   dateText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: L.text },
   todayBtn: { height: 34, paddingHorizontal: 12, borderRadius: 10, justifyContent: 'center', borderWidth: 1, borderColor: L.lineSoft },
   todayText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: L.muted },
-  backPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 34, borderRadius: 999, backgroundColor: L.lime, maxWidth: 230 },
+  backPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 34, borderRadius: 999, backgroundColor: cta(L.lime), maxWidth: 230 },
   backPillText: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: L.onLime },
   pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 34, borderRadius: 999, borderWidth: 1, borderColor: L.lineSoft, maxWidth: 200 },
   pillOn: { backgroundColor: L.raised, borderColor: L.lime },

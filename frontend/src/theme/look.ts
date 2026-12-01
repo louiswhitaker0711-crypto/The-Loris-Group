@@ -57,6 +57,12 @@ export const BLOSSOM = {
   onBlossom: '#0b2b2a',
 } as const;
 
+/** A main-button fill: the colour given in the Loris look, blossom in the trial. */
+export const cta = (loris: string): string => (IS_BLOSSOM ? BLOSSOM.blossom : loris);
+
+/** The logo on dark surfaces in the trial look: cyan into blossom (phthalo would vanish). */
+export const MARK_GRADIENT_INK = ['#22d0ec', '#7fd6e6', '#f4a7bf'] as const;
+
 /** Loris colour (lower case) → its Phthalo & Blossom match. */
 const HEX: Record<string, string> = {
   // Navy surfaces → phthalo

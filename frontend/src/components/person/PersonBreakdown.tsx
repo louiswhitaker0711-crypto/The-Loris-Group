@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 /**
  * One person, on one page — what an Admin gets by tapping a name.
  *
@@ -706,7 +706,7 @@ const s = StyleSheet.create({
   chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 9, height: 24, borderRadius: 12, maxWidth: '100%' },
   chipText: { fontFamily: fonts.bodyBold, fontSize: 11 },
   actions: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 2 },
-  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 42, paddingHorizontal: 16, borderRadius: 12, backgroundColor: P.lime },
+  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 42, paddingHorizontal: 16, borderRadius: 12, backgroundColor: cta(P.lime) },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: P.onLime },
   btnGhost: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 42, paddingHorizontal: 14, borderRadius: 12, borderWidth: 1, borderColor: P.line, backgroundColor: P.raised },
   btnGhostText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: P.text },
