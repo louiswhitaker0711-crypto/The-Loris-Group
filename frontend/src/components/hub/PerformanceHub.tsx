@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 /**
  * Performance Hub — OwnerIQ's Performance Hub, in the app.
  *
@@ -715,13 +715,13 @@ const s = StyleSheet.create({
   navBtn: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: H.tile, borderWidth: 1, borderColor: H.lineSoft },
   weekPill: { flexDirection: 'row', alignItems: 'center', gap: 7, height: 34, paddingHorizontal: 12, borderRadius: 10, backgroundColor: H.tile, borderWidth: 1, borderColor: H.line, minWidth: 128, justifyContent: 'center' },
   weekText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: H.text },
-  pdfBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 12, borderRadius: 10, backgroundColor: H.lime },
+  pdfBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 12, borderRadius: 10, backgroundColor: cta(H.lime) },
   pdfBtnText: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: H.onLime },
   ghostBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 34, paddingHorizontal: 12, borderRadius: 10, backgroundColor: H.tile, borderWidth: 1, borderColor: H.line },
   ghostBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: H.text },
   updated: { fontFamily: fonts.mono, fontSize: 10.5, color: H.muted, letterSpacing: 0.4 },
   pillRow: { gap: 6, alignItems: 'center' },
-  backPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 34, borderRadius: 999, backgroundColor: H.lime },
+  backPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, minHeight: 34, borderRadius: 999, backgroundColor: cta(H.lime) },
   backPillText: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: H.onLime },
   pill: { paddingHorizontal: 12, minHeight: 34, justifyContent: 'center', borderRadius: 999, borderWidth: 1, borderColor: H.lineSoft, maxWidth: 180 },
   pillOn: { backgroundColor: H.raised, borderColor: H.lime },

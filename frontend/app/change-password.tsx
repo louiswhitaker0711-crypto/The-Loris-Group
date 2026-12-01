@@ -1,4 +1,4 @@
-import { lk } from '../src/theme/look';
+import { cta, lk } from '../src/theme/look';
 /**
  * Choose your own password — the first screen for anyone who signed in with
  * the shared starter password. Nothing else in the app opens until it is done
@@ -153,7 +153,7 @@ const s = StyleSheet.create({
   ruleText: { fontFamily: fonts.body, fontSize: 12.5, color: '#a0b1c6' },
   error: { alignSelf: 'stretch', fontFamily: fonts.bodySemibold, fontSize: 13, color: '#fca5a5', backgroundColor: 'rgba(248,113,113,0.12)',
     borderRadius: 10, padding: 10, marginTop: 14, overflow: 'hidden' },
-  btn: { alignSelf: 'stretch', height: 52, borderRadius: 14, backgroundColor: brand.lime, alignItems: 'center', justifyContent: 'center', marginTop: 18 },
+  btn: { alignSelf: 'stretch', height: 52, borderRadius: 14, backgroundColor: cta(brand.lime), alignItems: 'center', justifyContent: 'center', marginTop: 18 },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 16, color: brand.forest },
   linkBtn: { marginTop: 14, minHeight: 32, justifyContent: 'center' },
   linkText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: '#a0b1c6' },

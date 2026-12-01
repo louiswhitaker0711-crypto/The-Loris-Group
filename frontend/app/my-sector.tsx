@@ -1,4 +1,4 @@
-import { lk } from '../src/theme/look';
+import { cta, lk } from '../src/theme/look';
 // Sector (the side menu's "Sector"): every sector by day, newest first
 // (Today, Yesterday, …), each one just its postcode. Tap one for its map,
 // set-up, breakdown and the 6pm reset (app/sector-day.tsx). Coaches and
@@ -44,7 +44,7 @@ export default function MySectorScreen() {
         {(!inOneToday || !!st.data?.can_plan) && (
           <View style={s.heroBtns}>
             {!inOneToday && (
-              <Pressable onPress={() => router.push('/sector?start=1' as never)} style={[s.heroPrimary, { backgroundColor: surface.accent }]} accessibilityRole="button" testID="ms-start">
+              <Pressable onPress={() => router.push('/sector?start=1' as never)} style={[s.heroPrimary, { backgroundColor: cta(surface.accent) }]} accessibilityRole="button" testID="ms-start">
                 <Ionicons name="add" size={18} color={surface.onAccent} />
                 <Text style={[s.heroPrimaryText, { color: surface.onAccent }]}>Start a sector</Text>
               </Pressable>
@@ -104,7 +104,7 @@ const styles = (c: any) => StyleSheet.create({
   heroKicker: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.8, color: ON_NAVY.muted },
   heroLine: { fontFamily: fonts.displayBlack, fontSize: 22, letterSpacing: -0.4, color: ON_NAVY.text },
   heroBtns: { flexDirection: 'row', gap: 8 },
-  heroPrimary: { flex: 1, minHeight: 50, borderRadius: 14, backgroundColor: ON_NAVY.cyan, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
+  heroPrimary: { flex: 1, minHeight: 50, borderRadius: 14, backgroundColor: cta(ON_NAVY.cyan), flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   heroPrimaryText: { fontFamily: fonts.bodyBold, fontSize: 15, color: lk('#0c2340') },
   heroGhost: { flex: 1, minHeight: 50, borderRadius: 14, backgroundColor: ON_NAVY.glass, borderWidth: 1, borderColor: ON_NAVY.glassBorder, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
   heroGhostText: { fontFamily: fonts.bodyBold, fontSize: 15, color: ON_NAVY.text },

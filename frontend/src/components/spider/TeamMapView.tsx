@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { cta, lk } from '../../theme/look';
 /**
  * TeamMapView — the team as a spider diagram: you in the centre, each
  * generation on its own ring (Gen 1 = the people you coach directly, Gen 2 =
@@ -779,7 +779,7 @@ const createStyles = (c: any) => StyleSheet.create({
   btn: { flex: 1, height: 40, borderRadius: 12, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)' },
   btnText: { fontFamily: fonts.body, fontWeight: '700', fontSize: 13.5, color: INK_TEXT },
-  btnPrimary: { backgroundColor: brand.lime, borderColor: brand.lime },
+  btnPrimary: { backgroundColor: cta(brand.lime), borderColor: cta(brand.lime) },
   btnDanger: { borderColor: 'rgba(248,113,113,0.6)', backgroundColor: 'rgba(127,29,29,0.35)' },
   btnDangerText: { fontFamily: fonts.body, fontWeight: '700', fontSize: 13.5, color: '#fca5a5' },
   btnPrimaryText: { fontFamily: fonts.body, fontWeight: '800', fontSize: 13.5, color: brand.deep },
