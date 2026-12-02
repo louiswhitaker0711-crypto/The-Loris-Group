@@ -1,6 +1,6 @@
 import { apiService } from '../src/api/client';
 import { Asset } from 'expo-asset';
-import { IS_BLOSSOM, syncOfficeLook } from '../src/theme/look';
+import { IS_GREEN_LOGO, syncOfficeLook } from '../src/theme/look';
 import React, { useMemo, useState, useEffect } from 'react';
 import { Stack, useRouter, useSegments } from 'expo-router';
 import { QueryClientProvider } from '@tanstack/react-query';
@@ -115,7 +115,7 @@ function RootNavigator() {
 
   // The browser tab's icon follows the look.
   useEffect(() => {
-    if (Platform.OS !== 'web' || !IS_BLOSSOM || typeof document === 'undefined') return;
+    if (Platform.OS !== 'web' || !IS_GREEN_LOGO || typeof document === 'undefined') return;
     try {
       const href = Asset.fromModule(require('../assets/images/favicon-blossom.png')).uri;
       document.querySelectorAll("link[rel~='icon'], link[rel='apple-touch-icon']").forEach((l) => l.setAttribute('href', href));

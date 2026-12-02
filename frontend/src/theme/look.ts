@@ -17,9 +17,9 @@
  * This file imports nothing, so anything can use it.
  */
 
-export type Look = 'loris' | 'blossom' | 'teal';
+export type Look = 'loris' | 'blossom' | 'teal' | 'navy';
 
-const LOOKS: readonly Look[] = ['loris', 'blossom', 'teal'];
+const LOOKS: readonly Look[] = ['loris', 'blossom', 'teal', 'navy'];
 const asLook = (v: unknown): Look | null => (LOOKS.includes(v as Look) ? (v as Look) : null);
 
 export const LOOK_KEY = 'loris.look';
@@ -54,6 +54,14 @@ export const IS_BLOSSOM = LOOK !== 'loris';
  * app keeps its energy. Phthalo stays as the ink and the dark end of the logo.
  */
 export const IS_TEAL = LOOK === 'teal';
+/**
+ * Navy & Blossom (the Owner, 2 Dec 2026, the final pick): the Loris navy and
+ * blues unchanged, the original blue logo, the soft-sunrise negative (soft
+ * cyan into blossom) on dark, and blossom pink as the accent in place of cyan.
+ */
+export const IS_NAVY = LOOK === 'navy';
+/** The trial looks built on the green logo (Phthalo & Blossom, Teal & Blossom). */
+export const IS_GREEN_LOGO = IS_BLOSSOM && !IS_NAVY;
 
 /** Switch this device's look and reload so every screen picks it up. */
 export function setLook(next: Look) {
@@ -90,7 +98,7 @@ export const BLOSSOM = {
   blossom: '#f4a7bf',
   blossomDeep: '#e98fae',
   blossomSoft: '#f8c3d3',
-  onBlossom: '#11403d',
+  onBlossom: IS_NAVY ? '#12294a' : '#11403d',
 } as const;
 
 /** A main-button fill: the colour given in the Loris look, blossom in the trial. */
@@ -98,8 +106,11 @@ export const cta = (loris: string): string => (IS_BLOSSOM ? BLOSSOM.blossom : lo
 
 /** The logo on dark surfaces in the trial look: cyan into blossom (phthalo would vanish). */
 /** Teal & Blossom: the pale sunrise (ice-cyan into blossom), so the top doesn't melt into the teal. */
+/** Navy & Blossom: the soft sunrise (soft cyan into blossom). */
 export const MARK_GRADIENT_INK = (IS_TEAL
   ? ['#c9f6fb', '#f3eef3', '#f4a7bf']
+  : IS_NAVY
+  ? ['#5cdcef', '#b3e2ec', '#f4a7bf']
   : ['#22d0ec', '#7fd6e6', '#f4a7bf']) as readonly [string, string, string];
 
 /** Loris colour (lower case) → its Phthalo & Blossom match. */
@@ -244,6 +255,13 @@ const TEAL_RGB: Record<string, string> = {
   '5,12,21': '8,62,64', // glass panels on the bands
 };
 
+/** Navy & Blossom: only the accent changes (cyan and the warm amber → blossom); navy, blues and glows stay. */
+const NAVY_HEX: Record<string, string> = {
+  '#22d0ec': '#f4a7bf',
+  '#22d3ee': '#f4a7bf',
+  '#e7b65c': '#f4a7bf',
+};
+
 /** Loris "r,g,b" → its Phthalo & Blossom match (for rgba() strings). */
 const RGB: Record<string, string> = {
   '12,35,64': '17,64,61',
@@ -278,6 +296,7 @@ const RGB: Record<string, string> = {
 export function lk(color: string): string {
   if (!IS_BLOSSOM || typeof color !== 'string') return color;
   const key = color.toLowerCase();
+  if (IS_NAVY) return NAVY_HEX[key] ?? color;
   const hex = (IS_TEAL && TEAL_HEX[key]) || HEX[key];
   if (hex) return hex;
   const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,.*)?\)$/i.exec(color.trim());

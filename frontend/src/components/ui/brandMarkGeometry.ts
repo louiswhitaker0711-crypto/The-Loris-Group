@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, lk } from '../../theme/look';
+import { IS_GREEN_LOGO, lk } from '../../theme/look';
 /**
  * The brand mark as numbers: the TLG monogram (a ring that forms the G, with
  * the T and L inside it), traced from the owner's logo artwork into a
@@ -14,7 +14,7 @@ export const MARK_BOX = 1000;
 
 /** The logo's own top-to-bottom gradient (cyan to blue). */
 // Phthalo & Blossom trial look (src/theme/look.ts): cyan into phthalo.
-export const MARK_GRADIENT = (IS_BLOSSOM
+export const MARK_GRADIENT = (IS_GREEN_LOGO
   ? ['#00D3E9', '#0f8a8c', '#11403d']
   : ['#00D3E9', '#0094DF', lk('#2864D9')]) as readonly [string, string, string];
 

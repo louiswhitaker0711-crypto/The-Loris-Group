@@ -1,4 +1,4 @@
-import { IS_TEAL, TEAL_HERO, lk, lks } from '../src/theme/look';
+import { IS_NAVY, IS_TEAL, TEAL_HERO, lk, lks } from '../src/theme/look';
 import React, { useState, useEffect } from 'react';
 import { showAlert } from '../src/utils/showAlert';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, ActivityIndicator, ScrollView } from 'react-native';
@@ -195,7 +195,7 @@ export default function LoginScreen() {
             {APP_NAME}
           </GradientText>
           {/* Teal & Blossom (the Owner, 2 Dec 2026): no motto under the logo; it lives on the splash. */}
-          {!IS_TEAL && <Text style={styles.appSubtitle}>Tomorrow is a new day.</Text>}
+          {!IS_TEAL && !IS_NAVY && <Text style={styles.appSubtitle}>Tomorrow is a new day.</Text>}
         </View>
         </ParallaxHero>
         </Reveal>
