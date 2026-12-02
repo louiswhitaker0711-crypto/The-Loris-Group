@@ -1,8 +1,8 @@
 import { IS_TEAL, lk } from './look';
 /**
- * Team look (the Owner, 2 Nov 2026): someone who leads a team and has set a
- * team logo or team colours sees the app in their team's colours, "powered by
- * The Loris Group". Only the look changes: every feature, and every number
+ * Team look (the Owner, 2 Nov 2026): someone who has a team logo or team
+ * colours sees the app in their team's colours, "powered by The Loris Group",
+ * whether or not anyone is on their team yet (the Owner, 2 Dec 2026). Only the look changes: every feature, and every number
  * they can see, stays exactly the same. The people on their team keep the
  * Loris look.
  *
@@ -209,8 +209,10 @@ export function TeamThemeProvider({ children }: { children: React.ReactNode }) {
   const { user } = useAuth();
   const u: any = user || {};
   const colors: TeamColors | null = u.team_colors || u.team_colors_auto || null;
-  // The Owner (an Admin) always keeps the Loris look and logo.
-  const active = u.role !== 'admin' && !!u.has_team && (!!u.team_logo || !!colors);
+  // The Owner (an Admin) always keeps the Loris look and logo. Anyone else
+  // with a team logo or colours sees their team look, even before anyone is
+  // on their team (the Owner, 2 Dec 2026).
+  const active = u.role !== 'admin' && (!!u.team_logo || !!colors);
   // A logo on its own white background gets the white look (no white box
   // round it on a dark band). Picked from the logo on upload.
   const lightBg = !!u.team_logo && !!u.team_colors_auto?.light_bg;
