@@ -42,15 +42,18 @@ export interface VertexMarkProps {
   ripple?: number;
   /** Tab-change counter — every change gives the mark a small pop. */
   kick?: SharedValue<number>;
+  /** On a small white rounded tile, in the light logo (cyan into phthalo): the
+   *  logo-on-white look for dark bands (the Owner, 1 Dec 2026). */
+  tile?: boolean;
 }
 
 const MARK_WIDTH = 0.72; // of the box
 
 /** The monogram itself, `size` px square. */
-function MarkSvg({ size, fill, gradient }: { size: number; fill: string; gradient: boolean }) {
+function MarkSvg({ size, fill, gradient, light = false }: { size: number; fill: string; gradient: boolean; light?: boolean }) {
   // Phthalo & Blossom trial look: every in-app mark sits on a dark surface, so
   // the gradient and the one-colour cyan mark both become cyan into blossom.
-  const inkMark = IS_BLOSSOM && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()));
+  const inkMark = !light && IS_BLOSSOM && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()));
   const stops = inkMark ? MARK_GRADIENT_INK : MARK_GRADIENT;
   gradient = gradient || inkMark;
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
@@ -70,11 +73,11 @@ function MarkSvg({ size, fill, gradient }: { size: number; fill: string; gradien
   );
 }
 
-export function VertexMark({ size, color, gradient = false, glow = false, opacity = 1, kick }: VertexMarkProps) {
+export function VertexMark({ size, color, gradient = false, glow = false, opacity = 1, kick, tile = false }: VertexMarkProps) {
   const colors = useColors();
   const { effective } = useTheme();
   const fill = color ?? colors.markColor;
-  const side = size * MARK_WIDTH;
+  const side = size * (tile ? 0.78 : MARK_WIDTH);
 
   // ── Tab kick: a quick scale pop ────────────────────────────────────────────
   const pop = useSharedValue(1);
@@ -89,7 +92,7 @@ export function VertexMark({ size, color, gradient = false, glow = false, opacit
   const popStyle = useAnimatedStyle(() => ({ transform: [{ scale: pop.value }] }));
 
   return (
-    <View pointerEvents="none" style={{ width: size, height: size, opacity }}>
+    <View pointerEvents="none" style={[{ width: size, height: size, opacity }, tile && { backgroundColor: '#ffffff', borderRadius: size * 0.28 }]}>
       {glow ? (
         <GlowOrb
           size={size * 1.6}
@@ -104,7 +107,7 @@ export function VertexMark({ size, color, gradient = false, glow = false, opacit
           left: (size - side) / 2, top: (size - side) / 2,
         }, popStyle]}
       >
-        <MarkSvg size={side} fill={fill} gradient={gradient} />
+        <MarkSvg size={side} fill={fill} gradient={gradient || tile} light={tile} />
       </Animated.View>
     </View>
   );

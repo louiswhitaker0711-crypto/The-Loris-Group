@@ -1698,7 +1698,7 @@ export default function HomeScreen() {
       ) : (
         // The Loris look: the Owner's own logo on the hero.
         <View style={styles.heroTeamRow}>
-          <VertexMark size={34} gradient />
+          <VertexMark size={IS_BLOSSOM ? 38 : 34} gradient tile={IS_BLOSSOM} />
           <Text style={styles.heroTeamName} numberOfLines={1}>{APP_SHORT_NAME.toUpperCase()}</Text>
         </View>
       )}

@@ -1,4 +1,4 @@
-import { lk, lks } from '../theme/look';
+import { IS_BLOSSOM, lk, lks } from '../theme/look';
 /**
  * The app frame: a left sidebar and closable tabs along the top (VS Code /
  * OwnerIQ style), replacing the old floating bottom bar.
@@ -250,7 +250,7 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
 
       <View style={[s.brand, rail && s.brandRail]}>
         <Pressable onPress={() => go('/(tabs)')} style={s.brandMark} accessibilityLabel="Home">
-          <VertexMark size={rail ? 30 : 28} color={C.lime} kick={pageMarkKick} ripple={0} />
+          <VertexMark size={rail ? 30 : 28} color={C.lime} kick={pageMarkKick} ripple={0} tile={IS_BLOSSOM} />
         </Pressable>
         {!rail && <Text style={s.brandText} numberOfLines={1}>{APP_NAME}</Text>}
         {!rail && (
