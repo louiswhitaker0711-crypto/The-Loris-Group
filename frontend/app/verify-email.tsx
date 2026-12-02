@@ -1,4 +1,4 @@
-import { IS_BLOSSOM } from '../src/theme/look';
+import { IS_GREEN_LOGO } from '../src/theme/look';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { showAlert } from '../src/utils/showAlert';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, ActivityIndicator, Image,  } from 'react-native';
@@ -128,7 +128,7 @@ export default function VerifyEmailScreen() {
       <View style={[styles.content, { paddingTop: insets.top + 40, paddingBottom: insets.bottom + 24 }]}>
         <View style={styles.header}>
           <Image
-            source={IS_BLOSSOM ? require('../assets/logo-blossom.png') : require('../assets/logo.png')}
+            source={IS_GREEN_LOGO ? require('../assets/logo-blossom.png') : require('../assets/logo.png')}
             style={styles.logo}
             resizeMode="contain"
           />

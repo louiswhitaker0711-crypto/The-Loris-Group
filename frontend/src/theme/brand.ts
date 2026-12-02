@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, IS_TEAL, TEAL_HERO, lk } from './look';
+import { IS_BLOSSOM, IS_NAVY, IS_TEAL, TEAL_HERO, lk } from './look';
 /**
  * Brand tokens — the single source of truth for the app's identity.
  *
@@ -97,7 +97,9 @@ export const GRADIENT_INK = [lk('#081a30'), lk('#0e2748'), lk('#12305c')] as con
 export const GRADIENT_INK_DARK = [lk('#0b1e38'), lk('#08172b'), lk('#040b15')] as const;
 // XP bars, neon ring arcs, lit skill-tree rails
 // Phthalo & Blossom trial look: cyan into blossom.
-export const GRADIENT_XP = (IS_BLOSSOM
+export const GRADIENT_XP = (IS_NAVY
+  ? ['#2864d9', '#5cdcef', '#f4a7bf']
+  : IS_BLOSSOM
   ? ['#0aa5b5', lk('#22d0ec'), '#f4a7bf']
   : [lk('#2864d9'), lk('#0a9bcb'), lk('#22d0ec')]) as readonly [string, string, string];
 // Coin metals
