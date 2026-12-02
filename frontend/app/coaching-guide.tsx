@@ -16,7 +16,7 @@ import { useQueryClient } from '@tanstack/react-query';
 import { useColors, fonts } from '../src/theme/ThemeContext';
 import { api } from '../src/api/client';
 import { toast } from '../src/utils/toast';
-import { useCoachingToday, dayStep, firstName, aimOf, detailOf, CoachItem, CoachPerson, isAcademyDay, gradeOpen } from '../src/components/home/CoachingTodayCard';
+import { useCoachingToday, dayStep, firstName, aimOf, detailOf, CoachItem, CoachPerson, isAcademyDay, gradeOpen, fieldGradeOpensAt } from '../src/components/home/CoachingTodayCard';
 
 export default function CoachingGuideScreen() {
   const c = useColors();
@@ -191,7 +191,7 @@ export default function CoachingGuideScreen() {
             style={[s.grade, (canGradeNow || p.done) ? s.gradeOn : null]} accessibilityRole="button">
             <Text style={[s.gradeText, (canGradeNow || p.done) && { color: c.onPrimary }]}>
               {p.done ? 'Graded · see their day' : canGradeNow ? `Grade ${who}’s day`
-                : academy ? `Grade ${who}’s day (opens at 17:30, after product coaching)` : `Grade ${who}’s day (opens at the end of the field)`}
+                : academy ? `Grade ${who}’s day (opens at 17:30, after product coaching)` : `Grade ${who}’s day (opens at ${fieldGradeOpensAt()})`}
             </Text>
           </Pressable>
         ) : (

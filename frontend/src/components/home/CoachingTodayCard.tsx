@@ -72,10 +72,22 @@ export function academyGradeOpen(): boolean {
   const { mins } = ukNow();
   return mins >= 17 * 60 + 30;
 }
+/** A field day can be graded from 19:30 Monday to Friday, when the breakdown
+ * starts (the Owner, 2 Dec 2026: not only once the field ends at 20:00), and
+ * after the field on a Saturday. Matches core/grading_time.py on the server. */
+export const FIELD_GRADE_FROM = { weekday: '19:30', saturday: '17:00' };
+export function fieldGradeOpen(): boolean {
+  const { day, mins } = ukNow();
+  if (day >= 1 && day <= 5 && mins >= 19 * 60 + 30) return true;
+  return dayStep() === 3;
+}
+export function fieldGradeOpensAt(): string {
+  return ukNow().day === 6 ? FIELD_GRADE_FROM.saturday : FIELD_GRADE_FROM.weekday;
+}
 /** Can this person's day be graded now? */
 export function gradeOpen(p: { day_number: number; day_over?: boolean }): boolean {
   if (p.day_over) return true;
-  return isAcademyDay(p) ? academyGradeOpen() : dayStep() === 3;
+  return isAcademyDay(p) ? academyGradeOpen() : fieldGradeOpen();
 }
 
 /** Where the day is: 0 before the doors, 1 on the doors, 2 sector break, 3 after the field. */
