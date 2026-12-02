@@ -97,7 +97,10 @@ export const BLOSSOM = {
 export const cta = (loris: string): string => (IS_BLOSSOM ? BLOSSOM.blossom : loris);
 
 /** The logo on dark surfaces in the trial look: cyan into blossom (phthalo would vanish). */
-export const MARK_GRADIENT_INK = ['#22d0ec', '#7fd6e6', '#f4a7bf'] as const;
+/** Teal & Blossom: the pale sunrise (ice-cyan into blossom), so the top doesn't melt into the teal. */
+export const MARK_GRADIENT_INK = (IS_TEAL
+  ? ['#c9f6fb', '#f3eef3', '#f4a7bf']
+  : ['#22d0ec', '#7fd6e6', '#f4a7bf']) as readonly [string, string, string];
 
 /** Loris colour (lower case) → its Phthalo & Blossom match. */
 const HEX: Record<string, string> = {

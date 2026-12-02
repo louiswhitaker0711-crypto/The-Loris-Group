@@ -177,7 +177,7 @@ export default function LoginScreen() {
         <ParallaxHero scrollY={scrollY}>
         <View style={styles.logoSection}>
           <View style={styles.markStage}>
-            {IS_TEAL ? <VertexMark size={150} color="#ffffff" /> : <VertexMark size={200} gradient glow />}
+            {IS_TEAL ? <VertexMark size={150} gradient /> : <VertexMark size={200} gradient glow />}
           </View>
           <GradientText
             colors={GRADIENT_TEXT}

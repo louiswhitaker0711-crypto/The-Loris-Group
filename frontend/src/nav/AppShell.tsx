@@ -252,7 +252,7 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
 
       <View style={[s.brand, rail && s.brandRail]}>
         <Pressable onPress={() => go('/(tabs)')} style={s.brandMark} accessibilityLabel="Home">
-          <VertexMark size={rail ? 30 : 28} color={IS_TEAL ? '#ffffff' : C.lime} kick={pageMarkKick} ripple={0} tile={IS_BLOSSOM && !IS_TEAL} />
+          <VertexMark size={rail ? 30 : 28} color={C.lime} kick={pageMarkKick} ripple={0} tile={IS_BLOSSOM && !IS_TEAL} />
         </Pressable>
         {!rail && <Text style={s.brandText} numberOfLines={1}>{APP_NAME}</Text>}
         {!rail && (
