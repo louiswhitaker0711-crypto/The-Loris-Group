@@ -25,7 +25,8 @@ const onBand = (surface: Surface): OnBand => surface.light
       glass: surface.glass, glassBorder: surface.glassBorder, track: surface.track, day: surface.glass }
   : IS_TEAL
     // Teal & Blossom: firmer glass and near-white labels, so the tiles read outdoors.
-    ? { ...ON_NAVY, strong: '#ffffff', best: '#30d158', glass: 'rgba(0,50,52,0.22)', glassBorder: 'rgba(255,255,255,0.26)', track: 'rgba(255,255,255,0.32)', day: 'rgba(255,255,255,0.16)' }
+    // No box (the Owner, 2 Dec 2026): My Week sits straight on the band; darker day tiles with white text.
+    ? { ...ON_NAVY, soft: '#ffffff', muted: '#ffffff', strong: '#ffffff', best: '#30d158', glass: 'transparent', glassBorder: 'transparent', track: 'rgba(255,255,255,0.32)', day: 'rgba(0,45,48,0.28)' }
     : { ...ON_NAVY, strong: lk('#d6e3f1'), best: '#30d158', glass: 'rgba(255,255,255,0.07)', glassBorder: 'rgba(255,255,255,0.12)', track: 'rgba(255,255,255,0.12)', day: 'rgba(255,255,255,0.06)' };
 const dayTone = (N: OnBand, v: number) => (v >= 4 ? N.best : v === 3 ? N.green : v === 2 ? N.amber : N.red);
 
@@ -160,7 +161,7 @@ const styles = (c: any, N: OnBand) => StyleSheet.create({
   dayNum: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.textMuted },
   need: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text, marginTop: 2 },
   // Hero (on the navy Home band)
-  hero: { backgroundColor: N.glass, borderWidth: 1, borderColor: N.glassBorder, borderRadius: 20, paddingHorizontal: 16, paddingVertical: 14, gap: 10 },
+  hero: { backgroundColor: N.glass, borderWidth: 1, borderColor: N.glassBorder, borderRadius: 20, paddingHorizontal: IS_TEAL ? 0 : 16, paddingVertical: IS_TEAL ? 4 : 14, gap: 10 },
   heroKicker: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.8, color: N.soft },
   heroBand: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   heroDot: { width: 8, height: 8, borderRadius: 3 },
