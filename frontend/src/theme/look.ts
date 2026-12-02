@@ -17,7 +17,10 @@
  * This file imports nothing, so anything can use it.
  */
 
-export type Look = 'loris' | 'blossom';
+export type Look = 'loris' | 'blossom' | 'teal';
+
+const LOOKS: readonly Look[] = ['loris', 'blossom', 'teal'];
+const asLook = (v: unknown): Look | null => (LOOKS.includes(v as Look) ? (v as Look) : null);
 
 export const LOOK_KEY = 'loris.look';
 
@@ -28,9 +31,9 @@ function readLook(): Look {
   try {
     if (typeof window !== 'undefined' && window.localStorage) {
       // This device's own choice wins; otherwise the office's look; otherwise Loris.
-      const own = window.localStorage.getItem(LOOK_KEY);
-      if (own === 'blossom' || own === 'loris') return own;
-      return window.localStorage.getItem(OFFICE_LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
+      const own = asLook(window.localStorage.getItem(LOOK_KEY));
+      if (own) return own;
+      return asLook(window.localStorage.getItem(OFFICE_LOOK_KEY)) ?? 'loris';
     }
   } catch {
     // storage blocked: the default look
@@ -40,7 +43,17 @@ function readLook(): Look {
 
 /** The look this device loaded with. */
 export const LOOK: Look = readLook();
-export const IS_BLOSSOM = LOOK === 'blossom';
+/**
+ * Either trial look (Phthalo & Blossom, or Teal & Blossom): the green logo on a
+ * white tile, blossom-pink highlights and buttons, phthalo ink.
+ */
+export const IS_BLOSSOM = LOOK !== 'loris';
+/**
+ * Teal & Blossom (the Owner, 2 Dec 2026): the same as Phthalo & Blossom but the
+ * dark navy surfaces become a bright teal-cyan (the logo's own colours), so the
+ * app keeps its energy. Phthalo stays as the ink and the dark end of the logo.
+ */
+export const IS_TEAL = LOOK === 'teal';
 
 /** Switch this device's look and reload so every screen picks it up. */
 export function setLook(next: Look) {
@@ -59,14 +72,14 @@ export function setLook(next: Look) {
  */
 export function syncOfficeLook(officeLook: unknown) {
   if (typeof window === 'undefined') return;
-  const next: Look = officeLook === 'blossom' ? 'blossom' : 'loris';
+  const next: Look = asLook(officeLook) ?? 'loris';
   try {
-    const had = window.localStorage.getItem(OFFICE_LOOK_KEY) === 'blossom' ? 'blossom' : 'loris';
+    const had = asLook(window.localStorage.getItem(OFFICE_LOOK_KEY)) ?? 'loris';
     if (had === next) return;
-    if (next === 'blossom') window.localStorage.setItem(OFFICE_LOOK_KEY, 'blossom');
+    if (next !== 'loris') window.localStorage.setItem(OFFICE_LOOK_KEY, next);
     else window.localStorage.removeItem(OFFICE_LOOK_KEY);
-    const own = window.localStorage.getItem(LOOK_KEY);
-    if (own !== 'blossom' && own !== 'loris' && next !== LOOK) window.location.reload();
+    const own = asLook(window.localStorage.getItem(LOOK_KEY));
+    if (!own && next !== LOOK) window.location.reload();
   } catch { /* storage blocked */ }
 }
 
@@ -192,6 +205,42 @@ const HEX: Record<string, string> = {
   '#e7b65c': '#f4a7bf',
 };
 
+/**
+ * Teal & Blossom: the navy surfaces as teal-cyan (checked before HEX). Every
+ * shade still carries white text; the lightest (#22b5c4) only at the bright
+ * corner of a gradient whose deep end (#0f7c80) sits under the big numbers.
+ * Dark mode keeps the phthalo surfaces from HEX.
+ */
+const TEAL_HEX: Record<string, string> = {
+  '#0c2340': '#0f6366', // forest: bars, side menu, dark cards
+  '#081a30': '#0b5558', // deep
+  '#12305c': '#11727a',
+  '#0e2748': '#0f686c',
+  '#163e7a': '#13808a',
+  '#0f2d57': '#106d73',
+  '#12356f': '#0f7c80',
+  '#0b1e38': '#0d5a5d',
+  '#08172b': '#0b5558',
+  '#0b223e': '#0d5f62',
+  '#0a1e37': '#0d5a5d',
+  '#0c1c31': '#0c5154',
+  '#10315d': '#11727a',
+  '#184589': '#13808a',
+  '#1d4fa8': '#0f7c80', // mid
+};
+
+/** The teal-cyan hero gradient: bright corner, deep end under the white numbers. */
+export const TEAL_HERO = ['#22b5c4', '#159aa6', '#0f7c80'] as const;
+
+const TEAL_RGB: Record<string, string> = {
+  '12,35,64': '15,99,102',
+  '8,26,48': '11,85,88',
+  '16,32,58': '13,90,93',
+  '11,27,47': '13,90,93',
+  '9,29,53': '13,90,93',
+  '5,12,21': '8,62,64', // glass panels on the bands
+};
+
 /** Loris "r,g,b" → its Phthalo & Blossom match (for rgba() strings). */
 const RGB: Record<string, string> = {
   '12,35,64': '17,64,61',
@@ -225,11 +274,13 @@ const RGB: Record<string, string> = {
  */
 export function lk(color: string): string {
   if (!IS_BLOSSOM || typeof color !== 'string') return color;
-  const hex = HEX[color.toLowerCase()];
+  const key = color.toLowerCase();
+  const hex = (IS_TEAL && TEAL_HEX[key]) || HEX[key];
   if (hex) return hex;
   const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,.*)?\)$/i.exec(color.trim());
   if (m) {
-    const swap = RGB[`${m[1]},${m[2]},${m[3]}`];
+    const k = `${m[1]},${m[2]},${m[3]}`;
+    const swap = (IS_TEAL && TEAL_RGB[k]) || RGB[k];
     if (swap) return m[4] ? `rgba(${swap}${m[4]})` : `rgb(${swap})`;
   }
   return color;
@@ -243,6 +294,6 @@ export function lk(color: string): string {
 export function lks(text: string): string {
   if (!IS_BLOSSOM || typeof text !== 'string') return text;
   return text
-    .replace(/#[0-9a-fA-F]{6}\b/g, (h) => HEX[h.toLowerCase()] ?? h)
+    .replace(/#[0-9a-fA-F]{6}\b/g, (h) => lk(h))
     .replace(/rgba?\(\s*\d+\s*,\s*\d+\s*,\s*\d+\s*(,[^()]*)?\)/gi, (c) => lk(c));
 }

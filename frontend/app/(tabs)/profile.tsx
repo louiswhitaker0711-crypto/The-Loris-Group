@@ -1,4 +1,4 @@
-import { LOOK, LOOK_KEY, lk, lks, setLook, syncOfficeLook } from '../../src/theme/look';
+import { LOOK, LOOK_KEY, lk, lks, setLook, syncOfficeLook, type Look } from '../../src/theme/look';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch, Modal } from 'react-native';
@@ -1700,9 +1700,12 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
     queryFn: () => apiService.getSettings(officeId).then((r) => r.data),
     enabled: isAdmin && !!officeId,
   });
-  const officeLook = officeLookQ.data?.look === 'blossom' ? 'blossom' : 'loris';
+  const officeLook: Look = (['blossom', 'teal'] as const).find((k) => k === officeLookQ.data?.look) ?? 'loris';
+  const LOOK_NAMES: Record<Look, string> = { loris: 'Loris', blossom: 'Phthalo & Blossom', teal: 'Teal & Blossom' };
+  // The launch button launches the trial look this device is on (Teal & Blossom if on Loris).
+  const launchLook: Look = LOOK === 'loris' ? 'teal' : LOOK;
   const launch = useMutation({
-    mutationFn: (look: 'blossom' | 'loris') => apiService.updateSettings({ look }, officeId),
+    mutationFn: (look: Look) => apiService.updateSettings({ look }, officeId),
     onSuccess: (_r, look) => {
       queryClient.invalidateQueries({ queryKey: ['settings'] });
       try { window.localStorage.removeItem(LOOK_KEY); } catch { /* ignore */ }
@@ -1710,9 +1713,9 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
       setLook(look);
     },
   });
-  const askLaunch = (look: 'blossom' | 'loris') => {
-    const msg = look === 'blossom'
-      ? 'Launch Phthalo & Blossom for everyone? Everyone\'s app switches to the new look the next time they open it.'
+  const askLaunch = (look: Look) => {
+    const msg = look !== 'loris'
+      ? `Launch ${LOOK_NAMES[look]} for everyone? Everyone's app switches to the new look the next time they open it.`
       : 'Switch everyone back to the Loris look?';
     if (typeof window !== 'undefined' && window.confirm(msg)) launch.mutate(look);
   };
@@ -1767,6 +1770,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
             {([
               { key: 'loris', label: 'Loris', hint: 'Navy, blue, cyan', swatch: ['#0c2340', '#1d4fa8', '#22d0ec'] },
               { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#11403d', '#22d0ec', '#f4a7bf'] },
+              { key: 'teal', label: 'Teal & Blossom', hint: 'Teal-cyan, phthalo, blossom', swatch: ['#22b5c4', '#0f7c80', '#f4a7bf'] },
             ] as const).map((opt) => {
               const active = LOOK === opt.key;
               return (
@@ -1789,19 +1793,19 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
           <Text style={styles.statusHint}>Only changes this phone or browser. Tap Loris to go back.</Text>
           <Text style={styles.schemeHead}>For everyone</Text>
           <Text style={styles.statusHint}>
-            {officeLook === 'blossom'
-              ? 'Phthalo & Blossom is the office look. Everyone sees it unless they switch their own device back.'
+            {officeLook !== 'loris'
+              ? `${LOOK_NAMES[officeLook]} is the office look. Everyone sees it unless they switch their own device back.`
               : 'Everyone is on the Loris look.'}
           </Text>
           <TouchableOpacity
-            style={[styles.launchBtn, officeLook === 'blossom' && styles.launchBtnQuiet]}
-            onPress={() => askLaunch(officeLook === 'blossom' ? 'loris' : 'blossom')}
+            style={[styles.launchBtn, officeLook !== 'loris' && styles.launchBtnQuiet]}
+            onPress={() => askLaunch(officeLook !== 'loris' ? 'loris' : launchLook)}
             disabled={launch.isPending || !officeId}
             testID="look-launch"
             accessibilityRole="button"
           >
-            <Text style={[styles.launchText, officeLook === 'blossom' && styles.launchTextQuiet]}>
-              {launch.isPending ? 'Saving…' : officeLook === 'blossom' ? 'Switch everyone back to Loris' : 'Launch the new look for everyone'}
+            <Text style={[styles.launchText, officeLook !== 'loris' && styles.launchTextQuiet]}>
+              {launch.isPending ? 'Saving…' : officeLook !== 'loris' ? 'Switch everyone back to Loris' : `Launch ${LOOK_NAMES[launchLook]} for everyone`}
             </Text>
           </TouchableOpacity>
         </>
