@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, lk, lks } from '../../src/theme/look';
+import { IS_BLOSSOM, IS_TEAL, lk, lks } from '../../src/theme/look';
 /**
  * Home — the role-aware landing dashboard.
  *
@@ -1680,7 +1680,9 @@ export default function HomeScreen() {
       {/* The Loris look: the TLG mark faded in the corner, where a team leader's logo goes. */}
       {!surface.team ? (
         <View pointerEvents="none" style={styles.heroMarkWatermark}>
-          <VertexMark size={230} gradient opacity={0.16} />
+          {IS_TEAL
+            ? <VertexMark size={230} color="#ffffff" opacity={0.24} />
+            : <VertexMark size={230} gradient opacity={0.16} />}
         </View>
       ) : null}
       {surface.team?.logo ? (

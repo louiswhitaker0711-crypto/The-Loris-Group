@@ -1,4 +1,4 @@
-import { lk } from '../../../theme/look';
+import { IS_TEAL, lk } from '../../../theme/look';
 // "My week" on Home: this week's sign-ups against the traffic light (and
 // your weekly goal when you've set one), from your own Bells row (tap for your numbers, Field KPIs).
 // Quality has its own card at the top of Home the week a report lands (QualityNewCard).
@@ -23,7 +23,10 @@ type OnBand = typeof ON_NAVY & { strong: string; best: string; glass: string; gl
 const onBand = (surface: Surface): OnBand => surface.light
   ? { red: surface.red, amber: surface.amber, green: surface.green, best: surface.green, muted: surface.muted, soft: surface.soft, text: surface.text, cyan: surface.accent, strong: surface.soft,
       glass: surface.glass, glassBorder: surface.glassBorder, track: surface.track, day: surface.glass }
-  : { ...ON_NAVY, strong: lk('#d6e3f1'), best: '#30d158', glass: 'rgba(255,255,255,0.07)', glassBorder: 'rgba(255,255,255,0.12)', track: 'rgba(255,255,255,0.12)', day: 'rgba(255,255,255,0.06)' };
+  : IS_TEAL
+    // Teal & Blossom: firmer glass and near-white labels, so the tiles read outdoors.
+    ? { ...ON_NAVY, strong: '#ffffff', best: '#30d158', glass: 'rgba(0,50,52,0.22)', glassBorder: 'rgba(255,255,255,0.26)', track: 'rgba(255,255,255,0.32)', day: 'rgba(255,255,255,0.16)' }
+    : { ...ON_NAVY, strong: lk('#d6e3f1'), best: '#30d158', glass: 'rgba(255,255,255,0.07)', glassBorder: 'rgba(255,255,255,0.12)', track: 'rgba(255,255,255,0.12)', day: 'rgba(255,255,255,0.06)' };
 const dayTone = (N: OnBand, v: number) => (v >= 4 ? N.best : v === 3 ? N.green : v === 2 ? N.amber : N.red);
 
 export default function MyWeekCard({ hideWhenEmpty = false, hero = false }: { hideWhenEmpty?: boolean; hero?: boolean }) {
