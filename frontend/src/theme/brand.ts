@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, lk } from './look';
+import { IS_BLOSSOM, IS_TEAL, TEAL_HERO, lk } from './look';
 /**
  * Brand tokens — the single source of truth for the app's identity.
  *
@@ -74,7 +74,7 @@ export const brand = {
 // ── Brand gradient (leaf → mid → forest) ─────────────────────────────────────
 // Use with expo-linear-gradient: <LinearGradient colors={GRADIENT} .../>
 // White text/icons sit on it everywhere (≥5.1:1 on the lightest stop).
-export const GRADIENT = [lk('#2864d9'), lk('#2259c0'), lk('#12356f')] as const;
+export const GRADIENT = (IS_TEAL ? TEAL_HERO : [lk('#2864d9'), lk('#2259c0'), lk('#12356f')]) as readonly [string, string, string];
 // Full-spectrum poster gradient (lime → leaf → forest) — cube faces, orbit rings
 export const GRADIENT_FULL = ['#9beaf7', lk('#22d0ec'), lk('#0a9bcb'), lk('#2864d9'), lk('#1d4fa8')] as const;
 // Soft translucent gradient for backdrops / glass cards
@@ -85,9 +85,10 @@ export const GRADIENT_PANEL = [lk('#163e7a'), lk('#0f2d57'), lk('#081a30')] as c
 // ── Visual system v2 ("Ink & Cube") ─────────────────────────────────────────
 // Title text on INK blocks, in both themes: solid lime (9.6:1 on forest).
 // Three identical stops keep every GradientText call site unchanged.
-export const GRADIENT_TEXT = [lk('#22d0ec'), lk('#22d0ec'), lk('#22d0ec')] as const;
+// Teal & Blossom: white (pink text on teal is too faint to read).
+export const GRADIENT_TEXT = (IS_TEAL ? ['#ffffff', '#ffffff', '#ffffff'] : [lk('#22d0ec'), lk('#22d0ec'), lk('#22d0ec')]) as readonly [string, string, string];
 // Pop heroes — white text ≥4.5:1 on the lightest stop
-export const GRADIENT_HERO = [lk('#2864d9'), lk('#1d4fa8'), lk('#0c2340')] as const;
+export const GRADIENT_HERO = (IS_TEAL ? TEAL_HERO : [lk('#2864d9'), lk('#1d4fa8'), lk('#0c2340')]) as readonly [string, string, string];
 // Ink block base — light theme / dark theme (dark ink must stay below the card)
 // Nov 2026 look: the same navy as the masthead band and the NavyCard.
 export const GRADIENT_INK = [lk('#081a30'), lk('#0e2748'), lk('#12305c')] as const;

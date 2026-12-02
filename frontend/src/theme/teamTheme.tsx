@@ -1,4 +1,4 @@
-import { lk } from './look';
+import { IS_TEAL, lk } from './look';
 /**
  * Team look (the Owner, 2 Nov 2026): someone who leads a team and has set a
  * team logo or team colours sees the app in their team's colours, "powered by
@@ -73,6 +73,19 @@ export const LORIS_SURFACE: Surface = {
   text: '#ffffff',
   kicker: lk('#9fd8ea'),
   glass: 'rgba(255,255,255,0.07)',
+  // Teal & Blossom (the Owner, 2 Dec 2026): a bright teal-cyan band, lit from
+  // the top corner, deepening under the big white numbers; phthalo on pink.
+  ...(IS_TEAL ? {
+    deep: '#14949e',
+    mid: '#0f7479',
+    glow: 'rgba(34,181,196,0.55)',
+    glowClear: 'rgba(34,181,196,0)',
+    onAccent: '#11403d',
+    soft: '#eefafa',
+    muted: '#d9f1f2',
+    bar: '#0f6366',
+    kicker: '#e6f7f8',
+  } : {}),
   glassBorder: 'rgba(255,255,255,0.12)',
   track: 'rgba(255,255,255,0.12)',
   gold: '#ffd60a',

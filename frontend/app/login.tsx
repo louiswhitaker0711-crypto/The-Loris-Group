@@ -1,4 +1,4 @@
-import { lk, lks } from '../src/theme/look';
+import { IS_TEAL, TEAL_HERO, lk, lks } from '../src/theme/look';
 import React, { useState, useEffect } from 'react';
 import { showAlert } from '../src/utils/showAlert';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, ActivityIndicator, ScrollView } from 'react-native';
@@ -155,7 +155,7 @@ export default function LoginScreen() {
           when the Reveal's 3D tilt would otherwise let the decor through. */}
       <View pointerEvents="none" style={StyleSheet.absoluteFill}>
         <LinearGradient
-          colors={GRADIENT_INK_DARK}
+          colors={IS_TEAL ? TEAL_HERO : GRADIENT_INK_DARK}
           start={{ x: 0, y: 0 }}
           end={{ x: 1, y: 1 }}
           style={StyleSheet.absoluteFill}
@@ -177,7 +177,7 @@ export default function LoginScreen() {
         <ParallaxHero scrollY={scrollY}>
         <View style={styles.logoSection}>
           <View style={styles.markStage}>
-            <VertexMark size={200} gradient glow />
+            {IS_TEAL ? <VertexMark size={128} gradient tile /> : <VertexMark size={200} gradient glow />}
           </View>
           <GradientText
             colors={GRADIENT_TEXT}
@@ -194,7 +194,8 @@ export default function LoginScreen() {
           >
             {APP_NAME}
           </GradientText>
-          <Text style={styles.appSubtitle}>Tomorrow is a new day.</Text>
+          {/* Teal & Blossom (the Owner, 2 Dec 2026): no motto under the logo; it lives on the splash. */}
+          {!IS_TEAL && <Text style={styles.appSubtitle}>Tomorrow is a new day.</Text>}
         </View>
         </ParallaxHero>
         </Reveal>
@@ -440,7 +441,7 @@ const styles = StyleSheet.create({
   // The ink gradient paints the page (login is the deliberate always-dark
   // exception to the PageField); the solid fallback is the gradient's deepest
   // stop so nothing lighter ever flashes behind it (keyboard resize, overscroll).
-  container: { flex: 1, backgroundColor: GRADIENT_INK_DARK[2] },
+  container: { flex: 1, backgroundColor: IS_TEAL ? TEAL_HERO[2] : GRADIENT_INK_DARK[2] },
   decor: { opacity: 0.5 },
   // Above the backdrop layer in every stacking model (web z-index, native zIndex).
   scroll: { zIndex: 1 },
