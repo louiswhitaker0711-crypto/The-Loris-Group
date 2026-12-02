@@ -1674,20 +1674,16 @@ export default function HomeScreen() {
       <View style={[styles.heroBand, { paddingTop: insets.top + 10, backgroundColor: surface.deep }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }]}>
       <LinearGradient colors={[surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
       <LinearGradient colors={[surface.glow, surface.glowClear]} start={{ x: 1, y: 0 }} end={{ x: 0.35, y: 1 }} style={StyleSheet.absoluteFill} pointerEvents="none" />
-      {/* A team leader's look: their logo faded in the corner, and its name on top.
-          A logo on its own white background gets the white look instead: it
-          sits on the white band as it is, with no box round it. */}
+      {/* A team leader's look: their logo and team name on top, no faded copy
+          behind My week (it showed as a grey box over the card; the Owner,
+          2 Dec 2026). A logo on its own white background gets the white look:
+          it sits on the white band as it is, with no box round it. */}
       {/* The Loris look: the TLG mark faded in the corner, where a team leader's logo goes. */}
       {!surface.team ? (
         <View pointerEvents="none" style={styles.heroMarkWatermark}>
           {IS_TEAL
             ? <VertexMark size={230} gradient opacity={0.24} />
             : <VertexMark size={230} gradient opacity={0.16} />}
-        </View>
-      ) : null}
-      {surface.team?.logo ? (
-        <View pointerEvents="none" style={[styles.heroWatermark, surface.light && styles.heroWatermarkLight]}>
-          <Image source={{ uri: surface.team.logo }} style={{ width: '100%', height: '100%' }} resizeMode="contain" />
         </View>
       ) : null}
       {surface.team ? (
@@ -1873,8 +1869,6 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   headerDate: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.inkText, opacity: 0.92, marginTop: 6, letterSpacing: 0.6 },
   headerAvatar: { width: 48, height: 48, borderRadius: 15, borderWidth: 2, borderColor: surface.accent },
   headerAvatarFallback: { backgroundColor: surface.mid, alignItems: 'center', justifyContent: 'center' },
-  heroWatermark: { position: 'absolute', right: -70, top: 40, width: 300, height: 190, opacity: 0.14 },
-  heroWatermarkLight: { opacity: 0.12, right: -30, top: 20, width: 340, height: 260 },
   heroMarkWatermark: { position: 'absolute', right: -40, top: 10 },
   heroTeamRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   heroTeamTile: { width: 36, height: 36, borderRadius: 11, backgroundColor: '#ffffff', padding: 4 },
