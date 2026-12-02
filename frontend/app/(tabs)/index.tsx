@@ -1681,7 +1681,7 @@ export default function HomeScreen() {
       {!surface.team ? (
         <View pointerEvents="none" style={styles.heroMarkWatermark}>
           {IS_TEAL
-            ? <VertexMark size={230} color="#ffffff" opacity={0.24} />
+            ? <VertexMark size={230} gradient opacity={0.24} />
             : <VertexMark size={230} gradient opacity={0.16} />}
         </View>
       ) : null}
@@ -1700,8 +1700,8 @@ export default function HomeScreen() {
       ) : (
         // The Loris look: the Owner's own logo on the hero.
         <View style={styles.heroTeamRow}>
-          {/* Teal & Blossom: the negative (white) logo on the teal band. */}
-          {IS_TEAL ? <VertexMark size={36} color="#ffffff" /> : <VertexMark size={IS_BLOSSOM ? 38 : 34} gradient tile={IS_BLOSSOM} />}
+          {/* Teal & Blossom: the negative (pale sunrise) logo on the teal band. */}
+          {IS_TEAL ? <VertexMark size={36} gradient /> : <VertexMark size={IS_BLOSSOM ? 38 : 34} gradient tile={IS_BLOSSOM} />}
           <Text style={styles.heroTeamName} numberOfLines={1}>{APP_SHORT_NAME.toUpperCase()}</Text>
         </View>
       )}
