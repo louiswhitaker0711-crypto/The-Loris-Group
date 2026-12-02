@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, IS_GREEN_LOGO, IS_TEAL, lk, lks } from '../theme/look';
+import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/look';
 /**
  * The app frame: a left sidebar and closable tabs along the top (VS Code /
  * OwnerIQ style), replacing the old floating bottom bar.
@@ -61,6 +61,8 @@ const C = {
   activeBg: lk('rgba(34,208,236,0.12)'),
   // Teal & Blossom: white items and pale labels on the teal menu.
   ...(IS_TEAL ? { text: '#ffffff', muted: '#e6f6f6', faint: 'rgba(235,250,250,0.78)', activeBg: 'rgba(255,255,255,0.14)' } : {}),
+  // Navy & Blossom (the Owner, 2 Dec 2026): the near-black menu felt too dark and heavy, so a softer brand navy-blue.
+  ...(IS_NAVY ? { side: '#16376a', sideEdge: 'rgba(255,255,255,0.08)', text: '#ffffff', muted: '#dbe6f3', faint: 'rgba(219,230,243,0.78)', activeBg: 'rgba(255,255,255,0.12)', hover: 'rgba(255,255,255,0.06)' } : {}),
 };
 
 // ── Insets ───────────────────────────────────────────────────────────────────
