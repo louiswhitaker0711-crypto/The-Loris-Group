@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, lk, lks } from '../theme/look';
+import { IS_BLOSSOM, IS_TEAL, lk, lks } from '../theme/look';
 /**
  * The app frame: a left sidebar and closable tabs along the top (VS Code /
  * OwnerIQ style), replacing the old floating bottom bar.
@@ -59,6 +59,8 @@ const C = {
   onLime: lk('#0c2340'),
   hover: lk('rgba(238,244,250,0.06)'),
   activeBg: lk('rgba(34,208,236,0.12)'),
+  // Teal & Blossom: white items and pale labels on the teal menu.
+  ...(IS_TEAL ? { text: '#ffffff', muted: '#e6f6f6', faint: 'rgba(235,250,250,0.78)', activeBg: 'rgba(255,255,255,0.14)' } : {}),
 };
 
 // ── Insets ───────────────────────────────────────────────────────────────────

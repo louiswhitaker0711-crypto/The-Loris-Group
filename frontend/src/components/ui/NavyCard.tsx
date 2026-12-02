@@ -1,4 +1,4 @@
-import { lk } from '../../theme/look';
+import { IS_TEAL, lk } from '../../theme/look';
 /**
  * NavyCard — the navy hero card of the Nov 2026 look: a navy gradient with a
  * cyan glow in the top-right corner and soft 24px corners. Screens put their
@@ -25,7 +25,15 @@ export const ON_NAVY = {
   glass: 'rgba(255,255,255,0.08)',
   glassBorder: 'rgba(255,255,255,0.14)',
   track: 'rgba(255,255,255,0.14)',
-} as const;
+  // Teal & Blossom: the band is brighter, so labels go near-white and the glass, lines and tracks firmer.
+  ...(IS_TEAL ? {
+    soft: '#f2fbfb',
+    muted: '#e0f5f6',
+    glass: 'rgba(255,255,255,0.14)',
+    glassBorder: 'rgba(255,255,255,0.26)',
+    track: 'rgba(255,255,255,0.30)',
+  } : {}),
+};
 
 export const NAVY_TOP = lk('#081a30');
 export const NAVY_LOW = lk('#12305c');
