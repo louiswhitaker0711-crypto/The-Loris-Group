@@ -15,7 +15,7 @@ export const MARK_BOX = 1000;
 /** The logo's own top-to-bottom gradient (cyan to blue). */
 // Phthalo & Blossom trial look (src/theme/look.ts): cyan into phthalo.
 export const MARK_GRADIENT = (IS_BLOSSOM
-  ? ['#00D3E9', '#0f8a8c', '#0b2b2a']
+  ? ['#00D3E9', '#0f8a8c', '#11403d']
   : ['#00D3E9', '#0094DF', lk('#2864D9')]) as readonly [string, string, string];
 
 export const MARK_PATH =

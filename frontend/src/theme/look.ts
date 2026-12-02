@@ -72,12 +72,12 @@ export function syncOfficeLook(officeLook: unknown) {
 
 // ── Phthalo & Blossom ────────────────────────────────────────────────────────
 export const BLOSSOM = {
-  phthalo: '#0b2b2a',
+  phthalo: '#11403d',
   teal: '#0f6f70',
   blossom: '#f4a7bf',
   blossomDeep: '#e98fae',
   blossomSoft: '#f8c3d3',
-  onBlossom: '#0b2b2a',
+  onBlossom: '#11403d',
 } as const;
 
 /** A main-button fill: the colour given in the Loris look, blossom in the trial. */
@@ -89,16 +89,16 @@ export const MARK_GRADIENT_INK = ['#22d0ec', '#7fd6e6', '#f4a7bf'] as const;
 /** Loris colour (lower case) → its Phthalo & Blossom match. */
 const HEX: Record<string, string> = {
   // Navy surfaces → phthalo
-  '#0c2340': '#0b2b2a', // forest
-  '#081a30': '#061a19', // deep
-  '#12305c': '#0f3f3d',
-  '#0e2748': '#0a2e2c',
-  '#163e7a': '#0f4a48',
-  '#0f2d57': '#0b3331',
-  '#12356f': '#0b3b39',
-  '#0b1e38': '#072120',
-  '#08172b': '#061a19',
-  '#040b15': '#020a0a',
+  '#0c2340': '#11403d', // forest
+  '#081a30': '#0a2a28', // deep
+  '#12305c': '#13524f',
+  '#0e2748': '#0f4441',
+  '#163e7a': '#115351',
+  '#0f2d57': '#104b49',
+  '#12356f': '#105451',
+  '#0b1e38': '#0a312f',
+  '#08172b': '#0a2a28',
+  '#040b15': '#030f0f',
   // Brand blues → teal
   '#1d4fa8': '#0f6f70', // mid / primary
   '#2864d9': '#11807f', // leaf
@@ -111,7 +111,7 @@ const HEX: Record<string, string> = {
   '#0c8eb9': '#0c9aa0', // dark-mode primary
   '#7fb2e5': '#7fd0cc',
   // Ink and text
-  '#12294a': '#0e2c2a',
+  '#12294a': '#123e3b',
   '#2a425e': '#2b4542',
   '#51657f': '#52665f',
   // Light surfaces and lines
@@ -135,20 +135,20 @@ const HEX: Record<string, string> = {
   '#c0cfdd': '#c0d6d2',
   '#9cabbe': '#9cb6b1',
   // Dark mode surfaces
-  '#060e1a': '#04100f',
-  '#0b1c30': '#082120',
-  '#11325f': '#0f3a38',
-  '#091727': '#071816',
+  '#060e1a': '#061816',
+  '#0b1c30': '#0c312f',
+  '#11325f': '#15504d',
+  '#091727': '#0a2421',
   '#1a4a96': '#1a5a57',
   '#375880': '#3a6b66',
   // Secondary blues: tints, panels, coins, ribbons, planner, posters
   '#e7f0f9': '#e5f0ed',
   '#8ea8c8': '#8eb0a9',
   '#dbe9f6': '#d9ebe7',
-  '#10315d': '#0e3836',
+  '#10315d': '#14504d',
   '#e4eef8': '#e2eeeb',
-  '#0c4a6e': '#0b4a48',
-  '#07121e': '#04110f',
+  '#0c4a6e': '#0d5855',
+  '#07121e': '#061916',
   '#e0f2fe': '#e0f5f2',
   '#7dd3fc': '#8fdcd6',
   '#0e7490': '#0f6f70',
@@ -158,8 +158,8 @@ const HEX: Record<string, string> = {
   '#0a8fb0': '#0a9196',
   '#ccdff2': '#cbe2dd',
   '#f8fbfd': '#f7fbfa',
-  '#0c1c31': '#081d1c',
-  '#0a1e37': '#07201e',
+  '#0c1c31': '#0c2b29',
+  '#0a1e37': '#0a2f2c',
   '#0284c7': '#0a8f95',
   '#1f53ad': '#0f6f70',
   '#0ea5d7': '#0aa5b5',
@@ -168,19 +168,19 @@ const HEX: Record<string, string> = {
   '#b8c5d6': '#b6cbc6',
   '#e6eefc': '#e4efec',
   '#d3e0ed': '#d1e2de',
-  '#0b4f63': '#0b4f4c',
+  '#0b4f63': '#0c5854',
   '#107a94': '#0f7a79',
   '#0d6a86': '#0d6a69',
   '#3d5a85': '#3d635e',
   '#9fb3cc': '#9fbab4',
   '#f1f4f8': '#f0f5f3',
-  '#0b223e': '#072220',
+  '#0b223e': '#0a322f',
   '#8fa7c4': '#8fb0a9',
   '#a0b1c6': '#a0b8b2',
   '#3b4e66': '#3b5651',
   '#445f81': '#44665f',
   '#2f5fb3': '#0f7574',
-  '#060e19': '#04100f',
+  '#060e19': '#061816',
   '#a8b6c7': '#a8bdb8',
   '#4f6e94': '#4f7570',
   '#184589': '#0f5f60',
@@ -194,9 +194,9 @@ const HEX: Record<string, string> = {
 
 /** Loris "r,g,b" → its Phthalo & Blossom match (for rgba() strings). */
 const RGB: Record<string, string> = {
-  '12,35,64': '11,43,42',
-  '8,26,48': '6,26,25',
-  '16,32,58': '9,34,33',
+  '12,35,64': '17,64,61',
+  '8,26,48': '10,42,40',
+  '16,32,58': '13,50,49',
   '29,79,168': '15,111,112',
   '40,100,217': '17,128,127',
   '10,155,203': '10,165,181',
@@ -206,16 +206,16 @@ const RGB: Record<string, string> = {
   '34,208,236': '20,176,186',
   '34,211,238': '20,176,186',
   '231,240,249': '229,240,237',
-  '5,12,21': '3,12,11',
+  '5,12,21': '4,18,16',
   '160,177,198': '160,184,178',
-  '9,22,38': '6,22,21',
-  '9,29,53': '7,30,29',
-  '8,20,34': '5,19,18',
-  '6,14,24': '4,14,13',
-  '7,17,29': '5,17,16',
-  '11,27,47': '8,28,27',
+  '9,22,38': '9,33,31',
+  '9,29,53': '10,44,43',
+  '8,20,34': '7,28,27',
+  '6,14,24': '6,21,19',
+  '7,17,29': '7,25,24',
+  '11,27,47': '12,41,40',
   '37,99,168': '15,111,112',
-  '8,19,33': '5,19,18',
+  '8,19,33': '7,28,27',
   '36,94,206': '17,128,127',
 };
 

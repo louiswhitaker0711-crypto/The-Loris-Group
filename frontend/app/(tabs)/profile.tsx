@@ -1766,7 +1766,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
           <View style={styles.row}>
             {([
               { key: 'loris', label: 'Loris', hint: 'Navy, blue, cyan', swatch: ['#0c2340', '#1d4fa8', '#22d0ec'] },
-              { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#0b2b2a', '#22d0ec', '#f4a7bf'] },
+              { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#11403d', '#22d0ec', '#f4a7bf'] },
             ] as const).map((opt) => {
               const active = LOOK === opt.key;
               return (
@@ -1846,7 +1846,7 @@ const createAppearanceStyles = (colors: any) => StyleSheet.create({
   swatchRow: { flexDirection: 'row', gap: 4, marginBottom: 2 },
   launchBtn: { marginTop: 10, minHeight: 48, borderRadius: 14, alignItems: 'center', justifyContent: 'center', paddingHorizontal: 16, backgroundColor: '#f4a7bf' },
   launchBtnQuiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
-  launchText: { fontSize: 15, fontWeight: '800', color: '#0b2b2a' },
+  launchText: { fontSize: 15, fontWeight: '800', color: '#11403d' },
   launchTextQuiet: { color: colors.textSecondary, fontWeight: '700' },
   swatch: { width: 16, height: 16, borderRadius: 5 },
   statusHint: {
