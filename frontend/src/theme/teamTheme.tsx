@@ -36,7 +36,7 @@ export type Surface = {
   soft: string;
   muted: string;
   /** Set only in the team look. */
-  team: null | { name: string; logo: string | null };
+  team: null | { name: string; logo: string | null; clear?: boolean };
   /** The white team look (a logo on its own white background). */
   light: boolean;
   /** The top bar and side menu: always dark, with its own accent. */
@@ -223,7 +223,8 @@ export function TeamThemeProvider({ children }: { children: React.ReactNode }) {
   const surface = useMemo<Surface>(() => {
     if (!look) return LORIS_SURFACE;
     const first = (u.name || '').trim().split(' ')[0];
-    const team = { name: (u.team_name || '').trim() || (first ? `${first}'s team` : 'Your team'), logo: u.team_logo || null };
+    const team = { name: (u.team_name || '').trim() || (first ? `${first}'s team` : 'Your team'), logo: u.team_logo || null,
+      clear: !!u.team_logo && !!u.team_colors_auto?.clear_bg };
     const bar = { bar: look.deep, barAccent: look.accent };
     if (lightBg) {
       return { ...LORIS_SURFACE, ...look.whiteLook, ...ON_WHITE, ...bar, team, light: true };

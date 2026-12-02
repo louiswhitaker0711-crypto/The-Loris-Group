@@ -1686,6 +1686,15 @@ export default function HomeScreen() {
             : <VertexMark size={230} gradient opacity={0.16} />}
         </View>
       ) : null}
+      {/* A cut-out team logo (see-through background) goes big and faded in
+          the corner, in white like the Loris mark, where the TLG mark sits for
+          everyone else. A logo with its own background doesn't (it showed as a
+          box; the Owner, 2 Dec 2026). */}
+      {surface.team?.logo && surface.team.clear && !surface.light ? (
+        <View pointerEvents="none" style={styles.heroTeamMark}>
+          <Image source={{ uri: surface.team.logo }} style={{ width: '100%', height: '100%', tintColor: '#ffffff' }} resizeMode="contain" />
+        </View>
+      ) : null}
       {surface.team ? (
         <View style={styles.heroTeamRow}>
           {surface.team.logo ? (
@@ -1870,8 +1879,9 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   headerAvatar: { width: 48, height: 48, borderRadius: 15, borderWidth: 2, borderColor: surface.accent },
   headerAvatarFallback: { backgroundColor: surface.mid, alignItems: 'center', justifyContent: 'center' },
   heroMarkWatermark: { position: 'absolute', right: -40, top: 10 },
+  heroTeamMark: { position: 'absolute', right: -40, top: 10, width: 230, height: 230, opacity: 0.16 },
   heroTeamRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  heroTeamTile: { width: 36, height: 36, borderRadius: 11, backgroundColor: '#ffffff', padding: 4 },
+  heroTeamTile: { width: 44, height: 44, borderRadius: 13, backgroundColor: '#ffffff', padding: 5 },
   heroTeamLogoWide: { width: 190, height: 84, marginVertical: -6 },
   heroTeamName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 15, letterSpacing: 1.6, color: surface.text },
   poweredRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
