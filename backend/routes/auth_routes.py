@@ -400,7 +400,7 @@ async def get_me(request: Request):
     except Exception:
         user["has_team"] = False
     # A logo uploaded before team colours existed: pick its colours once.
-    if user.get("team_logo") and "light_bg" not in (user.get("team_colors_auto") or {}):
+    if user.get("team_logo") and "clear_bg" not in (user.get("team_colors_auto") or {}):
         try:
             from core.team_colors import ensure_auto_colors
             user["team_colors_auto"] = await ensure_auto_colors(db, user)
@@ -611,7 +611,7 @@ async def set_my_team_logo(req: ProfileImageRequest, request: Request):
         await db.users.update_one({"_id": ObjectId(user["id"])}, {"$set": {"team_logo": req.image, **_auto_colors(req.image)}})
         return {"ok": True, "team_logo": req.image}
     try:
-        url, _key = await media_store.store_avatar(f"team-{user['id']}", req.image)
+        url, _key = await media_store.store_team_logo(f"team-{user['id']}", req.image)
     except ValueError:
         raise HTTPException(status_code=400, detail="Couldn't read that image. Try a JPEG or PNG.")
     except RuntimeError:

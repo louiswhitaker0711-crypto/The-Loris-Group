@@ -36,7 +36,7 @@ export type Surface = {
   soft: string;
   muted: string;
   /** Set only in the team look. */
-  team: null | { name: string; logo: string | null };
+  team: null | { name: string; logo: string | null; clear?: boolean };
   /** The white team look (a logo on its own white background). */
   light: boolean;
   /** The top bar and side menu: always dark, with its own accent. */
@@ -145,6 +145,18 @@ function readableOn(c: RGB, bg: RGB): RGB {
 export type TeamColors = { primary?: string | null; accent?: string | null; light_bg?: boolean | null };
 
 /** The team's surface and primary from its two colours. */
+/** Degrees between two colours' hues on the colour wheel (0–180). */
+function hueGap(a: number[], b: number[]): number {
+  const hue = ([r, g, b2]: number[]) => {
+    const mx = Math.max(r, g, b2), mn = Math.min(r, g, b2), d = mx - mn;
+    if (!d) return 0;
+    const h = mx === r ? ((g - b2) / d) % 6 : mx === g ? (b2 - r) / d + 2 : (r - g) / d + 4;
+    return (h * 60 + 360) % 360;
+  };
+  const g = Math.abs(hue(a) - hue(b));
+  return Math.min(g, 360 - g);
+}
+
 export function deriveTeamLook(colors: TeamColors) {
   const p = toRgb(isHex(colors.primary) ? colors.primary : lk('#1d4fa8'));
   const deep = toLum(p, 0.012);
@@ -154,13 +166,19 @@ export function deriveTeamLook(colors: TeamColors) {
   const accent = readableOn(accentRaw, mid);
   const primary = readableUnderWhite(p);
   const [ar, ag, ab] = accent.map(Math.round);
+  // The hero's corner glow. An accent close in hue to the main colour glows
+  // in the accent (the Loris cyan on navy); one far away (gold on purple)
+  // mixed into a muddy grey-brown, so it glows in a brighter main colour
+  // instead (the Owner, 3 Dec 2026).
+  const glowRgb = hueGap(p, accentRaw) > 60 ? toLum(p, 0.14) : accent;
+  const [lr, lg, lb] = glowRgb.map(Math.round);
   return {
     primary: toHex(primary),
     deep: toHex(deep),
     mid: toHex(mid),
     accent: toHex(accent),
-    glow: `rgba(${ar},${ag},${ab},0.32)`,
-    glowClear: `rgba(${ar},${ag},${ab},0)`,
+    glow: `rgba(${lr},${lg},${lb},0.45)`,
+    glowClear: `rgba(${lr},${lg},${lb},0)`,
     onAccent: contrast(accent, BLACK) >= contrast(accent, WHITE) ? toHex(toLum(p, 0.012)) : '#ffffff',
     soft: toHex(mix(toLum(p, 0.04), WHITE, 0.82)),
     muted: toHex(mix(toLum(p, 0.04), WHITE, 0.68)),
@@ -223,7 +241,8 @@ export function TeamThemeProvider({ children }: { children: React.ReactNode }) {
   const surface = useMemo<Surface>(() => {
     if (!look) return LORIS_SURFACE;
     const first = (u.name || '').trim().split(' ')[0];
-    const team = { name: (u.team_name || '').trim() || (first ? `${first}'s team` : 'Your team'), logo: u.team_logo || null };
+    const team = { name: (u.team_name || '').trim() || (first ? `${first}'s team` : 'Your team'), logo: u.team_logo || null,
+      clear: !!u.team_logo && !!u.team_colors_auto?.clear_bg };
     const bar = { bar: look.deep, barAccent: look.accent };
     if (lightBg) {
       return { ...LORIS_SURFACE, ...look.whiteLook, ...ON_WHITE, ...bar, team, light: true };

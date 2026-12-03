@@ -139,6 +139,50 @@ async def store_avatar(user_id: str, image: str) -> Tuple[str, str]:
     return avatar_url(key), key
 
 
+def has_alpha(raw: bytes) -> bool:
+    """True when the picture has see-through pixels (a PNG logo cut out)."""
+    from PIL import Image
+    try:
+        img = Image.open(io.BytesIO(raw))
+    except Exception:
+        return False
+    if img.mode == "P" and "transparency" in img.info:
+        img = img.convert("RGBA")
+    if img.mode not in ("RGBA", "LA"):
+        return False
+    return img.split()[-1].getextrema()[0] < 250
+
+
+def normalize_logo(raw: bytes, max_side: int = AVATAR_MAX_SIDE) -> Tuple[bytes, str]:
+    """A team logo: kept as a PNG when it has see-through parts, so a cut-out
+    logo sits on the team's colours with no box round it (the Owner, 2 Dec
+    2026); anything else is saved like an avatar (JPEG)."""
+    if not has_alpha(raw):
+        return normalize_avatar(raw, max_side), "jpg"
+    from PIL import Image, ImageOps
+    img = ImageOps.exif_transpose(Image.open(io.BytesIO(raw))).convert("RGBA")
+    if max(img.size) > max_side:
+        img.thumbnail((max_side, max_side), Image.LANCZOS)
+    out = io.BytesIO()
+    img.save(out, format="PNG", optimize=True)
+    return out.getvalue(), "png"
+
+
+async def store_team_logo(owner_id: str, image: str) -> Tuple[str, str]:
+    """Upload a team logo and return (public url, key); PNG kept for cut-outs.
+    Raises ValueError for an unreadable image, RuntimeError if R2 refused it."""
+    raw = decode_image(image)
+    try:
+        data, ext = normalize_logo(raw)
+    except Exception as ex:
+        raise ValueError("unreadable image") from ex
+    safe_uid = re.sub(r"[^A-Za-z0-9_-]", "", str(owner_id))[:64] or "team"
+    key = f"{AVATAR_PREFIX}{safe_uid}/{uuid.uuid4().hex}.{ext}"
+    if not await object_storage.put_bytes(key, data, "image/png" if ext == "png" else "image/jpeg"):
+        raise RuntimeError("storage upload failed")
+    return avatar_url(key), key
+
+
 async def delete_avatar_url(url: Optional[str]) -> None:
     key = key_from_avatar_url(url)
     if key:

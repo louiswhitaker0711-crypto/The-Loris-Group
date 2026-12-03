@@ -1398,10 +1398,11 @@ function TeamNameSection() {
       const out = await ImageManipulator.manipulateAsync(
         asset.uri,
         [{ resize: { width: 400 } }],
-        { compress: 0.8, format: ImageManipulator.SaveFormat.JPEG, base64: true },
+        // PNG keeps a cut-out logo see-through (JPEG turned it into a black box).
+        { format: ImageManipulator.SaveFormat.PNG, base64: true },
       );
       if (!out.base64) throw new Error('no image');
-      const { data } = await apiService.updateTeamLogo(`data:image/jpeg;base64,${out.base64}`);
+      const { data } = await apiService.updateTeamLogo(`data:image/png;base64,${out.base64}`);
       // Reload: the server also picked the team's colours out of the logo.
       try { const me = (await apiService.getMe()).data; if (me) setUser({ ...(user as any), ...me }); }
       catch { if (user) setUser({ ...user, team_logo: data?.team_logo || null }); }
