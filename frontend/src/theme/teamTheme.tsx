@@ -73,18 +73,18 @@ export const LORIS_SURFACE: Surface = {
   text: '#ffffff',
   kicker: lk('#9fd8ea'),
   glass: 'rgba(255,255,255,0.07)',
-  // Teal & Blossom (the Owner, 2 Dec 2026): a bright teal-cyan band, lit from
-  // the top corner, deepening under the big white numbers; phthalo on pink.
+  // Sea Blue & Blossom (the Owner, 3 Dec 2026): a bright cyan band, lit from the
+  // top corner, deepening into sea blue under the big white numbers; navy on pink.
   ...(IS_TEAL ? {
-    deep: '#14949e',
-    mid: '#0f7479',
-    glow: 'rgba(34,181,196,0.55)',
-    glowClear: 'rgba(34,181,196,0)',
-    onAccent: '#11403d',
-    soft: '#eefafa',
-    muted: '#d9f1f2',
-    bar: '#0f6366',
-    kicker: '#e6f7f8',
+    deep: '#1a9cc4',
+    mid: '#1772a0',
+    glow: 'rgba(29,188,210,0.55)',
+    glowClear: 'rgba(29,188,210,0)',
+    onAccent: '#12294a',
+    soft: '#eef9fc',
+    muted: '#dcf1f8',
+    bar: '#125a77',
+    kicker: '#e6f6fb',
   } : {}),
   glassBorder: 'rgba(255,255,255,0.12)',
   track: 'rgba(255,255,255,0.12)',

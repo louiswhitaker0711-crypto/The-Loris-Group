@@ -49,9 +49,11 @@ export const LOOK: Look = readLook();
  */
 export const IS_BLOSSOM = LOOK !== 'loris';
 /**
- * Teal & Blossom (the Owner, 2 Dec 2026): the same as Phthalo & Blossom but the
- * dark navy surfaces become a bright teal-cyan (the logo's own colours), so the
- * app keeps its energy. Phthalo stays as the ink and the dark end of the logo.
+ * Sea Blue & Blossom (the Owner, 3 Dec 2026; key 'teal', it replaced Teal &
+ * Blossom): the navy surfaces become a bright cyan-into-sea-blue, halfway
+ * between the teal and a cyan-led blue, so the app keeps the teal's energy but
+ * reads as blue. The original blue logo, the pale sunrise negative on the
+ * bands, blossom-pink accents with navy text. Light surfaces and ink stay Loris.
  */
 export const IS_TEAL = LOOK === 'teal';
 /**
@@ -61,7 +63,7 @@ export const IS_TEAL = LOOK === 'teal';
  */
 export const IS_NAVY = LOOK === 'navy';
 /** The trial looks built on the green logo (Phthalo & Blossom, Teal & Blossom). */
-export const IS_GREEN_LOGO = IS_BLOSSOM && !IS_NAVY;
+export const IS_GREEN_LOGO = IS_BLOSSOM && !IS_NAVY && !IS_TEAL;
 
 /** Switch this device's look and reload so every screen picks it up. */
 export function setLook(next: Look) {
@@ -98,7 +100,7 @@ export const BLOSSOM = {
   blossom: '#f4a7bf',
   blossomDeep: '#e98fae',
   blossomSoft: '#f8c3d3',
-  onBlossom: IS_NAVY ? '#12294a' : '#11403d',
+  onBlossom: IS_NAVY || IS_TEAL ? '#12294a' : '#11403d',
 } as const;
 
 /** A main-button fill: the colour given in the Loris look, blossom in the trial. */
@@ -226,33 +228,33 @@ const HEX: Record<string, string> = {
  * Dark mode keeps the phthalo surfaces from HEX.
  */
 const TEAL_HEX: Record<string, string> = {
-  '#0c2340': '#0f6366', // forest: bars, side menu, dark cards
-  '#081a30': '#0b5558', // deep
-  '#12305c': '#11727a',
-  '#0e2748': '#0f686c',
-  '#163e7a': '#13808a',
-  '#0f2d57': '#106d73',
-  '#12356f': '#0f7c80',
-  '#0b1e38': '#0d5a5d',
-  '#08172b': '#0b5558',
-  '#0b223e': '#0d5f62',
-  '#0a1e37': '#0d5a5d',
-  '#0c1c31': '#0c5154',
-  '#10315d': '#11727a',
-  '#184589': '#13808a',
-  '#1d4fa8': '#0f7c80', // mid
+  '#0c2340': '#125a77', // forest: bars, dark cards
+  '#081a30': '#0f4d68', // deep
+  '#12305c': '#1772a0',
+  '#0e2748': '#14668c',
+  '#163e7a': '#1a7fae',
+  '#0f2d57': '#156a92',
+  '#12356f': '#1772a0',
+  '#0b1e38': '#115270',
+  '#08172b': '#0f4d68',
+  '#0b223e': '#125673',
+  '#0a1e37': '#115270',
+  '#0c1c31': '#0f4a64',
+  '#10315d': '#1772a0',
+  '#184589': '#1a7fae',
+  '#1d4fa8': '#1772a0', // mid
 };
 
 /** The teal-cyan hero gradient: bright corner, deep end under the white numbers. */
-export const TEAL_HERO = ['#22b5c4', '#159aa6', '#0f7c80'] as const;
+export const TEAL_HERO = ['#1dbcd2', '#1898bc', '#1772a0'] as const;
 
 const TEAL_RGB: Record<string, string> = {
-  '12,35,64': '15,99,102',
-  '8,26,48': '11,85,88',
-  '16,32,58': '13,90,93',
-  '11,27,47': '13,90,93',
-  '9,29,53': '13,90,93',
-  '5,12,21': '8,62,64', // glass panels on the bands
+  '12,35,64': '18,90,119',
+  '8,26,48': '15,77,104',
+  '16,32,58': '17,82,112',
+  '11,27,47': '17,82,112',
+  '9,29,53': '17,82,112',
+  '5,12,21': '10,55,75', // glass panels on the bands
 };
 
 /** Navy & Blossom: only the accent changes (cyan and the warm amber → blossom); navy, blues and glows stay. */
@@ -297,12 +299,13 @@ export function lk(color: string): string {
   if (!IS_BLOSSOM || typeof color !== 'string') return color;
   const key = color.toLowerCase();
   if (IS_NAVY) return NAVY_HEX[key] ?? color;
+  if (IS_TEAL && !TEAL_HEX[key] && !/^rgba?\(/i.test(color.trim())) return NAVY_HEX[key] ?? color;
   const hex = (IS_TEAL && TEAL_HEX[key]) || HEX[key];
   if (hex) return hex;
   const m = /^rgba?\(\s*(\d+)\s*,\s*(\d+)\s*,\s*(\d+)\s*(,.*)?\)$/i.exec(color.trim());
   if (m) {
     const k = `${m[1]},${m[2]},${m[3]}`;
-    const swap = (IS_TEAL && TEAL_RGB[k]) || RGB[k];
+    const swap = IS_TEAL ? TEAL_RGB[k] : RGB[k];
     if (swap) return m[4] ? `rgba(${swap}${m[4]})` : `rgb(${swap})`;
   }
   return color;

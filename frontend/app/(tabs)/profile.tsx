@@ -1701,7 +1701,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
     enabled: isAdmin && !!officeId,
   });
   const officeLook: Look = (['blossom', 'teal', 'navy'] as const).find((k) => k === officeLookQ.data?.look) ?? 'loris';
-  const LOOK_NAMES: Record<Look, string> = { loris: 'Loris', blossom: 'Phthalo & Blossom', teal: 'Teal & Blossom', navy: 'Navy & Blossom' };
+  const LOOK_NAMES: Record<Look, string> = { loris: 'Loris', blossom: 'Phthalo & Blossom', teal: 'Sea Blue & Blossom', navy: 'Navy & Blossom' };
   // The launch button launches the trial look this device is on (Navy & Blossom if on Loris).
   const launchLook: Look = LOOK === 'loris' ? 'navy' : LOOK;
   const launch = useMutation({
@@ -1770,7 +1770,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
             {([
               { key: 'loris', label: 'Loris', hint: 'Navy, blue, cyan', swatch: ['#0c2340', '#1d4fa8', '#22d0ec'] },
               { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#11403d', '#22d0ec', '#f4a7bf'] },
-              { key: 'teal', label: 'Teal & Blossom', hint: 'Teal-cyan, phthalo, blossom', swatch: ['#22b5c4', '#0f7c80', '#f4a7bf'] },
+              { key: 'teal', label: 'Sea Blue & Blossom', hint: 'Cyan, sea blue, blossom', swatch: ['#1dbcd2', '#1772a0', '#f4a7bf'] },
               { key: 'navy', label: 'Navy & Blossom', hint: 'Navy, blue, blossom', swatch: ['#0c2340', '#2864d9', '#f4a7bf'] },
             ] as const).map((opt) => {
               const active = LOOK === opt.key;
