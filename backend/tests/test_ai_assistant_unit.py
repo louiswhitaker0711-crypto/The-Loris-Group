@@ -362,7 +362,7 @@ def test_context_is_slim_person_page_sends_no_duplicate_weeks():
     assert "weeks" not in out and "badges" not in text and "office_avg" not in text and "profile_image" not in text
     assert out["coach"] == "Coach Example" and out["law_of_averages"]["recent"]["steps"] == {"spoken_to→pitches_commenced": 24}
     assert out["cod_now"]["name"] == "Self Management"
-    assert MAX_CONTEXT_CHARS <= 24_000
+    assert MAX_CONTEXT_CHARS <= 36_000
 
 
 def test_chat_caches_the_stable_part_of_the_prompt(monkeypatch):
@@ -469,3 +469,22 @@ def test_coaching_library_is_in_both_ais():
         assert word not in COACHING_GUIDE.lower(), word
     assert COACHING_GUIDE in ai_assistant.ABOUT
     assert "HOW WE COACH" in claude_connector.instructions()
+
+
+def test_days_so_far_reads_in_office_and_off_days():
+    from datetime import date
+    from core.ai_context import _days_so_far
+    days = [{"status": "pc"}, {"status": "pc"}, {"status": "in", "over30": 1, "under30": 1},
+            {"status": "in", "over30": 3}, {"status": "off"}, {"status": "off"}, {"status": "off"}]
+    # Thursday: Mon–Wed are on Bells, today isn't yet.
+    assert _days_so_far(days, date(2026, 12, 3), True) == [
+        "Mon: in office", "Tue: in office", "Wed: in the field, 2 sign-ups"]
+    assert _days_so_far(days, date(2026, 12, 3), False)[-1] == "Sat: not filled in"
+
+
+def test_fit_slims_everyone_before_dropping_anyone():
+    from core.ai_context import _fit, MAX_CONTEXT_CHARS
+    team = [{"name": f"Person {i}", "sign_ups_by_week": [1] * 6, "this_week_days": ["Mon: in office"],
+             "recent_breakdowns": [{"date": "2026-12-01", "why": "x" * 1500}] * 3} for i in range(12)]
+    out = json.loads(_fit({"team": team, "my_recent_sector_days": []}))
+    assert len(out["team"]) == 12 and len(json.dumps(out)) <= MAX_CONTEXT_CHARS

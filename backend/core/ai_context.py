@@ -23,8 +23,11 @@ from auth import get_subtree_ids, sees_whole_office
 from core.app_time import APP_TZ
 from database import db
 
-# The whole context is capped so one AI call stays a few pence.
-MAX_CONTEXT_CHARS = 24_000
+# The whole context is capped so one AI call stays a few pence. It's the
+# cached part of a chat, so follow-ups read it at about a tenth of the price.
+# Raised from 24k (the Owner, 3 Dec 2026): the team block was being cut and
+# the coach lost people (and asked for their numbers).
+MAX_CONTEXT_CHARS = 36_000
 WEEKS_OF_TREND = 6
 DAYS_OF_SECTORS = 7
 
@@ -188,15 +191,28 @@ async def today_in_field(user: dict) -> dict:
 
 
 def _fit(ctx: dict) -> str:
-    """JSON, trimmed to the cap: the team block shrinks first, then sectors."""
+    """JSON, trimmed to the cap. Nobody is dropped until everyone has been
+    slimmed: first each team row loses its older breakdowns and graded-day
+    detail, then rows are cut from the end, then sectors and my page."""
     dump = lambda x: json.dumps(x, ensure_ascii=False, default=str, separators=(",", ":"))  # noqa: E731
     text = dump(ctx)
-    for key in ("team", "my_recent_sector_days", "my_page"):
+    team = ctx.get("team") if isinstance(ctx.get("team"), list) else []
+    # 1. Slim every team row before anyone goes.
+    for slim_step in (lambda r: r.update(recent_breakdowns=(r.get("recent_breakdowns") or [])[:1]),
+                      lambda r: (r.get("development") or {}).get("new_start", {}).pop("recent_graded_days", None),
+                      lambda r: r.pop("recent_breakdowns", None),
+                      lambda r: r.pop("this_week_days", None) if r.get("this_week_days") == "not on Bells" else None):
+        if len(text) <= MAX_CONTEXT_CHARS:
+            break
+        for r in team:
+            slim_step(r)
+        text = dump(ctx)
+    for key in ("my_recent_sector_days", "team", "my_page"):
         if len(text) <= MAX_CONTEXT_CHARS:
             break
         if isinstance(ctx.get(key), list):
             while ctx[key] and len(text) > MAX_CONTEXT_CHARS:
-                ctx[key] = ctx[key][: max(0, len(ctx[key]) // 2)] if len(ctx[key]) > 1 else []
+                ctx[key] = ctx[key][:-1]
                 text = dump(ctx)
         elif key in ctx and len(text) > MAX_CONTEXT_CHARS:
             ctx[key] = "(left out: too long)"
@@ -308,6 +324,81 @@ def slim_page(page: dict | None) -> dict | None:
             "cod_now": {k: current.get(k) for k in ("stage", "name", "done", "total") if k in current} if current else None}
 
 
+DAY_SHORT = ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun")
+DAY_WORDS = {"in": "in the field", "off": "not filled in", "ab": "scheduled off", "ns": "no show",
+             "rt": "retrain", "nc": "not counted", "pc": "in office", "sd": "shadow day"}
+
+
+def _days_so_far(days: list, today: date, this_week: bool) -> list[str]:
+    """Someone's week on Bells, day by day up to yesterday (today isn't on
+    Bells until the end of the day): "Mon: in office", "Wed: in the field, 3"."""
+    stop = today.weekday() if this_week else 7
+    out = []
+    for i, d in enumerate((days or [])[:stop]):
+        d = d or {}
+        st = d.get("status") or "off"
+        sales = int((d.get("over30") or 0) + (d.get("under30") or 0))
+        if i == 6 and st in ("off", "ab") and not sales:
+            continue  # Sundays only show when someone works one
+        word = DAY_WORDS.get(st, st)
+        out.append(f"{DAY_SHORT[i]}: {word}" + (f", {sales} sign-ups" if st == "in" or sales else ""))
+    return out
+
+
+def _team_total(t: dict) -> dict:
+    sales = t.get("total_sales") or 0
+    return {k: v for k, v in {
+        "team": t.get("team_name"), "leader": t.get("leader_name"), "people": t.get("member_count"),
+        "sign_ups": sales, "days_in_field": t.get("days_worked"), "piece_average": t.get("piece_average"),
+        "gold_pct": t.get("pct_over30") if sales else None, "round_pct": t.get("pct_memberships") if sales else None,
+        "last_week_sign_ups": t.get("last_week_total_sales"),
+    }.items() if v is not None}
+
+
+async def bells_picture(user: dict, today: date, ids: set[str] | None = None) -> dict:
+    """This week and last week from Bells as the person sees it: each person's
+    days (so In office and Scheduled off aren't read as missed days) and every
+    team's totals, teams as they were that week, visitors left out."""
+    from routes.bells import _aggregate_teams_from_enriched, bells_week_for
+    this_we = week_ending_of(today)
+    last_we = (date.fromisoformat(this_we) - timedelta(days=7)).isoformat()
+    out: dict = {"days_by_person": {}, "teams": {}}
+    sheets = {}
+    for label, we in (("this_week", this_we), ("last_week", last_we)):
+        try:
+            sheets[label] = await bells_week_for(user, we, adopt_plan_goal=False)
+        except Exception:
+            sheets[label] = None
+    for label, sheet in sheets.items():
+        if not sheet:
+            continue
+        entries = sheet.get("entries") or []
+        if ids is not None:
+            # Only the people this person can see (their own team for a BA).
+            entries = [e for e in entries if str(e.get("user_id") or "") in ids]
+        if label == "this_week":
+            for e in entries:
+                if e.get("user_id"):
+                    out["days_by_person"][str(e["user_id"])] = _days_so_far(e.get("days"), today, True)
+        prev = {}
+        if label == "this_week" and sheets.get("last_week"):
+            for e in (sheets["last_week"].get("entries") or []):
+                k = e.get("user_id") or (e.get("user_name") or "").strip().lower()
+                prev[k] = int(e.get("total_sales") or 0)
+        try:
+            teams = _aggregate_teams_from_enriched(entries, prev, -1)
+        except Exception:
+            teams = []
+        me = str(user["id"])
+        teams.sort(key=lambda t: (str(t.get("leader_id")) != me, -(t.get("total_sales") or 0)))
+        out["teams"][label] = [_team_total(t) for t in teams]
+        ot = sheet.get("office_totals") or {}
+        out.setdefault("office", {})[label] = {k: ot.get(k) for k in ("total_sales", "total_over30",
+                                                                        "total_memberships", "days_worked",
+                                                                        "piece_average") if ot.get(k) is not None}
+    return out
+
+
 async def build_context(user: dict) -> dict:
     """Everything this person's AI can see, as one dict."""
     from routes.claude_connector import strip_private
@@ -345,7 +436,14 @@ async def build_context(user: dict) -> dict:
         my_dev = await development_of(me)
     except Exception:
         my_dev = None
+    try:
+        bells = await bells_picture(user, today, None if whole else ids)
+    except Exception:
+        bells = {"days_by_person": {}, "teams": {}}
+    days_by = bells.get("days_by_person") or {}
     team = [_team_row(i) for i in names]
+    for row, i in zip(team, list(names)):
+        row["this_week_days"] = days_by.get(i) or "not on Bells"
     for row, i in zip(team, list(names)):
         try:
             row["development"] = await development_of(i)
@@ -401,6 +499,9 @@ async def build_context(user: dict) -> dict:
         "me": {"name": user.get("name"), "role": role_label(user.get("role")), "development": my_dev,
                "sees": "the whole office" if whole else ("my team" if team_ids else "only myself")},
         "my_weeks": rows.get(me, {}).get("weeks", {}),
+        "my_days_this_week": days_by.get(me) or [],
+        "teams_on_bells": bells.get("teams") or {},
+        "office_on_bells": bells.get("office") or {},
         "weeks_oldest_first": weeks,
         "bells_note": "Bells is filled in at the end of each day, so today is never on it: this week's numbers run "
                       "to yesterday. Ignore today's Bells; ask how today's going if you need it.",
