@@ -215,7 +215,8 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
       return;
     }
     const routing = k === 'route';
-    const halfLine = halfOn && (routing || k === 'done');
+    // A route is always half street (the Owner, 3 Dec 2026).
+    const halfLine = routing || (halfOn && k === 'done');
     try {
       const r = await apiService.saveCoverage({ date: dt, lines: [pts], leader_id: lid,
         kind: routing ? 'route' : k === 'plan' && (d?.can_confirm || d?.can_plan_areas) ? 'plan'
@@ -673,7 +674,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
             <View style={[s.switch, snap && s.switchOn]}><View style={[s.knob, snap && s.knobOn]} /></View>
             <Text style={s.line}>Snap to streets</Text>
           </Pressable>
-          {(kind === 'done' || kind === 'route') && (
+          {kind === 'done' && (
             <Pressable onPress={() => setHalf(!half)} style={s.switchRow} accessibilityRole="switch" accessibilityState={{ checked: half }} testID="map-half">
               <View style={[s.switch, half && s.switchOn]}><View style={[s.knob, half && s.knobOn]} /></View>
               <Text style={s.line}>Half street</Text>
@@ -692,7 +693,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
       {drawing && (
         <Text style={s.small}>
           {kind === 'route' ? (routeTool === 'draw'
-              ? `Draw the ${hopLabel(plans ? colour : (myColour || colour)).toLowerCase()} hop's route with one finger, the way they'll walk it: arrows show the way it's drawn. ${half ? 'Half street is on: draw on the side of the road they’ll work. ' : ''}`
+              ? `Draw the ${hopLabel(plans ? colour : (myColour || colour)).toLowerCase()} hop's route with one finger, the way they'll walk it: arrows show the way it's drawn. Draw on the side of the road they’ll work. `
               : `Tap the map where the ${routeTool === 'start' ? 'start' : 'finish'} flag goes. `)
             : plans && kind === 'plan' ? `Draw the ${hopLabel(colour).toLowerCase()} area with one finger. `
             : !leads && kind === 'request' ? 'Draw the extra streets you’d like with one finger, then press Send request: it goes to your sector leader as one request. '
