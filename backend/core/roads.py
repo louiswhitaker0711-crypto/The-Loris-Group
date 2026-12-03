@@ -41,6 +41,7 @@ STEP_M = 8.0             # resample the stroke every 8 m
 MAX_OUT = 380            # points per line (the server keeps 400)
 SEARCH_M = 160.0         # how far a route between two points may wander
 BETA = 6.0               # transition: metres of extra route per unit cost
+JUMP = 25.0              # cost of jumping between roads with no short way round
 
 _locks: dict[str, asyncio.Lock] = {}
 _failed: dict[str, float] = {}   # tile key → when a fetch last failed (don't hammer a busy server)
@@ -248,7 +249,9 @@ def match_line(latlngs: list, nodes: dict, ways: list, tol_m: float = 25.0) -> d
     samples = _resample(raw, STEP_M)
     if len(samples) < 2:
         samples = [raw[0], raw[-1]]
-    tol = max(6.0, min(60.0, float(tol_m or 25.0)))
+    # Lines are often drawn loosely, a little way off the road: reach a bit
+    # further than the finger's width and let the roads' continuity decide.
+    tol = max(20.0, min(60.0, float(tol_m or 25.0) * 1.6))
     sigma = max(5.0, tol / 2.5)
     cands = [net.near(x, y, tol) for x, y in samples]
     memo: dict = {}
@@ -301,8 +304,11 @@ def match_line(latlngs: list, nodes: dict, ways: list, tol_m: float = 25.0) -> d
                 for pj, cj in enumerate(prev):
                     r, via = route(cj, ck)
                     if r == math.inf or r > straight * 4 + 60:
-                        continue
-                    cost = score[pj] + abs(r - straight) / BETA
+                        # A jump to a road with no short way round: allowed,
+                        # but dear, so the line keeps to one road where it can.
+                        cost, via = score[pj] + JUMP, None
+                    else:
+                        cost = score[pj] + abs(r - straight) / BETA
                     if cost < best:
                         best, arg = cost, (pj, via)
                 new_score.append(best + em)
@@ -330,22 +336,61 @@ def match_line(latlngs: list, nodes: dict, ways: list, tol_m: float = 25.0) -> d
         line = smooth(raw)
         return {"line": [f.ll(*p) for p in _rdp(line, 0.8)], "side": "left", "snapped": False}
 
-    # Build the line: matched runs along the roads, gaps as drawn.
+    def bridge(a: dict, b: dict, drawn_len: float):
+        """Join two matched stretches along the roads (never straight across
+        houses), if the roads give a sensible way round; else None."""
+        limit = max(250.0, drawn_len * 3 + 80)
+        ea, eb = net.edges[a["e"]], net.edges[b["e"]]
+        if a["e"] == b["e"]:
+            return []
+        best = (math.inf, None)
+        for u, du in ((ea[0], a["t"] * ea[2]), (ea[1], (1 - a["t"]) * ea[2])):
+            dist, parent = net.dijkstra(u, limit)
+            for v, dv in ((eb[0], b["t"] * eb[2]), (eb[1], (1 - b["t"]) * eb[2])):
+                if v in dist and du + dist[v] + dv < best[0]:
+                    best = (du + dist[v] + dv, _path(parent, u, v))
+        if best[1] is None or best[0] > drawn_len * 2.5 + 60:
+            return None
+        return best[1]
+
+    # Build the line: matched runs along the roads; between them, the roads
+    # that join them, or the line as drawn where there are no roads.
     out: list[tuple[float, float]] = []
     where: dict[int, int] = {}          # sample index → index in `out`
     matched = 0
     last = -1
+    prev_cand = None
     for chain in runs:
         first_i = chain[0][0]
-        if first_i > last + 1:
-            out.extend(smooth(samples[last + 1:first_i]))
-        for si, cand, via in chain:
-            for node in via:
+        joined = None
+        if prev_cand is not None:
+            gap = samples[last:first_i + 1]
+            drawn_len = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(gap, gap[1:]))
+            joined = bridge(prev_cand, chain[0][1], drawn_len)
+        if joined is not None:
+            for node in joined:
                 out.append(net.xy[node])
+        elif first_i > last + 1:
+            out.extend(smooth(samples[last + 1:first_i]))
+        prev_si = None
+        for si, cand, via in chain:
+            if via is None and prev_si is not None:
+                seg = samples[prev_si:si + 1]
+                drawn_len = sum(math.hypot(q[0] - p[0], q[1] - p[1]) for p, q in zip(seg, seg[1:]))
+                via = bridge(prev_c, cand, drawn_len)
+                if via is None:
+                    # No road joins them: keep the line as drawn, never a
+                    # straight cut across the houses.
+                    out.extend(smooth(samples[prev_si + 1:si]))
+                    via = []
+            for node in via or []:
+                out.append(net.xy[node])
+            prev_si, prev_c = si, cand
             where[si] = len(out)
             out.append((cand["x"], cand["y"]))
             matched += 1
         last = chain[-1][0]
+        prev_cand = chain[-1][1]
     if last < n - 1:
         out.extend(smooth(samples[last + 1:]))
 
