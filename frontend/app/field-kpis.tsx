@@ -36,6 +36,10 @@ import { PillTabs, Kicker } from '../src/components/ui/PillTabs';
 import { useParallaxScroll } from '../src/components/ui/Parallax';
 import { APP_LOCALE } from '../src/utils/appTime';
 import { KpiCoverageNote } from '../src/components/kpi/KpiCoverageNote';
+import { buildKpiBulletinHtml, buildKpiSnapshotHtml, kpiBulletinLabel, KpiBulletin } from '../src/utils/kpiBulletin';
+import { exportPdfFromHtml, captureHtmlImage, isDesktopWeb, CapturedImage } from '../src/utils/deliverPdf';
+import { BulletinPreview } from '../src/components/bulletin/BulletinPreview';
+import { showAlert } from '../src/utils/showAlert';
 
 // ── date helpers (local calendar day) ──────────────────────────────────────
 const ymd = (d: Date) =>
@@ -101,6 +105,13 @@ const ROW_METRICS = [
   { key: 'sales', h: 'Sign-ups' },
 ];
 
+// First names for the group chat; a surname initial when two share one.
+const shortNames = (full: string[]) => {
+  const count: Record<string, number> = {};
+  full.forEach((n) => { const f = n.trim().split(' ')[0].toLowerCase(); count[f] = (count[f] || 0) + 1; });
+  return full.map((n) => { const p = n.trim().split(' '); return count[p[0].toLowerCase()] > 1 && p.length > 1 ? `${p[0]} ${p[p.length - 1][0]}` : p[0]; });
+};
+
 const fmt = (n: any) => (n === null || n === undefined ? '—' : Number(n).toLocaleString(APP_LOCALE));
 const fmt1 = (n: any) => (n === null || n === undefined ? '—' : Number(n).toFixed(n >= 100 ? 0 : 1));
 const hexToRgba = (hex: string, a: number) => {
@@ -158,6 +169,15 @@ export default function FieldKpisScreen() {
   const [ratioOpen, setRatioOpen] = useState(() => saved?.ratioOpen ?? true);
   const [repFilter, setRepFilter] = useState<Set<string>>(() => new Set(saved?.repFilter ?? []));
   const [filterOpen, setFilterOpen] = useState(false);
+  // Sharing (the Owner, 9 Dec 2026): Share KPIs (this screen as a picture,
+  // with a message) and Generate bulletin (AI-written, edited first). Admins.
+  const [shareOpen, setShareOpen] = useState(false);
+  const [shareMsg, setShareMsg] = useState('');
+  const [bulletinOpen, setBulletinOpen] = useState(false);
+  const [bulletin, setBulletin] = useState<KpiBulletin | null>(null);
+  const [writing, setWriting] = useState(false);
+  const [making, setMaking] = useState(false);
+  const [preview, setPreview] = useState<(CapturedImage & { title: string; html: string }) | null>(null);
 
   // Persist to the module store on any change (cleared on app force-close).
   useEffect(() => {
@@ -258,6 +278,54 @@ export default function FieldKpisScreen() {
       (k) => (ratios[k] = totals.sales ? +(totals[k] / totals.sales).toFixed(2) : null));
     return { reps: sorted, totals, avgDay, ratios, includedCount: incl.length, excludedCount: selected.length - incl.length };
   }, [data, reps, repFilter]);
+
+  // Picture out: a preview on a laptop, the share sheet on a phone.
+  const deliver = async (html: string, title: string, filename: string) => {
+    setMaking(true);
+    try {
+      if (isDesktopWeb()) {
+        const img = await captureHtmlImage(html, { filename, width: 612, sizeToContent: true });
+        setPreview({ ...img, title, html });
+      } else {
+        await exportPdfFromHtml(html, { filename, dialogTitle: title, width: 612, sizeToContent: true });
+      }
+      return true;
+    } catch (e: any) {
+      showAlert('Could not make the picture', e?.message || 'Try again.');
+      return false;
+    } finally { setMaking(false); }
+  };
+  const shareKpis = async () => {
+    const active = view.reps.filter((r: any) => !r.zero);
+    const names = shortNames(active.map((r: any) => r.rep_name || r.badge_number || 'Someone'));
+    const html = buildKpiSnapshotHtml({
+      range: { from, to }, totals: { ...totals, ...(coverage ? { sales: coverage.bells_sales } : {}) },
+      avgDay, ratios, includedCount: view.includedCount, message: shareMsg,
+      reps: active.map((r: any, i: number) => ({ name: names[i], days: r.active_days || 0, totals: r.totals || {}, excluded: r.excluded })),
+    });
+    if (await deliver(html, `Field KPIs ${kpiBulletinLabel({ from, to })}`, `field-kpis-${from}-${to}.pdf`)) setShareOpen(false);
+  };
+  const writeBulletin = async () => {
+    setWriting(true);
+    try {
+      const { data } = await api.post('/kpi-bulletin', { from_date: from, to_date: to, exclude: excludeParam || undefined });
+      setBulletin(data);
+    } catch (e: any) {
+      showAlert('Could not write the bulletin', e?.response?.data?.detail || e?.message || 'Try again.');
+      setBulletinOpen(false);
+    } finally { setWriting(false); }
+  };
+  const openBulletin = () => { setBulletin(null); setBulletinOpen(true); writeBulletin(); };
+  const editLine = (list: 'good' | 'work_on', i: number, v: string | null) => setBulletin((b) => {
+    if (!b) return b;
+    const lines = [...b.writing[list]];
+    if (v === null) lines.splice(i, 1); else if (i >= lines.length) lines.push(v); else lines[i] = v;
+    return { ...b, writing: { ...b.writing, [list]: lines } };
+  });
+  const shareBulletin = async () => {
+    if (!bulletin) return;
+    if (await deliver(buildKpiBulletinHtml(bulletin), `KPI Bulletin ${kpiBulletinLabel(bulletin.range)}`, `kpi-bulletin-${from}-${to}.pdf`)) setBulletinOpen(false);
+  };
 
   const shownReps = view.reps;
   const totals = view.totals;
@@ -383,6 +451,18 @@ export default function FieldKpisScreen() {
             </View>
           ) : (
             <>
+              {isAdmin && (
+                <View style={styles.shareRow}>
+                  <TouchableOpacity style={styles.shareBtn} onPress={() => setShareOpen(true)} accessibilityRole="button" testID="kpi-share">
+                    <Ionicons name="share-outline" size={15} color={colors.primary} />
+                    <Text style={styles.shareTxt}>Share KPIs</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={[styles.shareBtn, styles.shareBtnOn]} onPress={openBulletin} accessibilityRole="button" testID="kpi-bulletin">
+                    <Ionicons name="sparkles-outline" size={15} color={colors.onPrimary} />
+                    <Text style={[styles.shareTxt, { color: colors.onPrimary }]}>Generate bulletin</Text>
+                  </TouchableOpacity>
+                </View>
+              )}
               {/* Totals: the headline sign-ups, then every step of the day. */}
               <Kicker style={styles.sectionHead} count={`${view.includedCount} in the field`}>Totals</Kicker>
               <View style={styles.grid}>
@@ -563,6 +643,73 @@ export default function FieldKpisScreen() {
         </View>
       </ScrollView>
 
+      {/* Share KPIs: the screen as a picture, with a message on top */}
+      <Modal visible={shareOpen} transparent animationType="slide" onRequestClose={() => setShareOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => { if (!dismissKeyboardIfOpen(kbInset)) setShareOpen(false); }}>
+          <Pressable style={[styles.sheet, { paddingBottom: 32 + kbInset }]} onPress={(e) => e.stopPropagation?.()}>
+            <Text style={styles.sheetTitle}>Share KPIs · {kpiBulletinLabel({ from, to })}</Text>
+            <Text style={styles.helpTxt}>A picture of these KPIs for the group chat. Add a message to go on top, or leave it blank.</Text>
+            <TextInput style={styles.msgInput} value={shareMsg} onChangeText={setShareMsg} multiline
+              placeholder="e.g. Great Monday team, let's push pitched tomorrow" placeholderTextColor={colors.textMuted} />
+            <TouchableOpacity style={[styles.doneBtn, making && { opacity: 0.6 }]} disabled={making} onPress={shareKpis}>
+              {making ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.doneTxt}>Make picture</Text>}
+            </TouchableOpacity>
+          </Pressable>
+        </Pressable>
+      </Modal>
+
+      {/* Generate bulletin: AI-written, edited here, then made into a picture */}
+      <Modal visible={bulletinOpen} transparent animationType="slide" onRequestClose={() => setBulletinOpen(false)}>
+        <Pressable style={styles.backdrop} onPress={() => { if (!dismissKeyboardIfOpen(kbInset)) setBulletinOpen(false); }}>
+          <Pressable style={[styles.sheet, { maxHeight: '90%', paddingBottom: 32 + kbInset }]} onPress={(e) => e.stopPropagation?.()}>
+            <Text style={styles.sheetTitle}>KPI Bulletin · {kpiBulletinLabel({ from, to })}</Text>
+            {writing || !bulletin ? (
+              <View style={{ paddingVertical: 36, alignItems: 'center', gap: 10 }}>
+                <ActivityIndicator color={colors.primary} />
+                <Text style={styles.helpTxt}>Writing it from your numbers…</Text>
+              </View>
+            ) : (
+              <>
+                <ScrollView keyboardShouldPersistTaps="handled" style={{ flexGrow: 0 }}>
+                  <Text style={styles.dateLabel}>Headline</Text>
+                  <TextInput style={styles.lineInput} value={bulletin.writing.headline}
+                    onChangeText={(v) => setBulletin({ ...bulletin, writing: { ...bulletin.writing, headline: v } })} />
+                  {([['good', "What's good"], ['work_on', 'What to work on']] as const).map(([list, label]) => (
+                    <View key={list} style={{ marginTop: 14 }}>
+                      <Text style={styles.dateLabel}>{label}</Text>
+                      {bulletin.writing[list].map((line, i) => (
+                        <View key={i} style={styles.lineRow}>
+                          <TextInput style={[styles.lineInput, { flex: 1 }]} value={line} multiline onChangeText={(v) => editLine(list, i, v)} />
+                          <TouchableOpacity onPress={() => editLine(list, i, null)} hitSlop={{ top: 8, bottom: 8, left: 8, right: 8 }} accessibilityLabel="Remove line">
+                            <Ionicons name="close-circle" size={20} color={colors.textMuted} />
+                          </TouchableOpacity>
+                        </View>
+                      ))}
+                      <TouchableOpacity onPress={() => editLine(list, bulletin.writing[list].length, '')} style={{ paddingVertical: 6 }}>
+                        <Text style={styles.filterAction}>+ Add a line</Text>
+                      </TouchableOpacity>
+                    </View>
+                  ))}
+                  <Text style={[styles.helpTxt, { marginTop: 12 }]}>
+                    Standouts: {bulletin.standouts.length ? bulletin.standouts.map((s) => `${s.title} ${s.name}`).join(' · ') : 'nobody at or above good yet'}.
+                    {bulletin.ai ? '' : ' (Written from the numbers: the AI could not be reached.)'}
+                  </Text>
+                </ScrollView>
+                <View style={{ flexDirection: 'row', gap: 8, marginTop: 12 }}>
+                  <TouchableOpacity style={[styles.doneBtn, styles.againBtn]} onPress={writeBulletin} disabled={making}>
+                    <Text style={[styles.doneTxt, { color: colors.primary }]}>Write it again</Text>
+                  </TouchableOpacity>
+                  <TouchableOpacity style={[styles.doneBtn, { flex: 1 }, making && { opacity: 0.6 }]} disabled={making} onPress={shareBulletin}>
+                    {making ? <ActivityIndicator color={colors.onPrimary} /> : <Text style={styles.doneTxt}>Make picture</Text>}
+                  </TouchableOpacity>
+                </View>
+              </>
+            )}
+          </Pressable>
+        </Pressable>
+      </Modal>
+      {preview && <BulletinPreview img={preview} onClose={() => setPreview(null)} />}
+
       {/* week-ending scroll picker */}
       <Modal visible={weekPickerOpen} transparent animationType="fade" onRequestClose={() => setWeekPickerOpen(false)}>
         <Pressable style={styles.backdrop} onPress={() => setWeekPickerOpen(false)}>
@@ -733,6 +880,14 @@ const createStyles = (c: any) => StyleSheet.create({
   subMeta: { fontFamily: fonts.body, fontSize: 10, color: c.textMuted },
   subCell: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: c.textSecondary, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
 
+  shareRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
+  shareBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  shareBtnOn: { backgroundColor: c.primary, borderColor: c.primary },
+  shareTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
+  msgInput: { minHeight: 90, marginTop: 10, borderWidth: 1, borderColor: c.border, borderRadius: 10, padding: 10, fontFamily: fonts.body, fontSize: 14, color: c.text, textAlignVertical: 'top' },
+  lineRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+  lineInput: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 13.5, color: c.text, marginTop: 4 },
+  againBtn: { paddingHorizontal: 16, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
   helpTxt: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted, marginTop: 8 },
   errTxt: { fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, textAlign: 'center', marginTop: 40 },
   empty: { alignItems: 'center', marginTop: 16, paddingVertical: 32, paddingHorizontal: 24, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, gap: 10 },
