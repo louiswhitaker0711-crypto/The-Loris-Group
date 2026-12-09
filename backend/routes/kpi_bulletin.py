@@ -20,7 +20,7 @@ from pydantic import BaseModel
 
 from auth import get_current_user
 from core.brand import BRITISH_ENGLISH, SELF_EMPLOYED_TERMS
-from core.kpi_bulletin import build_facts, fallback_writing
+from core.kpi_bulletin import build_facts, fallback_writing, previous_range
 from core.llm_keys import anthropic_api_key
 from core.rate_limit import take_ai_quota
 from routes.daily_breakdown import no_dashes
@@ -41,14 +41,19 @@ SYSTEM = (
     "from the Owner. Self-employed Brand Ambassadors (BAs) sign up customers to The "
     "Modern Milkman. Judge everything against the Owner's Law of Averages for a day "
     "(120 doors, 70 spoken to, 25 pitched, 15 closed, 4+ sign-ups), never against the "
-    "office average. Use their words: 'pitched' (never 'presented'), 'sign-ups', "
+    "office average. As an office, the piece average (sign-ups per BA per day) is good at 3 "
+    "or more, amber from 2 to under 3 and red under 2: an office on 3 is doing well, so say "
+    "so (4+ is each BA's own aim). Lead with the positives and be encouraging, never "
+    "negative: anything trending up on the period before is a positive worth saying. "
+    "Use their words: 'pitched' (never 'presented'), 'sign-ups', "
     "'spoken to'. Direct, warm, energetic, plain; no hype words, no dashes, no emojis "
     "except at most one in the headline. Never invent a number: use only the figures "
     "given. " + BRITISH_ENGLISH + " " + SELF_EMPLOYED_TERMS
 )
 
 PROMPT = """Here are the office's field numbers for {when} as JSON. office_steps is the
-average per BA per day against the Law of Averages (target); office_rates is each
+average per BA per day against the Law of Averages (target; for sign-ups the office's
+good is 3, see 'good'), with 'before' and 'trend' against the period before (previous_range); office_rates is each
 step's conversion against good; standouts were picked by the app; people is each
 BA's own numbers (per_day and rates in %).
 
@@ -57,7 +62,7 @@ BA's own numbers (per_day and rates in %).
 Write JSON only, in this shape:
 {{"headline": "one line, under 12 words, where we are as an office",
   "good": ["2 to 4 short lines: what's going well, naming the people behind it where it helps"],
-  "work_on": ["1 to 3 short lines: the office's biggest gaps and what to do about them on the doors, as a team; NEVER name or point at any individual here"]}}
+  "work_on": ["1 to 3 short lines: the next step up for the office and how to do it on the doors, as a team, framed positively; NEVER name or point at any individual here"]}}
 Only name people for positives. Never name anyone in work_on.
 Each line under 25 words. Pick out what matters; don't list every number."""
 
@@ -75,7 +80,15 @@ async def kpi_bulletin(body: BulletinIn, request: Request):
     summary = await owneriq_summary(request, from_date=body.from_date, to_date=body.to_date,
                                     mc_pin=None, own_office=False, exclude=body.exclude,
                                     include_zero=False, team_of=None)
-    facts = build_facts(summary)
+    prev = None
+    try:
+        r = summary.get("range") or {}
+        pf, pt = previous_range(r["from"], r["to"])
+        prev = await owneriq_summary(request, from_date=pf, to_date=pt, mc_pin=None, own_office=False,
+                                     exclude=body.exclude, include_zero=False, team_of=None)
+    except Exception:
+        logger.exception("KPI bulletin: couldn't read the period before")
+    facts = build_facts(summary, prev)
     if not facts["people_count"]:
         raise HTTPException(status_code=400, detail="No field numbers for these days yet.")
 
@@ -87,7 +100,7 @@ async def kpi_bulletin(body: BulletinIn, request: Request):
             from emergentintegrations.llm.chat import LlmChat, UserMessage
             chat = LlmChat(api_key=key, session_id=f"kpi-bulletin-{uuid.uuid4().hex[:10]}",
                            system_message=SYSTEM).with_model("anthropic")
-            for_ai = {k: facts[k] for k in ("office_steps", "office_rates", "standouts", "people_count")}
+            for_ai = {k: facts[k] for k in ("office_steps", "office_rates", "standouts", "people_count", "previous_range")}
             for_ai["people"] = [{k: p[k] for k in ("name", "days", "per_day", "rates")} for p in facts["people"]]
             text = await asyncio.wait_for(chat.send_message(UserMessage(text=PROMPT.format(
                 when=_when(facts["range"]), facts=json.dumps(for_ai)))), timeout=30)

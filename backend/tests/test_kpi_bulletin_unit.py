@@ -62,3 +62,33 @@ def test_parse_writing_and_fallback():
 def test_work_ons_never_name_people():
     lines = ["Pitched from spoken to is the gap, as a team.", "Kai and Sam, lift your pitched number."]
     assert office_only(lines, ["Kai", "Sam", "Alex"]) == ["Pitched from spoken to is the gap, as a team."]
+
+
+def test_office_piece_average_bands():
+    from core.kpi_bulletin import office_piece_rag
+    assert office_piece_rag(3.0) == "green"     # an office on 3 is doing well
+    assert office_piece_rag(2.4) == "amber"
+    assert office_piece_rag(1.9) == "red"
+
+
+def test_previous_range():
+    from core.kpi_bulletin import previous_range
+    assert previous_range("2026-12-08", "2026-12-08") == ("2026-12-07", "2026-12-07")
+    assert previous_range("2026-12-07", "2026-12-07") == ("2026-12-05", "2026-12-05")   # Monday → Saturday
+    assert previous_range("2026-11-30", "2026-12-05") == ("2026-11-23", "2026-11-28")   # a week → the week before
+    assert previous_range("2026-11-01", "2026-11-30") == ("2026-10-02", "2026-10-31")
+
+
+def test_trends_against_the_period_before():
+    now = _summary([_rep("A", "Alex Example", 1, 120, 70, 25, 15, 3)])
+    before = _summary([_rep("A", "Alex Example", 1, 100, 60, 20, 12, 2)])
+    f = build_facts(now, before)
+    sales = next(s for s in f["office_steps"] if s["key"] == "sales")
+    assert sales["rag"] == "green" and sales["trend"] == "up" and sales["before"] == 2.0
+    assert build_facts(now)["office_steps"][0]["trend"] is None
+
+
+def test_office_sign_ups_from_closed_judged_on_a_3_piece_day():
+    f = build_facts(_summary([_rep("A", "Alex Example", 1, 120, 70, 25, 15, 3)]))
+    r = next(x for x in f["office_rates"] if x["key"] == "pitches_closed>sales")
+    assert r["target"] == 20 and r["rag"] == "green"

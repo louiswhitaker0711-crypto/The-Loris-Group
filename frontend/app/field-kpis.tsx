@@ -36,7 +36,7 @@ import { PillTabs, Kicker } from '../src/components/ui/PillTabs';
 import { useParallaxScroll } from '../src/components/ui/Parallax';
 import { APP_LOCALE } from '../src/utils/appTime';
 import { KpiCoverageNote } from '../src/components/kpi/KpiCoverageNote';
-import { buildKpiBulletinHtml, buildKpiSnapshotHtml, kpiBulletinLabel, KpiBulletin } from '../src/utils/kpiBulletin';
+import { buildKpiBulletinHtml, buildKpiSnapshotHtml, kpiBulletinLabel, previousRange, KpiBulletin } from '../src/utils/kpiBulletin';
 import { exportPdfFromHtml, captureHtmlImage, isDesktopWeb, CapturedImage } from '../src/utils/deliverPdf';
 import { BulletinPreview } from '../src/components/bulletin/BulletinPreview';
 import { showAlert } from '../src/utils/showAlert';
@@ -279,6 +279,15 @@ export default function FieldKpisScreen() {
     return { reps: sorted, totals, avgDay, ratios, includedCount: incl.length, excludedCount: selected.length - incl.length };
   }, [data, reps, repFilter]);
 
+  const prevQ = useQuery({
+    queryKey: ['owneriq-summary-prev', from, to, excludeParam],
+    enabled: shareOpen,
+    queryFn: async () => {
+      const pr = previousRange(from, to);
+      const { data } = await api.get('/owneriq/summary', { params: { from_date: pr.from, to_date: pr.to, exclude: excludeParam || undefined } });
+      return data;
+    },
+  });
   // Picture out: a preview on a laptop, the share sheet on a phone.
   const deliver = async (html: string, title: string, filename: string) => {
     setMaking(true);
@@ -298,7 +307,12 @@ export default function FieldKpisScreen() {
   const shareKpis = async () => {
     const active = view.reps.filter((r: any) => !r.zero);
     const names = shortNames(active.map((r: any) => r.rep_name || r.badge_number || 'Someone'));
-    const html = buildKpiSnapshotHtml({
+    // The period before, for the trend arrows (fetched when the sheet opens,
+    // so the share sheet still opens straight from the tap on a phone).
+    const p = prevQ.data;
+    const before = repFilter.size === 0 && p?.group_totals?.doors_knocked
+      ? { range: previousRange(from, to), avgDay: p.avg_per_rep_day || {} } : null;
+    const html = buildKpiSnapshotHtml({ before,
       range: { from, to }, totals: { ...totals, ...(coverage ? { sales: coverage.bells_sales } : {}) },
       avgDay, ratios, includedCount: view.includedCount, message: shareMsg,
       reps: active.map((r: any, i: number) => ({ name: names[i], days: r.active_days || 0, totals: r.totals || {}, excluded: r.excluded })),
