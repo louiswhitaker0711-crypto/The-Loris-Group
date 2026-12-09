@@ -92,3 +92,10 @@ def test_office_sign_ups_from_closed_judged_on_a_3_piece_day():
     f = build_facts(_summary([_rep("A", "Alex Example", 1, 120, 70, 25, 15, 3)]))
     r = next(x for x in f["office_rates"] if x["key"] == "pitches_closed>sales")
     assert r["target"] == 20 and r["rag"] == "green"
+
+
+def test_breakdown_context_is_passed_to_the_ai():
+    import inspect
+    from routes import daily_breakdown
+    src = inspect.getsource(daily_breakdown.daily_breakdown)
+    assert 'body.get("context")' in src and "never change or invent" in src
