@@ -15,6 +15,7 @@ import { apiService } from '../../api/client';
 import { useColors } from '../../theme/ThemeContext';
 import { toast } from '../../utils/toast';
 import { useAuth } from '../../auth/AuthContext';
+import { useKeyboardInset } from '../../hooks/useKeyboardInset';
 import { APP_LOCALE } from '../../utils/appTime';
 import { appTodayISO } from './types';
 
@@ -31,9 +32,13 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
   const [text, setText] = useState<string>('');
   const [meta, setMeta] = useState<any | null>(null);
   const [promptEditorOpen, setPromptEditorOpen] = useState(false);
+  // Anything to add for today (the Owner, 9 Dec 2026): sent with the numbers
+  // so the AI works it in. Kept until the sheet closes, so Regenerate reuses it.
+  const [context, setContext] = useState<string>('');
+  const kbInset = useKeyboardInset();
 
   const genMut = useMutation({
-    mutationFn: () => apiService.generateDailyBreakdown(date).then((r) => r.data),
+    mutationFn: () => apiService.generateDailyBreakdown(date, context).then((r) => r.data),
     onSuccess: (data: any) => {
       setText(data.text || '');
       setMeta(data.meta || null);
@@ -56,6 +61,7 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
   const handleClose = () => {
     setText('');
     setMeta(null);
+    setContext('');
     onClose();
   };
 
@@ -63,7 +69,7 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
     <Modal visible={visible} transparent animationType="slide" onRequestClose={handleClose}>
       <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={{ flex: 1 }}>
         <TouchableOpacity activeOpacity={1} onPress={handleClose} style={styles.overlay}>
-          <TouchableOpacity activeOpacity={1} style={styles.sheet}>
+          <TouchableOpacity activeOpacity={1} style={[styles.sheet, kbInset > 0 && { paddingBottom: 28 + kbInset }]}>
             <View style={styles.handle} />
 
             <View style={styles.header}>
@@ -105,6 +111,18 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
                 <Text style={styles.dateBadgeText}>{new Date(date + 'T00:00:00Z').toLocaleDateString(APP_LOCALE, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</Text>
               </View>
             </View>
+
+            {/* Optional context for the AI */}
+            <TextInput
+              style={styles.contextInput}
+              value={context}
+              onChangeText={setContext}
+              multiline
+              maxLength={1500}
+              placeholder="Add any context (optional), e.g. Val's first Gold, rain all afternoon, shout out the new starts"
+              placeholderTextColor={colors.textMuted}
+              testID="daily-breakdown-context"
+            />
 
             {/* Generate / Regenerate button */}
             <TouchableOpacity
@@ -368,6 +386,7 @@ function PromptEditor({ visible, onClose }: { visible: boolean; onClose: () => v
 const createStyles = (colors: any) => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 22, borderTopRightRadius: 22, padding: 16, paddingBottom: 28, maxHeight: '88%' },
+  contextInput: { minHeight: 64, maxHeight: 140, borderWidth: 1, borderColor: colors.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, backgroundColor: colors.surface, marginBottom: 10, textAlignVertical: 'top' },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 10 },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: 14 },
   title: { fontSize: 18, fontWeight: '900', color: colors.text },

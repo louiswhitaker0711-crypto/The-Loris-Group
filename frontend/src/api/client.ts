@@ -1683,8 +1683,8 @@ export const apiService = {
     api.put(`/admin/users/${encodeURIComponent(userId)}/amplifi-codes`, { amplifi_codes: codes }),
 
   // ── Daily Breakdown ────────────────────────────────────────────────
-  generateDailyBreakdown: (date: string) =>
-    api.post('/bells/daily-breakdown', { date }),
+  generateDailyBreakdown: (date: string, context?: string) =>
+    api.post('/bells/daily-breakdown', { date, context: context?.trim() || undefined }),
   setOfficeWeeklyGoal: (officeId: string, weekly_goal: number) =>
     api.put(`/offices/${encodeURIComponent(officeId)}/weekly-goal`, { weekly_goal }),
 
