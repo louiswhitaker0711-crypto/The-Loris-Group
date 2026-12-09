@@ -9,13 +9,42 @@ import { APP_LOCALE } from './appTime';
 export type KpiBulletin = {
   range: { from?: string; to?: string };
   people_count: number;
-  office_steps: { key: string; label: string; target: number; per_day: number; total: number; rag: Rag }[];
-  office_rates: { key: string; label: string; rate: number | null; target: number; rag: Rag }[];
+  office_steps: { key: string; label: string; target: number; good?: number; per_day: number; total: number; rag: Rag; before?: number | null; trend?: Trend }[];
+  office_rates: { key: string; label: string; rate: number | null; target: number; rag: Rag; before?: number | null; trend?: Trend }[];
+  previous_range?: { from?: string; to?: string } | null;
   standouts: { kind: 'volume' | 'ratio'; title: string; name: string; value: string; detail: string }[];
   writing: { headline: string; good: string[]; work_on: string[] };
   ai?: boolean;
 };
 type Rag = 'green' | 'amber' | 'red' | null;
+type Trend = 'up' | 'down' | 'same' | null | undefined;
+
+// The office's piece average (the Owner, 9 Dec 2026): 3+ is good as an
+// office (green), 2 to under 3 amber, under 2 red. 4+ stays each BA's aim.
+export const officePieceRag = (v: number): Rag => (v >= 3 ? 'green' : v >= 2 ? 'amber' : 'red');
+
+// Previous period to compare with (mirrors core/kpi_bulletin.previous_range).
+export function previousRange(from: string, to: string): { from: string; to: string } {
+  const d = (iso: string) => new Date(iso + 'T00:00:00Z');
+  const iso = (x: Date) => x.toISOString().slice(0, 10);
+  const n = Math.round((d(to).getTime() - d(from).getTime()) / 86400000) + 1;
+  if (n === 1) {
+    const x = d(from); x.setUTCDate(x.getUTCDate() - 1);
+    if (x.getUTCDay() === 0) x.setUTCDate(x.getUTCDate() - 1);
+    return { from: iso(x), to: iso(x) };
+  }
+  const shift = n <= 7 ? 7 : n;
+  const a = d(from), b = d(to);
+  a.setUTCDate(a.getUTCDate() - shift); b.setUTCDate(b.getUTCDate() - shift);
+  return { from: iso(a), to: iso(b) };
+}
+
+const trendOf = (now: number | null | undefined, before: number | null | undefined): Trend => {
+  if (now == null || before == null) return null;
+  if (now === before || Math.abs(now - before) < 0.05 * Math.max(Math.abs(before), 1e-9)) return 'same';
+  return now > before ? 'up' : 'down';
+};
+const arrow = (t: Trend, before: string) => !t ? '' : `<span style="font-size:8.5pt;font-weight:700;color:${t === 'up' ? '#166534' : t === 'down' ? '#991b1b' : '#51657f'};">${t === 'up' ? '▲' : t === 'down' ? '▼' : '='} ${before}</span>`;
 
 const RAG = {
   green: { fg: '#166534', bg: '#dcfce7' },
@@ -43,7 +72,8 @@ export function buildKpiBulletinHtml(d: KpiBulletin): string {
     return `<div style="flex:1;min-width:0;background:${k.bg};border-radius:10pt;padding:9pt 10pt;">
       <div style="font-family:${P.mono};font-size:8pt;letter-spacing:0.6pt;text-transform:uppercase;color:${P.ink};">${esc(s.label)}</div>
       <div style="font-size:22pt;font-weight:900;color:${k.fg};line-height:1.15;">${s.per_day.toLocaleString(APP_LOCALE)}</div>
-      <div style="font-size:8.5pt;color:${P.muted};">Aim ${s.target}${s.key === 'sales' ? '+' : ''} · ${s.total.toLocaleString(APP_LOCALE)} in all</div>
+      <div style="font-size:8.5pt;color:${P.muted};">${s.key === 'sales' ? `Good ${s.good ?? 3}+ · aim ${s.target}+` : `Aim ${s.target}`} · ${s.total.toLocaleString(APP_LOCALE)} in all</div>
+      ${s.before != null ? `<div>${arrow(s.trend, `was ${s.before.toLocaleString(APP_LOCALE)}`)}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -53,6 +83,7 @@ export function buildKpiBulletinHtml(d: KpiBulletin): string {
       <div style="font-size:9pt;color:${P.ink};font-weight:700;">${esc(r.label)}</div>
       <div style="font-size:17pt;font-weight:900;color:${k.fg};line-height:1.2;">${r.rate == null ? '–' : `${r.rate}%`}</div>
       <div style="font-size:8.5pt;color:${P.muted};">Good is ${r.target}%</div>
+      ${r.before != null ? `<div>${arrow(r.trend, `was ${r.before}%`)}</div>` : ''}
     </div>`;
   }).join('');
 
@@ -75,6 +106,7 @@ export function buildKpiBulletinHtml(d: KpiBulletin): string {
       <div style="font-family:${P.mono};font-size:9pt;letter-spacing:1.2pt;color:${P.lime};text-transform:uppercase;">${esc(ORG_NAME)}</div>
       <div style="font-family:${P.font};font-size:30pt;font-weight:900;line-height:1.05;margin-top:4pt;">KPI Bulletin</div>
       <div style="font-family:${P.mono};font-size:10pt;letter-spacing:0.8pt;margin-top:6pt;text-transform:uppercase;">${esc(kpiBulletinLabel(d.range))} · ${d.people_count} in the field</div>
+      ${d.previous_range ? `<div style="font-size:9pt;color:${P.lime};margin-top:3pt;">Arrows compare with ${esc(kpiBulletinLabel(d.previous_range))}</div>` : ''}
       ${d.writing.headline ? `<div style="font-size:15pt;font-weight:700;margin-top:10pt;color:#fff;">${esc(d.writing.headline)}</div>` : ''}
     </div>
     ${section(oneDay ? 'Average per BA' : 'Average per BA per day')}
@@ -84,7 +116,7 @@ export function buildKpiBulletinHtml(d: KpiBulletin): string {
     ${good ? section("What's good") + good : ''}
     ${work ? section('What to work on') + work : ''}
     ${stars ? section('Standouts') + `<div style="display:flex;flex-wrap:wrap;gap:8pt;">${stars}</div>` : ''}
-    <div style="font-size:8pt;color:${P.muted};margin-top:12pt;">Judged against our Law of Averages: 120 doors · 70 spoken to · 25 pitched · 15 closed · 4+ sign-ups.</div>
+    <div style="font-size:8pt;color:${P.muted};margin-top:12pt;">Judged against our Law of Averages: 120 doors · 70 spoken to · 25 pitched · 15 closed · 4+ sign-ups each. As an office, 3+ sign-ups per BA a day is good.</div>
   </div></body></html>`;
 }
 
@@ -99,6 +131,7 @@ export type KpiSnapshot = {
   includedCount: number;
   reps: { name: string; days: number; totals: Record<string, number>; excluded?: boolean }[];
   message?: string;
+  before?: { range: { from: string; to: string }; avgDay: Record<string, number> } | null;
 };
 const SNAP_STEPS = [
   { key: 'doors_knocked', label: 'Doors', aim: 120 },
@@ -108,7 +141,8 @@ const SNAP_STEPS = [
   { key: 'sales', label: 'Sign-ups', aim: 4 },
 ];
 const one = (n: number | null | undefined) => (n == null ? '–' : (Math.round(n * 10) / 10).toLocaleString(APP_LOCALE));
-const dayRag = (v: number, aim: number): Rag => (v >= aim ? 'green' : v >= aim * 0.85 ? 'amber' : 'red');
+const dayRag = (v: number, aim: number, key?: string): Rag =>
+  key === 'sales' ? officePieceRag(v) : (v >= aim ? 'green' : v >= aim * 0.85 ? 'amber' : 'red');
 
 export function buildKpiSnapshotHtml(d: KpiSnapshot): string {
   const P = POSTER;
@@ -123,11 +157,13 @@ export function buildKpiSnapshotHtml(d: KpiSnapshot): string {
   }).join('');
   const avg = SNAP_STEPS.map((s) => {
     const v = d.avgDay[s.key] || 0;
-    const k = RAG[dayRag(v, s.aim) || 'none'];
+    const k = RAG[dayRag(v, s.aim, s.key) || 'none'];
+    const b = d.before ? d.before.avgDay[s.key] : null;
     return `<div style="flex:1;min-width:0;background:${k.bg};border-radius:10pt;padding:8pt 10pt;">
       <div style="font-family:${P.mono};font-size:8pt;letter-spacing:0.6pt;text-transform:uppercase;color:${P.ink};">${esc(s.label)}</div>
       <div style="font-size:18pt;font-weight:900;color:${k.fg};line-height:1.2;">${one(v)}</div>
-      <div style="font-size:8.5pt;color:${P.muted};">Aim ${s.aim}${s.key === 'sales' ? '+' : ''}</div>
+      <div style="font-size:8.5pt;color:${P.muted};">${s.key === 'sales' ? 'Good 3+ · aim 4+' : `Aim ${s.aim}`}</div>
+      ${b != null ? `<div>${arrow(trendOf(Math.round(v * 10) / 10, Math.round(b * 10) / 10), `was ${one(b)}`)}</div>` : ''}
     </div>`;
   }).join('');
   const ratio = d.totals.sales
@@ -142,6 +178,7 @@ export function buildKpiSnapshotHtml(d: KpiSnapshot): string {
       <div style="font-family:${P.mono};font-size:9pt;letter-spacing:1.2pt;color:${P.lime};text-transform:uppercase;">${esc(ORG_NAME)}</div>
       <div style="font-family:${P.font};font-size:30pt;font-weight:900;line-height:1.05;margin-top:4pt;">Field KPIs</div>
       <div style="font-family:${P.mono};font-size:10pt;letter-spacing:0.8pt;margin-top:6pt;text-transform:uppercase;">${esc(kpiBulletinLabel(d.range))} · ${d.includedCount} in the field</div>
+      ${d.before ? `<div style="font-size:9pt;color:${P.lime};margin-top:3pt;">Arrows compare with ${esc(kpiBulletinLabel(d.before.range))}</div>` : ''}
     </div>
     ${d.message?.trim() ? `<div style="margin-top:12pt;background:${P.card};border-left:4pt solid ${P.lime};border-radius:6pt;padding:10pt 13pt;font-size:12pt;line-height:1.45;color:${P.ink};white-space:pre-wrap;">${esc(d.message.trim())}</div>` : ''}
     ${section('Totals')}

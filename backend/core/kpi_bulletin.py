@@ -12,6 +12,8 @@ Averages), never the office average.
 """
 from __future__ import annotations
 
+from datetime import date, timedelta
+
 from core.loa_targets import DAILY
 
 # A day's steps, in order: (metric key, label, Law of Averages per day).
@@ -33,6 +35,41 @@ CONVERSIONS = [
     ("pitches_closed", "sales", "Sign-ups from closed", 6),
 ]
 _LOA = {k: target for k, _, target in STEPS}
+
+
+# The office's piece average (sign-ups per BA per day) has its own bands (the
+# Owner, 9 Dec 2026): 4+ is the aim for each BA, but as an office 3+ is good.
+OFFICE_PIECE_GREEN = 3.0
+OFFICE_PIECE_AMBER = 2.0
+
+
+def office_piece_rag(v: float | None) -> str | None:
+    if v is None:
+        return None
+    return "green" if v >= OFFICE_PIECE_GREEN else "amber" if v >= OFFICE_PIECE_AMBER else "red"
+
+
+def previous_range(frm: str, to: str) -> tuple[str, str]:
+    """The period to compare with: one day → the field day before (Monday →
+    Saturday); up to a week → the same days a week earlier; longer → the
+    same number of days just before."""
+    a, b = date.fromisoformat(frm), date.fromisoformat(to)
+    n = (b - a).days + 1
+    if n == 1:
+        d = a - timedelta(days=1)
+        if d.weekday() == 6:      # no field on Sunday
+            d -= timedelta(days=1)
+        return d.isoformat(), d.isoformat()
+    shift = timedelta(days=7 if n <= 7 else n)
+    return (a - shift).isoformat(), (b - shift).isoformat()
+
+
+def _trend(now: float | None, before: float | None) -> str | None:
+    if now is None or before is None:
+        return None
+    if abs(now - before) < 0.05 * max(abs(before), 1e-9) or now == before:
+        return "same"
+    return "up" if now > before else "down"
 
 
 def target_rate(a: str, b: str) -> float:
@@ -65,26 +102,42 @@ def _pct(n: float) -> float:
     return round(n * 100)
 
 
-def build_facts(summary: dict) -> dict:
-    """Everything the poster and the AI need, from GET /owneriq/summary."""
+def build_facts(summary: dict, prev: dict | None = None) -> dict:
+    """Everything the poster and the AI need, from GET /owneriq/summary
+    (and the same for the period before, for the trends)."""
     reps = [r for r in (summary.get("reps") or []) if not r.get("excluded") and not r.get("zero")]
     names = short_names(reps)
     avg = summary.get("avg_per_rep_day") or {}
     totals = summary.get("group_totals") or {}
 
-    office_steps = [{
-        "key": k, "label": label, "target": target,
-        "per_day": round(avg.get(k) or 0, 1), "total": totals.get(k) or 0,
-        "rag": rag(avg.get(k) or 0, target),
-    } for k, label, target in STEPS]
+    p_avg = (prev or {}).get("avg_per_rep_day") or {}
+    p_tot = (prev or {}).get("group_totals") or {}
+    has_prev = bool(p_tot.get("doors_knocked"))
+
+    office_steps = []
+    for k, label, target in STEPS:
+        v = round(avg.get(k) or 0, 1)
+        before = round(p_avg.get(k) or 0, 1) if has_prev else None
+        office_steps.append({
+            "key": k, "label": label, "target": target,
+            "good": OFFICE_PIECE_GREEN if k == "sales" else target,
+            "per_day": v, "total": totals.get(k) or 0,
+            "rag": office_piece_rag(v) if k == "sales" else rag(v, target),
+            "before": before, "trend": _trend(v, before),
+        })
 
     office_rates = []
     for a, b, label, _ in CONVERSIONS:
         rate = (totals.get(b) or 0) / totals[a] if totals.get(a) else None
-        t = target_rate(a, b)
+        # As an office, sign-ups from closed is judged against a 3 piece day
+        # (3 of 15 = 20%), matching the office's piece average bands.
+        t = OFFICE_PIECE_GREEN / _LOA["pitches_closed"] if b == "sales" else target_rate(a, b)
+        p_rate = (p_tot.get(b) or 0) / p_tot[a] if has_prev and p_tot.get(a) else None
         office_rates.append({
             "key": f"{a}>{b}", "label": label, "rate": _pct(rate) if rate is not None else None,
             "target": _pct(t), "rag": rag(_pct(rate), _pct(t)) if rate is not None else None,
+            "before": _pct(p_rate) if p_rate is not None else None,
+            "trend": _trend(_pct(rate), _pct(p_rate)) if rate is not None and p_rate is not None else None,
         })
 
     people = []
@@ -101,6 +154,7 @@ def build_facts(summary: dict) -> dict:
 
     return {
         "range": summary.get("range") or {},
+        "previous_range": (prev or {}).get("range") if has_prev else None,
         "people_count": len(people),
         "office_steps": office_steps,
         "office_rates": office_rates,
@@ -148,6 +202,8 @@ def fallback_writing(facts: dict) -> dict:
         tgt = f"{s['target']:g}%" if is_rate else f"{s['target']}"
         if s["rag"] == "green":
             good.append(f"{s['label']}: {val}, at or above the {tgt} we aim for.")
+        elif s.get("trend") == "up":
+            good.append(f"{s['label']} is up on last time: {val}.")
         elif s["rag"] in ("amber", "red"):
             work.append(f"{s['label']}: {val} against {tgt}.")
     for st in facts["standouts"]:
