@@ -683,7 +683,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
         </View>
       )}
       {!!data?.late && !!data?.can_draw && (
-        <Text style={[s.small, { color: c.text }]}>Yesterday’s map: press Mark done and draw any streets you forgot. They go straight on the worked map in black, no need to save.</Text>
+        <Text style={[s.small, { color: c.text }]}>{data?.days_ago === 1 ? 'Yesterday’s map' : 'A past day’s map'}: press Mark done and draw any streets you forgot. They go straight on the worked map in black, no need to save.</Text>
       )}
       {!!data?.can_draw && kind === 'move' && (
         <Text style={s.small}>

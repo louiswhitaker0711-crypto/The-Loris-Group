@@ -716,6 +716,18 @@ async def my_setup(user_id: str, iso: Optional[str] = None) -> Optional[dict]:
 # between). Saturday (field 10:00–17:00): 12:00, 14:00 and 16:00. Only people
 # with a set-up for today get them; numbers come from OwnerIQ / Bells, so they
 # are as fresh as the last sync.
+def can_draw_on(ago, user: dict, me: str, sec: dict, leads: bool, is_admin: bool) -> bool:
+    """Whether the map shows its drawing tools for a sector `ago` (a
+    timedelta) in the past. Mirrors POST /coverage's date rules."""
+    days = ago.days
+    if days < 0:
+        return False
+    in_sector = leads or me in (sec.get("member_ids") or [])
+    if is_admin or (user.get("role") or "").lower() == "leader":
+        return days <= 14 and (is_admin or in_sector)
+    return days <= 1 and in_sector
+
+
 WEEKDAY_SLOTS = ((15, 0, "early"), (16, 30, "mid"), (19, 0, "late"))
 SATURDAY_SLOTS = ((12, 0, "early"), (14, 0, "mid"), (16, 0, "late"))
 _KPI_FIELD = {"doors": "doors", "spoken": "spoken", "pitched": "pitched", "closes": "closed"}
@@ -1530,10 +1542,12 @@ async def sector_map(request: Request, date: Optional[str] = None, leader: Optio
         "leads": leads,
         "shape": shape,
         "marks": marks,
-        # The day and the day after, for streets forgotten at the breakdown.
-        "can_draw": (Date.fromisoformat(today_iso()) - Date.fromisoformat(iso)).days in (0, 1)
-                    and (leads or is_admin or me in (sec.get("member_ids") or [])),
+        # Mark done (streets forgotten at the breakdown): a BA in the sector on
+        # the day and the day after; Coaches and Admins for the last fortnight,
+        # the same as POST /coverage allows (the Owner, 10 Dec 2026).
+        "can_draw": can_draw_on(Date.fromisoformat(today_iso()) - Date.fromisoformat(iso), user, me, sec, leads, is_admin),
         "late": iso != today_iso(),
+        "days_ago": (Date.fromisoformat(today_iso()) - Date.fromisoformat(iso)).days,
         "can_confirm": leads or is_admin,
         # Any Coach in the sector can plan the hop areas (the Owner, 18 Nov 2026).
         "can_plan_areas": can_plan_areas(user, sec),
