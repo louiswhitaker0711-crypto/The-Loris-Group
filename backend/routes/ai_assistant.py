@@ -273,7 +273,8 @@ async def chat(request: Request):
     # first and is cached: follow-ups re-read it at about a tenth of the price.
     # What changes by the minute (right_now) goes after it.
     from core.ai_context import _fit, build_context
-    ctx = await build_context(user)
+    # Anyone named in the question or the chat so far comes in full (the Owner, 10 Dec 2026).
+    ctx = await build_context(user, focus=f"{transcript}\n{question}")
     right_now = ctx.pop("right_now", None)
     stable = (await private_guidance(user)
               + f"What this person can see in the app (JSON):\n{_fit(ctx)}\n\n")

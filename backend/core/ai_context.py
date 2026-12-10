@@ -14,6 +14,7 @@ details never leave (`strip_private`).
 from __future__ import annotations
 
 import json
+import re
 from datetime import date, datetime, timedelta
 from typing import Any
 
@@ -187,11 +188,34 @@ async def today_in_field(user: dict) -> dict:
     return out
 
 
+# What comes off a person's row first when the picture is too long (the
+# Owner, 10 Dec 2026): detail goes before anyone is left out, and the people
+# the question is about (`focus`) are never trimmed.
+_ROW_TRIM = ("recent_breakdowns", "development", "kpis")
+
+
 def _fit(ctx: dict) -> str:
-    """JSON, trimmed to the cap: the team block shrinks first, then sectors."""
+    """JSON, trimmed to the cap: team detail first (people not asked about,
+    from the end of the list), then whole team rows, then sectors."""
     dump = lambda x: json.dumps(x, ensure_ascii=False, default=str, separators=(",", ":"))  # noqa: E731
     text = dump(ctx)
-    for key in ("team", "my_recent_sector_days", "my_page"):
+    team = ctx.get("team") if isinstance(ctx.get("team"), list) else []
+    for field in _ROW_TRIM:
+        for row in reversed(team):
+            if len(text) <= MAX_CONTEXT_CHARS:
+                return text
+            if not row.get("focus") and field in row:
+                row.pop(field)
+                text = dump(ctx)
+    while len(text) > MAX_CONTEXT_CHARS:
+        drop = next((i for i in range(len(team) - 1, -1, -1) if not team[i].get("focus")), None)
+        if drop is None:
+            break
+        team.pop(drop)
+        if "team_left_out" not in ctx:
+            ctx["team_left_out"] = "Some people were left out to fit; ask about someone by name to see them in full."
+        text = dump(ctx)
+    for key in ("my_recent_sector_days", "my_page"):
         if len(text) <= MAX_CONTEXT_CHARS:
             break
         if isinstance(ctx.get(key), list):
@@ -202,6 +226,20 @@ def _fit(ctx: dict) -> str:
             ctx[key] = "(left out: too long)"
             text = dump(ctx)
     return text[:MAX_CONTEXT_CHARS]
+
+
+def mentioned(names: list[str], text: str | None) -> set[str]:
+    """The people named in a question: full name or first name, as a word."""
+    words = set(re.findall(r"[a-z]+", (text or "").lower()))
+    low = (text or "").lower()
+    out = set()
+    for n in names:
+        if not n:
+            continue
+        first = n.split()[0].lower()
+        if n.lower() in low or first in words:
+            out.add(n)
+    return out
 
 
 SKILLS = (("skill_intro", "intro"), ("skill_presentation", "presentation"), ("skill_short_story", "short story"),
@@ -308,8 +346,9 @@ def slim_page(page: dict | None) -> dict | None:
             "cod_now": {k: current.get(k) for k in ("stage", "name", "done", "total") if k in current} if current else None}
 
 
-async def build_context(user: dict) -> dict:
-    """Everything this person's AI can see, as one dict."""
+async def build_context(user: dict, focus: str | None = None) -> dict:
+    """Everything this person's AI can see, as one dict. `focus` is the
+    question (and chat so far): anyone named in it goes first, in full."""
     from routes.claude_connector import strip_private
     from routes.people import person_breakdown_for
     me = str(user["id"])
@@ -367,7 +406,11 @@ async def build_context(user: dict) -> dict:
     # If the picture has to be trimmed, the end goes first: so people in my
     # sector today and new starts come first, then by sign-ups.
     in_sector = {p.get("name") for p in (((live or {}).get("sector") or {}).get("people") or [])}
-    team.sort(key=lambda r: (r["name"] not in in_sector, "new_start" not in (r.get("development") or {}),
+    asked = mentioned([r["name"] for r in team], focus)
+    for r in team:
+        if r["name"] in asked:
+            r["focus"] = True
+    team.sort(key=lambda r: (not r.get("focus"), r["name"] not in in_sector, "new_start" not in (r.get("development") or {}),
                              -sum(r["sign_ups_by_week"])))
     quality = await latest_quality(office_id, ids)
     if quality:
