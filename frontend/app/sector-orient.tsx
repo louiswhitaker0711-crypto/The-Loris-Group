@@ -52,15 +52,51 @@ export default function SectorOrientScreen() {
   };
   const reset = () => apply(0);
 
-  // Build the read-only map — same tiles, sector shape and hop lines as the
-  // home preview. Non-interactive: no drag, no zoom, nothing to draw.
+  // Build the read-only map once — same tiles, sector shape and hop lines as
+  // the home preview. Non-interactive: no drag, no zoom, nothing to draw.
+  // When today's map data refreshes, only the lines are redrawn: the view
+  // (where you've moved, zoomed and turned it) stays put (the Owner, 11 Dec 2026).
+  const touched = useRef(false);
+  const content = useRef<any>(null);
+  const leaflet = useRef<any>(null);
+  const draw = () => {
+    const L = leaflet.current, m = map.current, g = content.current;
+    if (!L || !m || !g) return;
+    g.clearLayers();
+    if (d?.shape?.geometry) {
+      L.geoJSON(d.shape.geometry, { interactive: false, style: { color: c.primary, weight: 1.5, fillOpacity: 0.04 } }).addTo(g);
+    }
+    const order = (mk: any) => (mk.other ? -1 : mk.status === 'plan' ? 0 : mk.status === 'requested' ? 1 : mk.status === 'draft' ? 2 : 3);
+    const styleOf: Record<string, any> = {};
+    for (const mk of marks.slice().sort((a, b) => order(a) - order(b))) {
+      const style = mk.other
+        ? { color: '#6b7280', weight: mk.status === 'plan' ? 7 : 3.5, opacity: mk.status === 'plan' ? 0.2 : 0.55 }
+        : mk.status === 'plan'
+        ? { color: hopHex(mk.colour), weight: 7, opacity: mine && mk.colour !== mine ? 0.15 : 0.55 }
+        : mk.status === 'requested'
+          ? { color: hopHex(mk.colour, c.primary), weight: 4, opacity: 0.8, dashArray: '8 8' }
+        : mk.status === 'draft'
+          ? { color: '#000', weight: 3.5, opacity: 0.95 }
+          : { color: '#000', weight: 4, opacity: mk.days_ago > 28 ? 0.35 : 0.85 };
+      styleOf[mk.id] = style;
+      // Half street lines and the hop's route go on the decoration layer.
+      if (isDeco(mk)) continue;
+      for (const line of mk.lines || []) L.polyline(line, { ...style, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(g);
+    }
+    setDeco(L, m, decoFor(marks, d?.routes || [], (mk) => styleOf[mk.id] || { color: '#000', weight: 3.5, opacity: 0.95 }, (k) => hopHex(k)));
+  };
+
   useEffect(() => {
-    if (!show) return;
+    if (!show) {
+      // The map box has gone (no area today): drop the old map so it's rebuilt.
+      if (map.current) { map.current.remove(); map.current = null; content.current = null; }
+      return;
+    }
+    if (map.current) return;
     let dead = false;
     loadLeaflet().then((L) => {
       const el = box.current as unknown as HTMLElement | null;
-      if (dead || !el) return;
-      if (map.current) { map.current.remove(); map.current = null; }
+      if (dead || !el || map.current) return;
       const m = L.map(el, { zoomControl: false, attributionControl: false, dragging: false, touchZoom: false,
         scrollWheelZoom: false, doubleClickZoom: false, boxZoom: false, keyboard: false });
       const pts = plans.flatMap((p) => p.lines || []).flat();
@@ -74,39 +110,26 @@ export default function SectorOrientScreen() {
       };
       fit();
       L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
-      if (d?.shape?.geometry) {
-        L.geoJSON(d.shape.geometry, { interactive: false, style: { color: c.primary, weight: 1.5, fillOpacity: 0.04 } }).addTo(m);
-      }
-      const order = (mk: any) => (mk.other ? -1 : mk.status === 'plan' ? 0 : mk.status === 'requested' ? 1 : mk.status === 'draft' ? 2 : 3);
-      const styleOf: Record<string, any> = {};
-      for (const mk of marks.slice().sort((a, b) => order(a) - order(b))) {
-        const style = mk.other
-          ? { color: '#6b7280', weight: mk.status === 'plan' ? 7 : 3.5, opacity: mk.status === 'plan' ? 0.2 : 0.55 }
-          : mk.status === 'plan'
-          ? { color: hopHex(mk.colour), weight: 7, opacity: mine && mk.colour !== mine ? 0.15 : 0.55 }
-          : mk.status === 'requested'
-            ? { color: hopHex(mk.colour, c.primary), weight: 4, opacity: 0.8, dashArray: '8 8' }
-          : mk.status === 'draft'
-            ? { color: '#000', weight: 3.5, opacity: 0.95 }
-            : { color: '#000', weight: 4, opacity: mk.days_ago > 28 ? 0.35 : 0.85 };
-        styleOf[mk.id] = style;
-        // Half street lines and the hop's route go on the decoration layer.
-        if (isDeco(mk)) continue;
-        for (const line of mk.lines || []) L.polyline(line, { ...style, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(m);
-      }
-      setDeco(L, m, decoFor(marks, d?.routes || [], (mk) => styleOf[mk.id] || { color: '#000', weight: 3.5, opacity: 0.95 }, (k) => hopHex(k)));
+      leaflet.current = L;
+      content.current = L.layerGroup().addTo(m);
       map.current = m;
+      draw();
+      // Settle the size once the screen has laid out, but never after someone
+      // has started moving or turning the map.
       const refit = () => {
         if (map.current !== m) return;
         m.invalidateSize();
-        fit();
+        if (!touched.current) fit();
         apply(bearing.current);
       };
       [150, 600, 1500].forEach((t) => setTimeout(refit, t));
       apply(bearing.current);
     }).catch(() => { /* map just won't show */ });
     return () => { dead = true; };
-  }, [show, q.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
+  }, [show]); // eslint-disable-line react-hooks/exhaustive-deps
+
+  // New data (it refreshes now and then): redraw the lines, keep the view.
+  useEffect(() => { if (show) draw(); }, [q.dataUpdatedAt]); // eslint-disable-line react-hooks/exhaustive-deps
   useEffect(() => () => { if (map.current) { map.current.remove(); map.current = null; } }, []);
 
   // One finger drags, two fingers twist/pinch/drag. Leaflet's own touch
@@ -138,6 +161,7 @@ export default function SectorOrientScreen() {
       };
     };
     const onStart = (e: any) => {
+      touched.current = true;
       if (e.touches.length === 1) startPan(e.touches[0]);
       else if (e.touches.length === 2) startTwist(e.touches);
     };
@@ -170,7 +194,7 @@ export default function SectorOrientScreen() {
     };
     // Mouse drag too, for checking it on a computer.
     let mouse: { x: number; y: number } | null = null;
-    const onMouseDown = (e: any) => { mouse = { x: e.clientX, y: e.clientY }; e.preventDefault(); };
+    const onMouseDown = (e: any) => { touched.current = true; mouse = { x: e.clientX, y: e.clientY }; e.preventDefault(); };
     const onMouseMove = (e: any) => {
       if (!mouse) return;
       panScreen(e.clientX - mouse.x, e.clientY - mouse.y);
