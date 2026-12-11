@@ -11,7 +11,7 @@ export type DecoItem =
   | { type: 'flag'; at: number[]; which: 'start' | 'finish' };
 
 export const HALF_OFFSET_PX = 7;
-const ARROW_EVERY_PX = 90;
+const ARROW_EVERY_PX = 45;   // more, smaller arrows (the Owner, 11 Dec 2026)
 
 type Pt = { x: number; y: number };
 
@@ -91,9 +91,9 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
 }
 
 const chevron = (color: string, deg: number) =>
-  `<svg width="18" height="18" viewBox="-9 -9 18 18" style="transform:rotate(${deg}deg);display:block">`
-  + `<path d="M-3 -5 L3 0 L-3 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
-  + `<path d="M-3 -5 L3 0 L-3 5" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  `<svg width="12" height="12" viewBox="-6 -6 12 12" style="transform:rotate(${deg}deg);display:block">`
+  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const FLAG_START = `<svg width="30" height="34" viewBox="0 0 30 34" style="display:block">`
   + `<line x1="6" y1="31" x2="6" y2="4" stroke="#2C2C2A" stroke-width="2"/>`
@@ -134,7 +134,7 @@ function draw(L: any, m: any, layer: any, items: DecoItem[]) {
         const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
         L.marker(m.layerPointToLatLng(at), {
           interactive: false, keyboard: false,
-          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [18, 18], iconAnchor: [9, 9] }),
+          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [12, 12], iconAnchor: [6, 6] }),
         }).addTo(layer);
         next += ARROW_EVERY_PX;
       }
