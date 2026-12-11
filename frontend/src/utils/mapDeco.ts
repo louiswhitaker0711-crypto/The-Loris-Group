@@ -11,18 +11,60 @@ export type DecoItem =
   | { type: 'flag'; at: number[]; which: 'start' | 'finish' };
 
 export const HALF_OFFSET_PX = 7;
-const ARROW_EVERY_PX = 70;
+const ARROW_EVERY_PX = 90;
 
 type Pt = { x: number; y: number };
 
+// Douglas-Peucker in screen pixels: drops jogs too small to see at this zoom,
+// which would otherwise tie the shifted line in knots.
+function simplify(pts: Pt[], eps: number): Pt[] {
+  if (pts.length < 3) return pts;
+  const keep = new Array(pts.length).fill(false);
+  keep[0] = keep[pts.length - 1] = true;
+  const stack: [number, number][] = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop()!;
+    let best = -1, idx = -1;
+    const ax = pts[i].x, ay = pts[i].y, dx = pts[j].x - ax, dy = pts[j].y - ay;
+    const l2 = dx * dx + dy * dy;
+    for (let k = i + 1; k < j; k++) {
+      const t = l2 ? Math.max(0, Math.min(1, ((pts[k].x - ax) * dx + (pts[k].y - ay) * dy) / l2)) : 0;
+      const d = Math.hypot(pts[k].x - (ax + dx * t), pts[k].y - (ay + dy * t));
+      if (d > best) { best = d; idx = k; }
+    }
+    if (best > eps) { keep[idx] = true; stack.push([i, idx], [idx, j]); }
+  }
+  return pts.filter((_, k) => keep[k]);
+}
+
+function cross(a: Pt, b: Pt, c: Pt, d: Pt): Pt | null {
+  const r = { x: b.x - a.x, y: b.y - a.y }, q = { x: d.x - c.x, y: d.y - c.y };
+  const den = r.x * q.y - r.y * q.x;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((c.x - a.x) * q.y - (c.y - a.y) * q.x) / den;
+  const u = ((c.x - a.x) * r.y - (c.y - a.y) * r.x) / den;
+  return t > 0 && t < 1 && u > 0 && u < 1 ? { x: a.x + r.x * t, y: a.y + r.y * t } : null;
+}
+
+// Where the shifted line crosses itself near a corner, cut the little loop out.
+function untangle(pts: Pt[]): Pt[] {
+  const out = pts.slice();
+  for (let i = 0; i < out.length - 3; i++) {
+    for (let j = Math.min(out.length - 2, i + 8); j >= i + 2; j--) {
+      const x = cross(out[i], out[i + 1], out[j], out[j + 1]);
+      if (x) { out.splice(i + 1, j - i, x); break; }
+    }
+  }
+  return out;
+}
+
 function offsetPts(pts: Pt[], px: number): Pt[] {
   if (!px || pts.length < 2) return pts;
-  // Drop repeated points, then offset each piece to the LEFT of the way it
-  // was drawn (screen y points down). Gentle bends get a mitred corner; sharp
-  // ones (a turn back at the end of a street) a straight cut across, so the
-  // line never spikes out (the Owner, 30 Nov 2026).
-  const p: Pt[] = [pts[0]];
-  for (const q of pts.slice(1)) if (Math.hypot(q.x - p[p.length - 1].x, q.y - p[p.length - 1].y) > 0.5) p.push(q);
+  // Shift each piece to the LEFT of the way it was drawn (screen y points
+  // down). Corners meet where the two shifted pieces cross, inside or out,
+  // so a turn is a clean corner; only a turn right back on itself (the end
+  // of a street) is cut straight across (the Owner, 11 Dec 2026).
+  const p = simplify(pts, 1.5);
   if (p.length < 2) return pts;
   const norms = p.slice(1).map((b, i) => {
     const a = p[i];
@@ -34,12 +76,10 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   for (let i = 1; i < p.length - 1; i++) {
     const n1 = norms[i - 1], n2 = norms[i];
     const cos = n1.x * n2.x + n1.y * n2.y;
-    if (cos > 0.5) {
-      let nx = n1.x + n2.x, ny = n1.y + n2.y;
-      const l = Math.hypot(nx, ny) || 1;
-      nx /= l; ny /= l;
-      const k = px / Math.max(0.5, nx * n1.x + ny * n1.y);
-      out.push({ x: p[i].x + nx * k, y: p[i].y + ny * k });
+    if (cos > -0.7) {
+      // The two shifted lines meet at p + (n1 + n2) · px / (1 + cos).
+      const k = px / (1 + cos);
+      out.push({ x: p[i].x + (n1.x + n2.x) * k, y: p[i].y + (n1.y + n2.y) * k });
     } else {
       out.push({ x: p[i].x + n1.x * px, y: p[i].y + n1.y * px });
       out.push({ x: p[i].x + n2.x * px, y: p[i].y + n2.y * px });
@@ -47,7 +87,7 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   }
   const last = norms[norms.length - 1];
   out.push({ x: p[p.length - 1].x + last.x * px, y: p[p.length - 1].y + last.y * px });
-  return out;
+  return untangle(out);
 }
 
 const chevron = (color: string, deg: number) =>
