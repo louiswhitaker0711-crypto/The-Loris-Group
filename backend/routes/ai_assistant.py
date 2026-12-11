@@ -42,7 +42,7 @@ router = APIRouter()
 
 # Daily caps per person (the Owner, 2 Nov 2026: Analyse once a day; chat
 # capped so one person can't run the bill up).
-DAILY_LIMITS = {"chat": 30, "analyse": 1, "setup": 25}
+DAILY_LIMITS = {"chat": 30, "analyse": 1, "setup": 25, "gap": 40}
 CHAT_HISTORY_TURNS = 10
 
 ABOUT = (
@@ -114,7 +114,8 @@ async def _take(uid: str, kind: str) -> None:
     if not got:
         msg = {"chat": f"That's today's {DAILY_LIMITS['chat']} AI messages used. Tomorrow is a new day!",
                "analyse": "You've had today's analysis. Scroll back up to read it, and try again tomorrow.",
-               "setup": "That's today's set-up suggestions used. Try again tomorrow."}[kind]
+               "setup": "That's today's set-up suggestions used. Try again tomorrow.",
+               "gap": "That's today's gap suggestions used. Pick the gap yourself."}[kind]
         raise HTTPException(status_code=429, detail=msg)
 
 
@@ -519,6 +520,80 @@ async def setup_suggestion(request: Request):
         {"$set": {"result": result, "name": person.get("name"), "by_id": str(actor["id"]), "created_at": _now()}},
         upsert=True)
     return {"suggestion": result, "for": person.get("name")}
+
+
+# ── Biggest gap at the breakdown (the Owner, 11 Dec 2026) ───────────────────────
+# The AI picks the one linchpin from today's numbers and the last few days: a
+# ratio problem (e.g. pitched → closed) or simply a low number (e.g. not
+# enough pitched). Cached per person, day and numbers, so retyping the same
+# numbers is free.
+
+GAP_SHAPE = (
+    'Reply with JSON only: {"gap": one of the keys below, "why": "one short line, max 20 words, plain words, '
+    'naming the number or rate and what good is", "aim": a whole number to aim for tomorrow if the gap is a '
+    'number (num_...), else null}. Keys: ratios doors_spoken, spoken_pitched, pitched_closed, closed_signup; '
+    'numbers num_doors, num_spoken, num_pitched, num_closed. Pick the linchpin: the earliest thing that, fixed, '
+    'lifts everything after it. If a rate is fine but they simply did too little of a step (e.g. a good '
+    'close rate but only 14 pitched), it is a number gap; if they did enough but lost people between two '
+    'steps, it is a ratio gap. Never pick sign-ups themselves. A realistic aim is a step up from today, not '
+    'straight to the Law of Averages if they are far off.'
+)
+
+
+@router.post("/ai/breakdown-gap")
+async def breakdown_gap(request: Request):
+    from routes.sector import GAP_LABELS, _can_edit
+    actor = await get_current_user(request)
+    _require_ai(actor)
+    body = await request.json() or {}
+    target_id = str(body.get("user_id") or actor["id"])
+    day = str(body.get("date") or today_uk().isoformat())[:10]
+    if not await _can_edit(actor, target_id, day):
+        raise HTTPException(status_code=403, detail="That person is not on your team or in your sector")
+    def n(k):
+        try:
+            v = body.get(k)
+            return None if v in (None, "") else max(0, min(1000, int(v)))
+        except (TypeError, ValueError):
+            return None
+    today = {k: n(k) for k in ("doors", "spoken", "pitched", "closed", "signups")}
+    if any(today[k] is None for k in ("doors", "spoken", "pitched", "closed")):
+        raise HTTPException(status_code=400, detail="Fill in doors, spoken, pitched and closed first")
+    key = "/".join(str(today[k]) for k in ("doors", "spoken", "pitched", "closed", "signups"))
+    cached = await db.ai_gap_suggestions.find_one({"user_id": target_id, "date": day, "numbers": key}, {"_id": 0})
+    if cached:
+        return cached["result"]
+    recent = []
+    async for d in db.sector_days.find({"user_id": target_id, "date": {"$lt": day}, "breakdown": {"$ne": None}},
+                                       {"_id": 0, "date": 1, "breakdown": 1}).sort("date", -1).limit(5):
+        b = d.get("breakdown") or {}
+        recent.append({"date": d["date"], **{k: b.get(k) for k in ("doors", "spoken", "pitched", "closed", "hit")}})
+    await _take(str(actor["id"]), "gap")
+    prompt = ("The Law of Averages for a day: 120 doors, 70 spoken to, 25 pitched, 15 closed, 4+ sign-ups "
+              "(rates: 58% spoken from doors, 36% pitched from spoken, 60% closed from pitched, 27% sign-ups from closed).\n"
+              f"Today: {json.dumps(today)}\nTheir last few days: {json.dumps(recent)}\n\n" + GAP_SHAPE)
+    try:
+        result = _json_from(await _ask(actor, ABOUT, prompt))
+    except HTTPException:
+        await _give_back(str(actor["id"]), "gap")
+        raise
+    except Exception:
+        await _give_back(str(actor["id"]), "gap")
+        raise HTTPException(status_code=502, detail="The AI's answer came back garbled. Try again.")
+    gap = str(result.get("gap") or "")
+    if gap not in GAP_LABELS or gap in ("volume", "num_signups"):
+        await _give_back(str(actor["id"]), "gap")
+        raise HTTPException(status_code=502, detail="The AI didn't pick a gap. Pick one yourself.")
+    aim = result.get("aim") if gap.startswith("num_") else None
+    try:
+        aim = max(1, min(500, int(aim))) if aim is not None else None
+    except (TypeError, ValueError):
+        aim = None
+    out = {"gap": gap, "kind": "number" if gap.startswith("num_") else "ratio",
+           "why": " ".join(str(result.get("why") or "").replace("\u2014", ",").split())[:200], "aim": aim}
+    await db.ai_gap_suggestions.update_one({"user_id": target_id, "date": day, "numbers": key},
+                                           {"$set": {"result": out, "created_at": _now()}}, upsert=True)
+    return out
 
 
 # ── Use this ──────────────────────────────────────────────────────────────────

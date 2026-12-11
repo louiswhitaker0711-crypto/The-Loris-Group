@@ -99,3 +99,11 @@ def test_breakdown_context_is_passed_to_the_ai():
     from routes import daily_breakdown
     src = inspect.getsource(daily_breakdown.daily_breakdown)
     assert 'body.get("context")' in src and "never change or invent" in src
+
+
+def test_breakdown_number_gap_keeps_its_own_aim():
+    from routes.sector import clean_breakdown, GAP_LABELS
+    b = clean_breakdown({"gap": "num_pitched", "gap_target": "20", "know_metric": "pitched", "know_target": 20})
+    assert b["gap"] == "num_pitched" and b["gap_target"] == 20 and GAP_LABELS["num_pitched"] == "Not enough pitched"
+    r = clean_breakdown({"gap": "pitched_closed", "gap_target": 20})
+    assert r["gap"] == "pitched_closed" and r["gap_target"] is None
