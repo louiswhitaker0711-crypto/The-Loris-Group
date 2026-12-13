@@ -11,18 +11,60 @@ export type DecoItem =
   | { type: 'flag'; at: number[]; which: 'start' | 'finish' };
 
 export const HALF_OFFSET_PX = 7;
-const ARROW_EVERY_PX = 70;
+const ARROW_EVERY_PX = 45;   // more, smaller arrows (the Owner, 11 Dec 2026)
 
 type Pt = { x: number; y: number };
 
+// Douglas-Peucker in screen pixels: drops jogs too small to see at this zoom,
+// which would otherwise tie the shifted line in knots.
+function simplify(pts: Pt[], eps: number): Pt[] {
+  if (pts.length < 3) return pts;
+  const keep = new Array(pts.length).fill(false);
+  keep[0] = keep[pts.length - 1] = true;
+  const stack: [number, number][] = [[0, pts.length - 1]];
+  while (stack.length) {
+    const [i, j] = stack.pop()!;
+    let best = -1, idx = -1;
+    const ax = pts[i].x, ay = pts[i].y, dx = pts[j].x - ax, dy = pts[j].y - ay;
+    const l2 = dx * dx + dy * dy;
+    for (let k = i + 1; k < j; k++) {
+      const t = l2 ? Math.max(0, Math.min(1, ((pts[k].x - ax) * dx + (pts[k].y - ay) * dy) / l2)) : 0;
+      const d = Math.hypot(pts[k].x - (ax + dx * t), pts[k].y - (ay + dy * t));
+      if (d > best) { best = d; idx = k; }
+    }
+    if (best > eps) { keep[idx] = true; stack.push([i, idx], [idx, j]); }
+  }
+  return pts.filter((_, k) => keep[k]);
+}
+
+function cross(a: Pt, b: Pt, c: Pt, d: Pt): Pt | null {
+  const r = { x: b.x - a.x, y: b.y - a.y }, q = { x: d.x - c.x, y: d.y - c.y };
+  const den = r.x * q.y - r.y * q.x;
+  if (Math.abs(den) < 1e-9) return null;
+  const t = ((c.x - a.x) * q.y - (c.y - a.y) * q.x) / den;
+  const u = ((c.x - a.x) * r.y - (c.y - a.y) * r.x) / den;
+  return t > 0 && t < 1 && u > 0 && u < 1 ? { x: a.x + r.x * t, y: a.y + r.y * t } : null;
+}
+
+// Where the shifted line crosses itself near a corner, cut the little loop out.
+function untangle(pts: Pt[]): Pt[] {
+  const out = pts.slice();
+  for (let i = 0; i < out.length - 3; i++) {
+    for (let j = Math.min(out.length - 2, i + 8); j >= i + 2; j--) {
+      const x = cross(out[i], out[i + 1], out[j], out[j + 1]);
+      if (x) { out.splice(i + 1, j - i, x); break; }
+    }
+  }
+  return out;
+}
+
 function offsetPts(pts: Pt[], px: number): Pt[] {
   if (!px || pts.length < 2) return pts;
-  // Drop repeated points, then offset each piece to the LEFT of the way it
-  // was drawn (screen y points down). Gentle bends get a mitred corner; sharp
-  // ones (a turn back at the end of a street) a straight cut across, so the
-  // line never spikes out (the Owner, 30 Nov 2026).
-  const p: Pt[] = [pts[0]];
-  for (const q of pts.slice(1)) if (Math.hypot(q.x - p[p.length - 1].x, q.y - p[p.length - 1].y) > 0.5) p.push(q);
+  // Shift each piece to the LEFT of the way it was drawn (screen y points
+  // down). Corners meet where the two shifted pieces cross, inside or out,
+  // so a turn is a clean corner; only a turn right back on itself (the end
+  // of a street) is cut straight across (the Owner, 11 Dec 2026).
+  const p = simplify(pts, 1.5);
   if (p.length < 2) return pts;
   const norms = p.slice(1).map((b, i) => {
     const a = p[i];
@@ -34,12 +76,10 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   for (let i = 1; i < p.length - 1; i++) {
     const n1 = norms[i - 1], n2 = norms[i];
     const cos = n1.x * n2.x + n1.y * n2.y;
-    if (cos > 0.5) {
-      let nx = n1.x + n2.x, ny = n1.y + n2.y;
-      const l = Math.hypot(nx, ny) || 1;
-      nx /= l; ny /= l;
-      const k = px / Math.max(0.5, nx * n1.x + ny * n1.y);
-      out.push({ x: p[i].x + nx * k, y: p[i].y + ny * k });
+    if (cos > -0.7) {
+      // The two shifted lines meet at p + (n1 + n2) · px / (1 + cos).
+      const k = px / (1 + cos);
+      out.push({ x: p[i].x + (n1.x + n2.x) * k, y: p[i].y + (n1.y + n2.y) * k });
     } else {
       out.push({ x: p[i].x + n1.x * px, y: p[i].y + n1.y * px });
       out.push({ x: p[i].x + n2.x * px, y: p[i].y + n2.y * px });
@@ -47,13 +87,13 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   }
   const last = norms[norms.length - 1];
   out.push({ x: p[p.length - 1].x + last.x * px, y: p[p.length - 1].y + last.y * px });
-  return out;
+  return untangle(out);
 }
 
 const chevron = (color: string, deg: number) =>
-  `<svg width="18" height="18" viewBox="-9 -9 18 18" style="transform:rotate(${deg}deg);display:block">`
-  + `<path d="M-3 -5 L3 0 L-3 5" fill="none" stroke="#fff" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/>`
-  + `<path d="M-3 -5 L3 0 L-3 5" fill="none" stroke="${color}" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  `<svg width="12" height="12" viewBox="-6 -6 12 12" style="transform:rotate(${deg}deg);display:block">`
+  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const FLAG_START = `<svg width="30" height="34" viewBox="0 0 30 34" style="display:block">`
   + `<line x1="6" y1="31" x2="6" y2="4" stroke="#2C2C2A" stroke-width="2"/>`
@@ -94,7 +134,7 @@ function draw(L: any, m: any, layer: any, items: DecoItem[]) {
         const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
         L.marker(m.layerPointToLatLng(at), {
           interactive: false, keyboard: false,
-          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [18, 18], iconAnchor: [9, 9] }),
+          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [12, 12], iconAnchor: [6, 6] }),
         }).addTo(layer);
         next += ARROW_EVERY_PX;
       }

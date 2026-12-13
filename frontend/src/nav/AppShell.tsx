@@ -60,7 +60,7 @@ const C = {
   hover: lk('rgba(238,244,250,0.06)'),
   activeBg: lk('rgba(34,208,236,0.12)'),
   // Teal & Blossom: white items and pale labels on the teal menu.
-  ...(IS_TEAL ? { text: '#ffffff', muted: '#e6f6f6', faint: 'rgba(235,250,250,0.78)', activeBg: 'rgba(255,255,255,0.14)' } : {}),
+  ...(IS_TEAL ? { side: '#145f80', sideEdge: 'rgba(255,255,255,0.08)', text: '#ffffff', muted: '#e3f3f9', faint: 'rgba(227,243,249,0.78)', activeBg: 'rgba(255,255,255,0.14)', hover: 'rgba(255,255,255,0.06)' } : {}),
   // Navy & Blossom (the Owner, 2 Dec 2026): the near-black menu felt too dark and heavy, so a softer brand navy-blue.
   ...(IS_NAVY ? { side: '#16376a', sideEdge: 'rgba(255,255,255,0.08)', text: '#ffffff', muted: '#dbe6f3', faint: 'rgba(219,230,243,0.78)', activeBg: 'rgba(255,255,255,0.12)', hover: 'rgba(255,255,255,0.06)' } : {}),
 };

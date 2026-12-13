@@ -389,7 +389,9 @@ async def _aggregate_office_totals(
 async def daily_breakdown(request: Request):
     """Body: { date?: YYYY-MM-DD (defaults to today, app time),
               office_id?: <admin override>,
-              regenerate?: bool }
+              regenerate?: bool,
+              context?: anything the Owner/Coach wants the AI to know or
+                        mention today (the Owner, 9 Dec 2026) }
     Returns: { text: '...whatsapp-ready summary...', meta: {...} }
     """
     me = await get_current_user(request)
@@ -591,6 +593,16 @@ async def daily_breakdown(request: Request):
     }
 
     prompt = build_daily_breakdown_prompt(summary_context, tomorrow_block_text, custom_instructions)
+    # Extra context typed in for today (the Owner, 9 Dec 2026): what happened,
+    # who to mention, anything to say. It shapes the message; it never changes
+    # a number, and the rules above still apply.
+    extra = str(body.get("context") or "").strip()[:1500]
+    if extra:
+        prompt += (
+            "\n\nCONTEXT FROM THE PERSON SENDING THIS (work it in naturally where it fits; "
+            "it can add things to mention, shout-outs or reasons, but never change or invent "
+            "any number above, and every rule above still applies):\n" + extra
+        )
     take_ai_quota(me)  # per-person hourly AI cap (core/rate_limit.py)
 
     try:

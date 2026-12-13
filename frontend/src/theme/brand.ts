@@ -97,7 +97,7 @@ export const GRADIENT_INK = [lk('#081a30'), lk('#0e2748'), lk('#12305c')] as con
 export const GRADIENT_INK_DARK = [lk('#0b1e38'), lk('#08172b'), lk('#040b15')] as const;
 // XP bars, neon ring arcs, lit skill-tree rails
 // Phthalo & Blossom trial look: cyan into blossom.
-export const GRADIENT_XP = (IS_NAVY
+export const GRADIENT_XP = (IS_NAVY || IS_TEAL
   ? ['#2864d9', '#5cdcef', '#f4a7bf']
   : IS_BLOSSOM
   ? ['#0aa5b5', lk('#22d0ec'), '#f4a7bf']

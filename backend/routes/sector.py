@@ -59,7 +59,14 @@ MAX_TEXT = 160
 # The breakdown's biggest gap (the Owner, 30 Oct 2026): low volume, or the
 # step between two numbers that's furthest behind the Law of Averages.
 GAP_LABELS = {"volume": "Low volume", "doors_spoken": "Doors → spoken", "spoken_pitched": "Spoken → pitched",
-              "pitched_closed": "Pitched → closed", "closed_signup": "Closed → sign-up"}
+              "pitched_closed": "Pitched → closed", "closed_signup": "Closed → sign-up",
+              # A low number, not a ratio (the Owner, 11 Dec 2026): picked with
+              # their own aim (`gap_target`), which fills tomorrow's KPI.
+              "num_doors": "Not enough doors", "num_spoken": "Not enough spoken to",
+              "num_pitched": "Not enough pitched", "num_closed": "Not enough closed",
+              "num_signups": "Not enough sign-ups"}
+NUMBER_GAPS = {"num_doors": ("doors", 120), "num_spoken": ("spoken", 70), "num_pitched": ("pitched", 25),
+               "num_closed": ("closed", 15), "num_signups": ("hit", 4)}
 
 
 def today_iso() -> str:
@@ -179,6 +186,8 @@ def clean_breakdown(body: dict) -> dict:
            "proud2": _text(body.get("proud2")), "proud3": _text(body.get("proud3")),
            "gap": gap, "why": _text(body.get("why")), "primetime": _text(body.get("primetime")),
            "know_metric": know, "know_target": _int(body.get("know_target"), 0, 500) if know else None,
+           # A number gap's own aim, e.g. 20 pitched (the Owner, 11 Dec 2026).
+           "gap_target": _int(body.get("gap_target"), 0, 500) if gap in NUMBER_GAPS else None,
            # Silver / Gold / took The Round, from Field IQ (sign-ups = Silver + Gold).
            "silver": _int(body.get("silver"), 0, 30), "gold": _int(body.get("gold"), 0, 30),
            "round": _int(body.get("round"), 0, 30),
@@ -326,7 +335,8 @@ def breakdown_text(rows: list, iso: str, sector_goal: Optional[int] = None, post
         if proud:
             out.append(f"Proud of: {', '.join(proud)}")
         if b.get("gap") in GAP_LABELS:
-            out.append(f"Biggest gap: {GAP_LABELS[b['gap']]}")
+            aim = f", aiming for {b['gap_target']}" if b.get("gap") in NUMBER_GAPS and b.get("gap_target") is not None else ""
+            out.append(f"Biggest gap: {GAP_LABELS[b['gap']]}{aim}")
         if b.get("why"):
             out.append(f"Why: {b['why']}")
         if b.get("change"):
@@ -716,6 +726,18 @@ async def my_setup(user_id: str, iso: Optional[str] = None) -> Optional[dict]:
 # between). Saturday (field 10:00–17:00): 12:00, 14:00 and 16:00. Only people
 # with a set-up for today get them; numbers come from OwnerIQ / Bells, so they
 # are as fresh as the last sync.
+def can_draw_on(ago, user: dict, me: str, sec: dict, leads: bool, is_admin: bool) -> bool:
+    """Whether the map shows its drawing tools for a sector `ago` (a
+    timedelta) in the past. Mirrors POST /coverage's date rules."""
+    days = ago.days
+    if days < 0:
+        return False
+    in_sector = leads or me in (sec.get("member_ids") or [])
+    if is_admin or (user.get("role") or "").lower() == "leader":
+        return days <= 14 and (is_admin or in_sector)
+    return days <= 1 and in_sector
+
+
 WEEKDAY_SLOTS = ((15, 0, "early"), (16, 30, "mid"), (19, 0, "late"))
 SATURDAY_SLOTS = ((12, 0, "early"), (14, 0, "mid"), (16, 0, "late"))
 _KPI_FIELD = {"doors": "doors", "spoken": "spoken", "pitched": "pitched", "closes": "closed"}
@@ -1530,10 +1552,12 @@ async def sector_map(request: Request, date: Optional[str] = None, leader: Optio
         "leads": leads,
         "shape": shape,
         "marks": marks,
-        # The day and the day after, for streets forgotten at the breakdown.
-        "can_draw": (Date.fromisoformat(today_iso()) - Date.fromisoformat(iso)).days in (0, 1)
-                    and (leads or is_admin or me in (sec.get("member_ids") or [])),
+        # Mark done (streets forgotten at the breakdown): a BA in the sector on
+        # the day and the day after; Coaches and Admins for the last fortnight,
+        # the same as POST /coverage allows (the Owner, 10 Dec 2026).
+        "can_draw": can_draw_on(Date.fromisoformat(today_iso()) - Date.fromisoformat(iso), user, me, sec, leads, is_admin),
         "late": iso != today_iso(),
+        "days_ago": (Date.fromisoformat(today_iso()) - Date.fromisoformat(iso)).days,
         "can_confirm": leads or is_admin,
         # Any Coach in the sector can plan the hop areas (the Owner, 18 Nov 2026).
         "can_plan_areas": can_plan_areas(user, sec),

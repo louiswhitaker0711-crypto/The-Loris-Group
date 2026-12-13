@@ -26,7 +26,7 @@ const onBand = (surface: Surface): OnBand => surface.light
   : IS_TEAL
     // Teal & Blossom: firmer glass and near-white labels, so the tiles read outdoors.
     // No box (the Owner, 2 Dec 2026): My Week sits straight on the band; darker day tiles with white text.
-    ? { ...ON_NAVY, soft: '#ffffff', muted: '#ffffff', strong: '#ffffff', best: '#30d158', glass: 'transparent', glassBorder: 'transparent', track: 'rgba(255,255,255,0.32)', day: 'rgba(0,45,48,0.28)' }
+    ? { ...ON_NAVY, soft: '#ffffff', muted: '#ffffff', strong: '#ffffff', best: '#30d158', glass: 'transparent', glassBorder: 'transparent', track: 'rgba(255,255,255,0.32)', day: 'rgba(0,35,60,0.28)' }
     : { ...ON_NAVY, strong: lk('#d6e3f1'), best: '#30d158', glass: 'rgba(255,255,255,0.07)', glassBorder: 'rgba(255,255,255,0.12)', track: 'rgba(255,255,255,0.12)', day: 'rgba(255,255,255,0.06)' };
 const dayTone = (N: OnBand, v: number) => (v >= 4 ? N.best : v === 3 ? N.green : v === 2 ? N.amber : N.red);
 

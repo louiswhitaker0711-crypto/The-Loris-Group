@@ -151,10 +151,11 @@ export default function AdminScreen() {
     const asset = await pickImage({ title: 'Team logo', square: true, quality: 0.8 });
     if (!asset) return;
     try {
+      // PNG keeps a cut-out logo see-through (JPEG turned it into a black box).
       const out = await ImageManipulator.manipulateAsync(asset.uri, [{ resize: { width: 400 } }],
-        { compress: 0.8, format: ImageManipulator.SaveFormat.JPEG, base64: true });
+        { format: ImageManipulator.SaveFormat.PNG, base64: true });
       if (!out.base64) throw new Error('no image');
-      await apiService.adminUpdateUserTeamLogo(u.id, `data:image/jpeg;base64,${out.base64}`);
+      await apiService.adminUpdateUserTeamLogo(u.id, `data:image/png;base64,${out.base64}`);
       queryClient.invalidateQueries({ queryKey: ['admin-users'] });
     } catch (e: any) {
       showAlert('Error', e.response?.data?.detail || 'Couldn\u2019t upload the logo');

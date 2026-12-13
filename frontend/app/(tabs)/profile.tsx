@@ -1398,10 +1398,11 @@ function TeamNameSection() {
       const out = await ImageManipulator.manipulateAsync(
         asset.uri,
         [{ resize: { width: 400 } }],
-        { compress: 0.8, format: ImageManipulator.SaveFormat.JPEG, base64: true },
+        // PNG keeps a cut-out logo see-through (JPEG turned it into a black box).
+        { format: ImageManipulator.SaveFormat.PNG, base64: true },
       );
       if (!out.base64) throw new Error('no image');
-      const { data } = await apiService.updateTeamLogo(`data:image/jpeg;base64,${out.base64}`);
+      const { data } = await apiService.updateTeamLogo(`data:image/png;base64,${out.base64}`);
       // Reload: the server also picked the team's colours out of the logo.
       try { const me = (await apiService.getMe()).data; if (me) setUser({ ...(user as any), ...me }); }
       catch { if (user) setUser({ ...user, team_logo: data?.team_logo || null }); }
@@ -1701,7 +1702,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
     enabled: isAdmin && !!officeId,
   });
   const officeLook: Look = (['blossom', 'teal', 'navy'] as const).find((k) => k === officeLookQ.data?.look) ?? 'loris';
-  const LOOK_NAMES: Record<Look, string> = { loris: 'Loris', blossom: 'Phthalo & Blossom', teal: 'Teal & Blossom', navy: 'Navy & Blossom' };
+  const LOOK_NAMES: Record<Look, string> = { loris: 'Loris', blossom: 'Phthalo & Blossom', teal: 'Sea Blue & Blossom', navy: 'Navy & Blossom' };
   // The launch button launches the trial look this device is on (Navy & Blossom if on Loris).
   const launchLook: Look = LOOK === 'loris' ? 'navy' : LOOK;
   const launch = useMutation({
@@ -1770,7 +1771,7 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
             {([
               { key: 'loris', label: 'Loris', hint: 'Navy, blue, cyan', swatch: ['#0c2340', '#1d4fa8', '#22d0ec'] },
               { key: 'blossom', label: 'Phthalo & Blossom', hint: 'Phthalo, cyan, blossom', swatch: ['#11403d', '#22d0ec', '#f4a7bf'] },
-              { key: 'teal', label: 'Teal & Blossom', hint: 'Teal-cyan, phthalo, blossom', swatch: ['#22b5c4', '#0f7c80', '#f4a7bf'] },
+              { key: 'teal', label: 'Sea Blue & Blossom', hint: 'Cyan, sea blue, blossom', swatch: ['#1dbcd2', '#1772a0', '#f4a7bf'] },
               { key: 'navy', label: 'Navy & Blossom', hint: 'Navy, blue, blossom', swatch: ['#0c2340', '#2864d9', '#f4a7bf'] },
             ] as const).map((opt) => {
               const active = LOOK === opt.key;

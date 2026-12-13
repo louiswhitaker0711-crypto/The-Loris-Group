@@ -57,6 +57,7 @@ from routes.coaching_assistant import router as coaching_assistant_router
 from routes.product_knowledge import router as product_knowledge_router
 from routes.user_prefs import router as user_prefs_router
 from routes.daily_breakdown import router as daily_breakdown_router
+from routes.kpi_bulletin import router as kpi_bulletin_router
 from routes.bulletin import router as bulletin_router
 from routes.manual_editor import router as manual_editor_router
 from routes.modules import router as modules_router
@@ -178,6 +179,7 @@ api_router.include_router(product_knowledge_router)
 api_router.include_router(user_prefs_router)
 api_router.include_router(streak_router)
 api_router.include_router(daily_breakdown_router)
+api_router.include_router(kpi_bulletin_router)
 api_router.include_router(bulletin_router)
 api_router.include_router(manual_editor_router)
 api_router.include_router(modules_router)

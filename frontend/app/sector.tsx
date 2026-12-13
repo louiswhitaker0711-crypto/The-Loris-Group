@@ -9,7 +9,7 @@ import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, fonts } from '../src/theme/ThemeContext';
-import { apiService, Cod2Day } from '../src/api/client';
+import { api, apiService, Cod2Day } from '../src/api/client';
 import PostcodePair from '../src/components/sector/PostcodePair';
 import { splitPostcodes } from '../src/utils/postcodes';
 import { toast } from '../src/utils/toast';
@@ -32,7 +32,7 @@ type Breakdown = { doors: number | null; spoken: number | null; pitched: number 
   note: string; goal: number | null; hit: number | null; proud: string; change: string;
   silver?: number | null; gold?: number | null; round?: number | null; cod_note?: string;
   proud2?: string; proud3?: string; gap?: string; why?: string; primetime?: string; noticed?: string; watch_tally?: number | null;
-  know_metric?: string | null; know_target?: number | null };
+  know_metric?: string | null; know_target?: number | null; gap_target?: number | null };
 type Person = { user_id: string; user_name: string; setup: Setup | null; breakdown: Breakdown | null;
   prefill: Partial<Record<'doors' | 'spoken' | 'pitched' | 'closed' | 'hit' | 'silver' | 'gold' | 'round', number>>;
   yesterday: { change: string; proud: string; goal: number | null; kpi: { kpi_metric: string; kpi_target: number } | null };
@@ -705,8 +705,19 @@ function CodObserved({ p, date, canMark, onSaved, s, c }: any) {
 // "Low volume" when they simply didn't talk to enough people. A score under 1
 // is behind; the lowest is suggested.
 const LOA_DAY = { doors: 120, spoken: 70, pitched: 25, closed: 15, signups: 4 };
-const GAP_KNOW: Record<string, string> = { volume: 'doors', doors_spoken: 'spoken', spoken_pitched: 'pitched', pitched_closed: 'closes', closed_signup: 'closes' };
-type Gap = { key: string; label: string; detail: string; score: number | null };
+const GAP_KNOW: Record<string, string> = { volume: 'doors', doors_spoken: 'spoken', spoken_pitched: 'pitched', pitched_closed: 'closes', closed_signup: 'closes',
+  num_doors: 'doors', num_spoken: 'spoken', num_pitched: 'pitched', num_closed: 'closes' };
+// Number gaps (the Owner, 11 Dec 2026): not a ratio, just too few of a step.
+// They pick their own aim, which fills tomorrow's KPI.
+const NUM_GAPS: Array<{ key: string; label: string; field: 'doors' | 'spoken' | 'pitched' | 'closed' | 'signups'; aim: number; unit: string }> = [
+  { key: 'num_doors', label: 'Doors', field: 'doors', aim: 120, unit: 'doors' },
+  { key: 'num_spoken', label: 'Spoken to', field: 'spoken', aim: 70, unit: 'spoken to' },
+  { key: 'num_pitched', label: 'Pitched', field: 'pitched', aim: 25, unit: 'pitched' },
+  { key: 'num_closed', label: 'Closed', field: 'closed', aim: 15, unit: 'closed' },
+  { key: 'num_signups', label: 'Sign-ups', field: 'signups', aim: 4, unit: 'sign-ups' },
+];
+const isNumGap = (k: string) => k.startsWith('num_');
+type Gap = { key: string; label: string; detail: string; score: number | null; kind?: 'ratio' | 'number' };
 function gapsFor(v: Record<string, string>, signups: number | null): Gap[] {
   const n = (k: string) => (v[k] === '' || v[k] == null ? null : Number(v[k]));
   const d = n('doors'), sp = n('spoken'), pi = n('pitched'), cl = n('closed');
@@ -721,13 +732,19 @@ function gapsFor(v: Record<string, string>, signups: number | null): Gap[] {
     ? { key: 'volume', label: 'Low volume', detail: 'Low volume', score: null }
     : { key: 'volume', label: 'Low volume', score: Math.min(d / LOA_DAY.doors, sp != null ? sp / LOA_DAY.spoken : 1),
         detail: `Doors ${d} (aim ${LOA_DAY.doors})${sp != null ? ` · spoken ${sp} (aim ${LOA_DAY.spoken})` : ''}` };
+  const numbers: Gap[] = NUM_GAPS.map((g) => {
+    const v = g.field === 'signups' ? signups : n(g.field);
+    return { key: g.key, label: g.label, kind: 'number',
+      score: v == null || g.field === 'signups' || g.field === 'closed' ? null : v / g.aim,  // outcomes are never suggested
+      detail: v == null ? g.label : `${v} ${g.unit} today (aim ${g.aim})` };
+  });
   return [
-    vol,
+    ...numbers,
     step('doors_spoken', 'Doors → spoken', sp, d, LOA_DAY.spoken / LOA_DAY.doors, 'spoken'),
     step('spoken_pitched', 'Spoken → pitched', pi, sp, LOA_DAY.pitched / LOA_DAY.spoken, 'pitches'),
     step('pitched_closed', 'Pitched → closed', cl, pi, LOA_DAY.closed / LOA_DAY.pitched, 'closes'),
     step('closed_signup', 'Closed → sign-up', signups, cl, LOA_DAY.signups / LOA_DAY.closed, 'sign-ups'),
-  ];
+  ].map((g) => (g.kind ? g : { ...g, kind: 'ratio' as const }));
 }
 
 function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, c }: any) {
@@ -751,6 +768,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
   const [proud3, setProud3] = useState(cur.proud3 || '');
   const [extraProud, setExtraProud] = useState((cur.proud3 ? 2 : cur.proud2 ? 1 : 0));
   const [gap, setGap] = useState<string>(cur.gap || '');
+  const [gapTarget, setGapTarget] = useState(cur.gap_target != null ? String(cur.gap_target) : '');
   const [why, setWhy] = useState(cur.why || '');
   const [pt, setPt] = useState(cur.primetime || '');
   // Shadow day: what they noticed and their tally (the Owner, 22 Nov 2026).
@@ -766,28 +784,44 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
   const split = vals.silver !== '' || vals.gold !== '';
   const signups = split ? (num(vals.silver) || 0) + (num(vals.gold) || 0) : num(vals.hit);
 
-  const gaps = gapsFor(vals, signups);
-  const suggested = gaps.filter((g) => g.score != null).sort((a, b) => (a.score as number) - (b.score as number))[0];
-  const gapNow = gap || (suggested && (suggested.score as number) < 1 ? suggested.key : '');
-  // With nothing chosen yet, "How I'll know" starts from the suggested gap.
+  const gaps = gapsFor(vals, signups).filter((g) => g.key !== 'volume' || cur.gap === 'volume');
+  // The AI picks the linchpin (ratio or number) once the four numbers are in;
+  // until it answers, or if it can't, the furthest off against good.
+  const ready = (['doors', 'spoken', 'pitched', 'closed'] as const).every((k) => vals[k] !== '');
+  const [aiKey, setAiKey] = useState('');
   useEffect(() => {
-    if (p.breakdown?.know_metric || know || !gapNow) return;
+    if (!open || !ready || cur.gap) return;
+    const t = setTimeout(() => setAiKey([vals.doors, vals.spoken, vals.pitched, vals.closed, signups ?? ''].join('/')), 1200);
+    return () => clearTimeout(t);
+  }, [open, ready, vals.doors, vals.spoken, vals.pitched, vals.closed, signups]); // eslint-disable-line react-hooks/exhaustive-deps
+  const aiQ = useQuery({
+    queryKey: ['bd-gap', p.user_id, date, aiKey],
+    enabled: !!aiKey,
+    retry: false,
+    staleTime: Infinity,
+    queryFn: async () => (await api.post('/ai/breakdown-gap', { user_id: p.user_id, date, doors: vals.doors, spoken: vals.spoken,
+      pitched: vals.pitched, closed: vals.closed, signups: signups ?? '' })).data as { gap: string; kind: 'ratio' | 'number'; why: string; aim: number | null },
+  });
+  const ai = aiQ.data && gaps.some((g) => g.key === aiQ.data!.gap) ? aiQ.data : null;
+  const suggested = gaps.filter((g) => g.score != null).sort((a, b) => (a.score as number) - (b.score as number))[0];
+  const gapNow = gap || ai?.gap || (suggested && (suggested.score as number) < 1 ? suggested.key : '');
+  const gapInfo = gaps.find((g) => g.key === gapNow);
+  const numGap = NUM_GAPS.find((g) => g.key === gapNow);
+  // A number gap's aim: theirs, else the AI's, else the Law of Averages.
+  const aimNow = gapTarget !== '' ? gapTarget : ai?.gap === gapNow && ai.aim != null ? String(ai.aim) : numGap ? String(numGap.aim) : '';
+  // With nothing chosen yet, "How I'll know" starts from the suggested gap
+  // (a number gap's own aim when it's a number).
+  const [knowTouched, setKnowTouched] = useState(!!cur.know_metric);
+  useEffect(() => {
+    if (knowTouched || !gapNow) return;
     const m = GAP_KNOW[gapNow];
     if (!m) return;
     setKnow(m);
     const loa = metrics.find((x) => x.key === m)?.loa;
-    setKnowTarget(loa ? String(loa) : '');
-  }, [gapNow]); // eslint-disable-line react-hooks/exhaustive-deps
-  const pickGap = (k: string) => {
-    setGap(k);
-    // "How I'll know" follows the gap until they choose one themselves.
-    const m = GAP_KNOW[k];
-    if (!cur.know_metric && m && (!know || know === GAP_KNOW[gapNow])) {
-      setKnow(m);
-      const loa = metrics.find((x) => x.key === m)?.loa;
-      setKnowTarget(loa ? String(loa) : '');
-    }
-  };
+    setKnowTarget(isNumGap(gapNow) && aimNow ? aimNow : loa ? String(loa) : '');
+  }, [gapNow, aimNow]); // eslint-disable-line react-hooks/exhaustive-deps
+  // "How I'll know" follows the gap until they choose one themselves.
+  const pickGap = (k: string) => { setGap(k); setGapTarget(''); };
 
   const nums = p.breakdown ? [cur.doors, cur.spoken, cur.pitched, cur.closed].map((v) => (v == null ? '-' : v)).join('/') : '';
   const tiers = p.breakdown && (cur.silver != null || cur.gold != null) ? ` (🥈${cur.silver ?? 0} 🥇${cur.gold ?? 0} ⭕️${cur.round ?? 0})` : '';
@@ -800,7 +834,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
         doors: num(vals.doors), spoken: num(vals.spoken), pitched: num(vals.pitched), closed: num(vals.closed),
         hit: signups, silver: num(vals.silver), gold: num(vals.gold), round: num(vals.round), goal: num(goal), note, proud, change, cod_note: codNote,
         proud2: extraProud >= 1 ? proud2 : '', proud3: extraProud >= 2 ? proud3 : '',
-        gap: gapNow, why, primetime: pt, know_metric: know || null, know_target: know ? num(knowTarget) : null,
+        gap: gapNow, gap_target: numGap ? num(aimNow) : null, why, primetime: pt, know_metric: know || null, know_target: know ? num(knowTarget) : null,
         noticed: p.shadow ? noticed : '', watch_tally: p.shadow ? num(tally) : null } });
       toast.success('Saved'); onSaved(); onToggle();
     } catch (e) { showAlert('Could not save', errText(e, 'Try again.')); }
@@ -879,17 +913,38 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
           )}
 
           <Text style={s.label}>Biggest gap: looking at your numbers, where's the gap? And what else?</Text>
+          {!!gapInfo && (
+            <View style={s.gapCard} testID="bd-gap-pick">
+              <Text style={s.gapKind}>{numGap ? 'A NUMBER PROBLEM' : 'A RATIO PROBLEM'}{!gap ? (ai?.gap === gapNow ? ' · picked by the AI' : ' · suggested from the numbers') : ''}</Text>
+              <Text style={s.gapTitle}>{numGap ? `Not enough ${numGap.unit}` : gapInfo.label}</Text>
+              <Text style={s.muted}>{gapInfo.detail}</Text>
+              {!gap && ai?.gap === gapNow && !!ai.why && <Text style={[s.muted, { color: c.text }]}>{ai.why}</Text>}
+            </View>
+          )}
+          {aiQ.isFetching && !gap && <Text style={s.muted}>The AI is finding the biggest gap…</Text>}
+          <Text style={s.tiny}>RATIOS</Text>
           <View style={s.chips}>
-            {gaps.map((g) => (
+            {gaps.filter((g) => g.kind !== 'number').map((g) => (
               <Pressable key={g.key} onPress={() => pickGap(g.key)} style={[s.chip, gapNow === g.key && s.chipOn]} accessibilityRole="button" testID={`bd-gap-${g.key}`}>
                 <Text style={[s.chipText, gapNow === g.key && { color: c.onPrimary }]}>{g.label}</Text>
               </Pressable>
             ))}
           </View>
-          {!!gapNow && (
-            <Text style={[s.muted, { color: c.red || c.textMuted }]}>
-              {gaps.find((g) => g.key === gapNow)?.detail}{!gap && gapNow ? ' · suggested from the numbers' : ''}
-            </Text>
+          <Text style={s.tiny}>NUMBERS</Text>
+          <View style={s.chips}>
+            {gaps.filter((g) => g.kind === 'number').map((g) => (
+              <Pressable key={g.key} onPress={() => pickGap(g.key)} style={[s.chip, gapNow === g.key && s.chipOn]} accessibilityRole="button" testID={`bd-gap-${g.key}`}>
+                <Text style={[s.chipText, gapNow === g.key && { color: c.onPrimary }]}>{g.label}</Text>
+              </Pressable>
+            ))}
+          </View>
+          {!!numGap && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
+              <Text style={s.gapLine}>Aim for</Text>
+              <TextInput value={aimNow} onChangeText={setGapTarget} keyboardType="number-pad" style={[s.input, s.numInput, { width: 80 }]}
+                accessibilityLabel={`Aim for ${numGap.unit}`} testID="bd-gap-target" />
+              <Text style={s.gapLine}>{numGap.unit} tomorrow</Text>
+            </View>
           )}
           <Text style={s.label}>What got in the way?</Text>
           <TextInput value={why} onChangeText={setWhy} placeholder="e.g. kept stopping after the short story" placeholderTextColor={c.textMuted} style={s.input} testID="bd-why" />
@@ -901,13 +956,13 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
           <Text style={s.label}>What will I see on your numbers tomorrow? (tomorrow's KPI)</Text>
           <View style={s.chips}>
             {metrics.map((m) => (
-              <Pressable key={m.key} onPress={() => { setKnow(know === m.key ? '' : m.key); if (know !== m.key) setKnowTarget(m.loa ? String(m.loa) : ''); }}
+              <Pressable key={m.key} onPress={() => { setKnowTouched(true); setKnow(know === m.key ? '' : m.key); if (know !== m.key) setKnowTarget(m.loa ? String(m.loa) : ''); }}
                 style={[s.chip, know === m.key && s.chipOn]} accessibilityRole="button" testID={`bd-know-${m.key}`}>
                 <Text style={[s.chipText, know === m.key && { color: c.onPrimary }]}>{m.label}</Text>
               </Pressable>
             ))}
           </View>
-          {!!know && <TextInput value={knowTarget} onChangeText={setKnowTarget} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} testID="bd-know-target" />}
+          {!!know && <TextInput value={knowTarget} onChangeText={(v) => { setKnowTouched(true); setKnowTarget(v); }} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} testID="bd-know-target" />}
           <Pressable onPress={save} disabled={busy} style={s.btn} accessibilityRole="button">
             {busy ? <ActivityIndicator size="small" color={c.onPrimary} /> : <Ionicons name="checkmark" size={16} color={c.onPrimary} />}
             <Text style={s.btnText}>Save</Text>
@@ -937,6 +992,10 @@ const styles = (c: any) => StyleSheet.create({
   tiny: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
   small: { width: 110 },
+  gapLine: { fontFamily: fonts.body, fontSize: 14, color: c.text },
+  gapCard: { borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderLeftColor: c.primary, borderRadius: 10, padding: 10, gap: 3 },
+  gapKind: { fontFamily: fonts.bodySemibold, fontSize: 10.5, letterSpacing: 0.8, color: c.primary },
+  gapTitle: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   numRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   numBox: { gap: 3, width: 72 },
   numInput: { textAlign: 'center', paddingHorizontal: 6 },
