@@ -1435,7 +1435,7 @@ async def admin_set_user_team_logo(user_id: str, request: Request):
         await db.users.update_one({"_id": ObjectId(user_id)}, {"$set": {"team_logo": image, **_auto_team_colors(image)}})
         return {"ok": True, "team_logo": image}
     try:
-        url, _key = await media_store.store_avatar(f"team-{user_id}", image)
+        url, _key = await media_store.store_team_logo(f"team-{user_id}", image)
     except ValueError:
         raise HTTPException(status_code=400, detail="Couldn't read that image. Try a JPEG or PNG.")
     except RuntimeError:
