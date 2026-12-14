@@ -76,7 +76,7 @@ STAGE_2_CONTENT: Dict[str, ModuleEnrichment] = {
         ],
     },
     "GRASP": {
-        "trainee_content": "G.R.A.S.P is being the best example — preparing for real leadership: Getting with the Right People, Responsibility, Attitude, Systems, Profit. Get with the Right People: find the best people to network with and learn from, and choose the right environment. Take Responsibility for your actions, behaviours and efforts. Bring the Attitude: optimistic, solution orientated, a student mentality — have fun and promote positives. Follow the Systems: have a plan, schedule, agenda and structure. And Profit: following the principles and proven systems grows your profits — and growing your profits grows the opportunity.",
+        "trainee_content": "G.R.A.S.P is being the best example — preparing for real leadership: Getting with the Right People, Responsibility, Accountability, Systems, Profit. Get with the Right People: find the best people to network with and learn from, and choose the right environment. Take Responsibility for your actions, behaviours and efforts. Hold yourself Accountable: when things go wrong, own the part that's yours and act on it — a fix, never an excuse. Follow the Systems: have a plan, schedule, agenda and structure. And Profit: following the principles and proven systems grows your profits — and growing your profits grows the opportunity.",
         "what_good_looks_like": [
             "Names each letter of G.R.A.S.P and what it stands for",
             "Maps recent leadership moments to a specific letter",
