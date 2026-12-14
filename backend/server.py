@@ -94,6 +94,7 @@ from routes.viewers import router as viewers_router
 from routes.team_history import router as team_history_router
 from routes.cod_focus import router as cod_focus_router
 from routes.cod_calendar import router as cod_calendar_router
+from routes.stage2 import router as stage2_router
 from routes.ai_assistant import router as ai_assistant_router
 from routes.scorecard import router as scorecard_router
 from routes.coaching_notes import router as coaching_notes_router
@@ -215,6 +216,7 @@ api_router.include_router(viewers_router)
 api_router.include_router(team_history_router)
 api_router.include_router(cod_focus_router)
 api_router.include_router(cod_calendar_router)
+api_router.include_router(stage2_router)
 api_router.include_router(ai_assistant_router)
 api_router.include_router(scorecard_router)
 api_router.include_router(coaching_notes_router)
@@ -1163,6 +1165,32 @@ async def _startup_work():
         # Primetime is over, if they were in (the Owner, 23 Nov 2026).
         scheduler.add_job(_primetime_cod_know, "cron", day_of_week="mon-sat", hour="12,21", minute=10,
                           id="primetime_cod_know", replace_existing=True)
+
+        # COD in the car (the Owner, 14 Dec 2026): whoever leads a Stage 1 or
+        # Stage 2 BA's bunny hop gets "In the car: teach COD" as the cars leave,
+        # and "On the drive home: grade the day" at the end (core/car_cod.py).
+        async def _car_cod():
+            try:
+                from core.car_cod import car_push_tick
+                logger.info(f"car COD: {await car_push_tick()} sent")
+            except Exception as ex:
+                logger.error(f"car COD failed: {ex}")
+
+        async def _drive_home_cod():
+            try:
+                from core.car_cod import drive_home_tick
+                logger.info(f"drive-home COD: {await drive_home_tick()} sent")
+            except Exception as ex:
+                logger.error(f"drive-home COD failed: {ex}")
+
+        scheduler.add_job(_car_cod, "cron", day_of_week="mon-fri", hour=12, minute=45,
+                          id="car_cod_weekday", replace_existing=True)
+        scheduler.add_job(_car_cod, "cron", day_of_week="sat", hour=9, minute=35,
+                          id="car_cod_saturday", replace_existing=True)
+        scheduler.add_job(_drive_home_cod, "cron", day_of_week="mon-fri", hour=20, minute=5,
+                          id="drive_home_cod_weekday", replace_existing=True)
+        scheduler.add_job(_drive_home_cod, "cron", day_of_week="sat", hour=17, minute=5,
+                          id="drive_home_cod_saturday", replace_existing=True)
 
         # A COD item picked for today's Leaders Meeting → the BAs in today
         # get a nudge at 10:58 to do its quiz and test.

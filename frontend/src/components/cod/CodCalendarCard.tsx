@@ -37,6 +37,10 @@ export default function CodCalendarCard({ compact = false }: { compact?: boolean
       </View>
       {todayDay ? (
         <>
+          <Pressable onPress={() => router.push(`/stage2/${todayDay.day + 8}` as never)} style={s.open} accessibilityRole="button" testID="stage2-today">
+            <Text style={s.openText}>{`Open Stage 2 · Day ${todayDay.day + 8}`}</Text>
+            <Ionicons name="arrow-forward" size={16} color={c.onPrimary} />
+          </Pressable>
           <Text style={s.label}>Today · day {todayDay.day} of {cal.total}</Text>
           {todayDay.items.map((it) => (
             <Pressable key={`${it.module_id}-${it.part || 0}`} onPress={() => router.push(`/module/${it.module_id}` as never)} style={s.row} accessibilityRole="button">
@@ -62,12 +66,12 @@ export default function CodCalendarCard({ compact = false }: { compact?: boolean
             <Text style={s.link}>{open ? 'Hide the plan' : 'See the whole plan'}</Text>
           </Pressable>
           {open && cal.days.map((d) => (
-            <View key={d.date} style={s.dayRow}>
+            <Pressable key={d.date} style={s.dayRow} onPress={() => router.push(`/stage2/${d.day + 8}` as never)} accessibilityRole="link">
               <Text style={[s.dayDate, d.is_today && { color: c.primary }]}>{ukDay(d.date)}</Text>
               <Text style={[s.dayItems, d.behind && { color: c.red }]} numberOfLines={2}>{d.items.map(itemName).join(' + ')}</Text>
               <Ionicons name={d.taught ? 'checkmark-circle' : d.behind ? 'alert-circle' : 'ellipse-outline'} size={15}
                 color={d.taught ? c.green : d.behind ? c.red : c.textMuted} />
-            </View>
+            </Pressable>
           ))}
         </>
       )}
@@ -76,6 +80,8 @@ export default function CodCalendarCard({ compact = false }: { compact?: boolean
 }
 
 const styles = (c: any) => StyleSheet.create({
+  open: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, minHeight: 44, borderRadius: 12, backgroundColor: c.primary, marginBottom: 6 },
+  openText: { fontFamily: fonts.bodyBold, fontSize: 14.5, color: c.onPrimary },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 4, marginBottom: 12 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },

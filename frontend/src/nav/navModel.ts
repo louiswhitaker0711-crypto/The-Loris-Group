@@ -76,6 +76,8 @@ const ROUTE_TITLES: Record<string, [string, IconName]> = {
   'customize-tabs': ['Customise', 'options-outline'],
   library: ['Library', 'library-outline'],
   'coaching-guide': ['Today\u2019s guide', 'school-outline'],
+  'car-cod': ['COD in the car', 'car-outline'],
+  stage2: ['Stage 2', 'school-outline'],
   notifications: ['Inbox', 'mail-outline'],
   'weekly-share': ['Weekly Share', 'share-social-outline'],
   'share-bulletins': ['Bulletins', 'megaphone-outline'],

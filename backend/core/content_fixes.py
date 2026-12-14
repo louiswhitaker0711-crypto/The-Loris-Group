@@ -359,6 +359,11 @@ async def run_content_fixes(db) -> dict:
     except Exception as e:
         logger.warning(f"content_fixes: Sector Leader rename failed: {e}")
     try:
+        from core.stage2_fixes import run as _stage2_fixes
+        result["stage2_decisions"] = await _stage2_fixes(db)
+    except Exception as e:
+        logger.warning(f"content_fixes: GRASP / breakeven text fix failed: {e}")
+    try:
         result["gifts_fixed"] = await _fix_gifts(db)
     except Exception as e:
         logger.warning(f"content_fixes: G.I.F.T.S fix failed: {e}")

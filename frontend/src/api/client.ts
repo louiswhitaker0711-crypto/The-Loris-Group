@@ -760,6 +760,31 @@ export interface CodCalendarRow {
   behind: number; current_day: number; today: string[]; finished: boolean;
 }
 
+/** The Stage 2 days, Day 9-19 (the Owner, 14 Dec 2026): backend core/stage2_manual.py. */
+export interface Stage2Quiz { q: string; options: string[] }
+export interface Stage2Content {
+  title: string; teach: string[]; points?: string[]; after?: string[]; wgll: string[];
+  drill: string; number: string; quiz: Stage2Quiz[]; coach: string[];
+  car: { talk: string; roleplay: string };
+  quiz_answers?: Array<{ answer: number; why: string }>;
+}
+export interface Stage2Item { module_id: string; topic: string; part?: number | null; ladder: number; from_day?: number; grade?: string | null }
+export interface Stage2Day {
+  day: number | null; reason?: string; calendar_day?: number; total?: number; first_day?: number; last_day?: number;
+  date?: string; is_today?: boolean; user_id?: string; name: string; is_me?: boolean; can_grade?: boolean;
+  content?: Stage2Content | null; items?: Stage2Item[]; behind?: Stage2Item[];
+  record?: { grades?: Record<string, string> | null; win?: string | null; focus?: string | null; graded_by_name?: string | null;
+    graded_at?: string | null; quiz_passed?: boolean | null; car_taught_by_name?: string | null; car_taught_at?: string | null };
+  days?: Array<{ day: number; date: string; taught: boolean; behind: boolean; is_today: boolean; graded: boolean }>;
+}
+export interface CarCodPerson {
+  user_id: string; name: string; stage: 1 | 2; day: number; title: string; taught: boolean; graded: boolean | null;
+  items: Array<{ module_id: string; topic: string; part?: number | null; talk?: string; wgll?: string[]; ask?: string }>;
+  car?: { talk: string; roleplay: string };
+  quiz?: Array<{ q: string; options: string[]; answer: number; why: string }>;
+  assessment_id?: string | null;
+}
+
 export interface PrimetimeHome {
   week_ending: string;
   day_index: number;
@@ -1389,6 +1414,14 @@ export const apiService = {
   /** Tick Know on a COD 2 item at the breakdown (Know only; Do and Deliver stay with the Coach). */
   codCalendarKnow: (userId: string, moduleId: string, know = true) =>
     api.post<{ cod2: Cod2Day | null }>('/cod-calendar/know', { user_id: userId, module_id: moduleId, know }),
+  stage2Day: (day?: number, userId?: string) =>
+    api.get<Stage2Day>('/stage2/day', { params: { ...(day ? { day } : {}), ...(userId ? { user_id: userId } : {}) } }),
+  stage2Quiz: (day: number, answers: Array<number | null>) =>
+    api.post<{ passed: boolean; results: Array<{ right: boolean; answer: number; why: string }> }>('/stage2/quiz', { day, answers }),
+  stage2Grade: (userId: string, day: number, grades: Record<string, string>, win: string, focus: string) =>
+    api.put<{ saved: boolean; cod_moved: number }>('/stage2/grade', { user_id: userId, day, grades, win, focus }),
+  carCodToday: () => api.get<{ date: string; people: CarCodPerson[] }>('/car-cod/today'),
+  carCodTaught: (userId: string) => api.post<{ know_ticked: number }>('/car-cod/taught', { user_id: userId }),
   getMyModuleProgress: (stage: 1 | 2 | 3 | 4 | 5) =>
     api.get<{ stage: number; progress: Array<any>; primetime_pending?: Record<string, string> }>(`/module-progress/me`, { params: { stage } }),
   upsertModuleProgress: (

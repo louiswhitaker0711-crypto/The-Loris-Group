@@ -468,7 +468,7 @@ STAGE_2_MODULES = [
     _module("People Leadership", "GRASP",
         "You can articulate the purpose of G.R.A.S.P and demonstrate it in the office and the field. G.R.A.S.P is "
         "being the best example — preparing for real leadership: Getting with the Right People, Responsibility, "
-        "Attitude, Systems, Profit. At Stage 2 it should be visible in how you show up every day, not just "
+        "Accountability, Systems, Profit. At Stage 2 it should be visible in how you show up every day, not just "
         "recitable.",
         ["Can articulate the purpose of GRASP",
          "Demonstrates it in the office and the field",

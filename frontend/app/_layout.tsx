@@ -323,6 +323,8 @@ function RootNavigator() {
       <Stack.Screen name="quiz-live" options={{ headerShown: true, title: 'Quiz time', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="library" options={{ headerShown: true, title: 'Library', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="coaching-guide" options={{ headerShown: true, title: 'Today\u2019s guide', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
+      <Stack.Screen name="stage2/[day]" options={{ headerShown: true, title: 'Stage 2', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
+      <Stack.Screen name="car-cod" options={{ headerShown: true, title: 'COD in the car', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="earnings-plan" options={{ headerShown: true, title: 'Plan your earnings', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="ai" options={{ headerShown: true, title: 'Your AI coach', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="connect-claude" options={{ headerShown: true, title: 'Connect Claude', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
