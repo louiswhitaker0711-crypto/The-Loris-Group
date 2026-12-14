@@ -29,6 +29,11 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
   const { user } = useAuth();
   const isAdmin = user?.role === 'admin';
   const [date, setDate] = useState<string>(fmtToday(0));
+  // 'week' = the weekly review (the Owner, 14 Dec 2026): on Sat, Sun and Mon
+  // the full week (Mon: last week), on other days this week so far.
+  const [mode, setMode] = useState<'day' | 'week'>('day');
+  const wd = new Date(fmtToday(0) + 'T00:00:00Z').getUTCDay();   // 0 Sun … 6 Sat, app time
+  const weekLabel = wd === 6 || wd === 0 || wd === 1 ? 'Weekly review' : 'Week so far';
   const [text, setText] = useState<string>('');
   const [meta, setMeta] = useState<any | null>(null);
   const [promptEditorOpen, setPromptEditorOpen] = useState(false);
@@ -38,7 +43,7 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
   const kbInset = useKeyboardInset();
 
   const genMut = useMutation({
-    mutationFn: () => apiService.generateDailyBreakdown(date, context).then((r) => r.data),
+    mutationFn: () => (mode === 'week' ? apiService.generateWeeklyReview(context) : apiService.generateDailyBreakdown(date, context)).then((r) => r.data),
     onSuccess: (data: any) => {
       setText(data.text || '');
       setMeta(data.meta || null);
@@ -62,6 +67,7 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
     setText('');
     setMeta(null);
     setContext('');
+    setMode('day');
     onClose();
   };
 
@@ -74,8 +80,10 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
 
             <View style={styles.header}>
               <View style={{ flex: 1 }}>
-                <Text style={styles.title}>End-of-Day Breakdown</Text>
-                <Text style={styles.subtitle}>Today's wins · tomorrow's schedule · WhatsApp-ready</Text>
+                <Text style={styles.title}>{mode === 'week' ? weekLabel : 'End-of-Day Breakdown'}</Text>
+                <Text style={styles.subtitle}>{mode === 'week'
+                  ? (meta?.week_label ? `${meta.week_label[0].toUpperCase()}${meta.week_label.slice(1)} · WhatsApp-ready` : 'The office total, shout-outs and quality · WhatsApp-ready')
+                  : "Today's wins · tomorrow's schedule · WhatsApp-ready"}</Text>
               </View>
               {isAdmin && (
                 <TouchableOpacity
@@ -100,16 +108,23 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
               ].map((p) => (
                 <TouchableOpacity
                   key={p.key}
-                  style={[styles.preset, date === p.val && styles.presetActive]}
-                  onPress={() => setDate(p.val)}
+                  style={[styles.preset, mode === 'day' && date === p.val && styles.presetActive]}
+                  onPress={() => { setDate(p.val); if (mode !== 'day') { setMode('day'); setText(''); setMeta(null); } }}
                 >
-                  <Text style={[styles.presetText, date === p.val && styles.presetTextActive]}>{p.label}</Text>
+                  <Text style={[styles.presetText, mode === 'day' && date === p.val && styles.presetTextActive]}>{p.label}</Text>
                 </TouchableOpacity>
               ))}
-              <View style={styles.dateBadge}>
+              <TouchableOpacity
+                style={[styles.preset, mode === 'week' && styles.presetActive]}
+                onPress={() => { if (mode !== 'week') { setMode('week'); setText(''); setMeta(null); } }}
+                testID="weekly-review-btn"
+              >
+                <Text style={[styles.presetText, mode === 'week' && styles.presetTextActive]}>{weekLabel}</Text>
+              </TouchableOpacity>
+              {mode === 'day' && <View style={styles.dateBadge}>
                 <Ionicons name="calendar-outline" size={13} color={colors.textMuted} />
                 <Text style={styles.dateBadgeText}>{new Date(date + 'T00:00:00Z').toLocaleDateString(APP_LOCALE, { weekday: 'short', day: 'numeric', month: 'short', timeZone: 'UTC' })}</Text>
-              </View>
+              </View>}
             </View>
 
             {/* Optional context for the AI */}
@@ -135,11 +150,18 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
               ) : (
                 <Ionicons name={text ? 'refresh' : 'sparkles'} size={16} color={colors.onPrimary} />
               )}
-              <Text style={styles.genBtnText}>{genMut.isPending ? 'Generating…' : (text ? 'Regenerate' : 'Generate Breakdown')}</Text>
+              <Text style={styles.genBtnText}>{genMut.isPending ? 'Generating…' : (text ? 'Regenerate' : mode === 'week' ? 'Generate review' : 'Generate Breakdown')}</Text>
             </TouchableOpacity>
 
             {/* Meta-info bar (goal progress + days left) */}
-            {meta && (
+            {meta && mode === 'week' && (
+              <Text style={[styles.metaText, { marginBottom: 8 }]}>
+                Week: <Text style={styles.metaBold}>{meta.sign_ups}</Text> · last week {meta.last_week}
+                {meta.piece_average != null ? ` · piece average ${meta.piece_average}` : ''}
+                {meta.gold_pct != null ? ` · Gold ${meta.gold_pct}%` : ''}{meta.round_pct != null ? ` · The Round ${meta.round_pct}%` : ''}
+              </Text>
+            )}
+            {meta && mode === 'day' && (
               <View style={styles.metaBar}>
                 <View style={styles.metaPill}>
                   <Ionicons name="cellular" size={12} color={colors.primary} />

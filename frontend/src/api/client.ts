@@ -1683,6 +1683,9 @@ export const apiService = {
     api.put(`/admin/users/${encodeURIComponent(userId)}/amplifi-codes`, { amplifi_codes: codes }),
 
   // ── Daily Breakdown ────────────────────────────────────────────────
+  // Weekly review (the Owner, 14 Dec 2026): Sat/Sun/Mon the full week, else this week so far.
+  generateWeeklyReview: (context?: string) =>
+    api.post('/bells/weekly-review', { context: context?.trim() || undefined }),
   generateDailyBreakdown: (date: string, context?: string) =>
     api.post('/bells/daily-breakdown', { date, context: context?.trim() || undefined }),
   setOfficeWeeklyGoal: (officeId: string, weekly_goal: number) =>

@@ -667,6 +667,125 @@ async def daily_breakdown(request: Request):
     }
 
 
+# ── Weekly review (the Owner, 14 Dec 2026) ──────────────────────────────────
+# Sat: the week ending today; Sun: the week just finished; Mon: last week;
+# Tue–Fri: this week so far. Office total and trend, positives and
+# standouts, quality. Positives only, people named only for positives.
+
+WEEKLY_REVIEW_SYSTEM = (
+    "You write the weekly review for a UK door-to-door sales office's WhatsApp group, from the Owner. "
+    "Self-employed Brand Ambassadors (BAs) sign up customers to The Modern Milkman. Positives only, with a "
+    "'we' vibe: celebrate, never tell anyone off, never single anyone out for something to work on, never "
+    "mention a zero. Use only the numbers given; never invent one. As an office, a piece average (sign-ups per "
+    "BA per day) of 3+ is good, 2 to under 3 is amber, under 2 is red; 4+ is each BA's own aim. Gold 90%+ and "
+    "75%+ taking The Round are the quality standards. 200LW is the office's big goal: 200 sign-ups a week, "
+    "and The Loris Group's emoji is \U0001F412. Their words: 'sign-ups', 'pitched', 'The Round', 'Gold'. "
+    "WhatsApp formatting: *bold* for headings, short lines, a few emojis, no markdown headings, no tables, "
+    "no dashes. End with 'Tomorrow is a new day \U0001F331'. "
+)
+
+WEEKLY_REVIEW_SHAPE = (
+    "Write it in this order:\n"
+    "1) A title line in *bold* with the week (use week_label as given) and an opener on how the week went, honest but positive.\n"
+    "2) *The week*: the office's sign-ups against last week (say it as an up or a step, never a fall to dwell on), "
+    "the piece average and what it means as an office, how many were in Green, and how far we are from 200LW \U0001F412.\n"
+    "3) *Shout-outs*: every person in positives, one short line each with their sign-ups and why (in their order).\n"
+    "4) *Quality*: the office's Gold % and The Round % against the standards, framed positively; name people only "
+    "if positives already give them a quality reason.\n"
+    "5) One 'we' line for next week (or the rest of this week if it isn't finished): the office's next step up, "
+    "nobody named.\n"
+    "6) Tomorrow is a new day \U0001F331\n"
+    "Keep it to what fits on a phone screen or two."
+)
+
+
+@router.post("/bells/weekly-review")
+async def weekly_review(request: Request):
+    """Body: { context?: str, office_id?: <super admin> }. Returns { text, meta }."""
+    from core.weekly_review import build_review, review_span, week_label
+    me = await get_current_user(request)
+    if me.get("role") not in ("admin", "leader"):
+        raise HTTPException(status_code=403, detail="Admin or coach access required")
+    body = await request.json() if (await request.body()) else {}
+    office_id = body["office_id"] if me.get("is_super_admin") and body.get("office_id") else me.get("office_id")
+    if not office_id:
+        raise HTTPException(status_code=400, detail="No office assigned to your account.")
+
+    span = review_span(datetime.now(APP_TZ).replace(tzinfo=None))
+    if span["upto"] < 0:
+        raise HTTPException(status_code=400, detail="Nothing on Bells for this week yet. Try again tonight.")
+    week_ending = span["week_ending"]
+    last_week_ending = (datetime.strptime(week_ending, "%Y-%m-%d") - timedelta(days=7)).strftime("%Y-%m-%d")
+
+    # Coaches see their own team only, the same as the daily message.
+    user_filter: Optional[set] = None
+    if me.get("role") == "leader" and not me.get("is_super_admin"):
+        try:
+            user_filter = {str(x) for x in await get_subtree_ids(me["id"])} | {str(me["id"])}
+        except Exception:
+            user_filter = {str(me["id"])}
+    hidden = await _hidden_ids(office_id)
+
+    async def entries(we: str) -> list:
+        return [e async for e in db.bells_entries.find(
+            {"office_id": office_id, "week_ending": we},
+            {"_id": 0, "user_id": 1, "user_name": 1, "days": 1, "weekly_goal": 1, "break_even": 1})
+            if e.get("user_id") and str(e["user_id"]) not in hidden
+            and (user_filter is None or str(e["user_id"]) in user_filter)]
+
+    now_e, last_e = await entries(week_ending), await entries(last_week_ending)
+    ids = [str(e["user_id"]) for e in now_e]
+    best_week: dict = {}
+    ever_gold: set = set()
+    async for e in db.bells_entries.find({"user_id": {"$in": ids}, "week_ending": {"$lt": week_ending}},
+                                         {"_id": 0, "user_id": 1, "days": 1}):
+        uid, days = str(e["user_id"]), e.get("days") or []
+        best_week[uid] = max(best_week.get(uid, 0), sum(_day_sales(d) for d in days))
+        if any(int((d or {}).get("over30") or 0) for d in days):
+            ever_gold.add(uid)
+    shown = display_names([e.get("user_name") or "" for e in now_e])
+    names = {str(e["user_id"]): shown.get((e.get("user_name") or "").strip(), e.get("user_name") or "") for e in now_e}
+    office_doc = await db.offices.find_one({"id": office_id}, {"_id": 0, "weekly_goal": 1}) or {}
+    review = build_review(now_entries=now_e, last_entries=last_e, upto=span["upto"], complete=span["complete"],
+                          names=names, best_week_before=best_week, ever_gold_before=ever_gold,
+                          office_goal=int(office_doc.get("weekly_goal") or 0) if user_filter is None else None)
+    if not review["office"]["sign_ups"] and not review["positives"]:
+        raise HTTPException(status_code=400, detail="No sign-ups on Bells for this week yet.")
+    review["week_label"] = week_label(week_ending, span["upto"], span["complete"])
+    if user_filter is not None:
+        review["scope"] = f"{me.get('name') or 'Your'}'s team only, not the whole office"
+        review["office"].pop("wall_goal", None)
+        review["office"].pop("to_wall_goal", None)
+
+    import json as _json
+    prompt = ("The week's numbers, worked out by the app (JSON):\n" + _json.dumps(review, ensure_ascii=False)
+              + "\n\n" + WEEKLY_REVIEW_SHAPE)
+    extra = str(body.get("context") or "").strip()[:1500]
+    if extra:
+        prompt += ("\n\nCONTEXT FROM THE PERSON SENDING THIS (work it in naturally where it fits; it can add "
+                   "things to mention, shout-outs or reasons, but never change or invent any number above, and "
+                   "every rule above still applies):\n" + extra)
+    take_ai_quota(me)
+    from emergentintegrations.llm.chat import LlmChat, UserMessage
+    from core.brand import BRITISH_ENGLISH, SELF_EMPLOYED_TERMS
+    chat = LlmChat(api_key=anthropic_api_key(), session_id=f"weekly-review-{uuid.uuid4().hex[:10]}",
+                   system_message=WEEKLY_REVIEW_SYSTEM + BRITISH_ENGLISH + " " + SELF_EMPLOYED_TERMS
+                   ).with_model("anthropic")
+    try:
+        response = await asyncio.wait_for(chat.send_message(UserMessage(text=prompt)), timeout=40)
+    except asyncio.TimeoutError:
+        raise HTTPException(status_code=504, detail="The AI took too long. Try again.")
+    except Exception:
+        logger.exception("weekly review AI call failed")
+        raise HTTPException(status_code=502, detail="The AI call failed. Try again shortly.")
+    text = (response if isinstance(response, str) else str(response)).strip()
+    if text.startswith("```"):
+        text = re.sub(r"^```(?:[a-zA-Z]+)?\s*", "", text)
+        text = re.sub(r"\s*```\s*$", "", text)
+    return {"text": no_dashes(text), "meta": {"week_ending": week_ending, "week_label": review["week_label"],
+                                               "complete": span["complete"], **review["office"]}}
+
+
 @router.put("/offices/{office_id}/weekly-goal")
 async def set_office_weekly_goal(office_id: str, request: Request):
     """Admin: set the office's weekly sales goal (used by the daily-breakdown
