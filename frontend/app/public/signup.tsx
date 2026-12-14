@@ -72,17 +72,25 @@ export default function SignupScreen() {
   const fullName = name.trim().split(/\s+/).length >= 2;
   const ready = fullName && /\S+@\S+\.\S+/.test(email.trim()) && pw.length >= MIN && pw === again && !busy;
 
+  // One request at a time, even if the button and the keyboard's Go both fire.
+  const sending = React.useRef(false);
   const submit = async () => {
-    if (!ready) return;
+    if (!ready || sending.current) return;
+    sending.current = true;
     setBusy(true); setError(null);
     try {
-      const r = await api.post('/new-starts/signup', { code, name: name.trim(), email: email.trim(), password: pw });
-      await adoptSession(r.data);
+      const r = await api.post('/new-starts/signup', { code, name: name.trim(), email: email.trim(), password: pw }, { timeout: 30000 });
+      // The account is made: move on whatever happens next, so nobody is left
+      // on a spinner and tempted to sign up again (the Owner, 14 Dec 2026).
+      try { await adoptSession(r.data); } catch {}
       if (installedAlready()) { router.replace('/academy/1' as never); return; }
       setState('done');
     } catch (e: any) {
-      setError(errText(e));
+      setError(e?.code === 'ECONNABORTED'
+        ? 'That took too long. Tap Create my account again with the same email and password: it will sign you in.'
+        : errText(e));
     } finally {
+      sending.current = false;
       setBusy(false);
     }
   };
@@ -136,6 +144,9 @@ export default function SignupScreen() {
             {!!error && <Text style={s.error}>{error}</Text>}
             <Pressable onPress={submit} disabled={!ready} style={[s.btn, s.btnPrimary, !ready && { opacity: 0.5 }]} accessibilityRole="button" testID="signup-submit">
               {busy ? <ActivityIndicator color={c.onPrimary} /> : <Text style={s.btnPrimaryText}>Create my account</Text>}
+            </Pressable>
+            <Pressable onPress={() => router.replace('/login' as never)} style={s.btn} accessibilityRole="button" testID="signup-have-account">
+              <Text style={s.btnText}>I already have an account</Text>
             </Pressable>
           </>
         )}

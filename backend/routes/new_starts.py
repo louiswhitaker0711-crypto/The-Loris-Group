@@ -36,7 +36,7 @@ from fastapi import APIRouter, HTTPException, Request, Response
 from pydantic import BaseModel
 
 from auth import (
-    hash_password, create_access_token, create_refresh_token, set_auth_cookies,
+    hash_password, verify_password, create_access_token, create_refresh_token, set_auth_cookies,
     require_admin, MIN_PASSWORD_LENGTH,
 )
 from core.app_time import APP_TZ
@@ -317,9 +317,26 @@ async def signup(body: SignupBody, request: Request, response: Response):
         raise HTTPException(status_code=400, detail=f"Your password needs at least {MIN_PASSWORD_LENGTH} characters")
     if len(pw) > 200:
         raise HTTPException(status_code=400, detail="That password is too long")
-    if await db.users.find_one({"email": email}, {"_id": 1}):
-        raise HTTPException(status_code=400, detail="There's already an account with that email. Ask the Owner to sort it out for you.")
     office_id = room.get("office_id")
+    since = (datetime.now(timezone.utc) - timedelta(days=2)).isoformat()
+    existing = await db.users.find_one({"email": email})
+    if existing:
+        # A second tap, or coming back after the phone got stuck (the Owner,
+        # 14 Dec 2026): the account was made, so the same email and password
+        # just signs them in, never "already an account".
+        if (existing.get("self_signed_up") and (existing.get("created_at") or "") >= since
+                and existing.get("password_hash") and verify_password(pw, existing["password_hash"])):
+            return _signed_in(response, existing)
+        raise HTTPException(status_code=400, detail=ALREADY)
+    # One account each: the same name signing up again today with another
+    # email is someone who got stuck the first time, not a new person.
+    twin = await db.users.find_one({"office_id": office_id, "self_signed_up": True, "created_at": {"$gte": since},
+                                    "name": {"$regex": f"^{re.escape(name)}$", "$options": "i"}},
+                                   {"_id": 0, "email": 1})
+    if twin:
+        raise HTTPException(status_code=400, detail=(
+            f"You've already made your account today with {mask_email(twin.get('email') or '')}. "
+            "Tap 'I already have an account' and sign in with that email."))
     now = datetime.now(timezone.utc).isoformat()
     try:
         res = await db.users.insert_one({
@@ -328,17 +345,37 @@ async def signup(body: SignupBody, request: Request, response: Response):
             "created_at": now, "password_changed_at": now, "added_in_academy": True, "self_signed_up": True,
         })
     except Exception:
-        # The unique email index caught a second tap of the same form.
-        raise HTTPException(status_code=400, detail="There's already an account with that email. Ask the Owner to sort it out for you.")
+        # The unique email index caught a second tap of the same form: sign
+        # them into the account the first tap made.
+        first = await db.users.find_one({"email": email})
+        if first and first.get("password_hash") and verify_password(pw, first["password_hash"]):
+            return _signed_in(response, first)
+        raise HTTPException(status_code=400, detail=ALREADY)
     user_id = str(res.inserted_id)
     await create_training_record(db, name=name, office_id=office_id, trainee_user_id=user_id,
                                  leader_name="Unassigned", start_date=datetime.now(APP_TZ).date().isoformat())
-    access = create_access_token(user_id, email, 0)
-    refresh = create_refresh_token(user_id, 0)
+    return _signed_in(response, {"_id": res.inserted_id, "email": email, "name": name, "office_id": office_id})
+
+
+ALREADY = "There's already an account with that email. Tap 'I already have an account' and sign in."
+
+
+def mask_email(e: str) -> str:
+    """j•••@gmail.com: enough to jog their memory, not the whole address."""
+    local, _, domain = e.partition("@")
+    return f"{local[:1]}•••@{domain}" if domain else "another email"
+
+
+def _signed_in(response: Response, u: dict) -> dict:
+    user_id = str(u["_id"])
+    ver = int(u.get("session_version") or 0)
+    access = create_access_token(user_id, u["email"], ver)
+    refresh = create_refresh_token(user_id, ver)
     set_auth_cookies(response, access, refresh)
-    return {"id": user_id, "email": email, "name": name, "role": "trainee",
+    return {"id": user_id, "email": u["email"], "name": u.get("name") or "", "role": u.get("role") or "trainee",
             "token": access, "refresh_token": refresh, "must_change_password": False,
-            "profile_image": None, "office_id": office_id, "is_super_admin": False, "accessible_offices": []}
+            "profile_image": u.get("profile_image"), "office_id": u.get("office_id"),
+            "is_super_admin": False, "accessible_offices": []}
 
 
 @router.delete("/new-starts/{user_id}")

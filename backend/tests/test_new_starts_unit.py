@@ -42,3 +42,47 @@ def test_room_code_ends_at_midnight_uk_time():
     end = datetime.fromisoformat(_midnight_utc())
     now = datetime.now(timezone.utc)
     assert now < end and (end - now).total_seconds() <= 25 * 3600
+
+
+# ── QR sign-up: a second tap signs in, one account each (the Owner, 14 Dec 2026) ──
+
+def _signup_env(monkeypatch):
+    import asyncio
+    from datetime import datetime, timedelta, timezone
+    from mongomock_motor import AsyncMongoMockClient
+    from starlette.requests import Request
+    from fastapi import Response
+    import routes.new_starts as ns
+    database = AsyncMongoMockClient()["signup_test"]
+    monkeypatch.setattr(ns, "db", database)
+
+    async def fake_training(*a, **k):
+        return {"id": "hire"}
+    monkeypatch.setattr(ns, "create_training_record", fake_training)
+    end = (datetime.now(timezone.utc) + timedelta(hours=5)).isoformat()
+    asyncio.run(database.room_codes.insert_one({"code": "ROOM1", "office_id": "o1", "closed_at": None, "expires_at": end}))
+    req = lambda: Request({"type": "http", "method": "POST", "path": "/x", "query_string": b"", "headers": [],  # noqa: E731
+                           "client": ("10.0.0.9", 1)})
+    def call(**body):
+        return asyncio.run(ns.signup(ns.SignupBody(code="ROOM1", **body), req(), Response()))
+    return ns, database, call
+
+
+def test_second_tap_with_same_password_signs_in(monkeypatch):
+    ns, database, call = _signup_env(monkeypatch)
+    first = call(name="Example Person", email="ex@example.org", password="a-good-password-1")
+    again = call(name="Example Person", email="ex@example.org", password="a-good-password-1")
+    assert again["id"] == first["id"] and again["token"]
+    import asyncio
+    assert asyncio.run(database.users.count_documents({})) == 1
+    with pytest.raises(HTTPException) as e:
+        call(name="Example Person", email="ex@example.org", password="wrong-password-99")
+    assert "sign in" in e.value.detail
+
+
+def test_same_name_another_email_is_stopped(monkeypatch):
+    ns, database, call = _signup_env(monkeypatch)
+    call(name="Example Person", email="ex@example.org", password="a-good-password-1")
+    with pytest.raises(HTTPException) as e:
+        call(name="example person", email="other@example.org", password="a-good-password-1")
+    assert "e•••@example.org" in e.value.detail
