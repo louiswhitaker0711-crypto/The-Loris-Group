@@ -356,9 +356,9 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
     mutationFn: () => apiService.copyAgendaFromLastWeek(week, officeId).then((r) => r.data),
     onSuccess: (data) => {
       queryClient.invalidateQueries({ queryKey: ['agenda', week] });
-      showAlert('Copied', `Last week's agenda was cloned (${data.rows?.length || 0} rows).`);
+      showAlert('Started', `Started from your usual week (${data.rows?.length || 0} rows). Topics, themes and the goal start fresh.`);
     },
-    onError: (e: any) => showAlert('Copy failed', e?.response?.data?.detail || 'Last week may be empty'),
+    onError: (e: any) => showAlert('Copy failed', e?.response?.data?.detail || 'No plan in the last 4 weeks to start from'),
   });
 
   // Pulls schedule blocks whose titles match Plan row labels (exact or
@@ -831,7 +831,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
               <DepthCard edge="gradient" sheen={false} style={styles.heroCard}>
                 <Text style={styles.heroTitle}>Start this week's plan</Text>
                 <Text style={styles.heroSub}>
-                  Most weeks barely change — start from last week and just edit what's different.
+                  Start from your usual week: who runs what, times and days. Then just write this week's topics.
                 </Text>
                 <GlowButton
                   sheen={false}
@@ -840,7 +840,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
                   disabled={copyMut.isPending}
                 >
                   <Ionicons name="copy-outline" size={16} color={colors.onPrimary} />
-                  <Text style={styles.heroBtnPrimaryText}>{copyMut.isPending ? 'Copying…' : 'Copy last week'}</Text>
+                  <Text style={styles.heroBtnPrimaryText}>{copyMut.isPending ? 'Starting…' : 'Start from usual week'}</Text>
                 </GlowButton>
                 <View style={styles.heroBtnRow}>
                   <PressableScale
@@ -995,7 +995,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
               </TouchableOpacity>
               <TouchableOpacity style={styles.btnLight} onPress={() => copyMut.mutate()} disabled={copyMut.isPending}>
                 <Ionicons name="copy-outline" size={13} color={colors.primary} />
-                <Text style={styles.btnLightText}>Copy last week</Text>
+                <Text style={styles.btnLightText}>Usual week</Text>
               </TouchableOpacity>
             </View>
 

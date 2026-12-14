@@ -521,23 +521,11 @@ def _agenda_admin(owner: dict) -> str:
 
 
 async def _last_week_frame(office_id: str, week: str) -> Optional[list]:
-    """Last week's plan rows as a frame for a new week: same rows, order,
-    presenters, times and merges, topics cleared (the Owner, 15 Nov 2026: a
-    new week looks like the usual week, not just the timetable)."""
-    from routes.agenda import _normalize_row
-    prev_week = (date.fromisoformat(week) - timedelta(days=7)).isoformat()
-    prev = await db.weekly_agendas.find_one({"office_id": office_id, "week_ending": prev_week}, {"_id": 0, "rows": 1})
-    if not prev or not prev.get("rows"):
-        return None
-    import uuid
-    rows = []
-    for r in prev["rows"]:
-        nr = _normalize_row(r)
-        nr["id"] = str(uuid.uuid4())
-        for c in nr["cells"]:
-            c["topic"], c["cod"] = "", ""
-        rows.append(nr)
-    return rows
+    """The usual week as a frame for a new week: last week's rows, with
+    presenters, times and run days as usual over the last 4 weeks, topics
+    cleared (the Owner, 15 Nov and 14 Dec 2026: one-offs aren't repeated)."""
+    from routes.agenda import usual_week_frame
+    return await usual_week_frame(office_id, week)
 
 
 async def _agenda_load(office_id: str, week: str, rebuild: bool = False) -> tuple[Optional[dict], list]:
@@ -776,8 +764,10 @@ TOOLS: dict[str, tuple] = {
                            "it saves as a draft and the Admin publishes it in the app. Rows by their name "
                            "(get_weekly_plan lists them), days as Mon–Sat. A topic is the short name shown on "
                            "the plan (a few words, e.g. 'A leader owns the numbers'), never the full run-through: "
-                           "put the detail in the person's planner (write_planner). A new week starts from last "
-                           "week's rows and presenters with the topics cleared.",
+                           "put the detail in the person's planner (write_planner). A new week starts from the "
+                           "usual week: last week's rows, with presenters and times as usual over the last 4 weeks "
+                           "(so a one-off isn't repeated) and topics cleared. Before filling a new week, check "
+                           "anything that differs from the usual and ask the Admin if it looks like a one-off.",
                            {"week_ending": {"type": "string", "description": "Any date in the week (YYYY-MM-DD)."},
                             "themes": {"type": "object", "description": "Theme name → text, e.g. "
                                        "{\"leaders\": \"What is a leader\"}. Names: expectations_1, expectations_2, "

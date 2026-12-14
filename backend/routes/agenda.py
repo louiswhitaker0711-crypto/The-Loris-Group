@@ -346,6 +346,62 @@ def _normalize_row(raw: dict) -> dict:
     }
 
 
+def _usual(values: list):
+    """The most common value, ties going to the most recent (values are
+    newest first). An empty value counts, so a one-off on a usually empty
+    day drops out."""
+    from collections import Counter
+    counts = Counter(values)
+    best = max(counts.values())
+    return next(v for v in values if counts[v] == best)
+
+
+async def usual_week_frame(office_id: str, week: str, weeks: int = 4) -> Optional[list]:
+    """The rows a new week starts from (the Owner, 14 Dec 2026): last week's
+    rows and order, but each presenter, time and run day is what's usual
+    over the last `weeks` weeks, so a one-off (someone covering because
+    the Owner was off, product coaching moved for a week) isn't repeated.
+    Topics, COD picks and run-throughs start blank. None if no history."""
+    start = date.fromisoformat(week)
+    wanted = [(start - timedelta(days=7 * i)).isoformat() for i in range(1, weeks + 1)]
+    docs = await db.weekly_agendas.find(
+        {"office_id": office_id, "week_ending": {"$in": wanted}},
+        {"_id": 0, "week_ending": 1, "rows": 1},
+    ).to_list(weeks)
+    docs = sorted((d for d in docs if d.get("rows")), key=lambda d: d["week_ending"], reverse=True)
+    if not docs:
+        return None
+
+    def key(r: dict) -> str:
+        return " ".join((r.get("label") or "").lower().split())
+
+    history = []
+    for d in docs:
+        h = {}
+        for r in d["rows"]:
+            if isinstance(r, dict):
+                nr = _normalize_row(r)
+                h.setdefault(key(nr), nr)
+        history.append(h)
+
+    rows = []
+    for r in docs[0]["rows"]:
+        if not isinstance(r, dict):
+            continue
+        nr = _normalize_row(r)
+        nr["id"] = str(uuid.uuid4())
+        past = [h[key(nr)] for h in history if key(nr) in h]
+        nr["days"] = list(_usual([tuple(p.get("days") or []) for p in past]))
+        nr["time_label"] = _usual([p.get("time_label") or "" for p in past])
+        for c in nr["cells"]:
+            c["topic"], c["cod"], c["run"] = "", "", ""
+            same_day = [next((x for x in p["cells"] if x["day"] == c["day"]), {}) for p in past]
+            c["presenter"] = _usual([x.get("presenter") or "" for x in same_day])
+            c["time"] = _usual([x.get("time") or "" for x in same_day])
+        rows.append(nr)
+    return rows
+
+
 def agenda_calendar_blocks(admin: dict, office_id: str, week_ending: str, rows: list, day_map: dict) -> list:
     """The private Schedule entries an agenda puts on the calendar of the
     admin who saved it: rows that aren't on the office Schedule, on each day
@@ -817,8 +873,10 @@ async def publish_agenda(agenda_id: str, request: Request):
 
 
 # ──────────────────────────────────────────────────────────────────────────
-# POST copy-from-last-week — clones the previous week's rows + themes into
-# the requested week. Status resets to 'draft'.
+# POST copy-from-last-week: starts the week from the usual week (the
+# Owner, 14 Dec 2026). Presenters, times and run days are what's usual over
+# the last 4 weeks, so one-offs aren't repeated. Topics, themes and the goal
+# aren't copied; anything already written for this week is kept.
 # ──────────────────────────────────────────────────────────────────────────
 @router.post("/agenda/copy-from-last-week")
 async def copy_from_last_week(request: Request):
@@ -831,74 +889,52 @@ async def copy_from_last_week(request: Request):
     target_week = _coerce_to_sunday(week_in)
     if not target_week:
         raise HTTPException(status_code=400, detail="invalid week_ending")
-    prev_d = date.fromisoformat(target_week) - timedelta(days=7)
-    prev_week = prev_d.isoformat()
-    prev = await db.weekly_agendas.find_one({"office_id": office_id, "week_ending": prev_week}, {"_id": 0})
-    if not prev:
-        raise HTTPException(status_code=404, detail=f"No agenda found for {prev_week}")
-
-    # New rows w/ regenerated ids so they don't collide
-    new_rows = []
-    for r in prev.get("rows") or []:
-        nr = _normalize_row(r)
-        nr["id"] = str(uuid.uuid4())
-        new_rows.append(nr)
+    frame = await usual_week_frame(office_id, target_week)
+    if not frame:
+        raise HTTPException(status_code=404, detail="No plan in the last 4 weeks to start from")
 
     now_iso = datetime.now(timezone.utc).isoformat()
     existing = await db.weekly_agendas.find_one({"office_id": office_id, "week_ending": target_week}, {"_id": 0})
-    prev_themes = _normalize_themes(prev.get("themes"))
-    prev_stats = _normalize_stats(prev.get("stats"))
-
-    # A goal ALREADY set for the target week (on the existing plan, or via
-    # the Bells crew pencil / planner) wins over last week's copied number —
-    # copying a template must never silently revert a goal the owner raised.
-    from core.goal_sync import goal_for_week, _as_int as _goal_int
-    kept_goal = _goal_int((existing or {}).get("stats", {}).get("weekly_goal"))
-    if kept_goal is None:
-        kept_goal = await goal_for_week(office_id, target_week)
-    if kept_goal is not None:
-        prev_stats["weekly_goal"] = str(kept_goal)
-
-    # Copying last week's plan carries its Sales Goal — mirror it onto the
-    # target week's bells crew rows + office doc like any other goal edit.
-    async def _mirror_copied_goal(old_stats: Optional[dict]) -> None:
-        from core.goal_sync import sync_office_weekly_goal, _as_int
-        old_g = _as_int((old_stats or {}).get("weekly_goal"))
-        new_g = _as_int(prev_stats.get("weekly_goal"))
-        if old_g != new_g:
-            await sync_office_weekly_goal(
-                office_id, target_week, new_g, admin, "POST /agenda/copy-from-last-week",
-                skip_agenda=True,
-            )
 
     if existing:
-        update = {
-            "rows": new_rows,
-            "themes": prev_themes,
-            "stats": prev_stats,
-            "status": "draft",
-            "updated_at": now_iso,
-        }
+        # Keep anything already written this week (topics, run-throughs).
+        def k(r: dict) -> str:
+            return " ".join((r.get("label") or "").lower().split())
+        mine = {k(r): _normalize_row(r) for r in existing.get("rows") or [] if isinstance(r, dict)}
+        for r in frame:
+            have = mine.pop(k(r), None)
+            for c in (have or {}).get("cells") or []:
+                if c.get("topic") or c.get("run") or c.get("cod"):
+                    tgt = next((x for x in r["cells"] if x["day"] == c["day"]), None)
+                    if tgt is not None:
+                        tgt.update({f: c[f] for f in ("topic", "run", "cod")})
+                        tgt["presenter"] = c.get("presenter") or tgt["presenter"]
+                        tgt["time"] = c.get("time") or tgt["time"]
+        frame += [r for r in mine.values() if any(c.get("topic") or c.get("run") for c in r["cells"])]
+        update = {"rows": frame, "status": "draft", "updated_at": now_iso}
         await db.weekly_agendas.update_one({"id": existing["id"]}, {"$set": update})
-        await _mirror_copied_goal(existing.get("stats"))
         existing.update(update)
         return _scrub(existing)
 
+    stats = _normalize_stats({})
+    from core.goal_sync import goal_for_week
+    goal = await goal_for_week(office_id, target_week)  # this week's own goal, never last week's
+    if goal is not None:
+        stats["weekly_goal"] = str(goal)
     doc = {
         "id": str(uuid.uuid4()),
         "office_id": office_id,
         "week_ending": target_week,
         "status": "draft",
-        "themes": prev_themes,
-        "stats": prev_stats,
-        "rows": new_rows,
+        "themes": _normalize_themes({}),
+        "stats": stats,
+        "rows": frame,
         "created_by_id": admin.get("id"),
         "created_at": now_iso,
         "updated_at": now_iso,
         "published_at": None,
     }
     await db.weekly_agendas.insert_one(doc.copy())
-    await _mirror_copied_goal(None)
     return _scrub(doc)
 
 
