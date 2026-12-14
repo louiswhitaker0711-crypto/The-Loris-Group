@@ -267,7 +267,13 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
     if (!data?.token) throw new Error('No session came back. Try the link again.');
     await setAuthTokens(data.token, data.refresh_token);
     const userData = { ...data };
-    try { Object.assign(userData, (await apiService.getMe()).data); } catch {}
+    // Never wait more than a few seconds for /auth/me: the sign-in response
+    // already holds what's needed, and a slow network froze new starts on
+    // the sign-up page (the Owner, 14 Dec 2026).
+    try {
+      const me = await Promise.race([apiService.getMe(), new Promise<null>((r) => setTimeout(() => r(null), 5000))]);
+      if (me && (me as any).data) Object.assign(userData, (me as any).data);
+    } catch {}
     queryClient.clear();
     setRealUser(userWithoutCredentials(userData));
   };
