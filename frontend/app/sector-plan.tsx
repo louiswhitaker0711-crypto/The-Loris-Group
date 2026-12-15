@@ -21,6 +21,7 @@ import { useKeyboardInset } from '../src/hooks/useKeyboardInset';
 import SectorRecap from '../src/components/sector/SectorRecap';
 import PostcodeMiniMap from '../src/components/sector/PostcodeMiniMap';
 import PostcodePair from '../src/components/sector/PostcodePair';
+import AreaBrief from '../src/components/sector/AreaBrief';
 import HopLines, { type HopLine } from '../src/components/sector/HopLines';
 import BreakdownPrimetime from '../src/components/sector/BreakdownPrimetime';
 import { splitPostcodes } from '../src/utils/postcodes';
@@ -246,6 +247,7 @@ export default function SectorPlanScreen() {
                 <Text style={s.label}>Postcode</Text>
                 <PostcodePair key={`pc-${sec.leader_id}`} value={sec.postcode} onChange={(v) => setField(sec.leader_id, 'postcode', v)}
                   placeholder="e.g. WF4 2" inputStyle={s.input} />
+                <AreaBrief postcode={sec.postcode} />
                 {splitPostcodes(sec.postcode).map((pc) => <PostcodeMiniMap key={pc} postcode={pc} marked height={280} />)}
               </View>
               <View style={{ flex: 1 }}>

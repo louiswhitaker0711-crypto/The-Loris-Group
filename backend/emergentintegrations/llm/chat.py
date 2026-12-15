@@ -154,3 +154,44 @@ class LlmChat:
                                 if prefix else self.system)
         resp = await client.messages.create(**kwargs)
         return "".join(b.text for b in resp.content if getattr(b, "type", None) == "text").strip()
+
+    async def send_message_with_search(self, msg, max_searches: int = 5, country: str = "GB") -> dict:
+        """Like send_message, but Claude may search the web (Anthropic's own
+        web search tool, about 1p a search on top of the usual cost) before it
+        answers. Returns {"text": final answer, "sources": [{"title", "url"}]}:
+        the pages the searches actually returned, so a caller never has to
+        trust a link the model wrote itself."""
+        from core.llm_keys import anthropic_api_key
+        key = anthropic_api_key()
+        if not key:
+            raise RuntimeError("ANTHROPIC_API_KEY not configured — AI features disabled")
+        from anthropic import AsyncAnthropic
+
+        client = AsyncAnthropic(api_key=key)
+        messages = [{"role": "user", "content": self._content_blocks(msg)}]
+        tools = [{"type": "web_search_20250305", "name": "web_search", "max_uses": max(1, int(max_searches)),
+                  "user_location": {"type": "approximate", "country": country}}]
+        kwargs = {"model": self.model, "max_tokens": MAX_TOKENS, "tools": tools}
+        if self.system:
+            kwargs["system"] = self.system
+        texts: list[str] = []
+        sources: list[dict] = []
+        seen: set[str] = set()
+        # A long search turn can come back paused; send it back to carry on (a few times at most).
+        for _ in range(4):
+            resp = await client.messages.create(messages=messages, **kwargs)
+            for b in resp.content:
+                kind = getattr(b, "type", None)
+                if kind == "text":
+                    texts.append(b.text)
+                elif kind == "web_search_tool_result":
+                    for r in (getattr(b, "content", None) or []):
+                        url = getattr(r, "url", None)
+                        if url and url not in seen:
+                            seen.add(url)
+                            sources.append({"title": (getattr(r, "title", "") or url)[:200], "url": url})
+            if getattr(resp, "stop_reason", None) != "pause_turn":
+                break
+            messages = messages + [{"role": "assistant", "content": resp.content}]
+        # Cited answers arrive split over many text blocks, so join them all.
+        return {"text": "".join(texts).strip(), "sources": sources}

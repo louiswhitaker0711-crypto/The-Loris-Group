@@ -11,6 +11,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, fonts } from '../src/theme/ThemeContext';
 import { api, apiService, Cod2Day } from '../src/api/client';
 import PostcodePair from '../src/components/sector/PostcodePair';
+import AreaBrief from '../src/components/sector/AreaBrief';
 import { splitPostcodes } from '../src/utils/postcodes';
 import { toast } from '../src/utils/toast';
 import { showAlert } from '../src/utils/showAlert';
@@ -123,6 +124,13 @@ export default function SectorScreen() {
         <View style={s.card}>
           <Text style={s.h}>🧭 Planned this morning</Text>
           <Text style={s.muted}>{q.data.sector.planned_by.split(' ')[0]} planned your sector{q.data.sector.postcode ? ` in ${q.data.sector.postcode}` : ''}. You can set the sector goal; ask the sector planner to change the postcode or who's in it.</Text>
+        </View>
+      )}
+
+      {!single && mode === 'setup' && !q.data?.can_manage && !!q.data?.sector?.postcode && (
+        <View style={s.card}>
+          <Text style={s.h}>📍 Your sector · {q.data.sector.postcode}</Text>
+          <AreaBrief postcode={q.data.sector.postcode} />
         </View>
       )}
 
@@ -291,6 +299,7 @@ function SectorGoal({ date, current, currentPostcode, planned, suggested, onSave
         ? <Text style={s.h}>{currentPostcode || 'No postcode yet'}</Text>
         : <PostcodePair value={postcode} onChange={setPostcode} placeholder="LS6 1AB" inputStyle={[s.input, { width: 160 }]} />}
       {!planned && splitPostcodes(postcode).map((pc) => <AreaCheck key={pc} postcode={pc} s={s} c={c} />)}
+      {!!currentPostcode && <AreaBrief postcode={currentPostcode} />}
       {currentPostcode
         ? <SectorMap key={currentPostcode} date={date} />
         : <Text style={s.muted}>Save the postcode to open the sector map.</Text>}
