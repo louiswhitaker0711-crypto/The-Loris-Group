@@ -879,17 +879,25 @@ async def _startup_work():
                 await breakeven_hits_run(db)
             except Exception as ex:
                 logger.error(f"breakeven hit job failed: {ex}")
-            # A new start's Academy days and shadow day read In office on Bells
-            # (core/academy_days.py, the Owner, 15 Dec 2026).
+
+        scheduler.add_job(_field_days_job, "interval", minutes=10, id="field_days_tick",
+                          replace_existing=True, max_instances=1, coalesce=True)
+
+        # A new start's Academy days and shadow day read In office on Bells
+        # (core/academy_days.py, the Owner, 15 Dec 2026). Its own job, first
+        # run straight after a deploy, so nothing slow ahead of it holds it up.
+        async def _academy_days_job():
             try:
                 from core.academy_days import mark_academy_days
-                from datetime import datetime as _dt
-                from core.app_time import APP_TZ
-                await mark_academy_days(db, _dt.now(APP_TZ).date())
+                from core.app_time import APP_TZ as _tz
+                n = await mark_academy_days(db, datetime.now(_tz).date())
+                if n:
+                    logger.info(f"academy days marked In office: {n}")
             except Exception as ex:
                 logger.error(f"academy days job failed: {ex}")
 
-        scheduler.add_job(_field_days_job, "interval", minutes=10, id="field_days_tick",
+        scheduler.add_job(_academy_days_job, "interval", minutes=10, id="academy_days_tick",
+                          next_run_time=datetime.now(timezone.utc) + timedelta(seconds=30),
                           replace_existing=True, max_instances=1, coalesce=True)
 
         # ── Streets for snapping: every territory sector's roads, overnight ───
