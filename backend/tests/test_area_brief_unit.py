@@ -62,6 +62,13 @@ def test_prompt_carries_the_place_the_rules_and_the_teams_notes():
     assert "Lots of McQueens bottles out" in p and "trust this over the web" in p
     assert "Every door still gets knocked" in p and "comfortable using the app" in p
     assert "Tuesday 15 December 2026" in p
+    assert "no info dumps" in p and "at most 4 bullets" in p and "don't repeat it back" in p
+
+
+def test_parse_brief_keeps_it_short():
+    long = '{"summary": "S", "who": ["a","b","c","d","e"], "milkmen": ["m1","m2","m3"], "doors": ["1","2","3","4","5","6"]}'
+    b = ab.parse_brief(long)
+    assert len(b["who"]) == 3 and len(b["milkmen"]) == 2 and len(b["doors"]) == 4
 
 
 def test_parse_brief_takes_the_json_and_drops_citation_tags():
@@ -74,9 +81,10 @@ def test_parse_brief_takes_the_json_and_drops_citation_tags():
     assert ab.parse_brief('{"summary": "", "who": [], "doors": []}') is None
 
 
-def test_fresh_for_six_months_only():
+def test_fresh_for_six_months_only_and_remade_in_a_new_style():
     now = datetime.now(timezone.utc)
-    ok = {"status": "ready", "made_at": (now - timedelta(days=30)).isoformat()}
+    ok = {"status": "ready", "style": ab.STYLE, "made_at": (now - timedelta(days=30)).isoformat()}
+    assert not ab.is_fresh({**ok, "style": ab.STYLE - 1}) and not ab.is_fresh({k: v for k, v in ok.items() if k != "style"})
     old = {"status": "ready", "made_at": (now - timedelta(days=200)).isoformat()}
     assert ab.is_fresh(ok) and not ab.is_fresh(old) and not ab.is_fresh({"status": "failed"})
 
@@ -122,7 +130,7 @@ def test_get_or_start_starts_once_and_serves_the_stored_one(mdb, monkeypatch):
     monkeypatch.setattr(ab, "_start", lambda office, key, by="auto": started.append(key))
     out = _run(ab.get_or_start("o1", "hx6 2ab"))
     assert started == ["HX6 2"] and out["key"] == "HX6 2"
-    _run(mdb.area_briefs.insert_one({"office_id": "o1", "key": "LS6 1", "status": "ready", "summary": "Hi",
+    _run(mdb.area_briefs.insert_one({"office_id": "o1", "key": "LS6 1", "status": "ready", "summary": "Hi", "style": ab.STYLE,
                                      "made_at": datetime.now(timezone.utc).isoformat(), "notes": []}))
     out = _run(ab.get_or_start("o1", "LS6 1"))
     assert out["status"] == "ready" and out["summary"] == "Hi" and started == ["HX6 2"]
