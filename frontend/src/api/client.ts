@@ -1190,6 +1190,11 @@ export const apiService = {
   getAreas: (days?: number) => api.get('/areas', { params: { days } }),
   getAreaDistrict: (name: string, days?: number) => api.get(`/areas/district/${encodeURIComponent(name)}`, { params: { days } }),
   lookupArea: (postcode: string) => api.get('/areas/lookup', { params: { postcode } }),
+  // Area brief under a sector's postcode (the Owner, 15 Dec 2026).
+  getAreaBrief: (postcode: string) => api.get('/area-brief', { params: { postcode } }),
+  refreshAreaBrief: (postcode: string) => api.post('/area-brief/refresh', { postcode }),
+  addAreaBriefNote: (postcode: string, text: string) => api.post('/area-brief/notes', { postcode, text }),
+  deleteAreaBriefNote: (postcode: string, id: string) => api.delete(`/area-brief/notes/${encodeURIComponent(id)}`, { params: { postcode } }),
   getCoverage: (b: { south: number; west: number; north: number; east: number }) => api.get('/coverage', { params: b }),
   saveCoverage: (body: { date: string; postcode?: string; lines: number[][][]; note?: string; leader_id?: string; kind?: 'plan' | 'done' | 'request' | 'route'; colour?: string; half?: boolean; side?: string; snapped?: boolean }) => api.post('/coverage', body),
   // Street snapping and hop routes (the Owner, 26 Nov 2026).

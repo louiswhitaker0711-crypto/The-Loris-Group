@@ -100,6 +100,7 @@ from routes.scorecard import router as scorecard_router
 from routes.coaching_notes import router as coaching_notes_router
 from routes.meetups import router as meetups_router
 from routes.visitors import router as visitors_router
+from routes.area_brief import router as area_brief_router
 
 logging.basicConfig(level=logging.INFO, format="%(asctime)s - %(name)s - %(levelname)s - %(message)s")
 logger = logging.getLogger(__name__)
@@ -222,6 +223,7 @@ api_router.include_router(scorecard_router)
 api_router.include_router(coaching_notes_router)
 api_router.include_router(meetups_router)
 api_router.include_router(visitors_router)
+api_router.include_router(area_brief_router)
 
 app.include_router(api_router)
 
