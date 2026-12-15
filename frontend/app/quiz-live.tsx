@@ -179,7 +179,7 @@ export default function QuizLiveScreen() {
     const finished = live && live.status === 'done';
     body = (
       <View>
-        {finished && !isAdmin ? (
+        {finished && !isAdmin && live!.q != null ? (
           <View>
             <Text style={s.title}>Quiz finished</Text>
             {live!.me ? <Text style={s.big}>You came {ord(live!.me.rank)} with {live!.me.points.toLocaleString('en-GB')} points</Text> : null}
@@ -187,14 +187,14 @@ export default function QuizLiveScreen() {
             <View style={{ marginTop: 16 }}>{board(live!.board)}</View>
           </View>
         ) : null}
-        {finished && isAdmin ? (
+        {finished && isAdmin && live!.q != null ? (
           <View style={{ marginBottom: 24 }}>
             <Text style={s.title}>Final scores</Text>
             <Text style={s.lead}>Everyone’s answers are saved in their workbooks.</Text>
             <View style={{ marginTop: 16 }}>{board(live!.board, 10)}</View>
           </View>
         ) : null}
-        {isAdmin ? picker : !finished ? <Text style={s.lead}>There’s no quiz on right now.</Text> : null}
+        {isAdmin ? picker : !finished || live!.q == null ? <Text style={s.lead}>There’s no quiz on right now.</Text> : null}
       </View>
     );
   } else if (isHost) {
@@ -209,6 +209,10 @@ export default function QuizLiveScreen() {
             <View style={s.names}>{live.board.map((r) => <Text key={r.user_id} style={s.nameChip}>{r.name}</Text>)}</View>
             <Pressable style={s.cta} onPress={() => call(() => api.post(`/academy/live/${live.id}/question`, { q: 0, correct: quiz!.qs[0].a, seconds: SECONDS }), 'Couldn’t open it')} testID="quiz-first">
               <Text style={s.ctaText}>First question</Text>
+            </Pressable>
+            {/* Started the wrong one? End it (nothing has been asked, so nothing is saved) and pick again. */}
+            <Pressable style={[s.ghost, { marginTop: 12, alignSelf: 'flex-start' }]} onPress={() => call(() => api.post(`/academy/live/${live.id}/end`), 'Couldn’t change it')} testID="quiz-change">
+              <Text style={s.ghostText}>Pick a different quiz</Text>
             </Pressable>
           </View>
         ) : (
