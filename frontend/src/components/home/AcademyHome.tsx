@@ -28,6 +28,7 @@ import { useAuth } from '../../auth/AuthContext';
 import { formatMoney } from '../../utils/appTime';
 import { ukNow } from '../../utils/fieldTime';
 import { LOOK_FOR } from '../../academy/values';
+import FirstWeekCard from './FirstWeekCard';
 import AcademyWorkbookCard from './AcademyWorkbookCard';
 
 type Story = { id: string; name: string; role: string; text: string; video_url: string };
@@ -290,6 +291,7 @@ export default function AcademyHome() {
     return (
       <>
         {doneHero}
+        <FirstWeekCard />
         {tomorrow}
         {academyDay === 1 && wednesday}
         {pitch}
@@ -306,8 +308,8 @@ export default function AcademyHome() {
   return (
     <>
       {welcome}
+      <FirstWeekCard />
       {pitch}
-      {timeline}
       <AcademyWorkbookCard />
       {earn}
       {stories}
