@@ -61,6 +61,7 @@ import CoachingTodayCard from '../../src/components/home/CoachingTodayCard';
 import AcademyWorkbookCard from '../../src/components/home/AcademyWorkbookCard';
 import AcademyClassCard from '../../src/components/home/AcademyClassCard';
 import AcademyHome, { QuizLiveBanner } from '../../src/components/home/AcademyHome';
+import FirstWeekCard from '../../src/components/home/FirstWeekCard';
 import NewStartsButton from '../../src/components/home/NewStartsButton';
 import PitchCard from '../../src/components/home/PitchCard';
 import MeetupCard from '../../src/components/home/MeetupCard';
@@ -1729,6 +1730,8 @@ export default function HomeScreen() {
         </TouchableOpacity>
       </View>
       {/* Not on Academy days: "0 sign-ups · Red" on Day 1 says the wrong thing (the Owner, 30 Nov 2026). */}
+      {/* A new start's first week, top of Home Mon–Sat, then What's next (the Owner, 15 Dec 2026). */}
+      {isTrainee && !academyHome && <FirstWeekCard />}
       {!academyHome && <MyWeekCard hero hideWhenEmpty={isAdmin} />}
       {surface.team ? (
         <View style={styles.poweredRow}>

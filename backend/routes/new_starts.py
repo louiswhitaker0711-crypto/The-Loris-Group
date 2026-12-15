@@ -402,3 +402,54 @@ async def remove_new_start(user_id: str, request: Request):
     await db.join_tokens.delete_many({"user_id": user_id})
     await db.users.delete_one({"_id": oid})
     return {"ok": True, "name": u.get("name") or ""}
+
+
+# ── My first week (the Owner, 15 Dec 2026) ───────────────────────────────────
+# A new start's own first week, day by day, for the top of their Home: the
+# date of each day (Sundays skipped), and what they'll learn that day from
+# their own Day 1–8 checklists (the Manual's day pages). Days 7 and 8 are the
+# start of week 2, shown as "What's next".
+
+LEARN_SKIP = {"KPIs", "Outcome", "Quality"}   # numbers and decisions, not things to learn
+
+
+def first_week_dates(start: str, n: int = 8) -> list[str]:
+    from datetime import date as _date
+    d, out = _date.fromisoformat(str(start)[:10]), []
+    while len(out) < n:
+        if d.weekday() != 6:
+            out.append(d.isoformat())
+        d += timedelta(days=1)
+    return out
+
+
+@router.get("/new-starts/my-first-week")
+async def my_first_week(request: Request):
+    from auth import get_current_user
+    me = await get_current_user(request)
+    hire = None
+    if me.get("new_hire_id"):
+        hire = await db.new_hires.find_one({"id": me["new_hire_id"]}, {"_id": 0, "id": 1, "start_date": 1})
+    if not hire:
+        hire = await db.new_hires.find_one({"trainee_user_id": str(me["id"])}, {"_id": 0, "id": 1, "start_date": 1},
+                                           sort=[("start_date", -1)])
+    if not hire or not hire.get("start_date"):
+        return {"active": False}
+    dates = first_week_dates(hire["start_date"])
+    today = datetime.now(APP_TZ).date().isoformat()
+    if today > dates[-1]:
+        return {"active": False}
+    learn: dict[int, list[str]] = {}
+    ids = {}
+    async for a in db.daily_assessments.find({"new_hire_id": hire["id"]}, {"_id": 0, "id": 1, "day_number": 1}):
+        ids[a["id"]] = int(a.get("day_number") or 0)
+    async for c in db.delivery_checklist.find({"assessment_id": {"$in": list(ids)}},
+                                              {"_id": 0, "assessment_id": 1, "topic": 1, "category": 1, "manual_item_id": 1}
+                                              ).sort("manual_item_id", 1):
+        if c.get("category") in LEARN_SKIP or not c.get("topic"):
+            continue
+        day = ids.get(c["assessment_id"])
+        if day and c["topic"] not in learn.setdefault(day, []):
+            learn[day].append(c["topic"])
+    return {"active": True, "start_date": dates[0], "today": today,
+            "days": [{"day": i + 1, "date": d, "learn": learn.get(i + 1, [])} for i, d in enumerate(dates)]}

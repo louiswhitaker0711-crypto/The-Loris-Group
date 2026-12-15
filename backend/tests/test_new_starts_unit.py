@@ -86,3 +86,32 @@ def test_same_name_another_email_is_stopped(monkeypatch):
     with pytest.raises(HTTPException) as e:
         call(name="example person", email="other@example.org", password="a-good-password-1")
     assert "e•••@example.org" in e.value.detail
+
+
+def test_first_week_dates_skip_sunday():
+    from routes.new_starts import first_week_dates
+    assert first_week_dates("2026-12-14") == ["2026-12-14", "2026-12-15", "2026-12-16", "2026-12-17",
+                                              "2026-12-18", "2026-12-19", "2026-12-21", "2026-12-22"]
+
+
+def test_my_first_week_lists_what_they_learn(monkeypatch):
+    import asyncio
+    from datetime import datetime
+    from mongomock_motor import AsyncMongoMockClient
+    import routes.new_starts as ns
+    import auth
+    database = AsyncMongoMockClient()["first_week"]
+    monkeypatch.setattr(ns, "db", database)
+    run = asyncio.run
+    run(database.new_hires.insert_one({"id": "h1", "trainee_user_id": "u1", "start_date": datetime.now(ns.APP_TZ).date().isoformat()}))
+    run(database.daily_assessments.insert_many([{"id": "a3", "new_hire_id": "h1", "day_number": 3}]))
+    run(database.delivery_checklist.insert_many([
+        {"assessment_id": "a3", "topic": "Introduction", "category": "5 Steps", "manual_item_id": "D3-01"},
+        {"assessment_id": "a3", "topic": "Hit your doors", "category": "KPIs", "manual_item_id": "D3-02"}]))
+
+    async def me(_request):
+        return {"id": "u1", "new_hire_id": "h1"}
+    monkeypatch.setattr(auth, "get_current_user", me)
+    out = run(ns.my_first_week(None))
+    assert out["active"] and len(out["days"]) == 8
+    assert out["days"][2]["learn"] == ["Introduction"]          # KPIs aren't things to learn
