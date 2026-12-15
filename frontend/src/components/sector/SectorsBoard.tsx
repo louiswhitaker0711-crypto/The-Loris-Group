@@ -14,6 +14,7 @@ import { showAlert } from '../../utils/showAlert';
 import { todayISO } from '../../utils/calendarDates';
 import { APP_LOCALE } from '../../utils/appTime';
 import { openInWhatsApp, copyText } from '../../utils/whatsapp';
+import AreaBrief from './AreaBrief';
 
 type Row = {
   user_id: string; user_name: string;
@@ -115,6 +116,7 @@ export function SectorsBoard({ bottomPad = 24 }: { bottomPad?: number }) {
                 {[sec.postcode ? `📍 ${sec.postcode}` : '', sec.sector_goal != null ? `Sector goal ${sec.sector_goal}` : 'No sector goal set',
                   sec.stats?.in ? `PA ${sec.stats.pa} · Scoring ${sec.stats.scoring}%` : ''].filter(Boolean).join(' · ')}
               </Text>
+              {!!sec.postcode && <AreaBrief postcode={sec.postcode} />}
               {sec.people.map((p) => {
                 const b = p.breakdown;
                 const pg = b?.goal ?? p.setup?.goal;

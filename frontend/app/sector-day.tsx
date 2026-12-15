@@ -4,6 +4,7 @@
 // The map is for the people in the sector and Admins.
 import React, { useMemo } from 'react';
 import PostcodePair from '../src/components/sector/PostcodePair';
+import AreaBrief from '../src/components/sector/AreaBrief';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -126,6 +127,7 @@ export default function SectorDayScreen() {
             </Pressable>
           </View>
         ))}
+        {!!sec.postcode && <View style={{ marginTop: 10 }}><AreaBrief postcode={sec.postcode} /></View>}
       </View>
 
       {(mine || isAdmin) && <SectorMap date={date} leaderId={!mine && isAdmin ? sec.leader_id : undefined} height={380} />}
