@@ -45,6 +45,8 @@ DAILY_CAP = 20
 MAX_NOTE = 400
 MAX_NOTES = 40
 MAX_SEARCHES = 6
+# Bump when the brief's style changes: older briefs are remade on their next view.
+STYLE = 2
 POSTCODES_IO = "https://api.postcodes.io/postcodes"
 
 _running: dict[str, asyncio.Task] = {}
@@ -65,6 +67,8 @@ def brief_key(pc) -> str:
 
 def is_fresh(doc: Optional[dict], now: Optional[datetime] = None) -> bool:
     if not doc or doc.get("status") != "ready" or not doc.get("made_at"):
+        return False
+    if int(doc.get("style") or 1) < STYLE:
         return False
     try:
         made = datetime.fromisoformat(doc["made_at"])
@@ -133,18 +137,18 @@ def build_prompt(key: str, loc: dict, notes: list[dict], today: datetime) -> str
         f"It has {loc.get('postcodes')}{'+' if (loc.get('postcodes') or 0) >= 100 else ''} postcodes. Ward(s): {wards}.",
         f"Census neighbourhoods (MSOA): {msoas or 'unknown'}.",
         f"Today is {today.strftime('%A %d %B %Y')}. The team is in the field 13:30–20:00 on weekdays and "
-        "10:00–17:00 on Saturdays, so think about daylight at this time of year.",
+        "10:00–17:00 on Saturdays. Mention the dark only if this area makes it worse (steep, unlit, steps).",
         "",
         "Search the web (use the ward and MSOA names and codes above) for:",
         "1. Who lives there: households and population, household size (living alone vs families), "
         "owning vs renting, house types and prices, age profile if you can find it, and deprivation "
         "(Index of Multiple Deprivation, the council's ward factsheet). Prefer Census 2021, ONS and council sources.",
         "2. Doorstep milk delivery already covering this area: national firms (Milk & More, McQueens Dairies, "
-        "Creamline and the like), local dairies and independent milk rounds. Say plainly when you couldn't "
-        "confirm whether one covers it. Don't report on The Modern Milkman's own coverage.",
+        "Creamline and the like), local dairies and independent milk rounds. Only report ones you can tie to "
+        "this area. Don't report on The Modern Milkman's own coverage.",
         "3. Anything practical for walking it: hills, town centre vs housing estates, flats.",
         "",
-        "Then write what it means on the doors, using the team's own terms and rules:",
+        "Background for your judgement (the team knows all this already, so don't repeat it back):",
         "- The team's day: 120 doors, 70 spoken to, 25 pitched, 15 closed, 4+ sign-ups. "
         "'Rehash' is the second lap of the sector.",
         "- A sign-up is Silver with a repeat weekly order of £5–£9.99, Gold at £10+. The Round is the "
@@ -160,13 +164,22 @@ def build_prompt(key: str, loc: dict, notes: list[dict], today: datetime) -> str
         lines += [f"- {n.get('text', '')}" for n in notes[-15:]]
     lines += [
         "",
-        "Every figure must come from your search results; if you can't find something, say so briefly "
-        "rather than guess. Keep each bullet to one line or two.",
+        "HOW TO WRITE IT (the Owner, 15 Dec 2026: no info dumps, only what helps a BA on these doors):",
+        "- Every point must change what a BA expects or does in THIS area. If it would be true of any "
+        "area (the day's targets, knock every door, take a torch in December, the sign-up rules), leave it out.",
+        "- No census tables or population totals. Pick the one or two facts that matter on the doors "
+        "(e.g. lots of people living alone, lots of renters, an older area, steep streets) and say what they mean.",
+        "- Only mention the app check for older customers when the area really is older than usual.",
+        "- No caveats about sources, no 'I couldn't find', no 'I'. If nothing useful was found for a section, "
+        "leave that list empty, except milkmen: then one line, 'None confirmed: ask at the door who delivers.'",
+        "- Plain, short sentences a BA reads in seconds. Each bullet under 25 words.",
+        "- Every figure must come from your search results; never guess.",
+        "",
         "Reply with ONLY this JSON, no other text:",
-        '{"summary": "2–3 short lines: the headline a BA needs before going out",',
-        ' "who": ["3–5 bullets on who lives there, with figures"],',
-        ' "milkmen": ["1–4 bullets on milkmen already in the area"],',
-        ' "doors": ["4–7 bullets on what it means on the doors"]}',
+        '{"summary": "1–2 short sentences, under 40 words: what this area is like and the one thing to do about it",',
+        ' "who": ["at most 3 bullets: who lives there and what it means at the door"],',
+        ' "milkmen": ["at most 2 bullets: milkmen already here"],',
+        ' "doors": ["at most 4 bullets: specific to this area, what to do differently"]}',
     ]
     return "\n".join(lines)
 
@@ -197,9 +210,9 @@ def parse_brief(text: str) -> Optional[dict]:
         return None
     if not isinstance(raw, dict):
         return None
-    summary = " ".join(str(raw.get("summary") or "").split())[:400]
-    brief = {"summary": summary, "who": _strings(raw.get("who"), 6),
-             "milkmen": _strings(raw.get("milkmen"), 5), "doors": _strings(raw.get("doors"), 8)}
+    summary = " ".join(str(raw.get("summary") or "").split())[:300]
+    brief = {"summary": summary, "who": _strings(raw.get("who"), 3, 220),
+             "milkmen": _strings(raw.get("milkmen"), 2, 220), "doors": _strings(raw.get("doors"), 4, 220)}
     if not summary or not (brief["who"] or brief["doors"]):
         return None
     return brief
@@ -248,8 +261,8 @@ async def make(office_id: str, key: str, by: str = "auto") -> dict:
         brief = parse_brief(answer.get("text") or "")
         if not brief:
             raise RuntimeError("the brief came back in the wrong shape")
-        upd = {**brief, "status": "ready", "made_at": _now().isoformat(), "place": loc,
-               "sources": (answer.get("sources") or [])[:8], "error_at": None}
+        upd = {**brief, "status": "ready", "made_at": _now().isoformat(), "place": loc, "style": STYLE,
+               "sources": (answer.get("sources") or [])[:5], "error_at": None}
         await db.area_briefs.update_one({"office_id": office_id, "key": key}, {"$set": upd})
         return upd
     except Exception as ex:  # noqa: BLE001 — a failed brief must never break the sector screen
