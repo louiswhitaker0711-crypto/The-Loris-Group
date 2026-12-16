@@ -144,18 +144,23 @@ export default function SectorDayScreen() {
       )}
 
       <View style={s.card}>
-        <Text style={s.h}>{sec.breakdown_posted_at ? 'Breakdowns' : 'Set-ups'}</Text>
+        <Text style={s.h}>Set-ups and breakdowns</Text>
         {people.map((p) => {
           const su = p.setup;
           const b = p.breakdown;
-          const bits = sec.breakdown_posted_at && b
-            ? [[b.doors, b.spoken, b.pitched, b.closed].map((v: any) => (v == null ? '-' : v)).join('/'),
-               `${b.hit ?? 0} of ${b.goal ?? '-'}`, b.proud ? `Proud: ${b.proud}` : '', b.change ? `Change: ${b.change}` : ''].filter(Boolean)
-            : su ? [su.goal != null ? `Goal ${su.goal}` : '', su.kpi ? `KPI ${su.kpi}` : '', su.focus ? `Focus: ${su.focus}` : ''].filter(Boolean) : [];
+          // Each person's set-up and, once they've done it, their breakdown: shown whether or
+          // not the sector leader has posted the breakdown to WhatsApp (the Owner, 16 Dec 2026).
+          const setupBits = su ? [su.goal != null ? `Goal ${su.goal}` : '', su.kpi ? `KPI ${su.kpi}` : '', su.focus ? `Focus: ${su.focus}` : ''].filter(Boolean) : [];
+          const bdBits = b ? [[b.doors, b.spoken, b.pitched, b.closed].map((v: any) => (v == null ? '-' : v)).join('/'),
+            `${b.hit ?? 0} of ${b.goal ?? su?.goal ?? '-'}`, b.proud ? `Proud: ${b.proud}` : '', b.change ? `Change: ${b.change}` : ''].filter(Boolean) : [];
           return (
             <View key={p.user_id} style={s.person}>
               <Text style={[s.name, p.user_id === me && { color: c.primary }]}>{first(p.user_name)}</Text>
-              <Text style={s.line}>{bits.length ? bits.join(' · ') : sec.breakdown_posted_at ? 'No breakdown' : 'No set-up yet'}</Text>
+              <View style={{ flex: 1, gap: 3 }}>
+                <Text style={s.line}><Text style={s.tag}>Set-up </Text>{setupBits.length ? setupBits.join(' · ') : 'No set-up yet'}</Text>
+                {b ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>{bdBits.join(' · ')}</Text>
+                  : sec.breakdown_posted_at || !isToday ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>Not done</Text> : null}
+              </View>
               {leads && isToday && !sec.map_saved_at && p.user_id !== me && (
                 (sec.mark_requests || []).includes(p.user_id)
                   ? <Text style={s.asked}>🗺️ Asked to mark off</Text>
@@ -200,5 +205,6 @@ const styles = (c: any) => StyleSheet.create({
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   person: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', flexWrap: 'wrap', paddingTop: 6, borderTopWidth: 1, borderTopColor: c.border },
   name: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text, width: 80 },
-  line: { flex: 1, fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
+  line: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
+  tag: { fontFamily: fonts.bodySemibold, color: c.text },
 });
