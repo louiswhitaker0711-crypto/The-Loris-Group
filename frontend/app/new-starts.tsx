@@ -1,4 +1,5 @@
 import { lk } from '../src/theme/look';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 /**
  * Set up today's new starts (route: /new-starts). The Owner's call
  * (26 Oct 2026): on BA Academy days the Owner shows ONE QR code to the room.
@@ -125,7 +126,7 @@ export default function NewStartsScreen() {
         {/* 1 ─ One scan for the room */}
         <View style={s.card}>
           <Text style={s.step}>Everyone scans this</Text>
-          {codeQ.isLoading ? <ActivityIndicator color={c.primary} /> : code && origin() ? (
+          {codeQ.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : code && origin() ? (
             <View style={s.qrBox}><QRCode value={signupLink(code)} size={240} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
           ) : (
             <Text style={s.error}>{codeQ.error ? errText(codeQ.error) : 'Open this on the web app to show the QR code.'}</Text>

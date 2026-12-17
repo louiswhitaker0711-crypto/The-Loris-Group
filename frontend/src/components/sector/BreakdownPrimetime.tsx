@@ -9,7 +9,9 @@
 // (GET/PUT /primetime/sector?scope=breakdown|morning; the rows are the office
 // Primetime plan's own, so Home and the weekly planner show the same thing)
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Modal, ScrollView } from 'react-native';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
+import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, ScrollView } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useColors, fonts } from '../../theme/ThemeContext';
@@ -54,7 +56,7 @@ export default function BreakdownPrimetime({ date, scope = 'breakdown' }: { date
   }, [topics.data]);
 
   const d = q.data;
-  if (q.isLoading) return <View style={s.card}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={s.card}><LoadingSkeleton kind="rows" color={c.primary} /></View>;
   if (!d?.people?.length) return null;
   const refresh = () => {
     qc.invalidateQueries({ queryKey: ['sector-primetime'] });

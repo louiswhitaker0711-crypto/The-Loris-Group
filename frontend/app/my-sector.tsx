@@ -1,4 +1,5 @@
 import { cta, lk } from '../src/theme/look';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 // Sector (the side menu's "Sector"): every sector by day, newest first
 // (Today, Yesterday, …), each one just its postcode. Tap one for its map,
 // set-up, breakdown and the 6pm reset (app/sector-day.tsx). Coaches and
@@ -28,7 +29,7 @@ export default function MySectorScreen() {
   const st = useQuery({ queryKey: ['sector-status'], queryFn: () => apiService.getSectorStatus().then((r) => r.data), retry: false });
   useFocusEffect(React.useCallback(() => { q.refetch(); }, [])); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const days: any[] = q.data?.days || [];
   const today = days.find((d) => d.today);
   const inOneToday = !!today?.sectors?.some((x: any) => x.mine);

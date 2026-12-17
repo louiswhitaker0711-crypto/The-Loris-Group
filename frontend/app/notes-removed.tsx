@@ -7,6 +7,7 @@
  * (GET /notes/removed, POST /notes/removed/restore)
  */
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, Image } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -75,7 +76,7 @@ export default function NotesRemoved() {
           <Text style={s.small}>
             Notes taken out of {name ? `${name}’s` : 'your'} planner or deleted in Notes in the last 30 days, then they’re gone. Putting one back adds it to the same day and box, under anything there now.
           </Text>
-          {q.isLoading ? <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} />
+          {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} />
             : q.isError ? <Text style={s.small}>Couldn’t load these. Pull down or try again.</Text>
             : !q.data?.length ? <Text style={[s.small, { textAlign: 'center', marginTop: 24 }]}>Nothing removed.</Text>
             : q.data.map((it) => (

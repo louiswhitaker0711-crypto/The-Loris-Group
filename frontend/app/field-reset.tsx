@@ -2,6 +2,7 @@
 // the team's WhatsApp. Coaches and the Owner also see their people's resets
 // for today and can share them all in one message.
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -64,7 +65,7 @@ export default function FieldResetScreen() {
     if (t) { try { await openInWhatsApp(t); } catch { showAlert('WhatsApp', t); } }
   };
 
-  if (mine.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (mine.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const options: string[] = mine.data?.kpi_options || [];
   const teamRows: Reset[] = team.data?.resets || [];
 
@@ -141,7 +142,7 @@ export default function FieldResetScreen() {
       {canSeeTeam && (
         <View style={s.card}>
           <Text style={s.h}>Your team's resets today</Text>
-          {team.isLoading ? <ActivityIndicator color={c.primary} /> : teamRows.length === 0 ? (
+          {team.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : teamRows.length === 0 ? (
             <Text style={s.muted}>No resets yet. They come in after the 6pm notification.</Text>
           ) : (
             <>

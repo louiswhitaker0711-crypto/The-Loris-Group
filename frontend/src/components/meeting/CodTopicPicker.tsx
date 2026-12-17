@@ -1,6 +1,7 @@
 // Pick the COD topics a meeting covered: one row per COD stage, tap to expand
 // it into that stage's topics, tick as many as you like across stages.
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, Pressable, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -25,7 +26,7 @@ export function CodTopicPicker({ selected, onChange }: { selected: string[]; onC
   const toggleTopic = (id: string) =>
     onChange(selected.includes(id) ? selected.filter((x) => x !== id) : [...selected, id]);
 
-  if (q.isLoading) return <ActivityIndicator color={c.primary} />;
+  if (q.isLoading) return <LoadingSkeleton kind="page" color={c.primary} />;
   if (q.isError) return <Text style={s.muted}>Couldn't load the COD topics.</Text>;
 
   return (

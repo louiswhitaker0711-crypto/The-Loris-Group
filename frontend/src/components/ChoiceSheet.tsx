@@ -8,10 +8,8 @@
  * Theme-aware: respects light/dark via ThemeContext.
  */
 import React, { useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, Modal, TouchableOpacity, ScrollView,
-  TextInput, Pressable, Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, TextInput, Pressable, Platform } from 'react-native';
+import { OriginModal as Modal } from './ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, lightColors } from '../theme/ThemeContext';

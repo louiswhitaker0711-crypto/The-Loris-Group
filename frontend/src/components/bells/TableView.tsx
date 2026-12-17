@@ -1,7 +1,8 @@
 import { lk } from '../../theme/look';
 import React, { useEffect, useMemo, useState } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, Modal, TextInput, KeyboardAvoidingView, LayoutChangeEvent, useWindowDimensions, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, TextInput, KeyboardAvoidingView, LayoutChangeEvent, useWindowDimensions, Image } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { GestureDetector, Gesture } from 'react-native-gesture-handler';
 import Animated, { useSharedValue, useAnimatedStyle, runOnJS } from 'react-native-reanimated';
 import { apiService } from '../../api/client';

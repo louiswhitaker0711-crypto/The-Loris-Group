@@ -4,6 +4,7 @@
 // a Coach can start it by hand, restart it from tomorrow if someone needs to
 // go again, or stop it. Coaches see their people, Admins the office.
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -20,7 +21,7 @@ export default function CodCalendarWatch() {
   const [picking, setPicking] = useState(false);
   const [busy, setBusy] = useState<string | null>(null);
   const q = useQuery({ queryKey: ['cod-calendar', 'office'], queryFn: () => apiService.codCalendarOffice().then((r) => r.data), retry: false });
-  if (q.isLoading) return <View style={s.card}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={s.card}><LoadingSkeleton kind="rows" color={c.primary} /></View>;
   if (q.isError || !q.data) return null;
   const { people, others } = q.data;
   const refresh = () => qc.invalidateQueries({ queryKey: ['cod-calendar'] });

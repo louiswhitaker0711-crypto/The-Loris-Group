@@ -8,7 +8,9 @@
 //     running average), with week by week underneath.
 // (backend routes/quality.py)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Platform, TextInput, Modal, Image } from 'react-native';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
+import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Platform, TextInput, Image } from 'react-native';
+import { OriginModal as Modal } from '../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -202,7 +204,7 @@ export default function QualityScreen() {
       {preview && <BulletinPreview img={preview} onClose={() => setPreview(null)} />}
       {isAdmin && <Upload onSaved={(w) => { setKind('quality'); setView('week'); setWeek(w); }} />}
 
-      {q.isLoading ? <ActivityIndicator color={c.primary} style={{ marginTop: 30 }} /> : !d?.week_ending ? (
+      {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 30 }} /> : !d?.week_ending ? (
         <View style={s.card}>
           <Text style={s.h}>No quality report yet</Text>
           <Text style={s.muted}>{isAdmin ? 'Add this week’s screenshot above and everyone’s numbers will appear here.' : 'Your quality numbers will appear here once the Owner adds the weekly report.'}</Text>

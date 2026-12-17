@@ -15,12 +15,10 @@
  *     day) are auto-dropped from the average.
  */
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { officeFromPin, useOwnerIqCompanies } from '../src/utils/liveOps';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity,
-  ActivityIndicator, RefreshControl, Modal, Pressable, TextInput, Platform,
-  useWindowDimensions,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl, Pressable, TextInput, Platform, useWindowDimensions } from 'react-native';
+import { OriginModal as Modal } from '../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { Stack } from 'expo-router';
 import { useTabBarClearance } from '../src/customization/CustomTabBar';
@@ -453,7 +451,7 @@ export default function FieldKpisScreen() {
 
         <View>
           {summaryQ.isLoading ? (
-            <ActivityIndicator style={{ marginTop: 40 }} color={colors.primary} />
+            <LoadingSkeleton kind="page" style={{ marginTop: 40 }} color={colors.primary} />
           ) : summaryQ.isError ? (
             <Text style={styles.errTxt}>Couldn’t load KPIs. Pull to retry.</Text>
           ) : reps.length === 0 ? (

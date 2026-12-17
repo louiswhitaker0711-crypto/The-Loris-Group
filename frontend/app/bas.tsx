@@ -2,6 +2,7 @@
 // a Coach their own team), grouped by team, with a search. Tap someone for
 // their page: COD, this week, quality and KPIs. (GET /people)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -34,7 +35,7 @@ export default function BAsScreen() {
     return out;
   }, [q.data, find]);
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const total = (q.data || []).length;
 
   return (

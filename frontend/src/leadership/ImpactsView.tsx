@@ -8,7 +8,8 @@ import { lk } from '../theme/look';
  */
 import React, { useEffect, useMemo, useState, useCallback } from 'react';
 import { showAlert } from '../utils/showAlert';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Modal, KeyboardAvoidingView, Platform, RefreshControl,  } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, RefreshControl } from 'react-native';
+import { OriginModal as Modal } from '../components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { apiService } from '../api/client';
 import { useColors } from '../theme/ThemeContext';

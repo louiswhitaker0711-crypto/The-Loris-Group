@@ -8,6 +8,7 @@
  * /ai/connector-link, GET /ai/connector-people, PUT /ai/connector-allowed/{id}).
  */
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, Switch, Platform } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
@@ -99,7 +100,7 @@ export default function ConnectClaudeScreen() {
     }
   };
 
-  if (statusQ.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (statusQ.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (!statusQ.data?.allowed) {
     return (
       <View style={[s.page, s.center, { padding: 24 }]}>
@@ -148,7 +149,7 @@ export default function ConnectClaudeScreen() {
           <View style={s.card}>
             <Text style={s.h2}>Who can connect Claude</Text>
             <Text style={s.hint}>Admins always can. Switch it on for anyone else and they’ll see Connect Claude on their Profile. Each person’s Claude only sees what they can see in the app.</Text>
-            {peopleQ.isLoading && <ActivityIndicator color={c.primary} />}
+            {peopleQ.isLoading && <LoadingSkeleton kind="rows" color={c.primary} />}
             {(peopleQ.data || []).filter((p) => p.role !== 'admin').map((p) => (
               <View key={p.id} style={s.personRow}>
                 <View style={{ flex: 1, minWidth: 0 }}>

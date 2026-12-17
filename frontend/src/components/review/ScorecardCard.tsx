@@ -5,6 +5,7 @@
  * Admins and Coaches only (the server decides: GET /scorecard).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
@@ -56,7 +57,7 @@ export default function ScorecardCard({ week }: { week?: string }) {
     }
   }, [d]); // eslint-disable-line react-hooks/exhaustive-deps
 
-  if (q.isLoading) return <View style={s.card}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={s.card}><LoadingSkeleton kind="rows" color={c.primary} /></View>;
   if (!d) return null;
   const card = d.scorecard;
   if (!card.people.length) {

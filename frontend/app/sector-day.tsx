@@ -3,6 +3,7 @@
 // do; anyone else's (a Coach looking) shows everyone's set-up and breakdown.
 // The map is for the people in the sector and Admins.
 import React, { useMemo } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import PostcodePair from '../src/components/sector/PostcodePair';
 import AreaBrief from '../src/components/sector/AreaBrief';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
@@ -75,7 +76,7 @@ export default function SectorDayScreen() {
       <Text style={s.delText}>Delete this sector</Text>
     </Pressable>
   );
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const sec = (q.data?.sectors || []).find((x: any) => x.leader_id === leader);
   if (!sec) {
     // A sector nobody was added to doesn't show on the board, but can still go.

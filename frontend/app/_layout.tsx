@@ -38,6 +38,7 @@ import { CenterNoticeHost } from '../src/utils/centerNotice';
 import { BrandedSplash } from '../src/components/BrandedSplash';
 import WebAlertModal from '../src/components/ui/WebAlertModal';
 import { RankUp } from '../src/components/ui/RankUp';
+import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
 
 // Scenes that show the mount-once PageField through them. ONLY for the (tabs)
@@ -383,6 +384,7 @@ export default function RootLayout() {
                 <CenterNoticeHost />
                 <WebAlertModal />
                 <RankUp />
+                <CelebrationWatcher />
                 <PreviewBanner />
               </TabPrefsProvider>
             </ActiveOfficeProvider>

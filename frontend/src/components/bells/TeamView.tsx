@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ActivityIndicator, ScrollView } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -56,7 +57,7 @@ export default function TeamView({ weekEnding, office }: { weekEnding: string; o
   });
 
   if (q.isLoading) {
-    return <ActivityIndicator color={colors.primary} style={{ marginTop: 30 }} />;
+    return <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 30 }} />;
   }
 
   const teams: BellsTeam[] = q.data?.teams || [];

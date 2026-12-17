@@ -9,6 +9,7 @@
 // break or field; their workbook instead, and grading once coaching's done.
 // The same screen for every Coach. (GET /coaching/today, PUT /coaching/today/taught)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -29,7 +30,7 @@ export default function CoachingGuideScreen() {
   const [open, setOpen] = useState<string | null>(null);
   const [busy, setBusy] = useState<string | null>(null);
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (!p) {
     return (
       <View style={[s.page, s.center, { padding: 24 }]}>

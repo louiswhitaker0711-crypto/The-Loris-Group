@@ -1,4 +1,5 @@
 import { lk } from '../src/theme/look';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 /**
  * Admin → Visitors (route: /visitors-admin) — the Owner, 15 Nov 2026. Show the
  * visitor QR: a visitor from another office scans it and makes their own
@@ -88,7 +89,7 @@ export default function VisitorsAdminScreen() {
             </Pressable>
           ) : (
             <>
-              {codeQ.isLoading ? <ActivityIndicator color={c.primary} /> : code && origin() ? (
+              {codeQ.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : code && origin() ? (
                 <View style={s.qrBox}><QRCode value={visitorLink(code)} size={240} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
               ) : (
                 <Text style={s.error}>{codeQ.error ? errText(codeQ.error, 'Couldn’t load the code') : 'Open this on the web app to show the QR code.'}</Text>
@@ -101,7 +102,7 @@ export default function VisitorsAdminScreen() {
 
         <View style={s.card}>
           <Text style={s.step}>Visitors</Text>
-          {listQ.isLoading ? <ActivityIndicator color={c.primary} /> : visitors.length === 0 ? (
+          {listQ.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : visitors.length === 0 ? (
             <Text style={s.hint}>Nobody yet. Names appear here as they sign up.</Text>
           ) : visitors.map((v) => editing?.id === v.id ? (
             <View key={v.id} style={s.editBox}>

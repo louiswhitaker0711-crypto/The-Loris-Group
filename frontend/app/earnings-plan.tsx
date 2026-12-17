@@ -7,6 +7,7 @@
  * (GET/PUT /earnings-plan; the maths matches backend/core/earnings_plan.py)
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, TextInput, ScrollView, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -72,7 +73,7 @@ export default function EarningsPlanScreen() {
     }
   };
 
-  if (q.isLoading) return <View style={[s.page, { alignItems: 'center', justifyContent: 'center' }]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, { alignItems: 'center', justifyContent: 'center' }]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
 
   const group = (title: string, rows: Row[], set: (r: Row[]) => void, hint: string) => (
     <View style={s.card}>

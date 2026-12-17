@@ -3,6 +3,7 @@
 // browser, and paste it here. Shows the state and lets you reconnect. Owner
 // (super-admin) only. (routes/owneriq.py /owneriq/connect)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -37,7 +38,7 @@ export default function OwnerIQConnectScreen() {
   if (!user?.is_super_admin) {
     return <View style={[s.page, s.center]}><Text style={s.muted}>This is for the Owner only.</Text></View>;
   }
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const d = q.data || {};
   const st = STATE[d.state] || STATE.off;
   const isRelay = d.source === 'browser_relay';

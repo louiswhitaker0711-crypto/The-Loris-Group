@@ -72,6 +72,7 @@ from routes.pitch import router as pitch_router
 from routes.notes_folder import router as notes_folder_router
 from routes.orientation import router as orientation_router
 from routes.streak import router as streak_router
+from routes.celebrations import router as celebrations_router
 from routes.achievements import router as achievements_router
 from routes.owneriq import router as owneriq_router
 from owneriq_sync import scheduler_tick as owneriq_scheduler_tick
@@ -180,6 +181,7 @@ api_router.include_router(coaching_assistant_router)
 api_router.include_router(product_knowledge_router)
 api_router.include_router(user_prefs_router)
 api_router.include_router(streak_router)
+api_router.include_router(celebrations_router)
 api_router.include_router(daily_breakdown_router)
 api_router.include_router(kpi_bulletin_router)
 api_router.include_router(bulletin_router)

@@ -3,6 +3,7 @@
 // most rested. Tap a district for its postcode sectors, streets and visits.
 // (backend routes/areas.py)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -46,7 +47,7 @@ export default function AreasScreen() {
       <TextInput value={find} onChangeText={setFind} placeholder="Find a postcode, like LS6" placeholderTextColor={c.textMuted}
         autoCapitalize="characters" style={s.input} accessibilityLabel="Find a postcode" />
 
-      {q.isLoading ? <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} /> : rows.length === 0 ? (
+      {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} /> : rows.length === 0 ? (
         <View style={s.card}>
           <Text style={s.h}>{find ? 'Not worked in this period' : 'No area history yet'}</Text>
           <Text style={s.muted}>

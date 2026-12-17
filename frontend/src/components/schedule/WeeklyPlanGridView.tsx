@@ -1,7 +1,8 @@
 import { lk, lks } from '../../theme/look';
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
 import { showAlert } from '../../utils/showAlert';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Modal, Pressable, TextInput } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Pressable, TextInput } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import DraggableFlatList, { RenderItemParams, ScaleDecorator } from 'react-native-draggable-flatlist';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';

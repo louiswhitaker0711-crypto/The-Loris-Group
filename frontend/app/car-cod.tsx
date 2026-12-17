@@ -5,6 +5,7 @@
 // (?home=1) the same list leads with grading the day. (GET /car-cod/today,
 // POST /car-cod/taught; backend core/car_cod.py)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -25,7 +26,7 @@ export default function CarCodScreen() {
   const q = useQuery({ queryKey: ['car-cod'], queryFn: () => apiService.carCodToday().then((r) => r.data) });
   const [busy, setBusy] = useState<string | null>(null);
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   const people = q.data?.people || [];
   if (!people.length) {
     return (

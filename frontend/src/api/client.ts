@@ -1,4 +1,5 @@
 import axios from 'axios';
+import { installSaveProgress } from '../utils/saveProgress';
 
 import { Platform } from 'react-native';
 import { usePreviewStore } from '../utils/previewStore';
@@ -1814,3 +1815,6 @@ export const apiService = {
     api.put<{ ok: boolean; prefs: Record<string, boolean> }>('/notifications/prefs', { key, enabled }),
 
 };
+
+// New animations trial: save buttons fill while saving, then tick (src/utils/saveProgress.ts).
+installSaveProgress(api);

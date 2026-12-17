@@ -4,10 +4,8 @@
  * payload is unchanged (coachingCreateImpact / coachingUpdateImpact).
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput,
-  ActivityIndicator, Modal, KeyboardAvoidingView, Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { apiService } from '../../api/client';
 import { useColors } from '../../theme/ThemeContext';

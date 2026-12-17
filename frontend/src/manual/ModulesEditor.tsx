@@ -1,4 +1,5 @@
 import { lk } from '../theme/look';
+import { LoadingSkeleton } from '../components/ui/LoadingSkeleton';
 /**
  * Stage 2/3/4 module editor — admin-only inline editor used from the
  * Profile → Manual screen. Lets admins/sub-office admins edit:
@@ -234,7 +235,7 @@ export default function ModulesEditor({
           : 'Editing this office\'s curriculum only.'}
       </Text>
 
-      {modulesQ.isLoading && <ActivityIndicator color={colors.primary} style={{ marginTop: 24 }} />}
+      {modulesQ.isLoading && <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 24 }} />}
 
       {!modulesQ.isLoading && Object.entries(groupedByCategory).map(([cat, mods]) => (
         <View key={cat} style={{ marginTop: 14 }}>

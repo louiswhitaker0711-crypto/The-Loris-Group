@@ -3,6 +3,7 @@
 // want them to test on and send. Opened from "Sign off COD" on Home.
 //   /cod-signoff?user_id=…&stage=1&name=…
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -92,7 +93,7 @@ export default function CodSignoffScreen() {
         </View>
         {!!list.length && <Text style={s.small}>{signed} of {list.length} signed off at Deliver or above</Text>}
 
-        {(mods.isLoading || prog.isLoading) ? <ActivityIndicator color={c.primary} style={{ marginTop: 20 }} /> : Object.entries(groups).map(([cat, ms]) => (
+        {(mods.isLoading || prog.isLoading) ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 20 }} /> : Object.entries(groups).map(([cat, ms]) => (
           <View key={cat} style={s.card}>
             <Text style={s.cat}>{cat}</Text>
             {ms.map((m) => {

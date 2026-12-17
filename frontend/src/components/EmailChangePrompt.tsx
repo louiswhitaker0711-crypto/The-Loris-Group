@@ -11,10 +11,8 @@
  * email is actually changed.
  */
 import React, { useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, TouchableOpacity, Modal, TextInput,
-  KeyboardAvoidingView, Platform, ActivityIndicator,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform, ActivityIndicator } from 'react-native';
+import { OriginModal as Modal } from './ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../theme/ThemeContext';
 import { useAuth } from '../auth/AuthContext';

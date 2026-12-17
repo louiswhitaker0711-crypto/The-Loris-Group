@@ -8,6 +8,7 @@
  * in as you, with the same permissions as the rest of the app.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, TextInput, ScrollView, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -207,7 +208,7 @@ export default function AiScreen() {
     }
   };
 
-  if (status.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (status.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (!status.data?.enabled) {
     return (
       <View style={[s.page, s.center, { padding: 24 }]}>
@@ -446,7 +447,7 @@ export default function AiScreen() {
         {part === 'past' && !openId && (
           <>
             {pastQ.isLoading ? (
-              <ActivityIndicator color={c.primary} style={{ marginTop: 20 }} />
+              <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 20 }} />
             ) : !(pastQ.data || []).length ? (
               <View style={s.card}>
                 <Text style={s.h2}>No past chats yet</Text>
@@ -476,7 +477,7 @@ export default function AiScreen() {
               <Text style={s.link}>Past chats</Text>
             </Pressable>
             {openQ.isLoading ? (
-              <ActivityIndicator color={c.primary} style={{ marginTop: 20 }} />
+              <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 20 }} />
             ) : openQ.data ? (
               <>
                 <Text style={s.small}>{dayLabel(openQ.data.date)}</Text>

@@ -7,7 +7,8 @@
  */
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
 import { showAlert } from '../utils/showAlert';
-import { Modal, View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform,  } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform } from 'react-native';
+import { OriginModal as Modal } from '../components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { apiService } from '../api/client';

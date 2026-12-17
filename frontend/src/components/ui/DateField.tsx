@@ -10,7 +10,8 @@
  * Value is always a `YYYY-MM-DD` string. Empty string → today.
  */
 import React, { createElement, useMemo, useState } from 'react';
-import { View, Text, TouchableOpacity, StyleSheet, Platform, Modal } from 'react-native';
+import { View, Text, TouchableOpacity, StyleSheet, Platform } from 'react-native';
+import { OriginModal as Modal } from './OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import DateTimePicker from '@react-native-community/datetimepicker';
 import { useColors, useTheme, fonts } from '../../theme/ThemeContext';

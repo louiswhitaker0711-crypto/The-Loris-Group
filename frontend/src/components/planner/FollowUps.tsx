@@ -7,7 +7,9 @@
  * (09:00 when no time is set).
  */
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, TextInput, Modal, ScrollView, ActivityIndicator } from 'react-native';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
+import { View, Text, StyleSheet, Pressable, TextInput, ScrollView, ActivityIndicator } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -133,7 +135,7 @@ function FollowUpSheet({ source, withUserId, withName, onClose }: { source: Sour
             )}
           </View>
           {picking && (
-            people.isLoading ? <ActivityIndicator color={c.primary} /> : (
+            people.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : (
               <View style={s.chips}>
                 {list.map((p) => (
                   <Pressable key={p.user_id} onPress={() => { setAlso(p.user_id); setPicking(false); }} style={[s.chip, also === p.user_id && s.chipOn]} accessibilityRole="button">
