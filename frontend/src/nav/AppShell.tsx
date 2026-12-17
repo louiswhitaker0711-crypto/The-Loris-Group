@@ -23,6 +23,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Platform, useWindowDimensions } from 'react-native';
 import { MOTION_TRIAL, recentTap } from '../theme/motionTrial';
+import { pageScrollY } from '../theme/pageScroll';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -193,6 +194,7 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
     const back = h.length > 1 && h[h.length - 2] === pathname;
     if (back) h.pop(); else if (prevPath !== pathname) h.push(pathname);
     if (h.length > 30) h.shift();
+    if (MOTION_TRIAL && prevPath !== pathname) pageScrollY.value = 0; // a new screen starts with its header full size
     const el: HTMLElement | null = screenRef.current;
     if (!MOTION_TRIAL || !prevPath || prevPath === pathname || !el || typeof el.animate !== 'function') return;
     const tap = recentTap(900);

@@ -13,12 +13,15 @@
  *    (src/utils/saveProgress.ts, driven by the API client)
  *  - loading screens show the shape of the page instead of a spinner
  *    (src/components/ui/PageSkeleton.tsx)
+ *  - numbers count up, cards arrive in turn, buttons sink when pressed, and
+ *    the big header shrinks as you scroll (src/utils/polish.ts)
  *  - the big moments are celebrated: daily goal hit, a green / super green
  *    week, breakeven, advancing a COD stage, a new best day or week
  *    (src/components/CelebrationWatcher.tsx)
  *
  */
 import { installGlideSelect } from '../utils/glideSelect';
+import { installPolish } from '../utils/polish';
 
 export const MOTION_TRIAL_KEY = 'loris.motionTrial';
 
@@ -56,6 +59,7 @@ if (MOTION_TRIAL && typeof document !== 'undefined') {
       lastTap.at = Date.now();
     }, true);
     installGlideSelect();
+    installPolish();
   } catch { /* ignore */ }
 }
 
