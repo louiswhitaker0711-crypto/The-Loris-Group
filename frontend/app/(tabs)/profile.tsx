@@ -1795,10 +1795,10 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
             })}
           </View>
           <Text style={styles.statusHint}>Only changes this phone or browser. Tap Loris to go back.</Text>
-          <Text style={styles.schemeHead}>New animations (trial, just you on this device)</Text>
+          <Text style={styles.schemeHead}>New animations (on for everyone; switch off on this device)</Text>
           <View style={styles.row}>
             {([
-              { on: false, label: 'Off', hint: 'As everyone has it' },
+              { on: false, label: 'Off', hint: 'No animations here' },
               { on: true, label: 'On', hint: 'Glides, saves, celebrations' },
             ] as const).map((opt) => {
               const active = MOTION_TRIAL === opt.on;

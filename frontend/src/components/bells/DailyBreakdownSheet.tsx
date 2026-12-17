@@ -115,7 +115,7 @@ export default function DailyBreakdownSheet({ visible, onClose }: { visible: boo
                   <Text style={[styles.presetText, mode === 'day' && date === p.val && styles.presetTextActive]}>{p.label}</Text>
                 </TouchableOpacity>
               ))}
-              <TouchableOpacity
+              <TouchableOpacity accessibilityState={{ selected: !!(mode === 'week') }}
                 style={[styles.preset, mode === 'week' && styles.presetActive]}
                 onPress={() => { if (mode !== 'week') { setMode('week'); setText(''); setMeta(null); } }}
                 testID="weekly-review-btn"

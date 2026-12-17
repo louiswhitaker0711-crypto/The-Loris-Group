@@ -303,7 +303,7 @@ export default function BulletinScreen() {
             <Text style={styles.pickerTitle}>Select Week</Text>
             <ScrollView style={{ maxHeight: 380 }}>
               {weekChoices.map((wk) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityState={{ selected: !!(weekEnding === wk) }}
                   key={wk}
                   style={[styles.pickerRow, weekEnding === wk && styles.pickerRowActive]}
                   onPress={() => { setWeekEnding(wk); setShowWeekPicker(false); }}

@@ -1,6 +1,8 @@
 /**
- * New animations trial (the Owner, 17 Dec 2026): Profile → Appearance, Admins
- * only, this device only, like the colour scheme trial. When it's on:
+ * New animations (the Owner, 17 Dec 2026): tried by the Owner, then launched
+ * for everyone the same evening. On for every device unless switched off in
+ * Profile → Appearance (Admins see the switch; '0' in loris.motionTrial = off).
+ * When it's on:
  *
  *  - pop-ups, sheets and the side menu grow out of the spot you tapped
  *    (src/components/ui/OriginModal.tsx, the side menu)
@@ -15,7 +17,6 @@
  *    week, breakeven, advancing a COD stage, a new best day or week
  *    (src/components/CelebrationWatcher.tsx)
  *
- * Off for everyone else until the Owner launches it.
  */
 import { installGlideSelect } from '../utils/glideSelect';
 
@@ -24,7 +25,7 @@ export const MOTION_TRIAL_KEY = 'loris.motionTrial';
 function read(): boolean {
   try {
     return typeof window !== 'undefined' && !!window.localStorage
-      && window.localStorage.getItem(MOTION_TRIAL_KEY) === '1';
+      && window.localStorage.getItem(MOTION_TRIAL_KEY) !== '0';
   } catch {
     return false;
   }
@@ -36,8 +37,8 @@ export const MOTION_TRIAL: boolean = read();
 /** Switch the trial on or off for this device and reload so every screen picks it up. */
 export function setMotionTrial(on: boolean) {
   try {
-    if (on) window.localStorage.setItem(MOTION_TRIAL_KEY, '1');
-    else window.localStorage.removeItem(MOTION_TRIAL_KEY);
+    if (on) window.localStorage.removeItem(MOTION_TRIAL_KEY);
+    else window.localStorage.setItem(MOTION_TRIAL_KEY, '0');
   } catch {
     return;
   }

@@ -918,7 +918,7 @@ export default function ManualScreen() {
                                     <Text style={styles.editLabel}>Confidence Expected</Text>
                                     <View style={styles.confRow}>
                                       {CONFIDENCE_LEVELS.map(level => (
-                                        <TouchableOpacity key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
+                                        <TouchableOpacity accessibilityState={{ selected: !!(editFields.confidence_expected === level) }} key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
                                           <Text style={[styles.confChipText, editFields.confidence_expected === level && styles.confChipTextActive]}>{level}</Text>
                                         </TouchableOpacity>
                                       ))}
@@ -1042,7 +1042,7 @@ export default function ManualScreen() {
                                   <Text style={styles.editLabel}>Confidence Expected</Text>
                                   <View style={styles.confRow}>
                                     {CONFIDENCE_LEVELS.map(level => (
-                                      <TouchableOpacity key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
+                                      <TouchableOpacity accessibilityState={{ selected: !!(editFields.confidence_expected === level) }} key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
                                         <Text style={[styles.confChipText, editFields.confidence_expected === level && styles.confChipTextActive]}>{level}</Text>
                                       </TouchableOpacity>
                                     ))}
@@ -1099,7 +1099,7 @@ export default function ManualScreen() {
                             <Text style={styles.editLabel}>Confidence Expected</Text>
                             <View style={styles.confRow}>
                               {CONFIDENCE_LEVELS.map(level => (
-                                <TouchableOpacity key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
+                                <TouchableOpacity accessibilityState={{ selected: !!(editFields.confidence_expected === level) }} key={level} style={[styles.confChip, editFields.confidence_expected === level && styles.confChipActive]} onPress={() => setEditFields({ ...editFields, confidence_expected: level })}>
                                   <Text style={[styles.confChipText, editFields.confidence_expected === level && styles.confChipTextActive]}>{level}</Text>
                                 </TouchableOpacity>
                               ))}
