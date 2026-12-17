@@ -1,0 +1,149 @@
+/**
+ * Polish (the Owner, 17 Dec 2026; part of the new animations,
+ * src/theme/motionTrial.ts). Web only, and no screen has to change:
+ *
+ *  - Numbers count up: a big number (16px type or larger, e.g. Bells totals,
+ *    KPIs, "32 / 60") ticks up to its value when it appears, and from its old
+ *    value to its new one when it changes. Only the screen's text is animated;
+ *    it always ends on exactly what the app wrote.
+ *  - Cards arrive in turn: when three or more things land on screen at once
+ *    (a screen's cards once its data has loaded, Bells rows), they slide in
+ *    one after another instead of all at once.
+ *  - Press feedback everywhere: every button and card sinks a touch while
+ *    it's held.
+ *  - The big header shrinks as you scroll: the page's scroll position feeds
+ *    the header (src/components/nav/Masthead.tsx) on every screen.
+ */
+import { pageScrollY } from '../theme/pageScroll';
+
+const COUNT_MS = 650;
+const STAGGER_MS = 45;
+const STAGGER_MAX = 12;
+const NUM = /£?\d[\d,]*(?:\.\d+)?/g;
+/** Text that is a number, a money amount, a percentage or "32 / 60", and nothing else. */
+const NUMERIC = /^\s*(?:£?\d[\d,]*(?:\.\d+)?%?)(?:\s*\/\s*£?\d[\d,]*(?:\.\d+)?%?)?\s*$/;
+
+const CSS = `
+[role="button"],button,a[href]{transition:transform .16s cubic-bezier(.2,.8,.3,1)}
+[role="button"]:active,button:active,a[href]:active{transform:scale(.97)}
+[role="tab"]:active,[aria-selected]:active{transform:scale(.95)}
+`;
+
+// ── Numbers count up ─────────────────────────────────────────────────────────
+const tweening = new WeakMap<Text, number>();
+const writing = new WeakSet<Text>();
+
+function nums(s: string): number[] {
+  return (s.match(NUM) || []).map((t) => Number(t.replace(/[£,]/g, '')));
+}
+
+function render(template: string, values: number[], decimals: number[]): string {
+  let i = 0;
+  return template.replace(NUM, (tok) => {
+    const v = values[i];
+    const d = decimals[i++];
+    let out = d > 0 ? v.toFixed(d) : String(Math.round(v));
+    if (tok.includes(',')) out = Number(out).toLocaleString('en-GB', { minimumFractionDigits: d, maximumFractionDigits: d });
+    return (tok.startsWith('£') ? '£' : '') + out;
+  });
+}
+
+function countUp(node: Text, fromText: string | null) {
+  const target = node.data;
+  if (!NUMERIC.test(target)) return;
+  const el = node.parentElement;
+  if (!el) return;
+  const size = parseFloat(getComputedStyle(el).fontSize || '0');
+  if (size < 16) return;
+  const to = nums(target);
+  if (!to.length || to.some((v) => !Number.isFinite(v) || v > 1_000_000)) return;
+  const from = fromText && NUMERIC.test(fromText) ? nums(fromText) : to.map(() => 0);
+  if (from.length !== to.length || from.every((v, i) => v === to[i])) return;
+  const decimals = (target.match(NUM) || []).map((t) => (t.split('.')[1] || '').length);
+  const prev = tweening.get(node);
+  if (prev) cancelAnimationFrame(prev);
+  const start = performance.now();
+  const step = (now: number) => {
+    const t = Math.min(1, (now - start) / COUNT_MS);
+    const e = 1 - Math.pow(1 - t, 3);
+    writing.add(node);
+    node.data = t >= 1 ? target : render(target, to.map((v, i) => from[i] + (v - from[i]) * e), decimals);
+    if (t < 1) tweening.set(node, requestAnimationFrame(step));
+    else tweening.delete(node);
+  };
+  tweening.set(node, requestAnimationFrame(step));
+}
+
+function textNodesIn(el: Node, out: Text[] = []): Text[] {
+  if (el.nodeType === 3) { out.push(el as Text); return out; }
+  el.childNodes.forEach((c) => textNodesIn(c, out));
+  return out;
+}
+
+// ── Cards arrive in turn ─────────────────────────────────────────────────────
+function stagger(parent: Element, added: HTMLElement[]) {
+  const vh = window.innerHeight;
+  let i = 0;
+  for (const el of added) {
+    if (i >= STAGGER_MAX) break;
+    if (typeof el.animate !== 'function') continue;
+    const r = el.getBoundingClientRect();
+    if (r.height < 8 || r.top > vh || r.bottom < 0) continue;
+    el.animate(
+      [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 360, delay: i * STAGGER_MS, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' },
+    );
+    i += 1;
+  }
+}
+
+// ── Header shrinks on scroll ─────────────────────────────────────────────────
+function onScroll(e: Event) {
+  const t = e.target as HTMLElement | null;
+  if (!t || t.nodeType !== 1) return;
+  // The page's own scroller: tall and vertical, not a picker or a sideways row.
+  if (t.clientHeight < window.innerHeight * 0.45 || t.scrollHeight <= t.clientHeight + 4) return;
+  if (t.closest('[aria-modal="true"]')) return;
+  pageScrollY.value = t.scrollTop;
+}
+
+export function installPolish() {
+  if (typeof document === 'undefined' || typeof MutationObserver === 'undefined') return;
+  try {
+    const style = document.createElement('style');
+    style.setAttribute('data-hub', 'polish');
+    style.textContent = CSS;
+    document.head.appendChild(style);
+    // iOS only shows :active once the page listens for touches.
+    document.addEventListener('touchstart', () => {}, { passive: true });
+    document.addEventListener('scroll', onScroll, { capture: true, passive: true });
+  } catch { return; }
+
+  const obs = new MutationObserver((records) => {
+    const batches = new Map<Element, HTMLElement[]>();
+    for (const r of records) {
+      if (r.type === 'characterData') {
+        const node = r.target as Text;
+        if (writing.has(node)) { writing.delete(node); continue; }
+        countUp(node, r.oldValue);
+        continue;
+      }
+      // React often swaps a text node for a new one: count from the old one.
+      const removedText = Array.from(r.removedNodes).find((n) => n.nodeType === 3) as Text | undefined;
+      r.addedNodes.forEach((n) => {
+        if (n.nodeType === 3) { countUp(n as Text, removedText ? removedText.data : null); return; }
+        if (n.nodeType !== 1) return;
+        const el = n as HTMLElement;
+        if (el.closest('[data-hub-nostagger]')) return;
+        textNodesIn(el).forEach((t) => countUp(t, null));
+        const p = r.target as Element;
+        const list = batches.get(p) || [];
+        list.push(el);
+        batches.set(p, list);
+      });
+    }
+    batches.forEach((added, parent) => { if (added.length >= 3) stagger(parent, added); });
+  });
+  const start = () => obs.observe(document.body, { childList: true, subtree: true, characterData: true, characterDataOldValue: true });
+  if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
+}

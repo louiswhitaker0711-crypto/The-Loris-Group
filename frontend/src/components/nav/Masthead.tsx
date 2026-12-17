@@ -80,6 +80,7 @@ import { useSurface } from '../../theme/teamTheme';
 import { VertexMark } from '../ui/VertexMark';
 import { GradientText } from '../ui/GradientText';
 import { haptics } from '../../utils/haptics';
+import { MOTION_TRIAL } from '../../theme/motionTrial';
 
 // ── Public API ───────────────────────────────────────────────────────────────
 
@@ -127,6 +128,7 @@ const CUBE_SIZE = 44;
 const TITLE_ON_NAVY = ['#ffffff', '#ffffff', '#ffffff'] as const;
 const CHIP_SIZE = 36;
 const CONDENSE_PX = 120;        // scroll distance over which the title condenses
+const SHRINK_PX = 18;           // how much shorter the band gets once scrolled (new animations)
 const CONDENSE_SCALE = 0.72;
 const CUBE_RELEASE_MS = 450;    // keep the cube through a push/pop transition before unmounting
 const LONG_TITLE = 14;          // > 14 chars → 22px instead of 28px
@@ -326,6 +328,16 @@ export function Masthead(props: MastheadProps) {
   });
 
 
+  // New animations (src/theme/motionTrial.ts): the band itself shrinks as the
+  // page scrolls, iOS style, and the logo shrinks with it.
+  const shrink = MOTION_TRIAL && !r.compact;
+  const rowAnim = useAnimatedStyle(() => (shrink ? {
+    height: interpolate(pageScrollY.value, [0, CONDENSE_PX], [rowHeight, rowHeight - SHRINK_PX], Extrapolation.CLAMP),
+  } : { height: rowHeight }));
+  const cubeAnim = useAnimatedStyle(() => (shrink ? {
+    transform: [{ scale: interpolate(pageScrollY.value, [0, CONDENSE_PX], [1, 0.72], Extrapolation.CLAMP) }],
+  } : {}));
+
   // ── Cube only while this screen is (or is just leaving) focus ───────────
   const focused = useScreenFocused();
   const cubeMounted = useCubeMounted(focused);
@@ -360,7 +372,7 @@ export function Masthead(props: MastheadProps) {
           style={StyleSheet.absoluteFill}
         />
       </View>
-      <View style={[styles.row, { height: rowHeight }]}>
+      <Animated.View style={[styles.row, rowAnim]}>
         {left}
         <Animated.View style={[styles.titleWrap, titleAnim]} onLayout={onTitleLayout}>
           <GradientText
@@ -376,7 +388,7 @@ export function Masthead(props: MastheadProps) {
         {r.rightNode ? <View style={styles.slot}>{r.rightNode}</View> : null}
         {!r.compact ? (
           // Fixed-size slot so the title width is stable whether or not the cube is mounted.
-          <View style={[styles.cubeSlot, surface.light && surface.team?.logo ? styles.cubeSlotWide : null]}>
+          <Animated.View style={[styles.cubeSlot, surface.light && surface.team?.logo ? styles.cubeSlotWide : null, cubeAnim]}>
             {surface.team?.logo ? (
               <View style={surface.light ? styles.teamLogoBare : styles.teamLogoTile}>
                 <Image source={{ uri: surface.team.logo }} style={styles.teamLogoImg} resizeMode="contain" accessibilityLabel={surface.team.name} />
@@ -388,9 +400,9 @@ export function Masthead(props: MastheadProps) {
                 kick={pageMarkKick}
               />
             ) : null}
-          </View>
+          </Animated.View>
         ) : null}
-      </View>
+      </Animated.View>
     </View>
   );
 }
