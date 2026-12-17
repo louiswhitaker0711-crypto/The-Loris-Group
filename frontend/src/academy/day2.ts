@@ -86,7 +86,7 @@ export const DAY2_QUIZZES: Quiz[] = [
   },
   {
     id: 'qc', title: 'Quiz 3 · The pitch: presentation, short story and close', qs: [
-      { p: '“So many of them have started using us, we’re just filling some more spaces on the route.” Which two G.I.F.T.S. is that?', o: ['Greed and Indifference', 'The Jones Theory and Sense of urgency', 'Fear of loss and Greed', 'Indifference and Sense of urgency'], a: 1,
+      { p: '“Basically your postcode’s got really popular, so we’re sending another van round.” Which two G.I.F.T.S. is that?', o: ['Greed and Indifference', 'The Jones Theory and Sense of urgency', 'Fear of loss and Greed', 'Indifference and Sense of urgency'], a: 1,
         w: 'Everyone else has it (The Jones Theory), and the spaces filling up means now (Sense of urgency).' },
       { p: 'A man says his wife does the shopping and she’s at work. You…', o: ['Sign him up: he can tell her later', 'Ask for her phone number', 'Sign up with her card details', 'Don’t sign him up: leave a good impression and come back when she’s in'], a: 3,
         w: 'Only sign up the person who does the shopping: the decision maker.' },

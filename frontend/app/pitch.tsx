@@ -296,7 +296,7 @@ export default function PitchScreen() {
               </View>
               <View style={s.tips}>
                 {[['Smile when you say it', 'People hear a smile. Body language and tone are most of the message; the words are only 7%.'],
-                  ['Pause after a question', '“Is it yourself that does the shopping?” Then stop and let them answer. The yeses are the point.'],
+                  ['Pause after a question', '“Is it you that does the shopping for the house?” Then stop and let them answer. The yeses are the point.'],
                   ['Keep it chatty', 'It should sound like a neighbour, not a script. Slow down and say it like you mean it.'],
                   ['Learn it in steps', 'Get the Introduction perfect, then add the Presentation, and so on.']].map(([t, d]) => (
                   <View key={t} style={s.tip}><Text style={s.ctrT}>{t}</Text><Text style={s.small}>{d}</Text></View>
