@@ -106,7 +106,7 @@ export default function AddHireScreen() {
             <Text style={styles.label}>Assign Coach *</Text>
             <View style={styles.leaderGrid}>
               {leaders.map(l => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityState={{ selected: !!(selectedLeaderId === l.id) }}
                   key={l.id}
                   style={[styles.leaderOption, selectedLeaderId === l.id && styles.leaderOptionActive]}
                   onPress={() => setSelectedLeaderId(l.id)}

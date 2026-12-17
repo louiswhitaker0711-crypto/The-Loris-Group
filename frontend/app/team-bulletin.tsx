@@ -415,7 +415,7 @@ export default function TeamBulletinScreen() {
             <Text style={styles.pickerTitle}>Select Week</Text>
             <ScrollView style={{ maxHeight: 380 }}>
               {weekChoices.map((wk) => (
-                <TouchableOpacity
+                <TouchableOpacity accessibilityState={{ selected: !!(wk === weekEnding) }}
                   key={wk}
                   style={[styles.pickerRow, wk === weekEnding && styles.pickerRowActive]}
                   onPress={() => { setWeekEnding(wk); setShowWeekPicker(false); }}

@@ -1046,14 +1046,14 @@ export default function AdminScreen() {
               {/* Role picker */}
               <Text style={styles.modalLabel}>Role</Text>
               <View style={styles.roleRow}>
-                <TouchableOpacity
+                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'trainee') }}
                   style={[styles.roleChip, newRole === 'trainee' && styles.roleChipActive]}
                   onPress={() => setNewRole('trainee')}
                 >
                   <Ionicons name="school-outline" size={14} color={newRole === 'trainee' ? colors.onPrimary : colors.textMuted} />
                   <Text style={[styles.roleChipText, newRole === 'trainee' && { color: colors.onPrimary }]}>BA</Text>
                 </TouchableOpacity>
-                <TouchableOpacity
+                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'leader') }}
                   style={[styles.roleChip, newRole === 'leader' && styles.roleChipActive]}
                   onPress={() => setNewRole('leader')}
                 >

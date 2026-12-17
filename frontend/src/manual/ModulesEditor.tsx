@@ -194,7 +194,7 @@ export default function ModulesEditor({
         {/* COD display order (stageOrder.ts) — no SL tab here today, but the
             rail follows the same sequence as every other stage rail. */}
         {(sortCodStages([2, 3, 4]) as Stage[]).map((s) => (
-          <TouchableOpacity
+          <TouchableOpacity accessibilityState={{ selected: !!(stage === s) }}
             key={s}
             style={[styles.tab, stage === s && styles.tabActive]}
             onPress={() => setStage(s)}
@@ -212,7 +212,7 @@ export default function ModulesEditor({
           template that NEW offices clone from. */}
       {isSuperAdmin && (
         <View style={styles.scopeRow}>
-          <TouchableOpacity
+          <TouchableOpacity accessibilityState={{ selected: !!(scope === 'global') }}
             style={[styles.globalToggle, scope === 'global' && styles.globalToggleActive]}
             onPress={() => setScope(scope === 'global' ? 'office' : 'global')}
           >

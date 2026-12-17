@@ -324,7 +324,7 @@ export default function TraineeProgressScreen() {
         {availableTabs.length > 1 && (
           <View style={styles.stageTabs}>
             {availableTabs.map((t) => (
-              <TouchableOpacity
+              <TouchableOpacity accessibilityState={{ selected: !!(tab === t) }}
                 key={t}
                 style={[styles.stageTab, tab === t && styles.stageTabActive]}
                 onPress={() => setTab(t)}

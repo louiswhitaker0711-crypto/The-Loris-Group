@@ -986,16 +986,16 @@ export default function WeeklyPlannerScreen() {
         {wizard === null && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.tabRow}>
           {showWeekTab && (
-            <PressableScale style={[styles.tabChip, tab === 'week' && styles.tabChipActive]} onPress={() => setTab('week')}>
+            <PressableScale accessibilityState={{ selected: !!(tab === 'week') }} style={[styles.tabChip, tab === 'week' && styles.tabChipActive]} onPress={() => setTab('week')}>
               <Text style={[styles.tabChipText, tab === 'week' && styles.tabChipTextActive]}>Week</Text>
             </PressableScale>
           )}
           {DAY_LABELS.map((d, i) => (
-            <PressableScale key={d} style={[styles.tabChip, tab === i && styles.tabChipActive]} onPress={() => setTab(i)}>
+            <PressableScale accessibilityState={{ selected: !!(tab === i) }} key={d} style={[styles.tabChip, tab === i && styles.tabChipActive]} onPress={() => setTab(i)}>
               <Text style={[styles.tabChipText, tab === i && styles.tabChipTextActive]}>{d}</Text>
             </PressableScale>
           ))}
-          <PressableScale style={[styles.tabChip, tab === 'notes' && styles.tabChipActive]} onPress={() => setTab('notes')}>
+          <PressableScale accessibilityState={{ selected: !!(tab === 'notes') }} style={[styles.tabChip, tab === 'notes' && styles.tabChipActive]} onPress={() => setTab('notes')}>
             <Text style={[styles.tabChipText, tab === 'notes' && styles.tabChipTextActive]}>Notes</Text>
           </PressableScale>
         </ScrollView>

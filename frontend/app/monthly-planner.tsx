@@ -681,7 +681,7 @@ export default function MonthlyPlannerScreen() {
             {(myMonthsQ.data?.items || []).length > 1 && (
               <Section icon="archive" title="All months">
                 {(myMonthsQ.data?.items || []).map((it: any) => (
-                  <TouchableOpacity
+                  <TouchableOpacity accessibilityState={{ selected: !!(it.month === month) }}
                     key={it.month}
                     style={[s.monthRow, it.month === month && s.monthRowActive]}
                     onPress={() => setMonth(it.month)}
