@@ -6,7 +6,8 @@
  * Stateless — the parent owns the open/close state and the active item.
  */
 import React from 'react';
-import { View, Text, Modal, TouchableOpacity } from 'react-native';
+import { View, Text, TouchableOpacity } from 'react-native';
+import { OriginModal as Modal } from '../components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import type { TrainingManualItem, GradePreset } from '../api/client';
 import { getPresetColor } from './utils';

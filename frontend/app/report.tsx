@@ -10,6 +10,7 @@
  *   • with no params (from Profile → AI Reports) — shows a person/team picker.
  */
 import React, { useMemo, useState, useEffect, useCallback } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
   ActivityIndicator, TextInput,
@@ -183,7 +184,7 @@ export default function ReportScreen() {
                 placeholder={scope === 'team' ? 'Find a coach…' : 'Find a BA…'} placeholderTextColor={colors.textMuted}
                 autoCapitalize="words" autoCorrect={false} />
             </View>
-            {usersQ.isLoading ? <ActivityIndicator style={{ marginTop: 24 }} color={colors.primary} /> : (
+            {usersQ.isLoading ? <LoadingSkeleton kind="page" style={{ marginTop: 24 }} color={colors.primary} /> : (
               filtered.map((u) => (
                 <TouchableOpacity key={u.id} style={styles.pickRow} onPress={() => run(u.id, u.name, scope, period)}>
                   <View style={{ flex: 1 }}>

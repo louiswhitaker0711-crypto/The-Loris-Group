@@ -10,10 +10,8 @@
  * SWOT to append it to the matching quadrant in the planner.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, Modal, TouchableOpacity, ScrollView,
-  ActivityIndicator, Platform,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, ActivityIndicator, Platform } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import * as Clipboard from 'expo-clipboard';
 import { apiService } from '../../api/client';

@@ -1,6 +1,7 @@
 // "Who's in your sector?" — tick people from the office. Someone already in
 // another leader's sector today is marked; picking them moves them to yours.
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -50,7 +51,7 @@ export function SectorPicker({ date, current, startOpen, onSaved }: { date: stri
       {open && (
         <View style={{ gap: 8 }}>
           <TextInput value={search} onChangeText={setSearch} placeholder="Search the office" placeholderTextColor={c.textMuted} style={s.input} />
-          {roster.isLoading ? <ActivityIndicator color={c.primary} /> : shown.map((p) => {
+          {roster.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : shown.map((p) => {
             const on = picked.includes(p.user_id);
             return (
               <Pressable key={p.user_id} onPress={() => toggle(p.user_id)} style={s.row} accessibilityRole="checkbox" accessibilityState={{ checked: on }}>

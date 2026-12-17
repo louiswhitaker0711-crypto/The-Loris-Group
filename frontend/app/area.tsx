@@ -1,6 +1,7 @@
 // One postcode district: its totals, postcode sectors, streets (best first)
 // and every day it was worked, with who was there. (GET /areas/district/{d})
 import React, { useMemo } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator } from 'react-native';
 import { useQuery } from '@tanstack/react-query';
 import { useLocalSearchParams } from 'expo-router';
@@ -26,7 +27,7 @@ export default function AreaScreen() {
   const streets: Street[] = q.data?.streets || [];
   const visits: Visit[] = q.data?.visits || [];
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
 
   return (
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}>

@@ -2,6 +2,7 @@
 // set-up and breakdown, goal against hit, and the WhatsApp text for each
 // sector. Shown in the Performance Hub and at /sectors. (GET /sector/board)
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -93,7 +94,7 @@ export function SectorsBoard({ bottomPad = 24 }: { bottomPad?: number }) {
         </View>
       )}
 
-      {q.isLoading ? <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} /> : sectors.length === 0 ? (
+      {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} /> : sectors.length === 0 ? (
         <View style={s.card}>
           <Text style={s.h}>No sectors yet</Text>
           <Text style={s.muted}>When a sector leader ticks who's in their sector, it shows here with everyone's set-up and breakdown.</Text>

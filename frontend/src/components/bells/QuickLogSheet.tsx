@@ -10,10 +10,8 @@
  * Designed for one-handed use — thumb stays on the bottom half.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, Modal, TouchableOpacity, ScrollView, Platform,
-  ActivityIndicator,
-} from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Platform, ActivityIndicator } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { apiService } from '../../api/client';
 import { useColors, lightColors } from '../../theme/ThemeContext';

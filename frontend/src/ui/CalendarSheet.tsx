@@ -4,7 +4,8 @@
  * disabled; selecting a day closes the sheet.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { Modal, Pressable, StyleSheet, Text, View } from 'react-native';
+import { Pressable, StyleSheet, Text, View } from 'react-native';
+import { OriginModal as Modal } from '../components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 
 import { useColors } from '../theme/ThemeContext';

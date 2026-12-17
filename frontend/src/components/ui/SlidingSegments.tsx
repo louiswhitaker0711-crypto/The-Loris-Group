@@ -22,6 +22,9 @@ import React from 'react';
 import { ScrollView, StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../../theme/ThemeContext';
+import Animated from 'react-native-reanimated';
+import { useLiquidIndicator } from './liquid';
+import { MOTION_TRIAL } from '../../theme/motionTrial';
 import { haptics } from '../../utils/haptics';
 
 export type SegmentItem = {
@@ -58,11 +61,15 @@ const stripLock = (label: string) => label.replace(/^\s*🔒\s*/, '');
 
 export function SlidingSegments({ items, value, onChange, haptic = true, style, testID }: SlidingSegmentsProps) {
   const colors = useColors();
+  // New animations trial: one tile glides to the chosen pill (src/theme/motionTrial.ts).
+  const activeIndex = Math.max(0, items.findIndex((it) => it.key === value));
+  const glide = useLiquidIndicator(activeIndex, items.length);
   return (
     <View style={style} testID={testID}>
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={s.scroll}
         contentContainerStyle={[s.group, { backgroundColor: colors.surface, borderColor: colors.border }]}>
-        {items.map((it) => {
+        {MOTION_TRIAL ? <Animated.View pointerEvents="none" style={[gl.tile, { backgroundColor: colors.primary }, glide.indicatorStyle]} /> : null}
+      {items.map((it, i) => {
           const on = it.key === value;
           const locked = it.locked || /^\s*🔒/.test(it.label);
           const fg = on ? colors.onPrimary : colors.textSecondary;
@@ -74,7 +81,8 @@ export function SlidingSegments({ items, value, onChange, haptic = true, style, 
                 if (haptic) { try { haptics.tap(); } catch { /* no haptics here */ } }
                 onChange(it.key);
               }}
-              style={[s.pill, on && { backgroundColor: colors.primary }]}
+              style={[s.pill, on && !MOTION_TRIAL && { backgroundColor: colors.primary }]}
+            onLayout={MOTION_TRIAL ? glide.onSlotLayout(i) : undefined}
               accessibilityRole="tab"
               accessibilityState={{ selected: on }}
               accessibilityLabel={`${stripLock(it.label)}${locked ? ', locked' : ''}`}
@@ -99,3 +107,7 @@ const s = StyleSheet.create({
 });
 
 export default SlidingSegments;
+
+const gl = StyleSheet.create({
+  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 9 },
+});

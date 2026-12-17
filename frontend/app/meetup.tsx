@@ -8,6 +8,7 @@
  * (GET/PUT /meetups/{id}/me; the Owner reads it via GET /meetups/{id}/plans)
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -66,7 +67,7 @@ export default function MeetupScreen() {
   if (q.isLoading || !plan) {
     return <View style={s.page}><Stack.Screen options={{ title: 'Meet-up' }} />
       {q.isError ? <Text style={[s.small, { textAlign: 'center', marginTop: 40 }]}>This meet-up isn’t available.</Text>
-        : <ActivityIndicator color={c.primary} style={{ marginTop: 40 }} />}</View>;
+        : <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 40 }} />}</View>;
   }
   const m = q.data.meetup;
   const n = q.data.numbers || {};

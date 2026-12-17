@@ -1,7 +1,9 @@
 import { lk } from '../../theme/look';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import React, { createElement, useEffect, useMemo, useState } from 'react';
 import { showAlert } from '../../utils/showAlert';
-import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, TextInput, ActivityIndicator, Modal, Pressable, Platform, useWindowDimensions,  } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, ScrollView, Image, TextInput, ActivityIndicator, Pressable, Platform, useWindowDimensions } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import Slider from '@react-native-community/slider';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -311,7 +313,7 @@ export default function BadgesScreen() {
           )}
         </View>
 
-        {list.isLoading ? <ActivityIndicator color={colors.primary} /> : null}
+        {list.isLoading ? <LoadingSkeleton kind="rows" color={colors.primary} /> : null}
         {!list.isLoading && visibleBadges.length === 0 ? (
           <DepthCard style={styles.emptyBox}>
             <Ionicons name="qr-code-outline" size={48} color={colors.textMuted} />

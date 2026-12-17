@@ -1,7 +1,9 @@
 import { LOOK, LOOK_KEY, lk, lks, setLook, syncOfficeLook, type Look } from '../../src/theme/look';
+import { MOTION_TRIAL, setMotionTrial } from '../../src/theme/motionTrial';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
-import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch, Modal } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch } from 'react-native';
+import { OriginModal as Modal } from '../../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useIsLandscape } from '../../src/hooks/useIsLandscape';
@@ -1793,6 +1795,28 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
             })}
           </View>
           <Text style={styles.statusHint}>Only changes this phone or browser. Tap Loris to go back.</Text>
+          <Text style={styles.schemeHead}>New animations (trial, just you on this device)</Text>
+          <View style={styles.row}>
+            {([
+              { on: false, label: 'Off', hint: 'As everyone has it' },
+              { on: true, label: 'On', hint: 'Glides, saves, celebrations' },
+            ] as const).map((opt) => {
+              const active = MOTION_TRIAL === opt.on;
+              return (
+                <TouchableOpacity
+                  key={opt.label}
+                  style={[styles.option, active && styles.optionActive]}
+                  onPress={() => { if (!active) setMotionTrial(opt.on); }}
+                  testID={`motion-${opt.on ? 'on' : 'off'}`}
+                  accessibilityLabel={`New animations ${opt.label}`}
+                >
+                  <Ionicons name={opt.on ? 'sparkles-outline' : 'remove-circle-outline'} size={20} color={active ? colors.primary : colors.textMuted} />
+                  <Text style={[styles.optionLabel, active && styles.optionLabelActive]}>{opt.label}</Text>
+                  <Text style={styles.optionHint} numberOfLines={2}>{opt.hint}</Text>
+                </TouchableOpacity>
+              );
+            })}
+          </View>
           <Text style={styles.schemeHead}>For everyone</Text>
           <Text style={styles.statusHint}>
             {officeLook !== 'loris'

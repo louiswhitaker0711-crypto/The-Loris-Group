@@ -1,6 +1,7 @@
 // The bulletin preview on a laptop, shared by the Quality and KPI bulletins.
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, Pressable, Modal, Image } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, Pressable, Image } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { toast } from '../../utils/toast';

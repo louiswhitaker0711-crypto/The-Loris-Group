@@ -1,4 +1,5 @@
 import { lk, lks } from '../../src/theme/look';
+import { LoadingSkeleton } from '../../src/components/ui/LoadingSkeleton';
 /**
  * Earnings Calculator — what a BA's week is worth, and when it is paid.
  *
@@ -571,7 +572,7 @@ function RatesEditor({ officeId }: { officeId?: string }) {
   });
 
   if (feesQ.isLoading) {
-    return <ActivityIndicator style={{ marginTop: 32 }} color={colors.primary} accessibilityLabel="Loading the rates" />;
+    return <LoadingSkeleton kind="page" style={{ marginTop: 32 }} color={colors.primary} accessibilityLabel="Loading the rates" />;
   }
 
   const visible = settingsQ.data?.pay_tab_visible !== false;

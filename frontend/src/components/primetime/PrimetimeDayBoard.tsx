@@ -8,6 +8,7 @@
  * a BA sees it read-only with their own place in it called out.
  */
 import React, { useMemo } from 'react';
+import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -42,7 +43,7 @@ export default function PrimetimeDayBoard({ week, dayIndex, editable = true, sho
     queryFn: () => apiService.primetimeWeek(week, undefined, planFrom).then((r) => r.data),
     enabled: !!week && dayIndex >= 0,
   });
-  if (q.isLoading) return <ActivityIndicator color={c.primary} />;
+  if (q.isLoading) return <LoadingSkeleton kind="page" color={c.primary} />;
   if (q.isError || !q.data) return <Text style={s.muted}>Couldn't load the Primetime plan.</Text>;
   const data = q.data;
 

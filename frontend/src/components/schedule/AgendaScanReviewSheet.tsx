@@ -1,9 +1,7 @@
 import { lk } from '../../theme/look';
 import React, { useMemo, useState } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, Modal, TouchableOpacity,
-  ActivityIndicator, Pressable, Image,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, Pressable, Image } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';
 import { lightColors } from '../../theme/ThemeContext';

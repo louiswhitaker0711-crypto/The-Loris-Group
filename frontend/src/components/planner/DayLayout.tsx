@@ -5,7 +5,8 @@
  * office timetable; the office's weekly plan lives in Schedule → Agenda.
  */
 import React, { useEffect, useMemo, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Modal, Pressable, Switch, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Pressable, Switch, ActivityIndicator } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useDeviceInsets } from '../../nav/AppShell';
 import { Ionicons } from '@expo/vector-icons';

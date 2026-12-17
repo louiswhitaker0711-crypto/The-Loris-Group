@@ -9,6 +9,7 @@
 // Content: backend core/stage2_manual.py. (GET /stage2/day, POST /stage2/quiz,
 // PUT /stage2/grade)
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
@@ -47,7 +48,7 @@ export default function Stage2DayScreen() {
     setGrades(d?.record?.grades || {}); setWin(d?.record?.win || ''); setFocus(d?.record?.focus || '');
   }, [d?.day, d?.user_id, d?.record?.graded_at]);
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (q.isError || !d) return <View style={[s.page, s.center, { padding: 24 }]}><Text style={s.muted}>Couldn&apos;t open this day.</Text></View>;
   if (!d.day) {
     return (

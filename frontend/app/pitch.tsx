@@ -12,6 +12,7 @@
  * (GET/PUT /pitch, PUT /pitch/words; content in src/academy/pitch.ts)
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, TextInput, Platform } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
@@ -129,7 +130,7 @@ export default function PitchScreen() {
     return out;
   });
 
-  if (q.isLoading) return <View style={[s.page, { alignItems: 'center', justifyContent: 'center' }]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, { alignItems: 'center', justifyContent: 'center' }]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
 
   const opens = q.data?.unlocks_at ? new Date(q.data.unlocks_at).toLocaleString(APP_LOCALE, { weekday: 'long', hour: '2-digit', minute: '2-digit', hour12: false, timeZone: APP_TZ }) : '';
   const locked = (t: Tab) => t !== 'read' && !unlocked;

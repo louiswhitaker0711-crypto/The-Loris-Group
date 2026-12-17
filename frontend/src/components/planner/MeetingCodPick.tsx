@@ -7,7 +7,8 @@
  * Meeting only offers COD Stage 3 on (minStage, the Owner's call, 25 Oct 2026).
  */
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, TouchableOpacity, Modal, Pressable, ScrollView } from 'react-native';
+import { View, Text, StyleSheet, TouchableOpacity, Pressable, ScrollView } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { useQuery } from '@tanstack/react-query';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';

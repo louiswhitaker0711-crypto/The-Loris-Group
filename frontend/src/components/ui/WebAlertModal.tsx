@@ -1,6 +1,7 @@
 import { lk } from '../../theme/look';
 import React from 'react';
-import { Modal, Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { Pressable, StyleSheet, Text, TouchableOpacity, View } from 'react-native';
+import { OriginModal as Modal } from './OriginModal';
 import { useAlertStore } from '../../utils/alertStore';
 import { useColors } from '../../theme/ThemeContext';
 

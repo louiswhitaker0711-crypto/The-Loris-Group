@@ -12,6 +12,7 @@
  * A Coach or Admin opening `?user_id=` sees it read-only.
  */
 import { goalVsBreakeven } from '../src/utils/breakeven';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
@@ -113,7 +114,7 @@ export default function BaWeekScreen() {
     onError: (e: any) => showAlert('Not submitted', e?.response?.data?.detail || 'Could not save your week. Try again.'),
   });
 
-  if (q.isLoading) return <View style={s.center}><ActivityIndicator color={colors.primary} /></View>;
+  if (q.isLoading) return <View style={s.center}><LoadingSkeleton kind="page" color={colors.primary} /></View>;
   if (!data) return <View style={s.center}><Text style={s.muted}>Couldn't load this week.</Text></View>;
 
   const toggleDay = (i: number) => {

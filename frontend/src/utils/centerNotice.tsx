@@ -15,7 +15,8 @@ import { lk } from '../theme/look';
  * the backdrop dismisses early.
  */
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Modal, Animated, Easing, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Animated, Easing, Pressable } from 'react-native';
+import { OriginModal as Modal } from '../components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors } from '../theme/ThemeContext';
 import { haptics } from './haptics';

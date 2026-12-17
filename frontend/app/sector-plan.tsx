@@ -6,6 +6,7 @@
 // which sector until the field starts; the people in changed sectors are
 // told. (backend routes/sector_plan.py)
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -79,7 +80,7 @@ export default function SectorPlanScreen() {
       hops: (x.hops || []).map((h) => ({ member_ids: h.member_ids || [], shadow_ids: h.shadow_ids || [] })) })));
   }, [d, dirty]);
 
-  if (q.isLoading) return <View style={[s.page, s.center]}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={[s.page, s.center]}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (!d?.can_plan) {
     return <View style={[s.page, s.center]}><Text style={s.muted}>Only the Owner or today's sector planner plans the sectors.</Text></View>;
   }

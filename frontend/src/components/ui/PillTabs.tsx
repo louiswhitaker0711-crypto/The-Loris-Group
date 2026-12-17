@@ -12,6 +12,9 @@ import React from 'react';
 import { ScrollView, StyleProp, StyleSheet, Text, TouchableOpacity, View, ViewStyle } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../../theme/ThemeContext';
+import Animated from 'react-native-reanimated';
+import { useLiquidIndicator } from './liquid';
+import { MOTION_TRIAL } from '../../theme/motionTrial';
 
 export type PillTab = {
   key: string;
@@ -33,17 +36,22 @@ export function PillTabs({ items, value, onChange, style, testID, fit }: {
   testID?: string;
 }) {
   const colors = useColors();
+  // New animations trial: one tile glides to the chosen pill (src/theme/motionTrial.ts).
+  const activeIndex = Math.max(0, items.findIndex((it) => it.key === value));
+  const glide = useLiquidIndicator(activeIndex, items.length);
   return (
     <ScrollView horizontal showsHorizontalScrollIndicator={false} style={[s.scroll, fit && s.scrollFit, style]} testID={testID}
       contentContainerStyle={[s.group, fit && s.groupFit, { backgroundColor: colors.surfaceAlt, borderColor: colors.surfaceAlt }]}>
-      {items.map((it) => {
+      {MOTION_TRIAL ? <Animated.View pointerEvents="none" style={[gl.tile, { backgroundColor: colors.ink }, glide.indicatorStyle]} /> : null}
+      {items.map((it, i) => {
         const on = it.key === value;
         const fg = on ? '#ffffff' : colors.textSecondary;
         return (
           <TouchableOpacity
             key={it.key}
             onPress={() => onChange(it.key)}
-            style={[s.pill, fit && s.pillFit, on && { backgroundColor: colors.ink }]}
+            style={[s.pill, fit && s.pillFit, on && !MOTION_TRIAL && { backgroundColor: colors.ink }]}
+            onLayout={MOTION_TRIAL ? glide.onSlotLayout(i) : undefined}
             accessibilityRole="tab"
             accessibilityState={{ selected: on }}
             accessibilityLabel={`${it.label}${it.locked ? ', locked' : ''}`}
@@ -84,4 +92,8 @@ const s = StyleSheet.create({
   kickerBar: { width: 18, height: 3, borderRadius: 1.5 },  // cyan-blue accent
   kicker: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase' },
   kickerCount: { fontFamily: fonts.mono, fontSize: 11.5 },
+});
+
+const gl = StyleSheet.create({
+  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 9 },
 });

@@ -1,4 +1,5 @@
 import { cta } from '../src/theme/look';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 /**
  * Quiz time (route: /quiz-live), the Owner, 30 Nov 2026: a live quiz in the
  * Academy room, Kahoot style.
@@ -98,7 +99,7 @@ export default function QuizLiveScreen() {
     }
   }, [left, live?.answered, live?.players, live?.status, live?.q, live?.host]);
 
-  if (q.isLoading) return <View style={s.center}><ActivityIndicator color={brand.lime} /></View>;
+  if (q.isLoading) return <View style={s.center}><LoadingSkeleton kind="page" color={brand.lime} /></View>;
   const quiz = quizOf(live?.day, live?.quiz_id);
   const question = live && quiz && live.q != null ? quiz.qs[live.q] : undefined;
   const isHost = !!live?.host;

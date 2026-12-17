@@ -5,6 +5,7 @@
 // Sector leaders and BAs never see this: they get their own sector's map.
 // (backend routes/territory.py)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import * as DocumentPicker from 'expo-document-picker';
@@ -189,7 +190,7 @@ function TodayCard({ s, c }: { s: any; c: any }) {
   return (
     <View style={s.card}>
       <Text style={s.h}>Today's sectors</Text>
-      {q.isLoading ? <ActivityIndicator color={c.primary} /> : sectors.length === 0 ? (
+      {q.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : sectors.length === 0 ? (
         <Text style={s.muted}>No sectors set up yet today. To try it yourself: set up your own sector, save a postcode, then open its map.</Text>
       ) : sectors.map((sec) => (
         <Pressable key={sec.leader_id} onPress={() => router.push(`/sector-map?leader=${sec.leader_id}&date=${today}` as never)}

@@ -18,7 +18,7 @@ import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import Animated, {
   useSharedValue, useAnimatedStyle, withSpring, withTiming, withRepeat,
-  interpolate, Extrapolation, Easing, runOnJS,
+  interpolate, Extrapolation, Easing, runOnJS, withDelay,
 } from 'react-native-reanimated';
 import { useColors } from '../../theme/ThemeContext';
 import { GRADIENT, fonts } from '../../theme/brand';
@@ -30,13 +30,17 @@ import { Medal3D } from './Medal3D';
 import { SafeLottie } from './SafeLottie';
 
 const AUTO_DISMISS_MS = 2600;
+const LIQ = 108; // the liquid badge's size
 const LEVELUP_DISMISS_MS = 4400; // the takeover earns a longer moment
+const LIQUID_DISMISS_MS = 3400; // long enough to watch it fill
 
 export const RankUp = function RankUp() {
   const colors = useColors();
   const storeContent = useRankUpStore((s) => s.content);
   const clear = useRankUpStore((s) => s.clear);
-  const [content, setContent] = React.useState<{ emoji: string; title: string; subtitle?: string; variant?: 'default' | 'levelup' } | null>(null);
+  const [content, setContent] = React.useState<{ emoji: string; title: string; subtitle?: string; variant?: 'default' | 'levelup' | 'liquid' } | null>(null);
+  const fill = useSharedValue(0);   // liquid level 0 → 1
+  const slosh = useSharedValue(0);  // the surface's wobble
   const [burst, setBurst] = React.useState(0);
   const anim = useSharedValue(0);   // 0 hidden → 1 shown
   const wave = useSharedValue(0);   // shockwave loop
@@ -60,7 +64,13 @@ export const RankUp = function RankUp() {
     wave.value = 0;
     anim.value = withSpring(1, { damping: 13, stiffness: 150 });
     wave.value = withRepeat(withTiming(1, { duration: 1100, easing: Easing.out(Easing.quad) }), 3, false);
-    dismissTimer.current = setTimeout(hide, storeContent.variant === 'levelup' ? LEVELUP_DISMISS_MS : AUTO_DISMISS_MS);
+    fill.value = 0;
+    slosh.value = 0;
+    if (storeContent.variant === 'liquid') {
+      fill.value = withDelay(220, withTiming(1, { duration: 1300, easing: Easing.out(Easing.cubic) }));
+      slosh.value = withRepeat(withTiming(1, { duration: 900, easing: Easing.inOut(Easing.sin) }), -1, true);
+    }
+    dismissTimer.current = setTimeout(hide, storeContent.variant === 'levelup' ? LEVELUP_DISMISS_MS : storeContent.variant === 'liquid' ? LIQUID_DISMISS_MS : AUTO_DISMISS_MS);
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [storeContent]);
 
@@ -88,8 +98,20 @@ export const RankUp = function RankUp() {
     };
   });
 
+  // The liquid rises from the bottom of the badge, its surface rocking.
+  const liquidStyle = useAnimatedStyle(() => ({
+    transform: [
+      { translateY: interpolate(fill.value, [0, 1], [LIQ, 0], Extrapolation.CLAMP) },
+      { rotate: `${interpolate(slosh.value, [0, 1], [-7, 7]) * (1 - fill.value * 0.6)}deg` },
+    ],
+  }));
+  const liquidPop = useAnimatedStyle(() => ({
+    transform: [{ scale: interpolate(fill.value, [0.85, 0.95, 1], [1, 1.1, 1], Extrapolation.CLAMP) }],
+  }));
+
   if (!content) return null;
   const isLevelUp = content.variant === 'levelup';
+  const isLiquid = content.variant === 'liquid';
 
   return (
     <Pressable onPress={hide} style={[StyleSheet.absoluteFill, { zIndex: 10000 }]}>
@@ -97,6 +119,7 @@ export const RankUp = function RankUp() {
         {isLevelUp && <Aurora />}
       </Animated.View>
       {isLevelUp && <ParticleConfetti burstKey={burst} count={110} durationMs={3600} />}
+      {isLiquid && <ParticleConfetti burstKey={burst} count={70} durationMs={3000} />}
       <View style={styles.center} pointerEvents="none">
         <View style={{ width: 108, height: 108, alignItems: 'center', justifyContent: 'center' }}>
           {isLevelUp && (
@@ -112,6 +135,13 @@ export const RankUp = function RankUp() {
               <Medal3D size={116} tint="#c9a227">
                 <Text style={{ fontSize: 40 }}>{content.emoji}</Text>
               </Medal3D>
+            ) : isLiquid ? (
+              <Animated.View style={[styles.liquidShell, { borderColor: lk('#22d0ec') }, liquidPop]}>
+                <Animated.View style={[styles.liquid, liquidStyle]}>
+                  <LinearGradient colors={GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={StyleSheet.absoluteFill} />
+                </Animated.View>
+                <Text style={{ fontSize: 44 }}>{content.emoji}</Text>
+              </Animated.View>
             ) : (
               <LinearGradient colors={GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.badge}>
                 <Text style={{ fontSize: 44 }}>{content.emoji}</Text>
@@ -137,6 +167,12 @@ const styles = StyleSheet.create({
     shadowColor: lk('#0a9bcb'), shadowOffset: { width: 0, height: 0 }, shadowOpacity: 0.7, shadowRadius: 26, elevation: 12,
   },
   wave: { position: 'absolute', width: 108, height: 108, borderRadius: 54, borderWidth: 2.5 },
+  liquidShell: {
+    width: LIQ, height: LIQ, borderRadius: 34, borderWidth: 2.5, overflow: 'hidden',
+    alignItems: 'center', justifyContent: 'center', backgroundColor: 'rgba(255,255,255,0.06)',
+  },
+  // Wider than the badge so the rocking surface never shows a corner.
+  liquid: { position: 'absolute', left: -LIQ * 0.25, width: LIQ * 1.5, top: 0, height: LIQ * 1.1, borderTopLeftRadius: LIQ * 0.6, borderTopRightRadius: LIQ * 0.5, overflow: 'hidden' },
   title: {
     fontFamily: fonts.display, fontSize: 26, fontWeight: '900', color: '#ffffff',
     letterSpacing: -0.4, textAlign: 'center',

@@ -7,7 +7,9 @@
  * Search finds any word in any note. (GET /notes/folder, GET /notes)
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator, Image, Modal } from 'react-native';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
+import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator, Image } from 'react-native';
+import { OriginModal as Modal } from '../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { Stack, router } from 'expo-router';
@@ -110,7 +112,7 @@ export default function NotesScreen() {
 
           {search.length >= 2 ? (
             <NoteList notes={listQ.data} loading={listQ.isLoading} empty={`No notes with “${search}”.`} s={s} c={c} showHead ownerName={ownerName} onEdit={(n) => setEditing({ note: n, head: n.head })} />
-          ) : folder.isLoading ? <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} /> : view.kind === 'root' ? (
+          ) : folder.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} /> : view.kind === 'root' ? (
             <>
               {!!d?.latest_from_owner && (
                 <Pressable onPress={() => setView({ kind: 'head', head: d.latest_from_owner.head, label: d.latest_from_owner.head_label })} style={s.latest} accessibilityRole="button">
@@ -122,7 +124,7 @@ export default function NotesScreen() {
               <View style={s.blockHead}>
                 <Text style={s.h2}>Recent</Text>
               </View>
-              {recentQ.isLoading ? <ActivityIndicator color={c.primary} />
+              {recentQ.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} />
                 : !recentQ.data?.length ? <Text style={s.small}>Nothing yet. Tap New note to write your first one.</Text>
                 : <View style={s.list}>
                     {recentQ.data.map((n, i) => (
@@ -488,7 +490,7 @@ function FolderPicker({ d, loading, current, onPick, s, c }: { d: any; loading: 
   const [q, setQ] = useState('');
   const qc = useQueryClient();
   const recent = (qc.getQueryData(['notes-recent']) as Note[] | undefined) || [];
-  if (loading || !d) return <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} />;
+  if (loading || !d) return <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} />;
   const used = Array.from(new Set(recent.map((n) => n.head).filter((h) => h && !h.startsWith('meetup:')))).slice(0, 4);
   const all: { head: string; label: string }[] = [
     ...(d.pitch || []).map((p: any) => ({ head: p.head, label: p.label })),
@@ -560,7 +562,7 @@ function FolderPicker({ d, loading, current, onPick, s, c }: { d: any; loading: 
 function NoteList({ notes, loading, empty, s, c, showHead, ownerName, onEdit }: { notes?: Note[]; loading: boolean; empty: string; s: any; c: any; showHead?: boolean; ownerName: string; onEdit?: (n: Note) => void }) {
   const [open, setOpen] = useState<string | null>(null);
   const [run, setRun] = useState<Note | null>(null);
-  if (loading) return <ActivityIndicator color={c.primary} style={{ marginTop: 16 }} />;
+  if (loading) return <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 16 }} />;
   if (!notes?.length) return <Text style={[s.small, { textAlign: 'center', marginTop: 12 }]}>{empty}</Text>;
   const owner = notes.filter((n) => n.shared && !n.mine);
   const mine = notes.filter((n) => !(n.shared && !n.mine));

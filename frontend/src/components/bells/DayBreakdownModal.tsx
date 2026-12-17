@@ -1,6 +1,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { showAlert } from '../../utils/showAlert';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Platform, KeyboardAvoidingView, Modal, Pressable,  } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Platform, KeyboardAvoidingView, Pressable } from 'react-native';
+import { OriginModal as Modal } from '../ui/OriginModal';
 import { DAY_STATUS_LABEL, DAY_STATUS_SHORT, statusSquare } from '../../utils/dayStatus';
 import { Ionicons } from '@expo/vector-icons';
 import { colors } from '../../theme/colors';

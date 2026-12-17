@@ -6,6 +6,7 @@
  * (GET/POST/PUT/DELETE /meetups, POST /meetups/{id}/send, GET /meetups/{id}/plans)
  */
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator, Platform, Alert } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -78,7 +79,7 @@ export default function MeetupsAdmin() {
                 <Ionicons name="add" size={18} color={c.onPrimary} /><Text style={s.primaryT}>New meet-up</Text>
               </Pressable>
               <Text style={s.small}>It goes on the Home of the people going from a week before it starts, and comes off once they’ve done their debrief.</Text>
-              {q.isLoading && <ActivityIndicator color={c.primary} />}
+              {q.isLoading && <LoadingSkeleton kind="rows" color={c.primary} />}
               {(q.data?.meetups || []).map((m: Meetup) => (
                 <View key={m.id} style={s.card}>
                   <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
@@ -204,7 +205,7 @@ function PlansView({ id, onBack }: { id: string; onBack: () => void }) {
       <ScrollView contentContainerStyle={[s.content, { paddingBottom: 40 + tabClear }]}>
         <View style={s.shell}>
           <Pressable onPress={onBack} hitSlop={6}><Text style={s.back}>‹ Meet-ups</Text></Pressable>
-          {q.isLoading ? <ActivityIndicator color={c.primary} /> : (
+          {q.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : (
             <>
               <View style={{ flexDirection: 'row', gap: 8, flexWrap: 'wrap' }}>
                 {(q.data?.people || []).map((x: any, i: number) => (

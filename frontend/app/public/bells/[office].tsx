@@ -1,4 +1,5 @@
 import { lk, lks } from '../../../src/theme/look';
+import { LoadingSkeleton } from '../../../src/components/ui/LoadingSkeleton';
 // Public read-only Bells weekly snapshot — accessible without login.
 // URL: /public/bells/{office-slug}?code=<share-code>&week=<YYYY-MM-DD (optional)>
 // - Requires the office's unlock code (set by super admin from Admin → Offices).
@@ -7,7 +8,8 @@ import { lk, lks } from '../../../src/theme/look';
 // - Offers CSV export for the current week.
 import React, { useCallback, useEffect, useMemo, useState } from 'react';
 import { showAlert } from '../../../src/utils/showAlert';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Platform, Linking, Modal, Pressable,  } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, Platform, Linking, Pressable } from 'react-native';
+import { OriginModal as Modal } from '../../../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useLocalSearchParams } from 'expo-router';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -325,7 +327,7 @@ export default function PublicBellsScreen() {
       </View>
 
       {loading && !data ? (
-        <ActivityIndicator color={colors.primary} style={{ marginTop: 40 }} />
+        <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 40 }} />
       ) : error ? (
         <View style={styles.emptyBox}><Text style={{ color: '#b91c1c' }}>{error}</Text></View>
       ) : !totals ? null : (

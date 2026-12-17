@@ -1,6 +1,7 @@
 // Meeting recaps library: every published recap this person can read,
 // newest first. Tap one to open it (same screen as from the Schedule).
 import React, { useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -70,7 +71,7 @@ export default function MeetingRecapsScreen() {
         </View>
       )}
       {q.isLoading ? (
-        <ActivityIndicator color={c.primary} style={{ marginTop: 24 }} />
+        <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} />
       ) : q.isError ? (
         <Text style={s.muted}>Couldn't load recaps. Try again shortly.</Text>
       ) : list.length === 0 ? (

@@ -3,6 +3,7 @@
 // today's "Change". Share either to the group in one tap, and send each person
 // their own set-up as a notification. (backend routes/sector.py)
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -162,7 +163,7 @@ export default function SectorScreen() {
         </View>
       )}
 
-      {satNoBreakdown ? null : q.isLoading ? <ActivityIndicator color={c.primary} /> : people.map((p) => (
+      {satNoBreakdown ? null : q.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : people.map((p) => (
         mode === 'setup'
           ? <SetupCard key={p.user_id + date} p={p} date={date} opts={opts} codOptions={q.data?.cod_options || []} sectorPeople={q.data?.sector_people || []} open={open === p.user_id}
               onToggle={() => setOpen(open === p.user_id ? null : p.user_id)} onSaved={() => q.refetch()} s={s} c={c} />

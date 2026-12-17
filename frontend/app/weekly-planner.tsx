@@ -1,10 +1,7 @@
 import { lk } from '../src/theme/look';
 import React, { useEffect, useMemo, useRef, useState, useCallback } from 'react';
-import {
-  View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput,
-  ActivityIndicator, RefreshControl, Share, Platform, Modal, Pressable,
-  KeyboardAvoidingView,
-} from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, TextInput, ActivityIndicator, RefreshControl, Share, Platform, Pressable, KeyboardAvoidingView } from 'react-native';
+import { OriginModal as Modal } from '../src/components/ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, router } from 'expo-router';

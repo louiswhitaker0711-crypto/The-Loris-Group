@@ -1,4 +1,5 @@
 import { lk } from '../../../src/theme/look';
+import { LoadingSkeleton } from '../../../src/components/ui/LoadingSkeleton';
 /**
  * Per-person grading view — drill-ins by stage tab.
  *
@@ -348,7 +349,7 @@ export default function TraineeProgressScreen() {
 
         {tab === 'sales' ? (
           salesQ.isLoading ? (
-            <ActivityIndicator color={colors.primary} style={{ marginTop: 24 }} />
+            <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 24 }} />
           ) : salesQ.data?.path && salesQ.data?.meta ? (
             <SalesPathPanel
               path={salesQ.data.path}
@@ -373,7 +374,7 @@ export default function TraineeProgressScreen() {
             </View>
           )
         ) : isLoading ? (
-          <ActivityIndicator color={colors.primary} style={{ marginTop: 24 }} />
+          <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 24 }} />
         ) : (tab === 'orientation' || tab === 'field') ? (
           // ── Day-1-8 grading ──
           <>

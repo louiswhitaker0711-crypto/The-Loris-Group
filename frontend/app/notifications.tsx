@@ -8,7 +8,8 @@ import { lk } from '../src/theme/look';
  * marks it read and follows its deep link (http → browser, /path → screen).
  */
 import React, { useMemo, useState } from 'react';
-import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator, Linking, Modal, Pressable, Switch } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, ActivityIndicator, Linking, Pressable, Switch } from 'react-native';
+import { OriginModal as Modal } from '../src/components/ui/OriginModal';
 import { Stack, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
 import { SafeAreaView, useSafeAreaInsets } from 'react-native-safe-area-context';

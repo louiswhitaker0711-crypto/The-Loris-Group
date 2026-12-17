@@ -22,6 +22,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
  */
 import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Platform, useWindowDimensions } from 'react-native';
+import { MOTION_TRIAL, recentTap } from '../theme/motionTrial';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -454,18 +455,29 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
   const panelW = Math.min(300, Math.round(width * 0.84));
   const anim = useRef(new Animated.Value(0)).current;
   const [mounted, setMounted] = useState(open);
+  // New animations trial (src/theme/motionTrial.ts): the menu grows out of the
+  // button you tapped, with a spring, instead of sliding in.
+  const tap = useRef<{ x: number; y: number } | null>(null);
   useEffect(() => {
-    if (open) setMounted(true);
-    Animated.timing(anim, { toValue: open ? 1 : 0, duration: 220, useNativeDriver: Platform.OS !== 'web' })
+    if (open) { setMounted(true); if (MOTION_TRIAL) tap.current = recentTap() ?? { x: 24, y: 24 }; }
+    const native = Platform.OS !== 'web';
+    (MOTION_TRIAL && open
+      ? Animated.spring(anim, { toValue: 1, damping: 19, stiffness: 240, mass: 0.85, useNativeDriver: native })
+      : Animated.timing(anim, { toValue: open ? 1 : 0, duration: MOTION_TRIAL ? 160 : 220, useNativeDriver: native }))
       .start(() => { if (!open) setMounted(false); });
   }, [open, anim]);
+  const grow = MOTION_TRIAL ? {
+    opacity: anim.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1], extrapolate: 'clamp' }),
+    transform: [{ scale: anim.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }],
+    transformOrigin: `${tap.current?.x ?? 24}px ${tap.current?.y ?? 24}px`,
+  } as any : { transform: [{ translateX: anim.interpolate({ inputRange: [0, 1], outputRange: [-panelW, 0] }) }] };
   if (!mounted) return null;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={open ? 'auto' : 'none'}>
       <Animated.View style={[StyleSheet.absoluteFill, s.backdrop, { opacity: anim }]}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
       </Animated.View>
-      <Animated.View style={[s.drawer, { width: panelW, transform: [{ translateX: anim.interpolate({ inputRange: [0, 1], outputRange: [-panelW, 0] }) }] }]}>
+      <Animated.View style={[s.drawer, { width: panelW }, grow]}>
         {children}
       </Animated.View>
     </View>

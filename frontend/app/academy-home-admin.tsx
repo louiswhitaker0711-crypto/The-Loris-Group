@@ -6,6 +6,7 @@
  * (GET/PUT /academy/home)
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQueryClient } from '@tanstack/react-query';
@@ -62,7 +63,7 @@ export default function AcademyHomeAdmin() {
     }
   };
 
-  if (q.isLoading) return <View style={s.center}><ActivityIndicator color={c.primary} /></View>;
+  if (q.isLoading) return <View style={s.center}><LoadingSkeleton kind="page" color={c.primary} /></View>;
   if (q.data && !q.data.can_edit) return <View style={s.center}><Text style={s.muted}>Only an Admin can change this.</Text></View>;
 
   return (
