@@ -1,4 +1,4 @@
-import { IS_BLOSSOM, MARK_GRADIENT_INK, lk } from '../../theme/look';
+import { IS_BLOSSOM, IS_NAVY, IS_TEAL, MARK_GRADIENT_INK, lk } from '../../theme/look';
 /**
  * VertexMark — the app's live brand object (masthead, heroes, login, sidebar).
  * The component keeps its original name so no screen needs editing; it now
@@ -45,17 +45,27 @@ export interface VertexMarkProps {
   /** On a small white rounded tile, in the light logo (cyan into phthalo): the
    *  logo-on-white look for dark bands (the Owner, 1 Dec 2026). */
   tile?: boolean;
+  /** Navy and Sea Blue & Blossom: keep the secondary (sunrise) logo here; only
+   *  the Home hero's big faded watermark does (the Owner, 17 Dec 2026). */
+  sunrise?: boolean;
 }
 
 const MARK_WIDTH = 0.72; // of the box
 
 /** The monogram itself, `size` px square. */
-function MarkSvg({ size, fill, gradient, light = false }: { size: number; fill: string; gradient: boolean; light?: boolean }) {
+function MarkSvg({ size, fill, gradient, light = false, sunrise = false }: { size: number; fill: string; gradient: boolean; light?: boolean; sunrise?: boolean }) {
   // Phthalo & Blossom trial look: every in-app mark sits on a dark surface, so
   // the gradient and the one-colour cyan mark both become cyan into blossom.
   const inkMark = !light && IS_BLOSSOM && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()));
-  const stops = inkMark ? MARK_GRADIENT_INK : MARK_GRADIENT;
-  gradient = gradient || inkMark;
+  // Navy and Sea Blue & Blossom: the main logo, all white, on the dark bands;
+  // the sunrise only where asked (the watermark). The Owner, 17 Dec 2026.
+  if (inkMark && (IS_NAVY || IS_TEAL) && !sunrise) {
+    fill = '#ffffff';
+    gradient = false;
+  }
+  const useInk = inkMark && (sunrise || !(IS_NAVY || IS_TEAL));
+  const stops = useInk ? MARK_GRADIENT_INK : MARK_GRADIENT;
+  gradient = gradient || useInk;
   const id = React.useId().replace(/[^a-zA-Z0-9]/g, '');
   return (
     <Svg width={size} height={size} viewBox={`0 0 ${MARK_BOX} ${MARK_BOX}`}>
@@ -73,7 +83,7 @@ function MarkSvg({ size, fill, gradient, light = false }: { size: number; fill: 
   );
 }
 
-export function VertexMark({ size, color, gradient = false, glow = false, opacity = 1, kick, tile = false }: VertexMarkProps) {
+export function VertexMark({ size, color, gradient = false, glow = false, opacity = 1, kick, tile = false, sunrise = false }: VertexMarkProps) {
   const colors = useColors();
   const { effective } = useTheme();
   const fill = color ?? colors.markColor;
@@ -107,7 +117,7 @@ export function VertexMark({ size, color, gradient = false, glow = false, opacit
           left: (size - side) / 2, top: (size - side) / 2,
         }, popStyle]}
       >
-        <MarkSvg size={side} fill={fill} gradient={gradient || tile} light={tile} />
+        <MarkSvg size={side} fill={fill} gradient={gradient || tile} light={tile} sunrise={sunrise} />
       </Animated.View>
     </View>
   );
