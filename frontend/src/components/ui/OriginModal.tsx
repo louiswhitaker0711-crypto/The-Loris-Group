@@ -1,17 +1,20 @@
 /**
  * OriginModal — React Native's Modal, but with the new animations trial on
- * (src/theme/motionTrial.ts) the pop-up grows out of the spot you tapped and
- * shrinks back into it when it closes (the Owner, 17 Dec 2026).
+ * (src/theme/motionTrial.ts) the pop-up's card grows out of the spot you
+ * tapped and shrinks back into it when it closes, while the dimmed backdrop
+ * just fades in where it is (the Owner, 17 Dec 2026: growing the backdrop
+ * too looked like a dark window opening).
  *
  * A drop-in for `Modal` from 'react-native' (same props). With the trial off
  * it IS the plain Modal, so nothing changes for anyone else.
  *
- * While it closes, the last open content is kept on screen, so a pop-up whose
- * contents read state that's just been cleared (`visible={!!rowEdit}`) can't
- * crash on the way out.
+ * The card is found on the page (web): the first thing inside the pop-up
+ * that doesn't fill the screen (a centred card, or a bottom sheet). While it
+ * closes, the last open content is kept on screen, so a pop-up whose contents
+ * read state that's just been cleared can't crash on the way out.
  */
-import React, { useEffect, useRef, useState } from 'react';
-import { Animated, Easing, Modal as RNModal, ModalProps, Platform, StyleSheet, useWindowDimensions } from 'react-native';
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react';
+import { Modal as RNModal, ModalProps, StyleSheet, View } from 'react-native';
 import { MOTION_TRIAL, recentTap } from '../../theme/motionTrial';
 
 export function OriginModal(props: ModalProps & { children?: React.ReactNode }) {
@@ -19,40 +22,85 @@ export function OriginModal(props: ModalProps & { children?: React.ReactNode }) 
   return <GrowingModal {...props} />;
 }
 
+const OPEN_MS = 300;
+const CLOSE_MS = 170;
+const SPRING = 'cubic-bezier(.2,1.25,.35,1)'; // a little overshoot, like a spring
+
+/** The pop-up's card: the first element inside that doesn't fill the screen. */
+function findCard(root: HTMLElement | null): HTMLElement | null {
+  if (!root || typeof window === 'undefined') return null;
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const queue: HTMLElement[] = Array.from(root.children) as HTMLElement[];
+  while (queue.length) {
+    const el = queue.shift()!;
+    const r = el.getBoundingClientRect();
+    if (r.width > 40 && r.height > 40 && (r.width < vw * 0.97 || r.height < vh * 0.9)) return el;
+    queue.push(...(Array.from(el.children) as HTMLElement[]));
+  }
+  return null;
+}
+
 function GrowingModal({ visible = true, children, animationType: _ignored, ...rest }: ModalProps & { children?: React.ReactNode }) {
-  const { width, height } = useWindowDimensions();
   const [shown, setShown] = useState(visible);
-  const [origin, setOrigin] = useState<{ x: number; y: number } | null>(null);
-  const anim = useRef(new Animated.Value(visible ? 1 : 0)).current;
+  const wrap = useRef<any>(null);
+  const tap = useRef<{ x: number; y: number } | null>(null);
   const kept = useRef<React.ReactNode>(children);
   if (visible) kept.current = children;
 
   useEffect(() => {
-    if (visible) {
-      setOrigin(recentTap());
-      setShown(true);
-      anim.setValue(0);
-      Animated.spring(anim, { toValue: 1, damping: 20, stiffness: 260, mass: 0.8, useNativeDriver: Platform.OS !== 'web' }).start();
-    } else if (shown) {
-      Animated.timing(anim, { toValue: 0, duration: 150, easing: Easing.in(Easing.cubic), useNativeDriver: Platform.OS !== 'web' })
-        .start(() => setShown(false));
-    }
+    if (visible) { tap.current = recentTap(); setShown(true); }
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [visible]);
 
-  const ox = origin ? origin.x : width / 2;
-  const oy = origin ? origin.y : height / 2;
-  const style = {
-    opacity: anim.interpolate({ inputRange: [0, 0.5, 1], outputRange: [0, 0.9, 1] }),
-    transform: [{ scale: anim.interpolate({ inputRange: [0, 1], outputRange: [origin ? 0.35 : 0.9, 1] }) }],
-    transformOrigin: `${ox}px ${oy}px`,
-  } as any;
+  const run = (opening: boolean, done?: () => void) => {
+    const root: HTMLElement | null = wrap.current;
+    if (!root || typeof root.animate !== 'function') {
+      if (root) root.style.opacity = '1';
+      done?.();
+      return;
+    }
+    root.style.opacity = '1';
+    const card = findCard(root);
+    const ms = opening ? OPEN_MS : CLOSE_MS;
+    const fade = [{ opacity: 0 }, { opacity: 1 }];
+    root.animate(opening ? fade : [...fade].reverse(), { duration: opening ? 200 : ms, easing: 'ease-out', fill: 'forwards' });
+    if (card) {
+      const r = card.getBoundingClientRect();
+      const t = tap.current;
+      const origin = t ? `${t.x - r.left}px ${t.y - r.top}px` : '50% 50%';
+      const from = { transform: `scale(${t ? 0.3 : 0.92})`, opacity: 0, transformOrigin: origin };
+      const to = { transform: 'scale(1)', opacity: 1, transformOrigin: origin };
+      card.animate(opening ? [from, to] : [to, from], { duration: ms, easing: opening ? SPRING : 'ease-in', fill: 'forwards' });
+    }
+    if (done) setTimeout(done, ms);
+  };
+
+  // Opening: before the first paint, so it never flashes in full.
+  useLayoutEffect(() => {
+    if (!(visible && shown)) return;
+    // The pop-up's page can mount a frame late: try for a few frames.
+    let tries = 0;
+    const go = () => {
+      if (wrap.current || tries > 6) { run(true); return; }
+      tries += 1;
+      requestAnimationFrame(go);
+    };
+    go();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [shown]);
+
+  // Closing: shrink back into the tap, then take it away.
+  useEffect(() => {
+    if (!visible && shown) run(false, () => setShown(false));
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [visible]);
 
   return (
     <RNModal {...rest} visible={shown} animationType="none">
-      <Animated.View style={[StyleSheet.absoluteFill, style]}>
+      <View ref={wrap} style={[StyleSheet.absoluteFill, { opacity: 0 }]}>
         {visible ? children : kept.current}
-      </Animated.View>
+      </View>
     </RNModal>
   );
 }

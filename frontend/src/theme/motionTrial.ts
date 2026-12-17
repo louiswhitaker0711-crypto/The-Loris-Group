@@ -4,7 +4,9 @@
  *
  *  - pop-ups, sheets and the side menu grow out of the spot you tapped
  *    (src/components/ui/OriginModal.tsx, the side menu)
- *  - the chosen pill glides between tabs (PillTabs, SlidingSegments)
+ *  - the chosen pill glides between tabs, and the screen cross-fades when you
+ *    switch view (PillTabs, SlidingSegments, src/utils/glideSelect.ts)
+ *  - screens open out of where you tapped; Back slides back (src/nav/AppShell.tsx)
  *  - every save button fills while it saves, then turns into a tick
  *    (src/utils/saveProgress.ts, driven by the API client)
  *  - loading screens show the shape of the page instead of a spinner
@@ -15,6 +17,8 @@
  *
  * Off for everyone else until the Owner launches it.
  */
+import { installGlideSelect } from '../utils/glideSelect';
+
 export const MOTION_TRIAL_KEY = 'loris.motionTrial';
 
 function read(): boolean {
@@ -50,6 +54,7 @@ if (MOTION_TRIAL && typeof document !== 'undefined') {
       lastTap.y = e.clientY;
       lastTap.at = Date.now();
     }, true);
+    installGlideSelect();
   } catch { /* ignore */ }
 }
 

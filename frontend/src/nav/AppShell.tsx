@@ -20,7 +20,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
  * through SafeAreaInsetsContext. Full-screen sheets that need the real notch
  * inset read useDeviceInsets().
  */
-import React, { createContext, useCallback, useContext, useEffect, useMemo, useRef, useState } from 'react';
+import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Platform, useWindowDimensions } from 'react-native';
 import { MOTION_TRIAL, recentTap } from '../theme/motionTrial';
 import { Ionicons } from '@expo/vector-icons';
@@ -182,6 +182,32 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
   const unread = useUnreadCount(enabled && !!user?.id);
 
   useEffect(() => { setDrawer(false); }, [pathname]);
+  // New animations trial (src/theme/motionTrial.ts): a new screen opens out of
+  // where you tapped (Pitch on Home grows out of the Pitch button); going Back
+  // slides the screen in from the left. Web only.
+  const screenRef = useRef<any>(null);
+  const history = useRef<string[]>([]);
+  useLayoutEffect(() => {
+    const h = history.current;
+    const prevPath = h[h.length - 1];
+    const back = h.length > 1 && h[h.length - 2] === pathname;
+    if (back) h.pop(); else if (prevPath !== pathname) h.push(pathname);
+    if (h.length > 30) h.shift();
+    const el: HTMLElement | null = screenRef.current;
+    if (!MOTION_TRIAL || !prevPath || prevPath === pathname || !el || typeof el.animate !== 'function') return;
+    const tap = recentTap(900);
+    if (back) {
+      el.animate([{ transform: 'translateX(-28px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }],
+        { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' });
+    } else {
+      const r = el.getBoundingClientRect();
+      const origin = tap ? `${tap.x - r.left}px ${tap.y - r.top}px` : '50% 30%';
+      el.animate([
+        { transform: 'scale(0.86)', opacity: 0, transformOrigin: origin },
+        { transform: 'scale(1)', opacity: 1, transformOrigin: origin },
+      ], { duration: 340, easing: 'cubic-bezier(.2,1.1,.35,1)' });
+    }
+  }, [pathname]);
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined' || !drawer) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false); };
@@ -226,7 +252,7 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
             />
           )}
           <SafeAreaInsetsContext.Provider value={contentInsets}>
-            <View style={{ flex: 1 }}>{children}</View>
+            <View ref={screenRef} style={{ flex: 1 }}>{children}</View>
           </SafeAreaInsetsContext.Provider>
         </View>
         {show && !wide && <Drawer open={drawer} onClose={() => setDrawer(false)}>{sidebar('full', true)}</Drawer>}
