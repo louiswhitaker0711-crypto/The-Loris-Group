@@ -25,7 +25,7 @@ import { SectorMap } from '../src/components/sector/SectorMap';
 import BreakdownPrimetime from '../src/components/sector/BreakdownPrimetime';
 import AiFocusSuggest from '../src/components/ai/AiFocusSuggest';
 
-type Setup = { goal: number | null; kpi_metric: string | null; kpi_target: number | null; focus: string; positive?: string; cod_module_id?: string | null; watching?: string;
+type Setup = { goal: number | null; kpi_metric: string | null; kpi_target: number | null; kpi_ratio?: number | null; focus: string; positive?: string; cod_module_id?: string | null; watching?: string;
   teacher_id?: string | null; example_module_id?: string | null; example_text?: string };
 type WeekFocus = { module_id: string; topic: string; stage: number } | null;
 type CodItem = { id: string; stage: number; topic: string; category?: string };
@@ -34,10 +34,10 @@ type Breakdown = { doors: number | null; spoken: number | null; pitched: number 
   note: string; goal: number | null; hit: number | null; proud: string; change: string;
   silver?: number | null; gold?: number | null; round?: number | null; cod_note?: string;
   proud2?: string; proud3?: string; gap?: string; why?: string; primetime?: string; noticed?: string; watch_tally?: number | null;
-  know_metric?: string | null; know_target?: number | null; gap_target?: number | null };
+  know_metric?: string | null; know_target?: number | null; know_ratio?: number | null; gap_target?: number | null };
 type Person = { user_id: string; user_name: string; setup: Setup | null; breakdown: Breakdown | null;
   prefill: Partial<Record<'doors' | 'spoken' | 'pitched' | 'closed' | 'hit' | 'silver' | 'gold' | 'round', number>>;
-  yesterday: { change: string; proud: string; goal: number | null; kpi: { kpi_metric: string; kpi_target: number } | null };
+  yesterday: { change: string; proud: string; goal: number | null; kpi: { kpi_metric: string; kpi_target: number | null; kpi_ratio?: number | null } | null };
   cod?: CodDay;
   /** Stage 3+: "What I'm being an example of" instead of learning. */
   example_mode?: boolean; week_focus?: WeekFocus; teacher_name?: string; example?: string;
@@ -62,6 +62,57 @@ function isSaturday(iso: string) {
   return new Date(Date.UTC(y, m - 1, d)).getUTCDay() === 6;
 }
 const num = (v: string) => (v.trim() === '' ? null : Math.max(0, parseInt(v, 10) || 0));
+
+// Ratio KPIs (the Owner, 17 Dec 2026): a ratio gap's aim is "1 in X", e.g.
+// 1 sign-up in every 4 closes (25%), and it becomes tomorrow's KPI. The list
+// comes from the server (opts.ratio_kpis, RATIO_GAPS in routes/sector.py).
+type RatioKpi = { key: string; label: string; top: string; bottom: string; top_word: string; bottom_word: string; loa: number };
+const ratioNum = (v: string) => { const x = Math.round(parseFloat(v) * 10) / 10; return Number.isFinite(x) && x >= 1 && x <= 50 ? x : null; };
+const ratioFmt = (x: number) => String(Math.round(x * 10) / 10);
+const ratioText = (r: RatioKpi, x: number) => `1 ${r.top_word} in every ${ratioFmt(x)} ${r.bottom_word} (${Math.round(100 / x)}%)`;
+/** What the numbers say: e.g. 12 closes, 3 sign-ups = 1 in 4. */
+function ratioActual(r: RatioKpi, v: Record<string, number | null | undefined>) {
+  const top = v[r.top];
+  const bottom = v[r.bottom];
+  if (top == null || bottom == null) return null;
+  const x = top > 0 ? bottom / top : null;
+  const PLURAL: Record<string, string> = { 'sign-up': 'sign-ups', close: 'closes', pitch: 'pitches', 'spoken to': 'spoken to' };
+  const word = top === 1 ? r.top_word : PLURAL[r.top_word] || `${r.top_word}s`;
+  return { top, bottom, x, text: `${bottom} ${r.bottom_word}, ${top} ${word}${x != null ? ` = 1 in ${ratioFmt(x)}` : ''}` };
+}
+
+/** Today's KPI from the set-up against what the numbers say, in the breakdown. */
+function KpiCheck({ setup, ratios, metrics, v, s, c }: { setup: Setup | null; ratios: RatioKpi[]; metrics: Array<{ key: string; label: string }>;
+  v: Record<string, number | null | undefined>; s: any; c: any }) {
+  if (!setup?.kpi_metric) return null;
+  const r = ratios.find((x) => x.key === setup.kpi_metric);
+  let aim = '';
+  let actual = '';
+  let ok: boolean | null = null;
+  if (r && setup.kpi_ratio) {
+    aim = ratioText(r, setup.kpi_ratio);
+    const a = ratioActual(r, v);
+    if (a) { actual = a.text; ok = a.x != null && a.x <= setup.kpi_ratio + 0.05; }
+  } else if (!r && setup.kpi_target != null) {
+    const field = setup.kpi_metric === 'closes' ? 'closed' : setup.kpi_metric;
+    const label = metrics.find((m) => m.key === setup.kpi_metric)?.label || setup.kpi_metric;
+    aim = `${setup.kpi_target} ${label}`;
+    const got = v[field];
+    if (got != null) { actual = `${got} ${label}`; ok = got >= setup.kpi_target; }
+  }
+  if (!aim) return null;
+  return (
+    <View style={[s.gapCard, { gap: 2 }]} testID="bd-kpi-check">
+      <Text style={s.gapKind}>TODAY'S KPI</Text>
+      <Text style={s.gapLine}>Aim: {aim}</Text>
+      {!!actual && (
+        <Text style={[s.gapTitle, { color: ok ? c.green ?? c.primary : c.text }]}>
+          Today: {actual} {ok ? '✓' : '✗'}
+        </Text>
+      )}
+    </View>
+  );
+}
 
 export default function SectorScreen() {
   const c = useColors();
@@ -453,6 +504,9 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
   const fromBd = !p.setup && !shadow && yb0.from_breakdown && yb0.kpi;
   const [metric, setMetric] = useState<string>(cur.kpi_metric || (fromBd ? yb0.kpi.kpi_metric : ''));
   const [target, setTarget] = useState(cur.kpi_target != null ? String(cur.kpi_target) : fromBd && yb0.kpi.kpi_target != null ? String(yb0.kpi.kpi_target) : '');
+  const [ratio, setRatio] = useState(cur.kpi_ratio != null ? ratioFmt(cur.kpi_ratio) : fromBd && yb0.kpi.kpi_ratio != null ? ratioFmt(yb0.kpi.kpi_ratio) : '');
+  const ratios: RatioKpi[] = opts?.ratio_kpis || [];
+  const ratioKpi = ratios.find((r) => r.key === metric);
   const [focus, setFocus] = useState(cur.focus || (!p.setup ? yb0.change || '' : ''));
   const [positive, setPositive] = useState(cur.positive || '');
   // Shadow day (the Owner, 22 Nov 2026): what they're watching and tracking on their Coach's hop.
@@ -460,7 +514,10 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
   const [busy, setBusy] = useState(false);
   const y = p.yesterday || {};
   const metrics: Array<{ key: string; label: string; loa: number | null }> = opts?.kpi_metrics || [];
-  const summary = p.setup ? [shadow ? 'Shadow day' : '', cur.goal != null && !shadow ? `Goal ${cur.goal}` : '', cur.kpi_metric ? `${cur.kpi_target ?? ''} ${metrics.find((m) => m.key === cur.kpi_metric)?.label || ''}`.trim() : '', cur.focus,
+  const curRatio = ratios.find((r) => r.key === cur.kpi_metric);
+  const summary = p.setup ? [shadow ? 'Shadow day' : '', cur.goal != null && !shadow ? `Goal ${cur.goal}` : '',
+    curRatio && cur.kpi_ratio ? ratioText(curRatio, cur.kpi_ratio)
+      : cur.kpi_metric ? `${cur.kpi_target ?? ''} ${metrics.find((m) => m.key === cur.kpi_metric)?.label || ''}`.trim() : '', cur.focus,
     p.cod?.pick ? `COD: ${p.cod.pick.topic}` : '', p.teacher_name ? `Taught by ${p.teacher_name.split(' ')[0]}` : '',
     p.example ? `Example of ${p.example}` : ''].filter(Boolean).join(' · ') : 'Not set';
 
@@ -468,13 +525,17 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
   // as a suggestion for the focus, never filled in for them.
   const useYesterday = () => {
     if (y.goal != null) setGoal(String(y.goal));
-    if (y.kpi) { setMetric(y.kpi.kpi_metric); setTarget(String(y.kpi.kpi_target)); }
+    if (y.kpi) {
+      setMetric(y.kpi.kpi_metric);
+      if (y.kpi.kpi_ratio != null) setRatio(ratioFmt(y.kpi.kpi_ratio));
+      else if (y.kpi.kpi_target != null) setTarget(String(y.kpi.kpi_target));
+    }
   };
   const save = async () => {
     setBusy(true);
     try {
       await apiService.saveSectorDay(p.user_id, date, { setup: { goal: shadow ? null : num(goal), kpi_metric: shadow ? null : (metric || null),
-        kpi_target: shadow ? null : num(target), focus, positive,
+        kpi_target: shadow || ratioKpi ? null : num(target), kpi_ratio: !shadow && ratioKpi ? ratioNum(ratio) : null, focus, positive,
         cod_module_id: canPickCod ? (cod || null) : (cur.cod_module_id || null),
         teacher_id: canPickCod ? (teacher || null) : null,
         example_module_id: exampleMode ? (exMod || null) : null,
@@ -520,7 +581,9 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
             <Pressable onPress={useYesterday} style={s.hint} accessibilityRole="button">
               <Ionicons name="arrow-undo-outline" size={15} color={c.primary} />
               <Text style={[s.ghostText, { flex: 1 }]}>
-                {[y.goal != null && `Yesterday's goal ${y.goal}`, y.kpi && `suggested KPI ${y.kpi.kpi_target} ${metrics.find((m) => m.key === y.kpi.kpi_metric)?.label}`].filter(Boolean).join(' · ')} — tap to use
+                {[y.goal != null && `Yesterday's goal ${y.goal}`, y.kpi && (ratios.find((r) => r.key === y.kpi.kpi_metric) && y.kpi.kpi_ratio
+                  ? `KPI ${ratioText(ratios.find((r) => r.key === y.kpi.kpi_metric)!, y.kpi.kpi_ratio)}`
+                  : `suggested KPI ${y.kpi.kpi_target} ${metrics.find((m) => m.key === y.kpi.kpi_metric)?.label}`)].filter(Boolean).join(' · ')} — tap to use
               </Text>
             </Pressable>
           )}
@@ -536,7 +599,25 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
               </Pressable>
             ))}
           </View>
-          {!!metric && <TextInput value={target} onChangeText={setTarget} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} />}
+          {!!metric && !ratioKpi && <TextInput value={target} onChangeText={setTarget} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} />}
+          {ratios.length > 0 && (
+            <View style={s.chips}>
+              {ratios.map((r) => (
+                <Pressable key={r.key} onPress={() => { setMetric(r.key); if (!ratio) setRatio(ratioFmt(r.loa)); }}
+                  style={[s.chip, metric === r.key && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: metric === r.key }} testID={`setup-ratio-${r.key}`}>
+                  <Text style={[s.chipText, metric === r.key && { color: c.onPrimary }]}>{r.label}</Text>
+                </Pressable>
+              ))}
+            </View>
+          )}
+          {!!ratioKpi && (
+            <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+              <Text style={s.gapLine}>1 {ratioKpi.top_word} in every</Text>
+              <TextInput value={ratio} onChangeText={setRatio} keyboardType="decimal-pad" style={[s.input, s.numInput, { width: 70 }]}
+                accessibilityLabel={`Aim: 1 ${ratioKpi.top_word} in every how many ${ratioKpi.bottom_word}`} testID="setup-ratio" />
+              <Text style={s.gapLine}>{ratioKpi.bottom_word}{ratioNum(ratio) ? ` (${Math.round(100 / ratioNum(ratio)!)}%)` : ''}</Text>
+            </View>
+          )}
           </>}
           <Text style={s.label}>Focus</Text>
           {!!y.change && y.change !== focus && (
@@ -787,6 +868,8 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
   const [know, setKnow] = useState<string>(cur.know_metric || '');
   const [knowTarget, setKnowTarget] = useState(cur.know_target != null ? String(cur.know_target) : '');
   const metrics: Array<{ key: string; label: string; loa: number | null }> = opts?.kpi_metrics || [];
+  const ratios: RatioKpi[] = opts?.ratio_kpis || [];
+  const [gapRatio, setGapRatio] = useState(cur.know_ratio != null ? ratioFmt(cur.know_ratio) : '');
   const [codNote, setCodNote] = useState(cur.cod_note || '');
   const [busy, setBusy] = useState(false);
   useEffect(() => { if (!p.breakdown) setVals(fresh()); }, [p.prefill]); // eslint-disable-line react-hooks/exhaustive-deps
@@ -831,7 +914,13 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
     setKnowTarget(isNumGap(gapNow) && aimNow ? aimNow : loa ? String(loa) : '');
   }, [gapNow, aimNow]); // eslint-disable-line react-hooks/exhaustive-deps
   // "How I'll know" follows the gap until they choose one themselves.
-  const pickGap = (k: string) => { setGap(k); setGapTarget(''); };
+  const pickGap = (k: string) => { setGap(k); setGapTarget(''); setGapRatio(''); };
+  // A ratio gap's aim, "1 in X": theirs, else the Law of Averages (the Owner, 17 Dec 2026).
+  const ratioGap = ratios.find((r) => r.key === gapNow);
+  const ratioAim = gapRatio !== '' ? gapRatio : ratioGap ? ratioFmt(ratioGap.loa) : '';
+  const nowVals: Record<string, number | null> = { doors: num(vals.doors), spoken: num(vals.spoken), pitched: num(vals.pitched), closed: num(vals.closed), hit: signups };
+  const ratioNow = ratioGap ? ratioActual(ratioGap, nowVals) : null;
+  const knowIsNum = metrics.some((m) => m.key === know);
 
   const nums = p.breakdown ? [cur.doors, cur.spoken, cur.pitched, cur.closed].map((v) => (v == null ? '-' : v)).join('/') : '';
   const tiers = p.breakdown && (cur.silver != null || cur.gold != null) ? ` (🥈${cur.silver ?? 0} 🥇${cur.gold ?? 0} ⭕️${cur.round ?? 0})` : '';
@@ -844,7 +933,8 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
         doors: num(vals.doors), spoken: num(vals.spoken), pitched: num(vals.pitched), closed: num(vals.closed),
         hit: signups, silver: num(vals.silver), gold: num(vals.gold), round: num(vals.round), goal: num(goal), note, proud, change, cod_note: codNote,
         proud2: extraProud >= 1 ? proud2 : '', proud3: extraProud >= 2 ? proud3 : '',
-        gap: gapNow, gap_target: numGap ? num(aimNow) : null, why, primetime: pt, know_metric: know || null, know_target: know ? num(knowTarget) : null,
+        gap: gapNow, gap_target: numGap ? num(aimNow) : null, why, primetime: pt, know_metric: ratioGap ? ratioGap.key : knowIsNum ? know : null,
+        know_target: !ratioGap && knowIsNum ? num(knowTarget) : null, know_ratio: ratioGap ? ratioNum(ratioAim) : null,
         noticed: p.shadow ? noticed : '', watch_tally: p.shadow ? num(tally) : null } });
       toast.success('Saved'); onSaved(); onToggle();
     } catch (e) { showAlert('Could not save', errText(e, 'Try again.')); }
@@ -863,6 +953,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
       {open && (
         <View style={{ gap: 10 }}>
           <CodFocusBanner p={p} s={s} c={c} />
+          <KpiCheck setup={p.setup} ratios={ratios} metrics={metrics} v={nowVals} s={s} c={c} />
           {!!p.cod_prompt && !!p.week_focus && (
             <>
               <Text style={s.label}>How did your COD focus go today?</Text>
@@ -956,6 +1047,17 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
               <Text style={s.gapLine}>{numGap.unit} tomorrow</Text>
             </View>
           )}
+          {!!ratioGap && (
+            <View style={{ gap: 4 }} testID="bd-gap-ratio">
+              <Text style={s.gapLine}>{ratioNow ? `Today: ${ratioNow.text}` : ''}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' }}>
+                <Text style={s.gapLine}>Aim for 1 {ratioGap.top_word} in every</Text>
+                <TextInput value={ratioAim} onChangeText={setGapRatio} keyboardType="decimal-pad" style={[s.input, s.numInput, { width: 70 }]}
+                  accessibilityLabel={`Aim: 1 ${ratioGap.top_word} in every how many ${ratioGap.bottom_word}`} testID="bd-gap-ratio-aim" />
+                <Text style={s.gapLine}>{ratioGap.bottom_word} tomorrow{ratioNum(ratioAim) ? ` (${Math.round(100 / ratioNum(ratioAim)!)}%)` : ''}</Text>
+              </View>
+            </View>
+          )}
           <Text style={s.label}>What got in the way?</Text>
           <TextInput value={why} onChangeText={setWhy} placeholder="e.g. kept stopping after the short story" placeholderTextColor={c.textMuted} style={s.input} testID="bd-why" />
           <Text style={s.label}>What will you do differently in the first hour tomorrow?</Text>
@@ -963,6 +1065,13 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
           <TextInput value={change} onChangeText={setChange} placeholder="An action, e.g. close on every pitch" placeholderTextColor={c.textMuted} style={s.input} />
           <Text style={s.label}>Primetime: what's the one skill that would close that gap?</Text>
           <TextInput value={pt} onChangeText={setPt} placeholder="What you'll work on in Primetime" placeholderTextColor={c.textMuted} style={s.input} testID="bd-primetime" />
+          {!!ratioGap && (
+            <>
+              <Text style={s.label}>What will I see on your numbers tomorrow? (tomorrow's KPI)</Text>
+              <Text style={s.muted}>{ratioNum(ratioAim) ? ratioText(ratioGap, ratioNum(ratioAim)!) : 'Your ratio aim above'}. It goes into tomorrow's set-up.</Text>
+            </>
+          )}
+          {!ratioGap && <>
           <Text style={s.label}>What will I see on your numbers tomorrow? (tomorrow's KPI)</Text>
           <View style={s.chips}>
             {metrics.map((m) => (
@@ -972,7 +1081,8 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
               </Pressable>
             ))}
           </View>
-          {!!know && <TextInput value={knowTarget} onChangeText={(v) => { setKnowTouched(true); setKnowTarget(v); }} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} testID="bd-know-target" />}
+          {knowIsNum && <TextInput value={knowTarget} onChangeText={(v) => { setKnowTouched(true); setKnowTarget(v); }} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} testID="bd-know-target" />}
+          </>}
           <Pressable onPress={save} disabled={busy} style={s.btn} accessibilityRole="button">
             {busy ? <ActivityIndicator size="small" color={c.onPrimary} /> : <Ionicons name="checkmark" size={16} color={c.onPrimary} />}
             <Text style={s.btnText}>Save</Text>
