@@ -1706,7 +1706,7 @@ export default function HomeScreen() {
       ) : (
         // The Loris look: the Owner's own logo on the hero.
         <View style={styles.heroTeamRow}>
-          {/* Navy and Sea Blue & Blossom: the main logo in white on the band. */}
+          {/* Navy and Sea Blue & Blossom: the main logo on a white tile on the band. */}
           {IS_TEAL || IS_NAVY ? <VertexMark size={36} gradient /> : <VertexMark size={IS_BLOSSOM ? 38 : 34} gradient tile={IS_BLOSSOM} />}
           <Text style={styles.heroTeamName} numberOfLines={1}>{APP_SHORT_NAME.toUpperCase()}</Text>
         </View>

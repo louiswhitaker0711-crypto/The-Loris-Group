@@ -57,12 +57,8 @@ function MarkSvg({ size, fill, gradient, light = false, sunrise = false }: { siz
   // Phthalo & Blossom trial look: every in-app mark sits on a dark surface, so
   // the gradient and the one-colour cyan mark both become cyan into blossom.
   const inkMark = !light && IS_BLOSSOM && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()));
-  // Navy and Sea Blue & Blossom: the main logo, all white, on the dark bands;
-  // the sunrise only where asked (the watermark). The Owner, 17 Dec 2026.
-  if (inkMark && (IS_NAVY || IS_TEAL) && !sunrise) {
-    fill = '#ffffff';
-    gradient = false;
-  }
+  // Navy and Sea Blue & Blossom: these marks are drawn as tiles instead (see
+  // VertexMark); the sunrise only where asked (the watermark).
   const useInk = inkMark && (sunrise || !(IS_NAVY || IS_TEAL));
   const stops = useInk ? MARK_GRADIENT_INK : MARK_GRADIENT;
   gradient = gradient || useInk;
@@ -87,6 +83,12 @@ export function VertexMark({ size, color, gradient = false, glow = false, opacit
   const colors = useColors();
   const { effective } = useTheme();
   const fill = color ?? colors.markColor;
+  // Navy and Sea Blue & Blossom (the Owner, 17 Dec 2026): on the dark bands the
+  // main logo, blue on a small white tile like the app icon; only the Home
+  // hero's faded watermark keeps the sunrise.
+  if (!tile && !sunrise && (IS_NAVY || IS_TEAL) && (gradient || [lk('#22d0ec'), '#f4a7bf'].includes(fill.toLowerCase()))) {
+    tile = true;
+  }
   const side = size * (tile ? 0.78 : MARK_WIDTH);
 
   // ── Tab kick: a quick scale pop ────────────────────────────────────────────
