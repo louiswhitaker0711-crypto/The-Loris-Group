@@ -65,6 +65,13 @@ GAP_LABELS = {"volume": "Low volume", "doors_spoken": "Doors → spoken", "spoke
               "num_doors": "Not enough doors", "num_spoken": "Not enough spoken to",
               "num_pitched": "Not enough pitched", "num_closed": "Not enough closed",
               "num_signups": "Not enough sign-ups"}
+# Ratio gaps (the Owner, 17 Dec 2026): the aim is "1 in X", e.g. 1 sign-up in
+# every 4 closes (X = bottom ÷ top), and a ratio gap's aim IS tomorrow's KPI.
+# key: (top field, bottom field, top word, bottom word, Law of Averages X)
+RATIO_GAPS = {"doors_spoken": ("spoken", "doors", "spoken to", "doors", 1.7),
+              "spoken_pitched": ("pitched", "spoken", "pitch", "spoken to", 2.8),
+              "pitched_closed": ("closed", "pitched", "close", "pitches", 1.7),
+              "closed_signup": ("hit", "closed", "sign-up", "closes", 3.8)}
 NUMBER_GAPS = {"num_doors": ("doors", 120), "num_spoken": ("spoken", 70), "num_pitched": ("pitched", 25),
                "num_closed": ("closed", 15), "num_signups": ("hit", 4)}
 
@@ -100,11 +107,13 @@ def clean_setup(body: dict) -> dict:
     metric = str(body.get("kpi_metric") or "").strip().lower()
     if metric == "callbacks":   # no longer a KPI (an old set-up re-saved drops it)
         metric = ""
-    if metric and metric not in PICKABLE_KPIS:
+    if metric and metric not in PICKABLE_KPIS and metric not in RATIO_GAPS:
         raise HTTPException(status_code=400, detail="Pick the KPI: doors, spoken, pitched or closes")
     cod = str(body.get("cod_module_id") or "").strip()[:64] or None
     return {"goal": _int(body.get("goal"), 0, 30), "kpi_metric": metric or None,
-            "kpi_target": _int(body.get("kpi_target"), 0, 300), "focus": _text(body.get("focus")),
+            "kpi_target": _int(body.get("kpi_target"), 0, 300) if metric not in RATIO_GAPS else None,
+            "kpi_ratio": _ratio(body.get("kpi_ratio")) if metric in RATIO_GAPS else None,
+            "focus": _text(body.get("focus")),
             "positive": _text(body.get("positive")), "cod_module_id": cod,
             # Stage 1-2: who's teaching them today (someone in their sector).
             "teacher_id": str(body.get("teacher_id") or "").strip()[:64] or None,
@@ -174,7 +183,7 @@ def clean_breakdown(body: dict) -> dict:
     gap = str(body.get("gap") or "").strip()
     gap = gap if gap in GAP_LABELS else ""
     know = str(body.get("know_metric") or "").strip().lower()
-    know = know if know in PICKABLE_KPIS else ""
+    know = know if know in PICKABLE_KPIS or know in RATIO_GAPS else ""
     out = {"doors": _int(body.get("doors")), "spoken": _int(body.get("spoken")),
            "pitched": _int(body.get("pitched")), "closed": _int(body.get("closed")),
            "note": _text(body.get("note")), "goal": _int(body.get("goal"), 0, 30),
@@ -185,7 +194,9 @@ def clean_breakdown(body: dict) -> dict:
            # becomes tomorrow's KPI, and "change" tomorrow's focus.
            "proud2": _text(body.get("proud2")), "proud3": _text(body.get("proud3")),
            "gap": gap, "why": _text(body.get("why")), "primetime": _text(body.get("primetime")),
-           "know_metric": know, "know_target": _int(body.get("know_target"), 0, 500) if know else None,
+           "know_metric": know, "know_target": _int(body.get("know_target"), 0, 500) if know in PICKABLE_KPIS else None,
+           # A ratio gap's aim, "1 in X" (the Owner, 17 Dec 2026): tomorrow's KPI.
+           "know_ratio": _ratio(body.get("know_ratio")) if know in RATIO_GAPS else None,
            # A number gap's own aim, e.g. 20 pitched (the Owner, 11 Dec 2026).
            "gap_target": _int(body.get("gap_target"), 0, 500) if gap in NUMBER_GAPS else None,
            # Silver / Gold / took The Round, from Field IQ (sign-ups = Silver + Gold).
@@ -202,10 +213,28 @@ def clean_breakdown(body: dict) -> dict:
     return out
 
 
+def _ratio(v) -> Optional[float]:
+    """A "1 in X" aim's X: 1 to 50, one decimal place."""
+    try:
+        x = round(float(v), 1)
+    except (TypeError, ValueError):
+        return None
+    return x if 1 <= x <= 50 else None
+
+
+def ratio_text(key: str, x) -> str:
+    """'1 sign-up in every 4 closes (25%)'."""
+    top, bottom, tw, bw, _ = RATIO_GAPS[key]
+    xs = f"{x:g}"
+    return f"1 {tw} in every {xs} {bw} ({round(100 / x)}%)"
+
+
 def kpi_text(setup: dict) -> str:
     m, t = setup.get("kpi_metric"), setup.get("kpi_target")
     if not m:
         return ""
+    if m in RATIO_GAPS:
+        return ratio_text(m, setup["kpi_ratio"]) if setup.get("kpi_ratio") else GAP_LABELS[m]
     return f"{t} {KPI_METRICS[m]}" if t is not None else KPI_METRICS[m]
 
 
@@ -343,7 +372,9 @@ def breakdown_text(rows: list, iso: str, sector_goal: Optional[int] = None, post
             out.append(f"Change: {b['change']}")
         if b.get("primetime"):
             out.append(f"Primetime: {b['primetime']}")
-        if b.get("know_metric") in KPI_METRICS:
+        if b.get("know_metric") in RATIO_GAPS and b.get("know_ratio"):
+            out.append(f"How I'll know: {ratio_text(b['know_metric'], b['know_ratio'])}")
+        elif b.get("know_metric") in KPI_METRICS:
             t = b.get("know_target")
             out.append(f"How I'll know: {f'{t} ' if t is not None else ''}{KPI_METRICS[b['know_metric']]}")
         if b.get("noticed") or b.get("watch_tally") is not None:
@@ -543,9 +574,12 @@ async def sector_day(request: Request, date: Optional[str] = None, who: Optional
                           "goal": (y.get("setup") or {}).get("goal") or yb.get("goal"),
                           # "How I'll know" from yesterday's breakdown is tomorrow's KPI;
                           # otherwise the step furthest behind the Law of Averages.
-                          "kpi": ({"kpi_metric": yb["know_metric"], "kpi_target": yb.get("know_target")}
+                          "kpi": ({"kpi_metric": yb["know_metric"], "kpi_target": None, "kpi_ratio": yb["know_ratio"]}
+                                  if yb.get("know_metric") in RATIO_GAPS and yb.get("know_ratio")
+                                  else {"kpi_metric": yb["know_metric"], "kpi_target": yb.get("know_target")}
                                   if yb.get("know_metric") in KPI_METRICS else suggest_kpi(yb)),
-                          "from_breakdown": yb.get("know_metric") in KPI_METRICS},
+                          "from_breakdown": yb.get("know_metric") in KPI_METRICS
+                                            or (yb.get("know_metric") in RATIO_GAPS and bool(yb.get("know_ratio")))},
         })
     return {
         "date": iso, "previous_date": prev,
@@ -565,7 +599,9 @@ async def sector_day(request: Request, date: Optional[str] = None, who: Optional
         "sector_people": sector_people,
         "sector": sector,
         "options": {"proud": PROUD_OPTIONS, "change": CHANGE_OPTIONS,
-                    "kpi_metrics": [{"key": k, "label": KPI_METRICS[k], "loa": LOA.get(k)} for k in PICKABLE_KPIS]},
+                    "kpi_metrics": [{"key": k, "label": KPI_METRICS[k], "loa": LOA.get(k)} for k in PICKABLE_KPIS],
+                    "ratio_kpis": [{"key": k, "label": GAP_LABELS[k], "top": v[0], "bottom": v[1], "top_word": v[2],
+                                    "bottom_word": v[3], "loa": v[4]} for k, v in RATIO_GAPS.items()]},
         "people": rows,
         "whatsapp": {"setup": setup_text(rows, iso, (sector or {}).get("goal"), (sector or {}).get("postcode") or ""),
                      "breakdown": breakdown_text(rows, iso, (sector or {}).get("goal"), (sector or {}).get("postcode") or "",

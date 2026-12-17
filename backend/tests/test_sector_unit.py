@@ -53,7 +53,7 @@ def test_kpi_suggestion_is_the_step_furthest_behind():
 
 def test_inputs_are_checked():
     assert sec.clean_setup({"goal": "4", "kpi_metric": "Closes", "kpi_target": "20", "focus": "  tov "}) == {
-        "goal": 4, "kpi_metric": "closes", "kpi_target": 20, "focus": "tov", "positive": "", "cod_module_id": None,
+        "goal": 4, "kpi_metric": "closes", "kpi_target": 20, "kpi_ratio": None, "focus": "tov", "positive": "", "cod_module_id": None,
         "teacher_id": None, "example_module_id": None, "example_text": "", "watching": ""}
     with pytest.raises(HTTPException):
         sec.clean_setup({"kpi_metric": "vibes"})
@@ -63,6 +63,17 @@ def test_inputs_are_checked():
     assert "callbacks" not in sec.PICKABLE_KPIS and "Call backs" not in sec.CHANGE_OPTIONS
     with pytest.raises(HTTPException):
         sec.clean_breakdown({"doors": "lots"})
+
+
+def test_ratio_aims_become_the_kpi():
+    """A ratio gap's aim is "1 in X" and becomes tomorrow's KPI (the Owner, 17 Dec 2026)."""
+    bd = sec.clean_breakdown({"gap": "closed_signup", "know_metric": "closed_signup", "know_ratio": "4"})
+    assert bd["know_metric"] == "closed_signup" and bd["know_ratio"] == 4.0 and bd["know_target"] is None
+    assert sec.clean_breakdown({"know_metric": "closed_signup", "know_ratio": "0.5"})["know_ratio"] is None
+    st = sec.clean_setup({"kpi_metric": "closed_signup", "kpi_ratio": "3.75", "kpi_target": "9"})
+    assert st["kpi_ratio"] == 3.8 and st["kpi_target"] is None
+    assert sec.kpi_text(st) == "1 sign-up in every 3.8 closes (26%)"
+    assert sec.kpi_text({"kpi_metric": "closed_signup", "kpi_ratio": 4.0}) == "1 sign-up in every 4 closes (25%)"
 
 
 def test_field_nudges_use_the_set_up_and_live_numbers():

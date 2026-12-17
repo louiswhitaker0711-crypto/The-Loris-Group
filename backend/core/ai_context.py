@@ -181,7 +181,8 @@ async def today_in_field(user: dict) -> dict:
     for i in ids:
         su = (setups.get(i) or {}).get("setup") or {}
         people.append({"name": names.get(i) or "?", "leader": i == str(sec.get("leader_id")), "shadow": i in shadows,
-                       "goal": su.get("goal"), "focus": su.get("focus"), "kpi": (f"{su.get('kpi_target')} {su.get('kpi_metric')}"
+                       "goal": su.get("goal"), "focus": su.get("focus"), "kpi": ((f"1 in {su.get('kpi_ratio')} ({su.get('kpi_metric')})" if su.get("kpi_ratio")
+                                                                                   else f"{su.get('kpi_target')} {su.get('kpi_metric')}")
                                                                                   if su.get("kpi_metric") else None)})
     hops = [[names.get(str(m)) or "?" for m in h.get("member_ids") or []] for h in sec.get("hops") or []]
     out["sector"] = {"postcode": sec.get("postcode"), "leader": names.get(str(sec.get("leader_id"))),
