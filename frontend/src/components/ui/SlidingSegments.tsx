@@ -84,7 +84,7 @@ export function SlidingSegments({ items, value, onChange, haptic = true, style, 
               style={[s.pill, on && !MOTION_TRIAL && { backgroundColor: colors.primary }]}
             onLayout={MOTION_TRIAL ? glide.onSlotLayout(i) : undefined}
               accessibilityRole="tab"
-              accessibilityState={{ selected: on }}
+              accessibilityState={{ selected: on }} aria-selected={on}
               accessibilityLabel={`${stripLock(it.label)}${locked ? ', locked' : ''}`}
               testID={it.testID}
             >

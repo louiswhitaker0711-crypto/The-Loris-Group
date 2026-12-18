@@ -229,7 +229,7 @@ export default function FieldInsights({ userId, embedded, bottomPad = 24, onOpen
       <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.rowScroll} contentContainerStyle={st.chipRow}>
         {PRESETS.map((p) => (
           <Pressable key={p.key} onPress={() => { setPreset(p.key); setHour(null); }} style={[st.chip, preset === p.key && st.chipOn]}
-            accessibilityRole="button" accessibilityState={{ selected: preset === p.key }} testID={`timeline-range-${p.key}`}>
+            accessibilityRole="button" accessibilityState={{ selected: preset === p.key }} aria-selected={preset === p.key} testID={`timeline-range-${p.key}`}>
             {p.key === 'custom' ? <Ionicons name="calendar-outline" size={12} color={preset === p.key ? T.onLime : T.muted} /> : null}
             <Text style={[st.chipText, preset === p.key && st.chipTextOn]}>{p.label}</Text>
           </Pressable>
@@ -246,7 +246,7 @@ export default function FieldInsights({ userId, embedded, bottomPad = 24, onOpen
       {pickTeams && (
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={st.rowScroll} contentContainerStyle={st.chipRow}>
           <Pressable onPress={() => setTeams([])} style={[st.team, !teams.length && st.teamOn]} accessibilityRole="button"
-            accessibilityState={{ selected: !teams.length }} testID="timeline-team-all">
+            accessibilityState={{ selected: !teams.length }} aria-selected={!teams.length} testID="timeline-team-all">
             <Ionicons name="business-outline" size={12} color={!teams.length ? T.lime : T.muted} />
             <Text style={[st.teamText, !teams.length && { color: T.text }]}>{d?.scope.office_wide ? 'Whole office' : 'All my teams'}</Text>
           </Pressable>
@@ -254,7 +254,7 @@ export default function FieldInsights({ userId, embedded, bottomPad = 24, onOpen
             const on = teams.includes(t.id);
             return (
               <Pressable key={t.id} onPress={() => toggleTeam(t.id)} style={[st.team, on && st.teamOn]} accessibilityRole="button"
-                accessibilityState={{ selected: on }} testID={`timeline-team-${t.id}`}>
+                accessibilityState={{ selected: on }} aria-selected={on} testID={`timeline-team-${t.id}`}>
                 {on ? <Ionicons name="checkmark" size={12} color={T.lime} /> : null}
                 <Text style={[st.teamText, on && { color: T.text }]} numberOfLines={1}>{t.name}</Text>
               </Pressable>
@@ -310,7 +310,7 @@ export default function FieldInsights({ userId, embedded, bottomPad = 24, onOpen
                 const on = sel?.hour === h.hour;
                 return (
                   <Pressable key={h.hour} onPress={() => setHour(h.hour)} style={st.col} accessibilityRole="button"
-                    accessibilityLabel={`${hourSpan(h.hour)}: ${plural(h.sales, 'sign-up')}`} accessibilityState={{ selected: on }} testID={`timeline-hour-${h.hour}`}>
+                    accessibilityLabel={`${hourSpan(h.hour)}: ${plural(h.sales, 'sign-up')}`} accessibilityState={{ selected: on }} aria-selected={on} testID={`timeline-hour-${h.hour}`}>
                     <Text style={[st.barValue, on && { color: T.lime }]}>{h.sales ? h.sales : ''}</Text>
                     <View style={st.barTrack}>
                       <View style={[st.bar, { height: `${Math.max((h.sales / top) * 100, 2)}%` }, on && st.barOn]} />
@@ -359,7 +359,7 @@ export default function FieldInsights({ userId, embedded, bottomPad = 24, onOpen
                 <View style={st.seg}>
                   {([['sales', 'Sign-ups'], ['rate', 'Per hour']] as const).map(([k, label]) => (
                     <Pressable key={k} onPress={() => setSort(k)} style={[st.segBtn, sort === k && st.segOn]} accessibilityRole="button"
-                      accessibilityState={{ selected: sort === k }} testID={`timeline-sort-${k}`}>
+                      accessibilityState={{ selected: sort === k }} aria-selected={sort === k} testID={`timeline-sort-${k}`}>
                       <Text style={[st.segText, sort === k && { color: T.onLime }]}>{label}</Text>
                     </Pressable>
                   ))}

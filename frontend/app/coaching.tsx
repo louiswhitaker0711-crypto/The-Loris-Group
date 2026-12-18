@@ -556,7 +556,7 @@ export default function LeadershipHub() {
                 )}
               </View>
               <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.stageChipRow}>
-                <TouchableOpacity accessibilityState={{ selected: !!(selectedStage === 'all') }}
+                <TouchableOpacity accessibilityState={{ selected: !!(selectedStage === 'all') }} aria-selected={!!(selectedStage === 'all')}
                   style={[
                     styles.stageChip,
                     selectedStage === 'all' && styles.stageChipActive,
@@ -1090,11 +1090,11 @@ function ResourceModal({ visible, existing, folders, defaultFolderId, onClose, o
               {/* Type segmented */}
               {!existing && (
                 <View style={styles.segRow}>
-                  <TouchableOpacity accessibilityState={{ selected: !!(type === 'link') }} style={[styles.segBtn, type === 'link' && styles.segBtnActive]} onPress={() => setType('link')}>
+                  <TouchableOpacity accessibilityState={{ selected: !!(type === 'link') }} aria-selected={!!(type === 'link')} style={[styles.segBtn, type === 'link' && styles.segBtnActive]} onPress={() => setType('link')}>
                     <Ionicons name="link" size={14} color={type === 'link' ? colors.onPrimary : colors.textSecondary} />
                     <Text style={[styles.segText, type === 'link' && styles.segTextActive]}>YouTube / Link</Text>
                   </TouchableOpacity>
-                  <TouchableOpacity accessibilityState={{ selected: !!(type === 'pdf') }} style={[styles.segBtn, type === 'pdf' && styles.segBtnActive]} onPress={() => setType('pdf')}>
+                  <TouchableOpacity accessibilityState={{ selected: !!(type === 'pdf') }} aria-selected={!!(type === 'pdf')} style={[styles.segBtn, type === 'pdf' && styles.segBtnActive]} onPress={() => setType('pdf')}>
                     <Ionicons name="document-text" size={14} color={type === 'pdf' ? colors.onPrimary : colors.textSecondary} />
                     <Text style={[styles.segText, type === 'pdf' && styles.segTextActive]}>PDF Upload</Text>
                   </TouchableOpacity>

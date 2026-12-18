@@ -139,7 +139,7 @@ export default function FolderTag({ value, defaultHead, defaultTitle, isAdmin, o
 
 function Row({ on, text, sub, more, onPress, s, c }: any) {
   return (
-    <Pressable onPress={onPress} style={[s.row, on && s.rowOn]} accessibilityRole="button" accessibilityState={{ selected: !!on }}>
+    <Pressable onPress={onPress} style={[s.row, on && s.rowOn]} accessibilityRole="button" accessibilityState={{ selected: !!on }} aria-selected={!!on}>
       <View style={{ flex: 1 }}>
         <Text style={[s.opt, on && { color: c.primary }]}>{text}</Text>
         {!!sub && <Text style={[s.small, { color: c.primary }]} numberOfLines={1}>{sub}</Text>}

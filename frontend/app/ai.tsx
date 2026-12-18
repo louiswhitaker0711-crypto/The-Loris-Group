@@ -228,7 +228,7 @@ export default function AiScreen() {
         <View style={s.tabs}>
           {([['analyse', 'Analyse me'], ['chat', 'Ask'], ['past', 'Past chats']] as [Part, string][]).map(([k, label]) => (
             <Pressable key={k} onPress={() => { setPart(k); if (k === 'past') setOpenId(''); }} style={[s.tab, part === k && s.tabOn]} accessibilityRole="tab"
-              accessibilityState={{ selected: part === k }} testID={`ai-tab-${k}`}>
+              accessibilityState={{ selected: part === k }} aria-selected={part === k} testID={`ai-tab-${k}`}>
               <Text style={[s.tabText, part === k && s.tabTextOn]}>{label}</Text>
             </Pressable>
           ))}

@@ -59,7 +59,7 @@ export default function AnnouncementCard() {
           const on = a.id === audience;
           return (
             <Pressable key={a.id} onPress={() => setAudience(a.id)} style={[s.chip, on && s.chipOn]}
-              accessibilityRole="radio" accessibilityState={{ selected: on }}>
+              accessibilityRole="radio" accessibilityState={{ selected: on }} aria-selected={on}>
               <Text style={[s.chipText, on && { color: c.onPrimary }]}>{a.label}</Text>
             </Pressable>
           );

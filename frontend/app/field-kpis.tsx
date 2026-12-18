@@ -372,12 +372,12 @@ export default function FieldKpisScreen() {
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.presetScroll} contentContainerStyle={styles.presets}>
             {PRESETS.map((p) => (
               <TouchableOpacity key={p.key} onPress={() => applyPreset(p.key)} style={[styles.presetChip, preset === p.key && styles.presetChipActive]}
-                accessibilityRole="button" accessibilityState={{ selected: preset === p.key }}>
+                accessibilityRole="button" accessibilityState={{ selected: preset === p.key }} aria-selected={preset === p.key}>
                 <Text style={[styles.presetText, preset === p.key && styles.presetTextActive]}>{p.label}</Text>
               </TouchableOpacity>
             ))}
             <TouchableOpacity onPress={() => applyWeek(thisSundayISO())} style={[styles.presetChip, preset === 'week' && styles.presetChipActive]}
-              accessibilityRole="button" accessibilityState={{ selected: preset === 'week' }}>
+              accessibilityRole="button" accessibilityState={{ selected: preset === 'week' }} aria-selected={preset === 'week'}>
               <Text style={[styles.presetText, preset === 'week' && styles.presetTextActive]}>Week</Text>
             </TouchableOpacity>
           </ScrollView>

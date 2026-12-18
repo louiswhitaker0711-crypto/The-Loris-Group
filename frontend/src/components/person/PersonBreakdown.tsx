@@ -333,7 +333,7 @@ export function PersonBreakdown({ id }: { id: string }) {
             <Section icon="funnel-outline" text="Law of averages" />
             <View style={s.seg}>
               {([['week', 'This week'], ['recent', `Last ${Math.round(d.loa.recent_days / 7)} weeks`]] as const).map(([k, label]) => (
-                <Pressable key={k} onPress={() => setRange(k)} style={[s.segBtn, range === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: range === k }} testID={`person-loa-${k}`}>
+                <Pressable key={k} onPress={() => setRange(k)} style={[s.segBtn, range === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: range === k }} aria-selected={range === k} testID={`person-loa-${k}`}>
                   <Text style={[s.segText, range === k && { color: P.onLime }]}>{label}</Text>
                 </Pressable>
               ))}

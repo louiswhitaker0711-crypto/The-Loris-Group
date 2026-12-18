@@ -248,7 +248,7 @@ function Row({ icon, children }: { icon: any; children: React.ReactNode }) {
 
 function Chip({ on, label, onPress }: { on: boolean; label: string; onPress: () => void }) {
   return (
-    <Pressable onPress={onPress} style={[f.chip, on && f.chipOn]} accessibilityRole="button" accessibilityState={{ selected: on }}>
+    <Pressable onPress={onPress} style={[f.chip, on && f.chipOn]} accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on}>
       <Text style={[f.chipText, on && { color: CAL.onLime }]}>{label}</Text>
     </Pressable>
   );

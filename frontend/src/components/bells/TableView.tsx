@@ -1337,7 +1337,7 @@ function OrderSwitch({ order, onOrder, styles, colors }: { order: EveryoneOrder;
     const on = order === o;
     return (
       <TouchableOpacity key={o} onPress={() => onOrder(o)} style={[styles.orderBtn, on && { backgroundColor: colors.ink }]}
-        accessibilityRole="button" accessibilityState={{ selected: on }} accessibilityLabel={`Sort by ${label}`} testID={`bells-order-${o}`}>
+        accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on} accessibilityLabel={`Sort by ${label}`} testID={`bells-order-${o}`}>
         <Text style={[styles.orderText, { color: on ? '#ffffff' : colors.textSecondary }]}>{label}</Text>
       </TouchableOpacity>
     );
@@ -1354,7 +1354,7 @@ function WeekSwitch({ weekEnding, onShowWeek, styles, colors }: { weekEnding?: s
     const on = weekEnding === we;
     return (
       <TouchableOpacity key={we} onPress={() => onShowWeek(we)} style={[styles.orderBtn, on && { backgroundColor: colors.ink }]}
-        accessibilityRole="tab" accessibilityState={{ selected: on }} testID={`bells-week-${label === 'This week' ? 'this' : 'last'}`}>
+        accessibilityRole="tab" accessibilityState={{ selected: on }} aria-selected={on} testID={`bells-week-${label === 'This week' ? 'this' : 'last'}`}>
         <Text style={[styles.orderText, { color: on ? '#ffffff' : colors.textSecondary }]}>{label}</Text>
       </TouchableOpacity>
     );

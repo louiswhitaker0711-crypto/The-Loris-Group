@@ -101,7 +101,7 @@ export default function FieldResetScreen() {
         <View style={s.chips}>
           {options.map((o) => (
             <Pressable key={o} onPress={() => setKpi(o)} style={[s.chip, kpi === o && s.chipOn]}
-              accessibilityRole="button" accessibilityState={{ selected: kpi === o }}>
+              accessibilityRole="button" accessibilityState={{ selected: kpi === o }} aria-selected={kpi === o}>
               <Text style={[s.chipText, kpi === o && { color: c.onPrimary }]}>{o}</Text>
             </Pressable>
           ))}

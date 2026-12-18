@@ -62,7 +62,7 @@ export function RatingChips({ label, value, onChange, disabled }: Props) {
               onPress={() => { haptics.light(); onChange(l.value); }}
               style={[styles.chip, active && styles.chipActive]}
               accessibilityRole="button"
-              accessibilityState={{ selected: active }}
+              accessibilityState={{ selected: active }} aria-selected={active}
             >
               <Text style={[styles.chipText, active && styles.chipTextActive]} numberOfLines={2}>
                 {l.label}

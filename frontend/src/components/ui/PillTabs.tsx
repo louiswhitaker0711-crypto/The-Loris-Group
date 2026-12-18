@@ -53,7 +53,7 @@ export function PillTabs({ items, value, onChange, style, testID, fit }: {
             style={[s.pill, fit && s.pillFit, on && !MOTION_TRIAL && { backgroundColor: colors.ink }]}
             onLayout={MOTION_TRIAL ? glide.onSlotLayout(i) : undefined}
             accessibilityRole="tab"
-            accessibilityState={{ selected: on }}
+            accessibilityState={{ selected: on }} aria-selected={on}
             accessibilityLabel={`${it.label}${it.locked ? ', locked' : ''}`}
             testID={it.testID}
           >
