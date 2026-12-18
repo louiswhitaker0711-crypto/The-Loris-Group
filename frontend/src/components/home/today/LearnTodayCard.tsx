@@ -58,7 +58,7 @@ const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 4, marginBottom: 12 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 4 },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
-  link: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary },
+  link: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: c.border },
   item: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   sub: { fontFamily: fonts.body, fontSize: 12, color: c.primary },

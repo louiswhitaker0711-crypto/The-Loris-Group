@@ -56,7 +56,7 @@ export default function Day1Page() {
             <View key={i} style={[x.weekRow, { borderTopColor: c.border }, i === 0 && { borderTopWidth: 0 }]}>
               <View style={{ width: 62 }}>
                 <Text style={[x.weekDay, { color: i === 0 ? c.primary : c.text }]}>{w.day}</Text>
-                <Text style={[s.label, { letterSpacing: 0.3, textTransform: 'none', fontSize: 11.5 }]}>{w.phase}</Text>
+                <Text style={[s.label, { letterSpacing: 0.3, textTransform: 'none', fontSize: 12 }]}>{w.phase}</Text>
               </View>
               <View style={{ flex: 1, minWidth: 0, gap: 2 }}>
                 <Text style={s.bold}>{w.title}</Text>
@@ -310,7 +310,7 @@ function Faq({ q, a, first }: { q: string; a: string; first: boolean }) {
   const c = useColors();
   const [open, setOpen] = React.useState(false);
   return (
-    <View style={[{ paddingVertical: 11, borderTopWidth: first ? 0 : 1, borderTopColor: c.border, gap: 6 }]}>
+    <View style={[{ paddingVertical: 12, borderTopWidth: first ? 0 : 1, borderTopColor: c.border, gap: 6 }]}>
       <Text onPress={() => setOpen((o) => !o)} style={[s.bold, { fontSize: 15 }]} accessibilityRole="button">
         {q}<Text style={{ color: c.primary, fontFamily: fonts.mono }}>{open ? '  –' : '  +'}</Text>
       </Text>
@@ -345,15 +345,15 @@ function PayStep({ top, sub, good }: { top: string; sub: string; good?: boolean 
 const x = StyleSheet.create({
   weekRow: { flexDirection: 'row', gap: 12, paddingVertical: 10, borderTopWidth: 1 },
   weekDay: { fontFamily: fonts.monoSemibold, fontSize: 13 },
-  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 5 },
+  chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 6 },
   chip: { fontFamily: fonts.mono, fontSize: 11, borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   cmp: { borderWidth: 1, borderRadius: 12, overflow: 'hidden' },
   cmpRow: { flexDirection: 'row' },
   cmpRowNarrow: {},
   cmpK: { width: 130, padding: 10 },
-  cmpKNarrow: { paddingHorizontal: 10, paddingVertical: 7 },
+  cmpKNarrow: { paddingHorizontal: 10, paddingVertical: 8 },
   cmpPair: { flexDirection: 'row' },
-  cmpCell: { flex: 1, padding: 10, gap: 3, minWidth: 0 },
+  cmpCell: { flex: 1, padding: 10, gap: 4, minWidth: 0 },
   video: { flexDirection: 'row', alignItems: 'center', gap: 12, borderWidth: 1, borderStyle: 'dashed', borderRadius: 12, padding: 12 },
   play: { width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center' },
   tier: { flex: 1, borderWidth: 1, borderRadius: 12, padding: 14, gap: 4 },

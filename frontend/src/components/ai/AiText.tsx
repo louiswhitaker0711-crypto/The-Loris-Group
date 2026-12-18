@@ -42,9 +42,9 @@ export default function AiText({ text, color }: { text: string; color?: string }
 }
 
 const styles = (c: any, color?: string) => StyleSheet.create({
-  wrap: { gap: 3 },
+  wrap: { gap: 4 },
   gap: { height: 6 },
-  heading: { fontFamily: fonts.bodyBold, fontSize: 15.5, lineHeight: 22, color: color || c.text, marginTop: 4 },
+  heading: { fontFamily: fonts.bodyBold, fontSize: 16, lineHeight: 22, color: color || c.text, marginTop: 4 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: color || c.text },
   bold: { fontFamily: fonts.bodySemibold },
   bulletRow: { flexDirection: 'row', gap: 8, paddingLeft: 2 },

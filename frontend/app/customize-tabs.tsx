@@ -4,6 +4,7 @@
  * see what'll appear in Quick Access (Profile screen) when hidden.
  */
 import React, { useMemo, useState, useEffect } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { showAlert } from '../src/utils/showAlert';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Switch } from 'react-native';
 import { Stack, router } from 'expo-router';
@@ -106,9 +107,9 @@ export default function CustomizeTabsScreen() {
 
       <ScrollView contentContainerStyle={{ padding: 16, paddingBottom: 80 + tabBarClearance }}>
         <Text style={styles.sectionLabel}>YOUR ITEMS</Text>
-        <Text style={styles.helper}>
+        <HelpTip id="customize-tabs-toggle-to-pin-to-the" style={styles.helper}>
           Toggle to pin to the sidebar. Reorder with the up/down arrows. Unpinned items stay under More in the sidebar and in Quick Access on your Profile.
-        </Text>
+        </HelpTip>
         {items.map((it, idx) => {
           const detail = itemDetails[it.id];
           if (!detail) return null;
@@ -148,7 +149,7 @@ export default function CustomizeTabsScreen() {
 const createStyles = (colors: any) => StyleSheet.create({
   screen: { flex: 1 },
   header: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
-  title: { fontSize: 17, fontWeight: '900', color: colors.text },
+  title: { fontSize: 18, fontWeight: '900', color: colors.text },
   subtitle: { fontSize: 11, color: colors.textMuted, marginTop: 1 },
   saveBtn: { backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 8, borderRadius: 8 },
   saveBtnText: { fontSize: 13, fontWeight: '800' },

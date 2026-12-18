@@ -427,7 +427,7 @@ export default function ModuleDetailScreen() {
             </Section>
           ) : (
             <Section title="🔒 Coaching Notes" colors={colors}>
-              <Text style={{ color: colors.textSecondary, fontSize: 12.5, lineHeight: 18, fontStyle: 'italic' }}>
+              <Text style={{ color: colors.textSecondary, fontSize: 13, lineHeight: 18, fontStyle: 'italic' }}>
                 Coaching guidance unlocks once you have at least one coach on your team. Until then, focus on your own growth on this topic.
               </Text>
             </Section>
@@ -583,7 +583,7 @@ export default function ModuleDetailScreen() {
           {/* Grading history from the pre-2026 1-10 system, shown only when
               this capability has old scores but no ladder rung yet. */}
           {ladder === 0 && DIMENSIONS.some((d) => scores[d.key] != null) && (
-            <Text style={{ color: colors.textMuted, fontSize: 11.5, marginTop: 10, fontStyle: 'italic' }}>
+            <Text style={{ color: colors.textMuted, fontSize: 12, marginTop: 10, fontStyle: 'italic' }}>
               Previous grading (pre-2026 COD): {DIMENSIONS.filter((d) => scores[d.key] != null).map((d) => `${d.label} ${scores[d.key]}/10`).join(' · ')}
             </Text>
           )}
@@ -620,7 +620,7 @@ export default function ModuleDetailScreen() {
           {/* Trainee read-only message when no scores yet */}
           {isTrainee && !myProgress && (
             <View style={{ marginTop: 12, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border }}>
-              <Text style={{ color: colors.textSecondary, fontSize: 12.5, lineHeight: 18, fontStyle: 'italic' }}>
+              <Text style={{ color: colors.textSecondary, fontSize: 13, lineHeight: 18, fontStyle: 'italic' }}>
                 Your coach hasn't assessed you on this topic yet. Keep working on it — focus on the "What Good Looks Like" checklist above.
               </Text>
             </View>
@@ -739,12 +739,12 @@ function ModuleQuiz({ moduleId, myProgress, colors, onRecorded }: {
   if (unavailable) return null;
 
   const qz = {
-    btn: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 7, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 12 },
-    btnText: { color: colors.onPrimary, fontSize: 13.5, fontWeight: '800' as const },
-    ghost: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 6, borderRadius: 12, paddingVertical: 11, borderWidth: 1, borderColor: colors.border, marginTop: 8 },
-    ghostText: { color: colors.textSecondary, fontSize: 12.5, fontWeight: '700' as const },
+    btn: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 8, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 12 },
+    btnText: { color: colors.onPrimary, fontSize: 14, fontWeight: '800' as const },
+    ghost: { flexDirection: 'row' as const, alignItems: 'center' as const, justifyContent: 'center' as const, gap: 6, borderRadius: 12, paddingVertical: 12, borderWidth: 1, borderColor: colors.border, marginTop: 8 },
+    ghostText: { color: colors.textSecondary, fontSize: 13, fontWeight: '700' as const },
     choice: { borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surfaceAlt, borderRadius: 12, paddingVertical: 12, paddingHorizontal: 14, marginBottom: 8 },
-    choiceText: { color: colors.text, fontSize: 13.5, lineHeight: 19, fontWeight: '600' as const },
+    choiceText: { color: colors.text, fontSize: 14, lineHeight: 19, fontWeight: '600' as const },
   };
 
   return (
@@ -779,7 +779,7 @@ function ModuleQuiz({ moduleId, myProgress, colors, onRecorded }: {
 
       {phase === 'active' && quiz && (
         <>
-          <View style={{ flexDirection: 'row', gap: 5, marginBottom: 10 }}>
+          <View style={{ flexDirection: 'row', gap: 6, marginBottom: 10 }}>
             {quiz.questions.map((_, i) => (
               i <= qIdx
                 ? <LinearGradient key={i} colors={GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ flex: 1, height: 5, borderRadius: 3 }} />
@@ -807,7 +807,7 @@ function ModuleQuiz({ moduleId, myProgress, colors, onRecorded }: {
             <Text style={{ color: result.passed ? (colors.green || '#16a34a') : colors.text, fontSize: 18, fontWeight: '900', marginTop: 4 }}>
               {result.score}/{result.total} {result.passed ? '— banked!' : '— almost'}
             </Text>
-            <Text style={{ color: colors.textSecondary, fontSize: 12.5, marginTop: 2, textAlign: 'center' }}>
+            <Text style={{ color: colors.textSecondary, fontSize: 13, marginTop: 2, textAlign: 'center' }}>
               {result.passed ? 'Know is ticked. Next: Ready for check with your Coach.' : `Go over it again and retake — you need ${Math.max(1, (result.total || 3) - 1)} right.`}
             </Text>
           </View>
@@ -816,7 +816,7 @@ function ModuleQuiz({ moduleId, myProgress, colors, onRecorded }: {
             const ok = !!r?.ok;
             return (
               <View key={q.id} style={{ borderRadius: 10, borderWidth: 1, borderColor: ok ? (colors.green || '#22c55e') + '55' : (colors.red || '#ef4444') + '55', backgroundColor: ok ? (colors.greenBg || '#dcfce7') + '66' : (colors.redBg || '#fee2e2') + '55', padding: 10, marginBottom: 8 }}>
-                <Text style={{ color: colors.text, fontSize: 12.5, fontWeight: '700', marginBottom: 3 }}>{i + 1}. {q.question}</Text>
+                <Text style={{ color: colors.text, fontSize: 13, fontWeight: '700', marginBottom: 4 }}>{i + 1}. {q.question}</Text>
                 <Text style={{ color: ok ? (colors.green || '#166534') : (colors.red || '#b91c1c'), fontSize: 12, fontWeight: '700' }}>
                   {ok ? `✓ ${q.choices[r.chosen]}` : `✗ You picked: ${q.choices[r?.chosen] ?? '—'}`}
                 </Text>
@@ -853,7 +853,7 @@ function Section({ title, children, colors }: { title: string; children: React.R
 }
 function BulletRow({ text, icon, colors }: { text: string; icon: any; colors: any }) {
   return (
-    <View style={{ flexDirection: 'row', gap: 9, alignItems: 'flex-start', marginBottom: 7 }}>
+    <View style={{ flexDirection: 'row', gap: 10, alignItems: 'flex-start', marginBottom: 8 }}>
       <Ionicons name={icon} size={16} color={colors.primary} style={{ marginTop: 2 }} />
       <Text style={{ flex: 1, fontSize: 14, lineHeight: 20, color: colors.text }}>{text}</Text>
     </View>
@@ -866,7 +866,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   // printed ink block. Children use inkText / inkMuted.
   header: { paddingHorizontal: 18, paddingTop: 16, paddingBottom: 18, backgroundColor: colors.ink },
   headerRule: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 3 },
-  cat: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.inkMuted, letterSpacing: 1.6, textTransform: 'uppercase' },
+  cat: { fontFamily: fonts.mono, fontSize: 11, color: colors.inkMuted, letterSpacing: 1.6, textTransform: 'uppercase' },
   // The module's name, printed in full (wraps — never truncated). Unbounded-Black
   // — never stack fontWeight on displayBlack.
   title: {
@@ -882,7 +882,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   completedPillText: { color: '#fff', fontSize: 11, fontWeight: '800', letterSpacing: 0.4 },
   gradingBanner: {
     flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start',
-    backgroundColor: colors.primary || lk('#1d4fa8'), paddingHorizontal: 10, paddingVertical: 5,
+    backgroundColor: colors.primary || lk('#1d4fa8'), paddingHorizontal: 10, paddingVertical: 6,
     borderRadius: 14, marginTop: 8,
   },
   gradingBannerText: { color: colors.onPrimary, fontSize: 11, fontWeight: '700', letterSpacing: 0.3 },
@@ -894,46 +894,46 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   passOffBtnActive: { backgroundColor: colors.green || '#22c55e', borderColor: colors.green || '#22c55e' },
   passOffBtnText: { color: colors.primary, fontSize: 14, fontWeight: '800', letterSpacing: 0.3 },
-  passOffHelp: { fontSize: 11.5, color: colors.textMuted, marginTop: 8, lineHeight: 16, fontStyle: 'italic' },
+  passOffHelp: { fontSize: 12, color: colors.textMuted, marginTop: 8, lineHeight: 16, fontStyle: 'italic' },
   section: { marginTop: 14, marginHorizontal: 12, borderRadius: 18, overflow: 'hidden' },
   // The card's printed head tab. The fill is set per theme by <Section>:
   // `surfaceAlt` (#dbe6f0) is a hair off the light page field (#eef4fa), so in
   // light the head read as a strip of background and the card looked like it
   // started at its white body. Light tints from the card face instead
   // (`surface`), dark keeps `surfaceAlt` (a real step up from the #0c2340 face).
-  sectionHeadBar: { paddingHorizontal: 14, paddingVertical: 13 },
+  sectionHeadBar: { paddingHorizontal: 14, paddingVertical: 14 },
   sectionRule: { position: 'absolute', left: 0, right: 0, bottom: 0, height: 2 },
   sectionTitle: { fontFamily: fonts.displayWide, fontSize: 12, color: colors.text, letterSpacing: 0.6 },
-  sectionBody: { padding: 15 },
-  bodyText: { fontFamily: fonts.body, fontSize: 14.5, lineHeight: 23, color: colors.text },
-  scaleHelp: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: colors.textSecondary, marginBottom: 10 },
+  sectionBody: { padding: 16 },
+  bodyText: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: colors.text },
+  scaleHelp: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.textSecondary, marginBottom: 10 },
   ladderBar: { marginBottom: 14 },
   ladderRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
   ladderRowDone: { opacity: 1 },
   ladderCircleNum: { fontFamily: fonts.displayWide, fontSize: 13, color: colors.textMuted },
   ladderLabel: { fontFamily: fonts.display, fontSize: 15, color: colors.text },
-  ladderBlurb: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: colors.textSecondary, marginTop: 2 },
-  ladderMetChip: { backgroundColor: colors.primary + '1A', borderRadius: 6, paddingHorizontal: 7, paddingVertical: 2.5 },
+  ladderBlurb: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.textSecondary, marginTop: 2 },
+  ladderMetChip: { backgroundColor: colors.primary + '1A', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 2 },
   // Below the >=11px Unbounded floor (spec §2.4) — mono instead. `primary`
   // (not primaryDark) so the chip clears 4.5:1 in dark too: primaryDark
   // #225bc3 on the dark card measured 2.7:1.
-  ladderMetChipText: { fontFamily: fonts.monoSemibold, fontSize: 9.5, letterSpacing: 0.8, color: colors.primary },
+  ladderMetChipText: { fontFamily: fonts.monoSemibold, fontSize: 10, letterSpacing: 0.8, color: colors.primary },
   segBar: { marginHorizontal: 14, marginTop: 14 },
   readyBtn: { marginTop: 18, borderRadius: 14 },
-  readyBtnText: { fontFamily: fonts.bodyBold, fontSize: 14.5, color: '#fff' },
-  readyPending: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surfaceAlt, borderColor: colors.borderDark, borderWidth: 1, borderRadius: 14, padding: 13, marginTop: 16 },
-  readyPendingText: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: colors.text },
-  wgllRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 11, paddingVertical: 8 },
+  readyBtnText: { fontFamily: fonts.bodyBold, fontSize: 15, color: '#fff' },
+  readyPending: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: colors.surfaceAlt, borderColor: colors.borderDark, borderWidth: 1, borderRadius: 14, padding: 14, marginTop: 16 },
+  readyPendingText: { flex: 1, fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.text },
+  wgllRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 8 },
   wgllBox: { marginTop: 1 },
-  wgllText: { flex: 1, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: colors.text },
+  wgllText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.text },
   wgllTextChecked: { color: colors.textSecondary },
-  ladderDate: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textSecondary, textDecorationLine: 'underline' },
-  ladderCoachTag: { fontFamily: fonts.mono, fontSize: 9.5, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.8 },
+  ladderDate: { fontFamily: fonts.mono, fontSize: 11, color: colors.textSecondary, textDecorationLine: 'underline' },
+  ladderCoachTag: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.8 },
   dimRow: { paddingVertical: 10, borderBottomWidth: 1, borderBottomColor: colors.border },
   dimHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   dimLabel: { fontSize: 14, fontWeight: '800', color: colors.text },
   dimHelp: { fontSize: 11, color: colors.textSecondary, marginTop: 2 },
-  dimScorePill: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 12, borderWidth: 1, minWidth: 40, alignItems: 'center' },
+  dimScorePill: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 12, borderWidth: 1, minWidth: 40, alignItems: 'center' },
   dimScoreText: { fontWeight: '900', fontSize: 16 },
   pickerRow: { gap: 6, paddingVertical: 8, paddingHorizontal: 2 },
   pickerCell: { width: 34, height: 34, borderRadius: 8, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
@@ -946,7 +946,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   btnText: { color: colors.onPrimary, fontWeight: '800' },
   // Locked-dim chip + helper box (leader self-rating Stage 3 — Consistency / Independence)
   dimLockChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 3,
+    flexDirection: 'row', alignItems: 'center', gap: 4,
     backgroundColor: colors.background,
     paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6,
     borderWidth: 1, borderColor: colors.border,
@@ -959,7 +959,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed',
     marginTop: 8, marginBottom: 2,
   },
-  dimLockedHint: { flex: 1, color: colors.textSecondary, fontSize: 11.5, lineHeight: 16, fontStyle: 'italic' },
+  dimLockedHint: { flex: 1, color: colors.textSecondary, fontSize: 12, lineHeight: 16, fontStyle: 'italic' },
   // Self-rate-Stage-3 explainer banner
   selfRateBanner: {
     flexDirection: 'row', alignItems: 'flex-start', gap: 8,

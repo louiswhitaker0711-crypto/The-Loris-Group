@@ -51,7 +51,7 @@ export default function AcademyClassCard() {
         const scores = day === 2 ? quizScores(wb?.quiz, DAY2_QUIZZES) : quizScores(wb?.quiz);
         return (
           <Pressable key={p.hire_id} onPress={() => router.push(`/academy/${day}?user=${encodeURIComponent(p.user_id)}` as never)} style={s.row} accessibilityRole="button">
-            <View style={{ flex: 1, minWidth: 0, gap: 5 }}>
+            <View style={{ flex: 1, minWidth: 0, gap: 6 }}>
               <View style={s.rowTop}>
                 <Text style={s.name} numberOfLines={1}>{p.name}</Text>
                 <Text style={s.count}>Day {day} · {prog.done}/{prog.total}</Text>
@@ -93,7 +93,7 @@ const styles = (c: any) => StyleSheet.create({
   track: { height: 6, borderRadius: 3, backgroundColor: c.border, overflow: 'hidden' },
   fill: { height: '100%', backgroundColor: c.primaryLight },
   scores: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  score: { fontFamily: fonts.mono, fontSize: 11.5, color: c.textMuted, borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  score: { fontFamily: fonts.mono, fontSize: 12, color: c.textMuted, borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   good: { color: c.sgreenInk, borderColor: c.sgreen, backgroundColor: c.sgreenBg },
   ok: { color: c.yellow, borderColor: c.yellow, backgroundColor: c.yellowBg },
   low: { color: c.red, borderColor: c.red, backgroundColor: c.redBg },

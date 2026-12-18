@@ -234,7 +234,7 @@ const styles = StyleSheet.create({
   label: {
     marginTop: 6,
     fontFamily: fonts.mono,
-    fontSize: 10.5,
+    fontSize: 11,
     letterSpacing: 1.6,
     textTransform: 'uppercase',
   },

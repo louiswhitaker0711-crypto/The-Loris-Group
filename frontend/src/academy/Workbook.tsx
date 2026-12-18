@@ -197,7 +197,7 @@ export function Ticks({ items, prefix }: { items: string[]; prefix: string }) {
 // ── Text blocks ─────────────────────────────────────────────────────────────
 export function P({ children, muted, small }: { children: React.ReactNode; muted?: boolean; small?: boolean }) {
   const s = useWbStyles();
-  return <Text style={[s.body, muted && s.muted, small && { fontSize: 13.5 }]}>{children}</Text>;
+  return <Text style={[s.body, muted && s.muted, small && { fontSize: 14 }]}>{children}</Text>;
 }
 export function B({ children }: { children: React.ReactNode }) {
   const s = useWbStyles();
@@ -215,7 +215,7 @@ export function Label({ children, color }: { children: React.ReactNode; color?: 
 export function Points({ items }: { items: (string | [string, string])[] }) {
   const s = useWbStyles();
   return (
-    <View style={{ gap: 7 }}>
+    <View style={{ gap: 8 }}>
       {items.map((it, i) => (
         <View key={i} style={s.pt}>
           <View style={s.dot} />
@@ -318,7 +318,7 @@ export function QuizBlock({ quiz }: { quiz: Quiz }) {
         <View style={s.quizFoot}>
           <Text style={s.score}>{score} / {quiz.qs.length}</Text>
           {!readOnly && (
-            <Pressable onPress={() => retry(quiz.id)} style={[s.opt, { paddingVertical: 7 }]} accessibilityRole="button">
+            <Pressable onPress={() => retry(quiz.id)} style={[s.opt, { paddingVertical: 8 }]} accessibilityRole="button">
               <Text style={s.optText}>Try again</Text>
             </Pressable>
           )}
@@ -334,10 +334,10 @@ function makeStyles(c: any) {
   return StyleSheet.create({
     sec: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, marginBottom: 16, overflow: 'hidden' },
     secHead: { flexDirection: 'row', gap: 14, alignItems: 'flex-start', paddingHorizontal: 16, paddingTop: 18 },
-    num: { width: 34, height: 34, borderRadius: 9, borderWidth: 1.5, borderColor: c.primary, alignItems: 'center', justifyContent: 'center' },
+    num: { width: 34, height: 34, borderRadius: 10, borderWidth: 1.5, borderColor: c.primary, alignItems: 'center', justifyContent: 'center' },
     numDone: { backgroundColor: c.sgreen, borderColor: c.sgreen },
     numText: { fontFamily: fonts.monoSemibold, fontSize: 13, color: c.primary },
-    secTitle: { fontFamily: fonts.display, fontSize: 21, lineHeight: 26, color: c.text },
+    secTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 26, color: c.text },
     secSub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 2 },
     secBody: { paddingHorizontal: 16, paddingTop: 16, paddingBottom: 18, gap: 16 },
     foot: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, justifyContent: 'space-between', alignItems: 'center', borderTopWidth: 1, borderTopColor: c.border, paddingHorizontal: 16, paddingVertical: 12 },
@@ -349,7 +349,7 @@ function makeStyles(c: any) {
     body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 23, color: c.text },
     bold: { fontFamily: fonts.bodySemibold, color: c.text },
     muted: { color: c.textMuted },
-    small: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18 },
+    small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18 },
     num2: { fontSize: 15, ...webOnly({ fontVariantNumeric: 'tabular-nums' }) },
     h3: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
     label: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
@@ -375,12 +375,12 @@ function makeStyles(c: any) {
     tick: { flexDirection: 'row', alignItems: 'center', gap: 8, width: '48%', minWidth: 150, paddingVertical: 4 },
 
     pt: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
-    dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.primaryLight, marginTop: 9 },
+    dot: { width: 6, height: 6, borderRadius: 3, backgroundColor: c.primaryLight, marginTop: 10 },
     panel: { borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 14, gap: 10 },
     panelHi: { borderColor: c.primaryLight, backgroundColor: c.primary + '12' },
     panelLabel: { color: c.primary },
     say: { borderLeftWidth: 3, borderLeftColor: c.yellow, backgroundColor: c.yellowBg, paddingHorizontal: 12, paddingVertical: 10, borderTopRightRadius: 8, borderBottomRightRadius: 8 },
-    row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingVertical: 9, borderTopWidth: 1, borderTopColor: c.border },
+    row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
     fig: { borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, backgroundColor: c.surface, gap: 8 },
     covered: { flexDirection: 'row', alignItems: 'center', gap: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: c.border, borderRadius: 12, padding: 12 },
     check: { borderWidth: 1, borderColor: c.primaryLight, borderRadius: 12, padding: 14, gap: 10, backgroundColor: c.primary + '08' },
@@ -390,11 +390,11 @@ function makeStyles(c: any) {
     quiz: { backgroundColor: c.ink, borderRadius: 16, padding: 18, gap: 16, marginBottom: 16 },
     quizTitle: { fontFamily: fonts.display, fontSize: 20, color: c.inkText, marginTop: 2 },
     quizQ: { fontFamily: fonts.bodySemibold, fontSize: 15, lineHeight: 22, color: c.inkText },
-    opt: { backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 11 },
+    opt: { backgroundColor: 'rgba(255,255,255,0.06)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.2)', borderRadius: 10, paddingHorizontal: 12, paddingVertical: 12 },
     optRight: { backgroundColor: 'rgba(16,185,129,0.25)', borderColor: '#3ddc9a' },
     optWrong: { backgroundColor: 'rgba(239,68,68,0.22)', borderColor: '#ff8a8a' },
     optText: { fontFamily: fonts.body, fontSize: 15, color: c.inkText },
-    why: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.inkMuted },
+    why: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.inkMuted },
     quizFoot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
     score: { fontFamily: fonts.display, fontSize: 18, color: lk('#22d0ec') },
   });

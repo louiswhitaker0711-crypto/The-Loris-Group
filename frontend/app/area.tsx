@@ -108,9 +108,9 @@ const styles = (c: any) => StyleSheet.create({
   tileLab: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
   card: { backgroundColor: c.background, borderRadius: 14, borderWidth: 1, borderColor: c.border, padding: 12, gap: 4 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text, marginBottom: 4 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7, borderTopWidth: 1, borderTopColor: c.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: c.border },
   name: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   num: { fontFamily: fonts.display, fontSize: 16, color: c.primary, minWidth: 36, textAlign: 'right' },
-  muted: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 17, color: c.textMuted },
-  small: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted, marginTop: 4 },
+  muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: c.textMuted },
+  small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 4 },
 });

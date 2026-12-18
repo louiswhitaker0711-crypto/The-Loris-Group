@@ -59,10 +59,10 @@ const styles = (c: any) => StyleSheet.create({
   wrap: { gap: 6, paddingTop: 10, marginTop: 4, borderTopWidth: 1, borderTopColor: c.border },
   bare: { borderTopWidth: 0, marginTop: 0, paddingTop: 0 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
-  title: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text, flex: 1 },
+  title: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text, flex: 1 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { borderRadius: 10, paddingHorizontal: 9, paddingVertical: 5, minWidth: 62, alignItems: 'center' },
+  chip: { borderRadius: 10, paddingHorizontal: 10, paddingVertical: 6, minWidth: 62, alignItems: 'center' },
   chipLabel: { fontFamily: fonts.body, fontSize: 11, color: c.text },
   chipValue: { fontFamily: fonts.bodyBold, fontSize: 15 },
-  chipSub: { fontFamily: fonts.body, fontSize: 10.5, color: c.textMuted },
+  chipSub: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted },
 });

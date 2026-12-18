@@ -172,7 +172,7 @@ const s = StyleSheet.create({
   wrap: { borderRadius: 18, padding: 12, marginHorizontal: 12, marginTop: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 10 },
   // 1.5px gradient rim around the well (carries the radius the well clips to).
-  rim: { borderRadius: 13.5, padding: 1.5 },
+  rim: { borderRadius: 14, padding: 2 },
   // Ink well: the radius/clip lives here so the raw <video> stays square-edged
   // (a DOM element's own border-radius does not clip its control bar on iOS).
   // 848:480 is the briefing assets' exact ratio, so the face has no seam.
@@ -181,19 +181,19 @@ const s = StyleSheet.create({
   face: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', gap: 8 },
   plate: { ...StyleSheet.absoluteFillObject, width: '100%', height: '100%' },
   // Optical centring: a play triangle's mass sits left of its glyph box.
-  playGlyph: { marginLeft: 3 },
+  playGlyph: { marginLeft: 4 },
   playWell: {
     width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center',
     boxShadow: lks('0 4px 10px -3px rgba(40,100,217,0.55)'),
   },
   title: { flex: 1, fontFamily: fonts.display, fontSize: 14, letterSpacing: -0.2 },
   tagPill: {
-    borderRadius: 8, paddingHorizontal: 7, paddingVertical: 3,
+    borderRadius: 8, paddingHorizontal: 8, paddingVertical: 4,
     boxShadow: lks('0 4px 10px -4px rgba(40,100,217,0.65)'),
   },
   // Unbounded SemiBold — never add fontWeight to displayWide (faux-bold on web)
-  tag: { fontFamily: fonts.displayWide, fontSize: 8, letterSpacing: 0.5, color: '#fff' },
+  tag: { fontFamily: fonts.displayWide, fontSize: 9, letterSpacing: 0.5, color: '#fff' },
   // Sits over the poster face on native (the face is pointer-events none).
   playText: { fontFamily: fonts.bodyBold, fontSize: 13, color: '#fff' },
-  sub: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, marginTop: 10 },
+  sub: { fontFamily: fonts.body, fontSize: 12, lineHeight: 16, marginTop: 10 },
 });

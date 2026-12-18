@@ -66,10 +66,10 @@ export default function AcademyWorkbookCard() {
 }
 
 const styles = (c: any) => StyleSheet.create({
-  card: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.ink, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 13, marginBottom: 12 },
+  card: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.ink, borderRadius: 18, paddingHorizontal: 16, paddingVertical: 14, marginBottom: 12 },
   kicker: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.inkMuted },
-  title: { fontFamily: fonts.display, fontSize: 17, color: c.inkText },
-  sub: { fontFamily: fonts.body, fontSize: 13.5, color: c.inkMuted },
+  title: { fontFamily: fonts.display, fontSize: 18, color: c.inkText },
+  sub: { fontFamily: fonts.body, fontSize: 14, color: c.inkMuted },
   track: { height: 6, borderRadius: 3, backgroundColor: 'rgba(255,255,255,0.15)', overflow: 'hidden', marginTop: 4 },
   fill: { height: '100%', backgroundColor: lk('#22d0ec') },
 });

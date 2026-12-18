@@ -78,16 +78,16 @@ export function RatingChips({ label, value, onChange, disabled }: Props) {
 const createStyles = (colors: any) => StyleSheet.create({
   row: { marginBottom: 12 },
   labelRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
-  label: { fontSize: 13.5, fontWeight: '600', color: colors.text },
+  label: { fontSize: 14, fontWeight: '600', color: colors.text },
   valueText: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', color: colors.primary },
-  chips: { flexDirection: 'row', gap: 5 },
+  chips: { flexDirection: 'row', gap: 6 },
   chip: {
     flex: 1, alignItems: 'center', justifyContent: 'center', minHeight: 40,
-    paddingVertical: 6, paddingHorizontal: 2, borderRadius: 9,
+    paddingVertical: 6, paddingHorizontal: 2, borderRadius: 10,
     borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface,
   },
   chipActive: { borderColor: colors.primary, backgroundColor: colors.primary + '18' },
-  chipText: { fontSize: 10.5, fontWeight: '600', color: colors.textMuted, textAlign: 'center' },
+  chipText: { fontSize: 11, fontWeight: '600', color: colors.textMuted, textAlign: 'center' },
   chipTextActive: { color: colors.primary, fontWeight: '800' },
 });
 

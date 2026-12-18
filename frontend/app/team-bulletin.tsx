@@ -442,7 +442,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderBottomWidth: 1, borderBottomColor: colors.border,
   },
   headerBtn: { padding: 4, minWidth: 32, alignItems: 'center' },
-  headerTitle: { fontSize: 17, fontWeight: '900', color: colors.text },
+  headerTitle: { fontSize: 18, fontWeight: '900', color: colors.text },
   weekChipRow: {
     flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingHorizontal: 14, paddingVertical: 8,
@@ -465,7 +465,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   bannerContent: { flex: 1 },
   bannerSuper: { fontSize: 13, fontWeight: '900', color: POSTER.lime, letterSpacing: 1, textTransform: 'uppercase' },
-  bannerWeek: { fontSize: 11, color: colors.inkMuted, fontWeight: '600', marginTop: 3 },
+  bannerWeek: { fontSize: 11, color: colors.inkMuted, fontWeight: '600', marginTop: 4 },
   teamCard: {
     marginHorizontal: 0, marginBottom: 10, borderRadius: 14,
     backgroundColor: colors.ink,
@@ -494,11 +494,11 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   rankBadgeText: { fontSize: 16, fontWeight: '900', color: '#fff' },
   teamName: { fontSize: 15, fontWeight: '900', color: colors.inkText, letterSpacing: -0.3 },
-  teamNameFirst: { fontSize: 17, color: POSTER.lime },
+  teamNameFirst: { fontSize: 18, color: POSTER.lime },
   leaderName: { fontSize: 11, color: colors.inkMuted, marginTop: 1, fontWeight: '600' },
   officeName: { fontSize: 10, color: colors.inkMuted, fontWeight: '600' },
   salesNum: { fontSize: 28, fontWeight: '900', color: colors.inkText, lineHeight: 30, fontVariant: ['tabular-nums'] },
-  salesLabel: { fontSize: 8, fontWeight: '700', color: colors.inkMuted, textTransform: 'uppercase', letterSpacing: 0.5, textAlign: 'right' },
+  salesLabel: { fontSize: 9, fontWeight: '700', color: colors.inkMuted, textTransform: 'uppercase', letterSpacing: 0.5, textAlign: 'right' },
   statsRow: {
     flexDirection: 'row', flexWrap: 'wrap', gap: 6,
     paddingHorizontal: 14, paddingBottom: 12,
@@ -519,7 +519,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   pickerTitle: { fontSize: 16, fontWeight: '900', color: colors.text, textAlign: 'center', marginBottom: 12 },
   pickerRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
-    paddingVertical: 13, paddingHorizontal: 6,
+    paddingVertical: 14, paddingHorizontal: 6,
     borderBottomWidth: 1, borderBottomColor: colors.border,
   },
   pickerRowActive: { backgroundColor: colors.surfaceAlt },

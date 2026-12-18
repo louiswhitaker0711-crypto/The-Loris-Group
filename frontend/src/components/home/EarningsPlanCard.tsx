@@ -44,6 +44,6 @@ export default function EarningsPlanCard({ onlyMissing = false }: { onlyMissing?
 const styles = (c: any) => StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, backgroundColor: c.background, borderWidth: 1, borderColor: c.primaryLight, borderRadius: 18, padding: 16, marginBottom: 12 },
   icon: { width: 42, height: 42, borderRadius: 12, backgroundColor: c.primary + '14', alignItems: 'center', justifyContent: 'center' },
-  title: { fontFamily: fonts.display, fontSize: 17, color: c.text },
-  sub: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted, marginTop: 2 },
+  title: { fontFamily: fonts.display, fontSize: 18, color: c.text },
+  sub: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted, marginTop: 2 },
 });

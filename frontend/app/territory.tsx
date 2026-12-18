@@ -5,6 +5,7 @@
 // Sector leaders and BAs never see this: they get their own sector's map.
 // (backend routes/territory.py)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -129,10 +130,10 @@ export default function TerritoryScreen() {
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}>
       <View style={s.card}>
         <Text style={s.h}>Upload Acwyre's territory</Text>
-        <Text style={s.muted}>
+        <HelpTip id="territory-the-zip-they-send-the" style={s.muted}>
           The zip they send: the quarterly one with fresh sectors, or the weekly one with the sales pins. Whatever's in it
           replaces what's here. Only Admins see the full territory; sector leaders and BAs only ever see their own sector.
-        </Text>
+        </HelpTip>
         <View ref={drop} style={[s.drop, over && { borderColor: c.primary, backgroundColor: c.surface }]} testID="territory-drop">
           <Ionicons name="cloud-upload-outline" size={28} color={over ? c.primary : c.textMuted} />
           <Text style={s.line}>{over ? 'Drop it' : 'Drag the zip here, or copy it and paste (Ctrl/⌘ V)'}</Text>
@@ -191,7 +192,7 @@ function TodayCard({ s, c }: { s: any; c: any }) {
     <View style={s.card}>
       <Text style={s.h}>Today's sectors</Text>
       {q.isLoading ? <LoadingSkeleton kind="rows" color={c.primary} /> : sectors.length === 0 ? (
-        <Text style={s.muted}>No sectors set up yet today. To try it yourself: set up your own sector, save a postcode, then open its map.</Text>
+        <HelpTip id="territory-no-sectors-set-up-yet" style={s.muted}>No sectors set up yet today. To try it yourself: set up your own sector, save a postcode, then open its map.</HelpTip>
       ) : sectors.map((sec) => (
         <Pressable key={sec.leader_id} onPress={() => router.push(`/sector-map?leader=${sec.leader_id}&date=${today}` as never)}
           style={s.sectorRow} accessibilityRole="button">
@@ -307,20 +308,20 @@ const styles = (c: any) => StyleSheet.create({
   h: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
   label: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   line: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
   drop: { alignItems: 'center', gap: 10, paddingVertical: 22, paddingHorizontal: 14, borderRadius: 14, borderWidth: 2, borderStyle: 'dashed', borderColor: c.border },
   preview: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 10, gap: 8 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   links: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 4 },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
-  sectorRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, borderTopWidth: 1, borderTopColor: c.border },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
+  sectorRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
-  dot: { width: 10, height: 10, borderRadius: 5 },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
+  dot: { width: 10, height: 10, borderRadius: 6 },
   mapBox: { height: 560, borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   overlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', zIndex: 900 },
 });

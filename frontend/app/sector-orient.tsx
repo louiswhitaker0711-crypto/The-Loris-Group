@@ -3,6 +3,7 @@
 // draws, so turning it can't misplace anything; "Draw on the map" opens the real
 // drawing map. Web only (the app runs as a web PWA). (GET /sector/map)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { View, Text, StyleSheet, Pressable, Platform, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -246,7 +247,7 @@ export default function SectorOrientScreen() {
             )}
             <Text style={s.attrib}>© OpenStreetMap</Text>
           </View>
-          <Text style={s.hint}>Drag to move, pinch to zoom, twist with two fingers to face the way you’re looking. Tap N to snap back to north.</Text>
+          <HelpTip id="sector-orient-drag-to-move-pinch-to" style={s.hint}>Drag to move, pinch to zoom, twist with two fingers to face the way you’re looking. Tap N to snap back to north.</HelpTip>
         </>
       )}
 
@@ -265,8 +266,8 @@ const styles = (c: any) => StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   header: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10 },
   back: { padding: 4 },
-  title: { fontFamily: fonts.bodyBold, fontSize: 17, color: c.text, flex: 1 },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, color: c.textMuted },
+  title: { fontFamily: fonts.bodyBold, fontSize: 18, color: c.text, flex: 1 },
+  muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   mapBox: { flex: 1, marginHorizontal: 12, borderRadius: 16, overflow: 'hidden', backgroundColor: c.surface, position: 'relative' },
   // Oversized so the map can rotate without its corners pulling away from the
   // clip box — rotation stays crisp because nothing is scaled.
@@ -275,7 +276,7 @@ const styles = (c: any) => StyleSheet.create({
     paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, backgroundColor: c.primary,
     shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 4, shadowOffset: { width: 0, height: 2 } },
   compassText: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.onPrimary },
-  attrib: { position: 'absolute', bottom: 3, left: 6, fontFamily: fonts.body, fontSize: 9, color: c.textMuted, backgroundColor: c.background + 'cc', paddingHorizontal: 3, borderRadius: 3 },
+  attrib: { position: 'absolute', bottom: 3, left: 6, fontFamily: fonts.body, fontSize: 9, color: c.textMuted, backgroundColor: c.background + 'cc', paddingHorizontal: 4, borderRadius: 3 },
   hint: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted, textAlign: 'center', paddingHorizontal: 20, paddingTop: 12 },
   footer: { paddingHorizontal: 16, paddingTop: 10 },
   draw: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 14, backgroundColor: c.primary },

@@ -308,7 +308,7 @@ export default function FieldAveragesCard({ variant, day: fixedDay, defaultExpan
                             onPress={rep.zero ? undefined : () => toggleExclude(rep.key)}
                             disabled={rep.zero}
                             hitSlop={{ top: 10, bottom: 10, left: 8, right: 8 }}
-                            style={{ marginRight: 5, padding: 2 }}
+                            style={{ marginRight: 6, padding: 2 }}
                             accessibilityRole="button"
                             accessibilityLabel={`${off ? 'Show' : 'Hide'} ${rep.rep_name || 'rep'} in the average`}
                           >
@@ -341,15 +341,15 @@ const createStyles = (c: any) => StyleSheet.create({
   card: { borderRadius: 16, padding: 14, marginBottom: 12 },
   head: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  title: { fontFamily: fonts.displayWide, fontSize: 12.5, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
+  title: { fontFamily: fonts.displayWide, fontSize: 13, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
   sub: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 2 },
   // Controls row: liquid Today/Yest. segments + See all + refresh
   controls: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6, marginTop: 12 },
   // Sized to its three tabs (Week · Yest. · Today) so none is cut off.
   switch: { flexShrink: 0 },
-  seeAllBtn: { flexDirection: 'row', alignItems: 'center', gap: 1, paddingHorizontal: 8, paddingVertical: 5, marginLeft: 'auto' },
+  seeAllBtn: { flexDirection: 'row', alignItems: 'center', gap: 1, paddingHorizontal: 8, paddingVertical: 6, marginLeft: 'auto' },
   seeAllTxt: { fontFamily: fonts.bodySemibold, fontSize: 11, color: c.primary },
-  refreshBtn: { width: 26, alignItems: 'center', justifyContent: 'center', paddingVertical: 5 },
+  refreshBtn: { width: 26, alignItems: 'center', justifyContent: 'center', paddingVertical: 6 },
 
   // The funnel well: a near-white inset panel with a hairline on the white face
   avgRow: { flexDirection: 'row', backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 14, paddingVertical: 12, marginTop: 14 },
@@ -368,14 +368,14 @@ const createStyles = (c: any) => StyleSheet.create({
   avgLbl: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 0.4, textTransform: 'uppercase', color: c.textMuted, marginTop: 6 },
 
   teamRow: { flexDirection: 'row', alignItems: 'center', marginTop: 8, paddingHorizontal: 4 },
-  teamTag: { fontFamily: fonts.bodyBold, fontSize: 9.5, letterSpacing: 0.4, textTransform: 'uppercase', color: c.textMuted, width: 44 },
+  teamTag: { fontFamily: fonts.bodyBold, fontSize: 10, letterSpacing: 0.4, textTransform: 'uppercase', color: c.textMuted, width: 44 },
   teamNum: { flex: 1, fontFamily: fonts.mono, fontSize: 12, color: c.textSecondary, textAlign: 'center' },
 
   expandBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, marginTop: 12, paddingVertical: 6 },
-  expandTxt: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary },
+  expandTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
 
-  hint: { fontFamily: fonts.body, fontSize: 10.5, color: c.textMuted, marginBottom: 8, textAlign: 'center' },
-  thead: { flexDirection: 'row', alignItems: 'flex-end', paddingBottom: 5, borderBottomWidth: 1, borderBottomColor: c.border, marginBottom: 2 },
+  hint: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginBottom: 8, textAlign: 'center' },
+  thead: { flexDirection: 'row', alignItems: 'flex-end', paddingBottom: 6, borderBottomWidth: 1, borderBottomColor: c.border, marginBottom: 2 },
   thRep: { flex: 2.2, fontFamily: fonts.bodyBold, fontSize: 9, letterSpacing: 0.3, textTransform: 'uppercase', color: c.textMuted },
   thCell: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 9, letterSpacing: 0.3, textTransform: 'uppercase', color: c.textMuted, textAlign: 'center' },
   trow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: c.border },

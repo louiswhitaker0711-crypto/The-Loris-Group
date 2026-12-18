@@ -1313,7 +1313,7 @@ export function ExportOptionsModal({ badges, onClose, onDone }: {
 const createEoStyles = (colors: any) => StyleSheet.create({
   summaryCard: { padding: 14, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, marginBottom: 8 },
   summaryHeading: { fontSize: 15, fontWeight: '700', color: colors.text, marginBottom: 6 },
-  summaryRow: { fontSize: 13, color: colors.textMuted, marginTop: 3 },
+  summaryRow: { fontSize: 13, color: colors.textMuted, marginTop: 4 },
   summaryValue: { color: colors.text, fontWeight: '700', fontVariant: ['tabular-nums'] as any },
   warnText: { marginTop: 8, fontSize: 12, color: '#b91c1c', fontWeight: '600' },
   previewCaption: { fontSize: 10, color: colors.textMuted, marginTop: 8, textAlign: 'center' },
@@ -1325,7 +1325,7 @@ const createEoStyles = (colors: any) => StyleSheet.create({
   sliderCaption: { fontSize: 9, color: colors.textMuted, letterSpacing: 0.5 },
   presetRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 22, flexWrap: 'wrap' },
   presetLabel: { fontSize: 12, color: colors.textMuted, fontWeight: '600' },
-  presetBtn: { paddingHorizontal: 12, paddingVertical: 7, borderWidth: 1, borderColor: colors.border, borderRadius: 999, backgroundColor: colors.surface },
+  presetBtn: { paddingHorizontal: 12, paddingVertical: 8, borderWidth: 1, borderColor: colors.border, borderRadius: 999, backgroundColor: colors.surface },
   presetBtnText: { fontSize: 12, fontWeight: '600', color: colors.text },
   hint: { fontSize: 11, color: colors.textMuted, marginTop: 16, fontStyle: 'italic', lineHeight: 16 },
 });
@@ -1356,8 +1356,8 @@ const createStyles3 = (colors: any) => StyleSheet.create({
   checkboxChecked: { backgroundColor: colors.primaryDark, borderColor: 'transparent' },
   // Gradient rim on the selected checkbox; the unselected twin keeps the box
   // in exactly the same place (same 2 px ring, transparent).
-  checkboxRim: { padding: 2, borderRadius: 9 },
-  checkboxRimOff: { padding: 2, borderRadius: 9 },
+  checkboxRim: { padding: 2, borderRadius: 10 },
+  checkboxRimOff: { padding: 2, borderRadius: 10 },
   hintText: { fontSize: 11, color: colors.textMuted, fontStyle: 'italic' },
   // lineHeight pinned so the reserved 61 px above is exact on native too.
   hintRight: { textAlign: 'right', marginTop: 6, lineHeight: 18 },

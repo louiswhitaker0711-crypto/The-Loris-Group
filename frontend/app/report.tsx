@@ -50,7 +50,7 @@ function Narrative({ text, styles, colors }: any) {
         if (t.startsWith('- ') || t.startsWith('• ')) {
           return (
             <View key={i} style={styles.nBulletRow}>
-              <Ionicons name="ellipse" size={5} color={colors.primary} style={{ marginTop: 7, marginRight: 8 }} />
+              <Ionicons name="ellipse" size={5} color={colors.primary} style={{ marginTop: 8, marginRight: 8 }} />
               <Text style={styles.nBullet}>{t.replace(/^[-•]\s*/, '')}</Text>
             </View>
           );
@@ -322,7 +322,7 @@ const createStyles = (c: any) => StyleSheet.create({
   periodLabel: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary, marginBottom: 10, marginTop: -4 },
 
   scopeRow: { flexDirection: 'row', backgroundColor: c.surfaceAlt, borderRadius: 12, padding: 4, gap: 4, marginBottom: 14 },
-  scopeBtn: { flex: 1, paddingVertical: 9, borderRadius: 9, alignItems: 'center' },
+  scopeBtn: { flex: 1, paddingVertical: 10, borderRadius: 10, alignItems: 'center' },
   scopeOn: { backgroundColor: c.primary },
   scopeTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textSecondary },
   scopeTxtOn: { color: c.onPrimary },
@@ -347,19 +347,19 @@ const createStyles = (c: any) => StyleSheet.create({
   err: { fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, textAlign: 'center', marginTop: 40 },
 
   aiCard: { backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, marginBottom: 8 },
-  aiTag: { flexDirection: 'row', alignItems: 'center', gap: 5, marginBottom: 10 },
+  aiTag: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
   aiTagTxt: { fontFamily: fonts.bodyBold, fontSize: 11, letterSpacing: 0.5, textTransform: 'uppercase', color: c.primary },
   nHeader: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.5, color: c.text, marginTop: 12, marginBottom: 4 },
-  nPara: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.textSecondary, marginBottom: 2 },
-  nBulletRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 3 },
-  nBullet: { flex: 1, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.textSecondary },
+  nPara: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textSecondary, marginBottom: 2 },
+  nBulletRow: { flexDirection: 'row', alignItems: 'flex-start', marginBottom: 4 },
+  nBullet: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textSecondary },
 
   section: { fontFamily: fonts.display, fontSize: 14, color: c.text, marginTop: 20, marginBottom: 10 },
   sub: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 8 },
   metricRow: { flexDirection: 'row', backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 14, paddingVertical: 12 },
   metric: { flex: 1, alignItems: 'center' },
-  metricNum: { fontFamily: fonts.display, fontSize: 17, color: c.text },
-  metricLbl: { fontFamily: fonts.body, fontSize: 9.5, color: c.textMuted, marginTop: 3, textAlign: 'center' },
+  metricNum: { fontFamily: fonts.display, fontSize: 18, color: c.text },
+  metricLbl: { fontFamily: fonts.body, fontSize: 10, color: c.textMuted, marginTop: 4, textAlign: 'center' },
 
   memberRow: { flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, marginBottom: 8 },
   memberName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },

@@ -187,7 +187,7 @@ export default function CodSheetScreen() {
               return (
                 <View key={m.id} style={[styles.row, i > 0 && styles.rowDivider]}>
                   <TouchableOpacity
-                    style={{ flex: 1, paddingRight: 8, flexDirection: 'row', alignItems: 'center', gap: 7 }}
+                    style={{ flex: 1, paddingRight: 8, flexDirection: 'row', alignItems: 'center', gap: 8 }}
                     activeOpacity={0.7}
                     onPress={() => router.push(targetId ? `/module/${m.id}?trainee_id=${targetId}` : `/module/${m.id}`)}
                   >
@@ -261,17 +261,17 @@ const createStyles = (colors: any) => StyleSheet.create({
   // Ink-block header content (children of EditorialHero): text on ink uses
   // inkText/inkMuted; chips use fixed white alphas so they read in both themes.
   headMetaRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 12, marginTop: 14 },
-  headMeta: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.inkMuted, letterSpacing: 0.2 },
-  headMetaStrong: { fontFamily: fonts.monoSemibold, fontSize: 11.5, color: colors.inkText, letterSpacing: 0.2 },
+  headMeta: { fontFamily: fonts.mono, fontSize: 12, color: colors.inkMuted, letterSpacing: 0.2 },
+  headMetaStrong: { fontFamily: fonts.monoSemibold, fontSize: 12, color: colors.inkText, letterSpacing: 0.2 },
   headBar: { marginTop: 12 },
   legendRow: { flexDirection: 'row', gap: 12, marginTop: 16, flexWrap: 'wrap' },
-  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  legendItem: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   legendKey: {
     width: 20, height: 20, borderRadius: 6, alignItems: 'center', justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
   },
   legendLetter: { fontFamily: fonts.displayWide, fontSize: 11, color: colors.inkText },
-  legendLabel: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.inkMuted, textTransform: 'uppercase', letterSpacing: 1 },
+  legendLabel: { fontFamily: fonts.mono, fontSize: 11, color: colors.inkMuted, textTransform: 'uppercase', letterSpacing: 1 },
   selfNote: { fontFamily: fonts.body, fontSize: 12, lineHeight: 18, color: colors.inkMuted, marginTop: 16 },
 
   // Pillar cards float on the field (white face + layered plum shadow).
@@ -283,15 +283,15 @@ const createStyles = (colors: any) => StyleSheet.create({
   pillarTitle: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 1.4, color: colors.primary, marginBottom: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingVertical: 10 },
   rowDivider: { borderTopWidth: 1, borderTopColor: colors.border },
-  topic: { fontFamily: fonts.bodyMedium, fontSize: 13.5, lineHeight: 18.5, color: colors.text },
+  topic: { fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 18.5, color: colors.text },
   boxRow: { flexDirection: 'row', gap: 6 },
   boxCell: { alignItems: 'center', width: BOX + 8 },
-  boxDate: { fontFamily: fonts.body, fontSize: 8.5, color: colors.textMuted, marginTop: 2, height: 11 },
+  boxDate: { fontFamily: fonts.body, fontSize: 9, color: colors.textMuted, marginTop: 2, height: 11 },
   boxPending: { borderRadius: 8, boxShadow: '0 0 0 1.5px ' + colors.yellow },
-  rag: { width: 10, height: 10, borderRadius: 5 },
+  rag: { width: 10, height: 10, borderRadius: 6 },
   ragGreen: { backgroundColor: colors.green, boxShadow: '0 0 8px ' + colors.green },
   ragAmber: { backgroundColor: colors.yellow, boxShadow: '0 0 8px ' + colors.yellow },
   ragRed: { backgroundColor: colors.borderDark },
   boxLetter: { fontFamily: fonts.displayWide, fontSize: 11, color: colors.textMuted },
-  footNote: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 17, color: colors.textSecondary, marginTop: 20, textAlign: 'center' },
+  footNote: { fontFamily: fonts.body, fontSize: 12, lineHeight: 17, color: colors.textSecondary, marginTop: 20, textAlign: 'center' },
 });

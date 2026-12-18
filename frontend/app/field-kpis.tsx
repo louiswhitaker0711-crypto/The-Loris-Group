@@ -15,6 +15,7 @@
  *     day) are auto-dropped from the average.
  */
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { officeFromPin, useOwnerIqCompanies } from '../src/utils/liveOps';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, ActivityIndicator, RefreshControl, Pressable, TextInput, Platform, useWindowDimensions } from 'react-native';
@@ -660,7 +661,7 @@ export default function FieldKpisScreen() {
         <Pressable style={styles.backdrop} onPress={() => { if (!dismissKeyboardIfOpen(kbInset)) setShareOpen(false); }}>
           <Pressable style={[styles.sheet, { paddingBottom: 32 + kbInset }]} onPress={(e) => e.stopPropagation?.()}>
             <Text style={styles.sheetTitle}>Share KPIs · {kpiBulletinLabel({ from, to })}</Text>
-            <Text style={styles.helpTxt}>A picture of these KPIs for the group chat. Add a message to go on top, or leave it blank.</Text>
+            <HelpTip id="field-kpis-a-picture-of-these-kpis" style={styles.helpTxt}>A picture of these KPIs for the group chat. Add a message to go on top, or leave it blank.</HelpTip>
             <TextInput style={styles.msgInput} value={shareMsg} onChangeText={setShareMsg} multiline
               placeholder="e.g. Great Monday team, let's push pitched tomorrow" placeholderTextColor={colors.textMuted} />
             <TouchableOpacity style={[styles.doneBtn, making && { opacity: 0.6 }]} disabled={making} onPress={shareKpis}>
@@ -804,24 +805,24 @@ const createStyles = (c: any) => StyleSheet.create({
   controls: { flexDirection: 'row', alignItems: 'flex-end', flexWrap: 'wrap', gap: 10, marginBottom: 10 },
   presetScroll: { flexGrow: 0, flexShrink: 1 },
   presets: { gap: 6, alignItems: 'center' },
-  presetChip: { minHeight: 34, paddingHorizontal: 13, borderRadius: 17, justifyContent: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  presetChip: { minHeight: 34, paddingHorizontal: 14, borderRadius: 18, justifyContent: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   presetChipActive: { backgroundColor: c.primary, borderColor: c.primary },
-  presetText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.textSecondary },
+  presetText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textSecondary },
   presetTextActive: { color: c.onPrimary },
   metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 4 },
-  scopePill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, paddingHorizontal: 11, borderRadius: 10, backgroundColor: c.surfaceAlt },
-  scopeText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
-  syncText: { fontFamily: fonts.mono, fontSize: 10.5, color: c.textMuted },
+  scopePill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, paddingHorizontal: 12, borderRadius: 10, backgroundColor: c.surfaceAlt },
+  scopeText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
+  syncText: { fontFamily: fonts.mono, fontSize: 11, color: c.textMuted },
 
   weekRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10, alignSelf: 'flex-start' },
   weekChev: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
-  weekPill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, minHeight: 34, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  weekPill: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 34, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   weekPillTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
 
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: c.surface, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 16, paddingBottom: 32 },
   sheetTitle: { fontFamily: fonts.display, fontSize: 16, color: c.text, marginBottom: 10 },
-  sheetRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 13, borderBottomWidth: 1, borderBottomColor: c.border },
+  sheetRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingVertical: 14, borderBottomWidth: 1, borderBottomColor: c.border },
   sheetRowOn: {},
   sheetTxt: { fontFamily: fonts.bodyMedium, fontSize: 14, color: c.textSecondary },
   sheetTxtOn: { fontFamily: fonts.bodyBold, color: c.primary },
@@ -829,25 +830,25 @@ const createStyles = (c: any) => StyleSheet.create({
   searchBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 4 },
   searchInput: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.text, padding: 0 },
 
-  filterBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 11, backgroundColor: c.background },
+  filterBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 32, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, backgroundColor: c.background },
   filterBtnOn: { backgroundColor: c.primary, borderColor: c.primary },
-  filterBtnTxt: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
+  filterBtnTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   filterClear: { paddingVertical: 6, paddingHorizontal: 4 },
   filterClearTxt: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.textMuted },
-  perBaFilter: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  perBaFilter: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   perBaFilterTxt: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.primary },
 
   filterHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  filterAction: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: c.primary },
-  pickRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11, borderBottomWidth: 1, borderBottomColor: c.border },
+  filterAction: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.primary },
+  pickRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: c.border },
   pickName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   pickSub: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 1 },
-  doneBtn: { backgroundColor: c.primary, borderRadius: 12, paddingVertical: 13, alignItems: 'center', marginTop: 12 },
+  doneBtn: { backgroundColor: c.primary, borderRadius: 12, paddingVertical: 14, alignItems: 'center', marginTop: 12 },
   doneTxt: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
 
   dateRow: { flexDirection: 'row', gap: 8 },
   dateBox: { width: 158 },
-  dateLabel: { fontFamily: fonts.mono, fontSize: 9.5, color: c.textMuted, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 3 },
+  dateLabel: { fontFamily: fonts.mono, fontSize: 10, color: c.textMuted, letterSpacing: 1, textTransform: 'uppercase', marginBottom: 4 },
 
   officeRow: { marginBottom: 10 },
 
@@ -858,17 +859,17 @@ const createStyles = (c: any) => StyleSheet.create({
 
   // Totals: six slim tiles; the sign-ups tile is the one filled in.
   grid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  tile: { flexGrow: 1, flexBasis: 150, minWidth: 104, paddingVertical: 11, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  tile: { flexGrow: 1, flexBasis: 150, minWidth: 104, paddingVertical: 12, paddingHorizontal: 12, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   tileLead: { backgroundColor: c.primary, borderColor: c.primary },
   tileHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  tileLbl: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 11.5, color: c.textMuted },
+  tileLbl: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 12, color: c.textMuted },
   tileNum: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.6, color: c.text, marginTop: 4, fontVariant: ['tabular-nums'] as any },
 
   avgCard: { flexDirection: 'row', alignItems: 'center', minHeight: 72, borderRadius: 14, paddingVertical: 12, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   avgItem: { flex: 1, alignItems: 'center', paddingHorizontal: 4 },
   avgDivider: { borderRightWidth: 1, borderRightColor: c.border },
-  avgNum: { fontFamily: fonts.display, fontSize: 19, lineHeight: 24, letterSpacing: -0.4, color: c.text, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
-  avgLbl: { fontFamily: fonts.body, fontSize: 10.5, color: c.textMuted, marginTop: 3, textAlign: 'center' },
+  avgNum: { fontFamily: fonts.display, fontSize: 20, lineHeight: 24, letterSpacing: -0.4, color: c.text, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
+  avgLbl: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 4, textAlign: 'center' },
 
   repRowOff: { opacity: 0.5 },
   repName: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
@@ -877,10 +878,10 @@ const createStyles = (c: any) => StyleSheet.create({
 
   // per-BA table
   tableCard: { borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, overflow: 'hidden' },
-  tableHint: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted, marginTop: -2, marginBottom: 8 },
+  tableHint: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: -2, marginBottom: 8 },
   tableHead: { flexDirection: 'row', alignItems: 'center', minHeight: 34, paddingHorizontal: 12, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
-  thRep: { flex: 2.2, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.8, textTransform: 'uppercase', color: c.textMuted },
-  thCell: { flex: 1, fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.6, textTransform: 'uppercase', color: c.textMuted, textAlign: 'center' },
+  thRep: { flex: 2.2, fontFamily: fonts.mono, fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase', color: c.textMuted },
+  thCell: { flex: 1, fontFamily: fonts.mono, fontSize: 10, letterSpacing: 0.6, textTransform: 'uppercase', color: c.textMuted, textAlign: 'center' },
   trRow: { flexDirection: 'row', alignItems: 'center', minHeight: 48, paddingVertical: 6, paddingHorizontal: 12, borderBottomWidth: 1, borderBottomColor: c.border },
   trRepCell: { flex: 2.2, flexDirection: 'row', alignItems: 'center', paddingRight: 6, minWidth: 0 },
   tdCell: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
@@ -888,9 +889,9 @@ const createStyles = (c: any) => StyleSheet.create({
   subWrap: { paddingHorizontal: 12, paddingBottom: 8, backgroundColor: c.surface, borderBottomWidth: 1, borderBottomColor: c.border },
   subRow: { flexDirection: 'row', alignItems: 'center', minHeight: 34, paddingTop: 6 },
   subLblCell: { flex: 2.2, paddingRight: 6, minWidth: 0 },
-  subLbl: { fontFamily: fonts.bodySemibold, fontSize: 11.5, color: c.textSecondary },
+  subLbl: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.textSecondary },
   subMeta: { fontFamily: fonts.body, fontSize: 10, color: c.textMuted },
-  subCell: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: c.textSecondary, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
+  subCell: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
 
   shareRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 14 },
   shareBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
@@ -898,10 +899,10 @@ const createStyles = (c: any) => StyleSheet.create({
   shareTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   msgInput: { minHeight: 90, marginTop: 10, borderWidth: 1, borderColor: c.border, borderRadius: 10, padding: 10, fontFamily: fonts.body, fontSize: 14, color: c.text, textAlignVertical: 'top' },
   lineRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
-  lineInput: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 13.5, color: c.text, marginTop: 4 },
+  lineInput: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 14, color: c.text, marginTop: 4 },
   againBtn: { paddingHorizontal: 16, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
-  helpTxt: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted, marginTop: 8 },
+  helpTxt: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 8 },
   errTxt: { fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, textAlign: 'center', marginTop: 40 },
   empty: { alignItems: 'center', marginTop: 16, paddingVertical: 32, paddingHorizontal: 24, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, gap: 10 },
-  emptyTxt: { fontFamily: fonts.body, fontSize: 13.5, color: c.textSecondary, textAlign: 'center' },
+  emptyTxt: { fontFamily: fonts.body, fontSize: 14, color: c.textSecondary, textAlign: 'center' },
 });

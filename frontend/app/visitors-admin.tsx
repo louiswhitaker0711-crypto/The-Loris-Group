@@ -1,4 +1,5 @@
 import { lk } from '../src/theme/look';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 /**
  * Admin → Visitors (route: /visitors-admin) — the Owner, 15 Nov 2026. Show the
@@ -82,7 +83,7 @@ export default function VisitorsAdminScreen() {
       <View style={s.shell}>
         <View style={s.card}>
           <Text style={s.step}>Visitors from another office</Text>
-          <Text style={s.hint}>They go in sectors, bunny hops and Primetime, and their sign-ups count towards the sector’s goal. They’re never on Bells or the KPIs. Stage 3 or above can grade new starts.</Text>
+          <HelpTip id="visitors-admin-they-go-in-sectors-bunny" style={s.hint}>They go in sectors, bunny hops and Primetime, and their sign-ups count towards the sector’s goal. They’re never on Bells or the KPIs. Stage 3 or above can grade new starts.</HelpTip>
           {!showQr ? (
             <Pressable onPress={() => setShowQr(true)} style={[s.btn, s.btnPrimary]} accessibilityRole="button" testID="visitors-show-qr">
               <Text style={s.btnPrimaryText}>Show the visitor QR code</Text>
@@ -94,7 +95,7 @@ export default function VisitorsAdminScreen() {
               ) : (
                 <Text style={s.error}>{codeQ.error ? errText(codeQ.error, 'Couldn’t load the code') : 'Open this on the web app to show the QR code.'}</Text>
               )}
-              <Text style={s.hint}>They scan it, type their details, stage and the days they’re here, and they’re in. The code works for a week, or until you tap Stop the code.</Text>
+              <HelpTip id="visitors-admin-they-scan-it-type-their" style={s.hint}>They scan it, type their details, stage and the days they’re here, and they’re in. The code works for a week, or until you tap Stop the code.</HelpTip>
               <Pressable onPress={closeCode} style={s.btn} accessibilityRole="button"><Text style={s.btnText}>Stop the code</Text></Pressable>
             </>
           )}
@@ -151,7 +152,7 @@ const styles = (c: any) => StyleSheet.create({
   shell: { width: '100%', maxWidth: 640, alignSelf: 'center', gap: 14 },
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 18, padding: 16, gap: 12 },
   step: { fontFamily: fonts.display, fontSize: 20, color: c.text },
-  hint: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   error: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.red },
   qrBox: { alignSelf: 'center', padding: 14, backgroundColor: '#ffffff', borderRadius: 16 },
   btn: { borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 12, alignItems: 'center' },
@@ -165,9 +166,9 @@ const styles = (c: any) => StyleSheet.create({
   editBox: { gap: 10, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
   input: { fontFamily: fonts.body, fontSize: 16, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  chip: { borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7 },
+  chip: { borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8 },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   chipTextOn: { color: c.onPrimary },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

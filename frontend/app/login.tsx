@@ -518,7 +518,7 @@ const styles = StyleSheet.create({
   // edge to edge. The halo wrapper owns width + shadow; the card face is the
   // opaque `ink.surface` hex (set via DepthCard `fill`).
   resetHalo: {
-    width: '100%', maxWidth: 420, alignSelf: 'center', borderRadius: 21.5,
+    width: '100%', maxWidth: 420, alignSelf: 'center', borderRadius: 22,
     boxShadow: lks('0 30px 70px -20px rgba(0,0,0,0.85), 0 0 40px rgba(10,155,203,0.25)'),
   },
   resetCard: { borderRadius: 20, padding: 24 },

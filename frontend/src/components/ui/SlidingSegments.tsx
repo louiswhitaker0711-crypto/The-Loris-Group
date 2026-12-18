@@ -101,13 +101,13 @@ export function SlidingSegments({ items, value, onChange, haptic = true, style, 
 
 const s = StyleSheet.create({
   scroll: { flexGrow: 0, alignSelf: 'flex-start', maxWidth: '100%' },
-  group: { flexDirection: 'row', gap: 4, padding: 3, borderRadius: 12, borderWidth: 1 },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingHorizontal: 16, borderRadius: 9 },
+  group: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 12, borderWidth: 1 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 36, paddingHorizontal: 16, borderRadius: 10 },
   text: { fontFamily: fonts.bodySemibold, fontSize: 13 },
 });
 
 export default SlidingSegments;
 
 const gl = StyleSheet.create({
-  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 9 },
+  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 10 },
 });

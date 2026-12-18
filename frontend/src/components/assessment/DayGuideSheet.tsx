@@ -139,7 +139,7 @@ export function DayGuideSheet({
 const createStyles = (colors: any) => StyleSheet.create({
   category: {
     fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.primary,
-    letterSpacing: 1.2, marginBottom: 7,
+    letterSpacing: 1.2, marginBottom: 8,
   },
   item: {
     backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border,
@@ -147,12 +147,12 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   itemHead: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   topic: { flex: 1, fontFamily: fonts.display, fontSize: 14, fontWeight: '800', color: colors.text },
-  confChip: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+  confChip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
   confText: { fontSize: 10, fontWeight: '700' },
-  block: { gap: 3 },
+  block: { gap: 4 },
   blockLabel: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.primary, letterSpacing: 1 },
   blockText: { fontSize: 13, color: colors.textSecondary, lineHeight: 19 },
-  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   gradeText: { fontSize: 12, fontWeight: '700', color: colors.primary },
 
   backdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)' },
@@ -162,8 +162,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   grabber: { alignSelf: 'center', width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, marginBottom: 8 },
   sheetHead: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingHorizontal: 16, paddingBottom: 12 },
-  sheetTitle: { fontFamily: fonts.display, fontSize: 17, fontWeight: '900', color: colors.text },
-  sheetSub: { fontSize: 12.5, color: colors.textSecondary, marginTop: 3, lineHeight: 18 },
+  sheetTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '900', color: colors.text },
+  sheetSub: { fontSize: 13, color: colors.textSecondary, marginTop: 4, lineHeight: 18 },
 });
 
 export default DayGuideSheet;

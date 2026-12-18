@@ -595,22 +595,22 @@ const createStyles = (colors: any) => StyleSheet.create({
   shell: { width: '100%', maxWidth: 1180, alignSelf: 'center' },
   ladders: { marginHorizontal: 12, marginTop: 12 },
   stageRail: { marginHorizontal: 12, marginTop: 14, flexGrow: 0 },
-  stagePills: { flexDirection: 'row', gap: 4, padding: 3, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
-  stagePill: { flexDirection: 'row', alignItems: 'center', gap: 5, minHeight: 34, paddingHorizontal: 16, borderRadius: 9 },
+  stagePills: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  stagePill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 34, paddingHorizontal: 16, borderRadius: 10 },
   stagePillOn: { backgroundColor: colors.primary },
   stagePillText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.textSecondary },
   stagePillTextOn: { color: colors.onPrimary },
 
   // ── Stage header: one quiet panel ──
   hero: { marginHorizontal: 12, marginTop: 12, padding: 20, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
-  heroKicker: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.6, color: colors.primary },
+  heroKicker: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.6, color: colors.primary },
   heroTitle: { fontFamily: fonts.display, fontSize: 24, lineHeight: 30, letterSpacing: -0.4, color: colors.text, marginTop: 6 },
-  heroBody: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: colors.textSecondary, marginTop: 8, maxWidth: 680 },
+  heroBody: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary, marginTop: 8, maxWidth: 680 },
   heroLinks: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 16 },
-  heroLink: { flexGrow: 1, flexBasis: 210, minWidth: 190, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 12, paddingVertical: 7,
+  heroLink: { flexGrow: 1, flexBasis: 210, minWidth: 190, flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 48, paddingHorizontal: 12, paddingVertical: 8,
     borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   heroLinkTitle: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.text },
-  heroLinkSub: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, marginTop: 1 },
+  heroLinkSub: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginTop: 1 },
   heroProgress: { padding: 16, borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, alignSelf: 'stretch', justifyContent: 'center' },
   heroProgressLabel: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase', color: colors.textMuted },
   heroPct: { fontFamily: fonts.display, fontSize: 44, lineHeight: 50, letterSpacing: -1.5, color: colors.text, marginTop: 2, fontVariant: ['tabular-nums'] as any },
@@ -621,16 +621,16 @@ const createStyles = (colors: any) => StyleSheet.create({
   heroStat: { flex: 1 },
   heroStatRule: { width: 1, alignSelf: 'stretch', backgroundColor: colors.border, marginHorizontal: 14 },
   heroStatNum: { fontFamily: fonts.display, fontSize: 20, color: colors.text, fontVariant: ['tabular-nums'] as any },
-  heroStatLabel: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, marginTop: 1 },
+  heroStatLabel: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginTop: 1 },
 
   // ── Rows: slim, bordered, two to a line where there is room ──
   rowGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginHorizontal: 12, marginTop: 10 },
-  rowCard: { flexGrow: 1, flexBasis: 320, minWidth: 260, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 58, paddingHorizontal: 12, paddingVertical: 9,
+  rowCard: { flexGrow: 1, flexBasis: 320, minWidth: 260, flexDirection: 'row', alignItems: 'center', gap: 12, minHeight: 58, paddingHorizontal: 12, paddingVertical: 10,
     borderRadius: 14, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   rowCardAccent: { borderColor: colors.primary },
   rowIcon: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.surfaceAlt },
-  rowKicker: { fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 1.4, color: colors.primary, marginBottom: 1 },
-  rowTitle: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: colors.text },
+  rowKicker: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.4, color: colors.primary, marginBottom: 1 },
+  rowTitle: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text },
   // Title + count pill on one line; the phrase shrinks first so the number
   // never wraps away from it.
   rowTitleLine: { flexDirection: 'row', alignItems: 'center', gap: 8 },
@@ -638,13 +638,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   countPill: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 8, minHeight: 20, borderRadius: 10, backgroundColor: colors.red },
   countNum: { fontFamily: fonts.bodyBold, fontSize: 12, color: '#fff', fontVariant: ['tabular-nums'] as any },
   countBracket: { fontFamily: fonts.mono, fontSize: 11, color: 'rgba(255,255,255,0.55)', marginHorizontal: 1 },
-  rowSub: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 15, color: colors.textMuted, marginTop: 1 },
+  rowSub: { fontFamily: fonts.body, fontSize: 12, lineHeight: 15, color: colors.textMuted, marginTop: 1 },
 
   // Team rows under the open sales ladder (list rows: no sheen)
   teamCard: { borderRadius: 16 },
   teamInner: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12 },
-  teamName: { fontFamily: fonts.display, fontSize: 13.5, color: colors.text },
-  teamSub: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 15, color: colors.textMuted, marginTop: 1 },
+  teamName: { fontFamily: fonts.display, fontSize: 14, color: colors.text },
+  teamSub: { fontFamily: fonts.body, fontSize: 12, lineHeight: 15, color: colors.textMuted, marginTop: 1 },
 
   // ── Locked banners (dashed DepthCards) ──
   lockedBanner: {
@@ -654,7 +654,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   lockedInner: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
   lockedTitle: { fontFamily: fonts.display, fontSize: 14, color: colors.text },
   // Empty stage list — the same dashed banner, one muted line of body copy.
-  emptyBody: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 17, color: colors.textMuted },
+  emptyBody: { fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: colors.textMuted },
   lockedBody: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 17 },
   lockedStrong: { fontFamily: fonts.bodyBold },
 });

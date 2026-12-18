@@ -588,7 +588,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     color: colors.inkMuted,
   },
   heroEmoji: { fontSize: 28 },
-  principle: { fontFamily: fonts.body, fontSize: 11.5, color: colors.inkMuted, marginTop: 6, lineHeight: 16 },
+  principle: { fontFamily: fonts.body, fontSize: 12, color: colors.inkMuted, marginTop: 6, lineHeight: 16 },
 
   // Level track — six coins on a lit rail
   track: { flexDirection: 'row', marginTop: 14, position: 'relative' },
@@ -608,21 +608,21 @@ const createStyles = (colors: any) => StyleSheet.create({
   // 7.5px keeps the longest level name ("Competency", bold when selected)
   // inside its sixth of the track instead of ellipsising.
   trackStepText: {
-    fontFamily: fonts.bodySemibold, fontSize: 7.5, letterSpacing: -0.1,
+    fontFamily: fonts.bodySemibold, fontSize: 9, letterSpacing: -0.1,
     color: colors.inkMuted, marginTop: 4, opacity: 0.8,
   },
   trackStepTextDone: { color: colors.inkText, opacity: 1 },
   trackStepTextSelected: { color: colors.inkText, fontFamily: fonts.bodyBold, opacity: 1 },
-  trackHint: { fontFamily: fonts.body, fontSize: 9.5, color: colors.inkMuted, textAlign: 'center', marginTop: 8 },
+  trackHint: { fontFamily: fonts.body, fontSize: 10, color: colors.inkMuted, textAlign: 'center', marginTop: 8 },
 
-  arcLine: { fontFamily: fonts.bodySemibold, fontSize: 11.5, color: colors.textSecondary, lineHeight: 16, marginBottom: 4 },
-  arcLevel: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, lineHeight: 16, marginBottom: 8 },
-  introLink: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 12 },
+  arcLine: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.textSecondary, lineHeight: 16, marginBottom: 4 },
+  arcLevel: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, lineHeight: 16, marginBottom: 8 },
+  introLink: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   introLinkWell: {
     width: 24, height: 24, borderRadius: 8, alignItems: 'center', justifyContent: 'center',
     boxShadow: lks('0 4px 10px -3px rgba(40,100,217,0.55)'),
   },
-  introLinkText: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.primary },
+  introLinkText: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.primary },
 
   // Form — 2×2 glowing stat tiles
   formGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
@@ -638,38 +638,38 @@ const createStyles = (colors: any) => StyleSheet.create({
   // 26px is a stubby slab that reads as a redaction bar. Height matches the
   // StatBlock numeral+accent stack it stands in for.
   formDash: { fontFamily: fonts.display, fontSize: 22, lineHeight: 34, color: colors.textMuted },
-  formDashLabel: { marginTop: 8, fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.6, textTransform: 'uppercase', color: colors.textMuted },
-  formHint: { fontFamily: fonts.body, fontSize: 9.5, color: colors.textMuted, marginTop: 4, textAlign: 'center' },
+  formDashLabel: { marginTop: 8, fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.6, textTransform: 'uppercase', color: colors.textMuted },
+  formHint: { fontFamily: fonts.body, fontSize: 10, color: colors.textMuted, marginTop: 4, textAlign: 'center' },
 
   nextBox: {
-    marginTop: 12, padding: 12, paddingLeft: 15, borderRadius: 14, overflow: 'hidden',
+    marginTop: 12, padding: 12, paddingLeft: 16, borderRadius: 14, overflow: 'hidden',
     backgroundColor: (colors.primary || lk('#1d4fa8')) + '12',
     borderWidth: 1, borderColor: (colors.primary || lk('#1d4fa8')) + '30',
   },
   nextAccent: { position: 'absolute', left: 0, top: 0, bottom: 0, width: 3 },
-  nextTitle: { fontFamily: fonts.display, fontSize: 13.5, color: colors.primary, letterSpacing: -0.1 },
-  nextBody: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textSecondary, marginTop: 3, lineHeight: 16 },
+  nextTitle: { fontFamily: fonts.display, fontSize: 14, color: colors.primary, letterSpacing: -0.1 },
+  nextBody: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 16 },
   nextTiming: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginTop: 6, lineHeight: 15, fontStyle: 'italic' },
-  nextArc: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textSecondary, marginTop: 5, lineHeight: 15 },
+  nextArc: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textSecondary, marginTop: 6, lineHeight: 15 },
 
   claimBtn: { marginTop: 12, borderRadius: 14, paddingVertical: 12, paddingHorizontal: 16, minHeight: 46 },
-  claimBtnText: { fontFamily: fonts.bodyBold, color: '#fff', fontSize: 12.5, flexShrink: 1, textAlign: 'center' },
+  claimBtnText: { fontFamily: fonts.bodyBold, color: '#fff', fontSize: 13, flexShrink: 1, textAlign: 'center' },
 
   rampBox: { marginTop: 14, borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 12 },
   rampHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 6 },
   rampTitle: { fontFamily: fonts.display, fontSize: 14, color: colors.text, letterSpacing: -0.2 },
-  rampStatus: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999 },
+  rampStatus: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999 },
   rampStatusText: { fontFamily: fonts.bodyBold, fontSize: 10 },
-  rampHint: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textSecondary, lineHeight: 16, marginTop: 2 },
+  rampHint: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, lineHeight: 16, marginTop: 2 },
   rampTls: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 15.5, marginTop: 8, fontStyle: 'italic' },
 
   weekRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, paddingVertical: 8 },
-  weekDot: { width: 10, height: 10, borderRadius: 5, backgroundColor: colors.border, marginTop: 4 },
-  weekTitle: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.text },
+  weekDot: { width: 10, height: 10, borderRadius: 6, backgroundColor: colors.border, marginTop: 4 },
+  weekTitle: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.text },
   weekSub: { fontFamily: fonts.body, fontSize: 11, color: colors.textSecondary, marginTop: 1 },
-  weekBar: { marginTop: 7, marginRight: 4 },
-  checkinText: { fontFamily: fonts.body, fontSize: 11, color: colors.textSecondary, marginTop: 5, fontStyle: 'italic' },
-  checkinLink: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: colors.primary, marginTop: 6 },
+  weekBar: { marginTop: 8, marginRight: 4 },
+  checkinText: { fontFamily: fonts.body, fontSize: 11, color: colors.textSecondary, marginTop: 6, fontStyle: 'italic' },
+  checkinLink: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.primary, marginTop: 6 },
   checkinForm: { marginTop: 8, gap: 6 },
   checkinInput: {
     borderWidth: 1, borderColor: colors.border, borderRadius: 12, padding: 10,
@@ -677,18 +677,18 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   checkinSave: {
     alignSelf: 'flex-start', backgroundColor: colors.primary, borderRadius: 10,
-    paddingHorizontal: 14, paddingVertical: 7,
+    paddingHorizontal: 14, paddingVertical: 8,
   },
   checkinSaveText: { fontFamily: fonts.bodyBold, color: colors.onPrimary, fontSize: 12 },
 
   // Leaderboard deck
   boardStack: { marginTop: 22, marginBottom: 6 },
   boardBox: { borderRadius: 20, padding: 14 },
-  boardTitle: { fontFamily: fonts.display, fontSize: 14.5, color: colors.text, letterSpacing: -0.2 },
-  boardSub: { fontFamily: fonts.bodySemibold, fontSize: 10.5, color: colors.textMuted, flexShrink: 1 },
+  boardTitle: { fontFamily: fonts.display, fontSize: 15, color: colors.text, letterSpacing: -0.2 },
+  boardSub: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textMuted, flexShrink: 1 },
   boardRowTouch: { marginTop: 6 },
   boardRow: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9,
+    flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10,
     paddingHorizontal: 10, borderRadius: 12,
   },
   // `fill` carries the face colour (DepthCard strips backgroundColor), so the
@@ -698,7 +698,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   podiumCol: { alignItems: 'center', width: 92 },
   podiumEmoji: { fontSize: 16 },
   podiumName: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.text, maxWidth: 90 },
-  podiumLevel: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: colors.textMuted, marginBottom: 6 },
+  podiumLevel: { fontFamily: fonts.bodySemibold, fontSize: 10, color: colors.textMuted, marginBottom: 6 },
   podiumStand: {
     width: 86, borderTopLeftRadius: 12, borderTopRightRadius: 12, overflow: 'hidden',
     alignItems: 'center', justifyContent: 'center',
@@ -710,5 +710,5 @@ const createStyles = (colors: any) => StyleSheet.create({
   boardRank: { fontFamily: fonts.bodyBold, width: 30, fontSize: 13, color: colors.text, textAlign: 'center' },
   boardName: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 13, color: colors.text },
   boardLevel: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textSecondary },
-  boardMe: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: colors.primary, marginTop: 8, textAlign: 'center' },
+  boardMe: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.primary, marginTop: 8, textAlign: 'center' },
 });

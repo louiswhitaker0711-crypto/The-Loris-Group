@@ -982,7 +982,7 @@ const createMRStyles = (colors: any) => StyleSheet.create({
   sheet: { backgroundColor: colors.surface, borderTopLeftRadius: 20, borderTopRightRadius: 20, padding: 14, paddingBottom: 24, height: '82%' },
   handle: { alignSelf: 'center', width: 38, height: 4, backgroundColor: lk('#8ea8c8'), borderRadius: 2, marginBottom: 8 },
   header: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
-  title: { fontSize: 17, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
+  title: { fontSize: 18, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
   sub: { fontSize: 11, color: colors.textMuted, marginVertical: 8, lineHeight: 16 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, paddingHorizontal: 10, borderBottomWidth: 0.5, borderBottomColor: colors.border, backgroundColor: colors.surface },
   rowActive: { backgroundColor: colors.surfaceAlt, transform: [{ scale: 1.02 }] },
@@ -995,7 +995,7 @@ const createMRStyles = (colors: any) => StyleSheet.create({
   resetBtnText: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
   // primaryDark is a FILL token in both themes (never text): white on it is
   // 9.8:1 in light and 6.55:1 in dark, where `primary` would only give 3.2:1.
-  saveBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primaryDark, paddingVertical: 11, paddingHorizontal: 20, borderRadius: 12 },
+  saveBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: colors.primaryDark, paddingVertical: 12, paddingHorizontal: 20, borderRadius: 12 },
   saveBtnText: { color: '#fff', fontWeight: '900', fontSize: 13, letterSpacing: 0.3 },
 });
 
@@ -1018,7 +1018,7 @@ const createStyles = (colors: any, isDark = false) => {
     borderLeftWidth: 3, backgroundColor: colors.surfaceAlt, borderRadius: 8,
     minWidth: 140,
   },
-  themeRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 3 },
+  themeRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 4 },
   themeLabel: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   themeValue: { fontSize: 12, fontWeight: '600', color: colors.text, lineHeight: 16 },
 
@@ -1037,11 +1037,11 @@ const createStyles = (colors: any, isDark = false) => {
   scrollHint: { fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.4 },
   // Toolbar (zoom + PDF) on the right side of the Daily Plan card head
   toolbar: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  tbBtn: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 7, paddingVertical: 5, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  tbBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   tbBtnDisabled: { opacity: 0.35 },
-  tbBadge: { marginLeft: 2, backgroundColor: colors.primaryDark, borderRadius: 8, paddingHorizontal: 5, paddingVertical: 1, minWidth: 16, alignItems: 'center' },
+  tbBadge: { marginLeft: 2, backgroundColor: colors.primaryDark, borderRadius: 8, paddingHorizontal: 6, paddingVertical: 1, minWidth: 16, alignItems: 'center' },
   tbBadgeText: { fontSize: 9, fontWeight: '900', color: '#fff', letterSpacing: 0.2 },
-  tbZoomLabel: { paddingHorizontal: 6, paddingVertical: 5, minWidth: 38, alignItems: 'center', justifyContent: 'center' },
+  tbZoomLabel: { paddingHorizontal: 6, paddingVertical: 6, minWidth: 38, alignItems: 'center', justifyContent: 'center' },
   tbZoomLabelText: { fontSize: 11, fontWeight: '800', color: colors.textSecondary, fontVariant: ['tabular-nums'] as any, letterSpacing: 0.2 },
   tbDivider: { width: 1, height: 16, backgroundColor: colors.border, marginHorizontal: 4 },
   tbPdfText: { fontSize: 11, fontWeight: '800', color: colors.primary, letterSpacing: 0.4 },
@@ -1092,11 +1092,11 @@ const createStyles = (colors: any, isDark = false) => {
   mergeSub: { fontSize: 12, color: colors.textMuted, marginBottom: 8, lineHeight: 17 },
   mergeOpt: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12, paddingHorizontal: 4, borderTopWidth: 1, borderTopColor: hair },
   mergeOptText: { fontSize: 14, fontWeight: '700', color: colors.text },
-  runChip: { flexDirection: 'row', alignItems: 'center', gap: 3, alignSelf: 'flex-start', marginTop: 4, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 2, backgroundColor: colors.primary },
+  runChip: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', marginTop: 4, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, backgroundColor: colors.primary },
   runChipText: { fontSize: 10, fontWeight: '800', color: colors.onPrimary },
   shareChip: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.primary },
   cellTopic: { fontSize: 10, fontWeight: '500', fontStyle: 'italic', color: colors.textMuted, lineHeight: 13, marginTop: 2 },
-  presenterRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 4 },
+  presenterRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   cellPresenter: { fontSize: 12, fontWeight: '800', color: colors.text, lineHeight: 15 },
   cellEmpty: { fontSize: 11, color: colors.textMuted, opacity: 0.25, textAlign: 'center' },
 
@@ -1109,10 +1109,10 @@ const createStyles = (colors: any, isDark = false) => {
     borderWidth: 1, borderColor: colors.border,
     borderTopWidth: 3,
   },
-  statRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginBottom: 2 },
+  statRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 2 },
   statLabel: { fontSize: 9, fontWeight: '900', letterSpacing: 0.4 },
   statValue: { fontSize: 18, fontWeight: '900', color: colors.text, letterSpacing: -0.3 },
-  goalActualRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 4 },
+  goalActualRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   goalActualText: { fontSize: 10, fontWeight: '700', color: colors.textMuted, fontVariant: ['tabular-nums'] as any, letterSpacing: 0.2 },
   goalActualLoading: { fontSize: 10, fontStyle: 'italic', color: colors.textMuted, marginTop: 4 },
 

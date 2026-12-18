@@ -3,6 +3,7 @@
 // today's "Change". Share either to the group in one tap, and send each person
 // their own set-up as a notification. (backend routes/sector.py)
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -202,14 +203,14 @@ export default function SectorScreen() {
       {satNoBreakdown && (
         <View style={s.card}>
           <Text style={s.h}>No breakdown on a Saturday</Text>
-          <Text style={s.muted}>Saturday's numbers still come in from Bells. Use the arrows for Friday's or Monday's breakdown.</Text>
+          <HelpTip id="sector-saturday-s-numbers-still-come-in" style={s.muted}>Saturday's numbers still come in from Bells. Use the arrows for Friday's or Monday's breakdown.</HelpTip>
         </View>
       )}
 
       {!!q.data?.can_manage && !!q.data?.sector && mode === 'breakdown' && !satNoBreakdown && (
         <View style={s.card}>
           <Text style={s.h}>🗺️ Today's map</Text>
-          <Text style={s.muted}>Press Mark done and draw over the streets worked today in black, on top of the coloured areas. Remove anything that wasn't done, then Save the map: the black lines are kept and the coloured plan comes off.</Text>
+          <HelpTip id="sector-press-mark-done-and-draw" style={s.muted}>Press Mark done and draw over the streets worked today in black, on top of the coloured areas. Remove anything that wasn't done, then Save the map: the black lines are kept and the coloured plan comes off.</HelpTip>
           <SectorMap date={date} endOfDay />
         </View>
       )}
@@ -356,7 +357,7 @@ function SectorGoal({ date, current, currentPostcode, planned, suggested, onSave
         ? <SectorMap key={currentPostcode} date={date} />
         : <Text style={s.muted}>Save the postcode to open the sector map.</Text>}
       <Text style={s.label}>Sector goal</Text>
-      <Text style={s.muted}>Sign-ups for the whole sector. You get updates against it through the field.</Text>
+      <HelpTip id="sector-sign-ups-for-the-whole-sector" style={s.muted}>Sign-ups for the whole sector. You get updates against it through the field.</HelpTip>
       <View style={s.row}>
         <TextInput value={goal} onChangeText={setGoal} keyboardType="number-pad" placeholder={suggested ? String(suggested) : '12'}
           placeholderTextColor={c.textMuted} style={[s.input, s.small]} accessibilityLabel="Sector goal" />
@@ -572,7 +573,7 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
             <>
               <Text style={s.muted}>{p.hop || 'Shadow day'}. No sales goal or KPI today: set what they're learning and their focus.</Text>
               <Text style={s.label}>What I'm watching and tracking today</Text>
-              <Text style={s.muted}>One thing to watch their Coach do all day, and keep a tally of. It comes back at the breakdown.</Text>
+              <HelpTip id="sector-one-thing-to-watch-their" style={s.muted}>One thing to watch their Coach do all day, and keep a tally of. It comes back at the breakdown.</HelpTip>
               <TextInput value={watching} onChangeText={setWatching} placeholder={'e.g. how my Coach handles "I\'ll think about it"'}
                 placeholderTextColor={c.textMuted} style={s.input} maxLength={160} testID="setup-watching" />
             </>
@@ -629,7 +630,7 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
           <Chips items={opts?.change || []} value={focus} onPick={setFocus} s={s} c={c} highlight={y.change} />
           <TextInput value={focus} onChangeText={setFocus} placeholder="Or type it" placeholderTextColor={c.textMuted} style={s.input} />
           <Text style={s.label}>Positive</Text>
-          <Text style={s.muted}>Something they're doing well. It goes in their notifications through the field.</Text>
+          <HelpTip id="sector-something-they-re-doing-well-it" style={s.muted}>Something they're doing well. It goes in their notifications through the field.</HelpTip>
           {!!y.proud && y.proud !== positive && (
             <Pressable onPress={() => setPositive(y.proud)} style={s.hint} accessibilityRole="button">
               <Ionicons name="arrow-undo-outline" size={15} color={c.primary} />
@@ -640,7 +641,7 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
           {canPickCod && (
             <>
               <Text style={s.label}>Learning from the COD</Text>
-              <Text style={s.muted}>One thing to learn today, from their stage or below. At the breakdown the sector leader or a Coach can mark that they saw it done.</Text>
+              <HelpTip id="sector-one-thing-to-learn-today" style={s.muted}>One thing to learn today, from their stage or below. At the breakdown the sector leader or a Coach can mark that they saw it done.</HelpTip>
               {!!wf && !!wfLearn && cod !== wfLearn && (
                 <Pressable onPress={() => setCod(wfLearn)} style={s.hint} accessibilityRole="button">
                   <Ionicons name="flag-outline" size={15} color={c.primary} />
@@ -742,7 +743,7 @@ function Cod2Know({ p, onSaved, s, c }: any) {
   return (
     <View style={{ gap: 6 }} testID="bd-cod2">
       <Text style={s.label}>Today's COD 2: do you know it?</Text>
-      <Text style={s.muted}>Tick Know when you could explain it to someone. Your Coach signs off Do and Deliver on your COD.</Text>
+      <HelpTip id="sector-tick-know-when-you-could" style={s.muted}>Tick Know when you could explain it to someone. Your Coach signs off Do and Deliver on your COD.</HelpTip>
       {items.map((it) => {
         const known = (it.ladder || 0) >= 1;
         const late = d.behind.some((b) => b.module_id === it.module_id);
@@ -963,7 +964,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
           )}
           <CodObserved p={p} date={date} canMark={canMarkCod} onSaved={onSaved} s={s} c={c} />
           <Cod2Know p={p} onSaved={onSaved} s={s} c={c} />
-          <Text style={s.muted}>Ask each question and type their answer, so they do the talking. Vague answer? Ask "Like what?" until it's specific.</Text>
+          <HelpTip id="sector-ask-each-question-and-type" style={s.muted}>Ask each question and type their answer, so they do the talking. Vague answer? Ask "Like what?" until it's specific.</HelpTip>
           {!!p.shadow && (
             <>
               <Text style={s.label}>Shadow day: what did you notice? And what else?</Text>
@@ -1101,34 +1102,34 @@ const styles = (c: any) => StyleSheet.create({
   tabOn: { backgroundColor: c.primary, borderColor: c.primary },
   tabText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.text },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'center' },
-  dateText: { fontFamily: fonts.bodySemibold, fontSize: 14.5, color: c.text },
-  iconBtn: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
+  dateText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
+  iconBtn: { width: 34, height: 34, borderRadius: 18, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   card: { backgroundColor: c.background, borderRadius: 14, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10 },
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
-  label: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
-  tiny: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted },
-  input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
+  label: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
+  tiny: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
+  input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
   small: { width: 110 },
   gapLine: { fontFamily: fonts.body, fontSize: 14, color: c.text },
-  gapCard: { borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderLeftColor: c.primary, borderRadius: 10, padding: 10, gap: 3 },
-  gapKind: { fontFamily: fonts.bodySemibold, fontSize: 10.5, letterSpacing: 0.8, color: c.primary },
+  gapCard: { borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderLeftColor: c.primary, borderRadius: 10, padding: 10, gap: 4 },
+  gapKind: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.8, color: c.primary },
   gapTitle: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   numRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  numBox: { gap: 3, width: 72 },
+  numBox: { gap: 4, width: 72 },
   numInput: { textAlign: 'center', paddingHorizontal: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
   chipHi: { borderColor: c.primary },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   hint: { flexDirection: 'row', alignItems: 'center', gap: 6, padding: 10, borderRadius: 10, borderWidth: 1, borderColor: c.primary, backgroundColor: c.surface },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
   ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
-  preview: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.text },
+  preview: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.text },
 });

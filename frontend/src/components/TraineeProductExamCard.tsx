@@ -123,7 +123,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', paddingVertical: 4 },
   label: { fontSize: 12, fontWeight: '700', color: colors.textMuted },
   value: { fontSize: 13, fontWeight: '700', color: colors.text },
-  statusPill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, borderWidth: 1 },
+  statusPill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, borderWidth: 1 },
   statusText: { fontSize: 11, fontWeight: '800' },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 10, marginTop: 4 },
   btnText: { fontSize: 13, fontWeight: '800' },

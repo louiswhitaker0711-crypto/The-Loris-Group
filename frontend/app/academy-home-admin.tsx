@@ -6,6 +6,7 @@
  * (GET/PUT /academy/home)
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -102,7 +103,7 @@ export default function AcademyHomeAdmin() {
         </View>
 
         <Text style={s.h2}>First week stories</Text>
-        <Text style={s.muted}>A line from someone on the team about their first week, with a video link if you have one. Add their story only with their OK.</Text>
+        <HelpTip id="academy-home-admin-a-line-from-someone-on" style={s.muted}>A line from someone on the team about their first week, with a video link if you have one. Add their story only with their OK.</HelpTip>
         {stories.map((st, i) => (
           <View key={st.id || i} style={s.story}>
             <View style={s.row}>

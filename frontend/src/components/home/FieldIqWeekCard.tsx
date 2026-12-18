@@ -142,7 +142,7 @@ export default function FieldIqWeekCard() {
 const createStyles = (c: any) => StyleSheet.create({
   card: { borderRadius: 16, marginBottom: 12, padding: 14 },
   head: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 10 },
-  title: { fontFamily: fonts.displayWide, fontSize: 12.5, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
+  title: { fontFamily: fonts.displayWide, fontSize: 13, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
   sub: { fontFamily: fonts.mono, fontSize: 11, color: c.textMuted },
   goalRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
   big: { fontFamily: fonts.displayBlack, fontSize: 30, color: c.text },

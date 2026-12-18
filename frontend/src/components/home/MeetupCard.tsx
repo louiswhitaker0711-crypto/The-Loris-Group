@@ -43,11 +43,11 @@ export default function MeetupCard() {
 
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderWidth: 1.5, borderColor: c.primary, borderRadius: 18, padding: 16, marginBottom: 12, gap: 8 },
-  k: { fontFamily: fonts.bodyMedium, fontSize: 12.5, color: c.textMuted },
-  t: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  k: { fontFamily: fonts.bodyMedium, fontSize: 13, color: c.textMuted },
+  t: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   track: { height: 6, borderRadius: 3, backgroundColor: c.trackBg || c.border, overflow: 'hidden' },
   fill: { height: 6, borderRadius: 3, backgroundColor: c.primary },
-  sub: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  sub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   btn: { minHeight: 42, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
   btnT: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.onPrimary },
 });

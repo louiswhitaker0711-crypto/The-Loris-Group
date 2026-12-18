@@ -153,18 +153,18 @@ export default function PlannerGoalMenuScreen() {
 }
 
 const createS = (colors: any) => StyleSheet.create({
-  intro: { fontSize: 12.5, color: colors.textSecondary, lineHeight: 18, marginBottom: 14 },
-  loading: { color: colors.textMuted, textAlign: 'center', marginTop: 30 },
+  intro: { fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginBottom: 14 },
+  loading: { color: colors.textMuted, textAlign: 'center', marginTop: 32 },
   card: { backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, borderRadius: 14, padding: 14, marginBottom: 14 },
   cardTitle: { fontSize: 15, fontWeight: '900' },
-  cardHint: { fontSize: 11.5, color: colors.textMuted, marginTop: 2, marginBottom: 10 },
+  cardHint: { fontSize: 12, color: colors.textMuted, marginTop: 2, marginBottom: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   reorder: { alignItems: 'center' },
   input: { flex: 1, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingVertical: 8, paddingHorizontal: 10, fontSize: 13, color: colors.text },
   inputDisabled: { color: colors.textMuted },
-  addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 9, marginTop: 4, borderRadius: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border },
-  addText: { fontSize: 12.5, fontWeight: '700', color: colors.primary },
+  addBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, marginTop: 4, borderRadius: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border },
+  addText: { fontSize: 13, fontWeight: '700', color: colors.primary },
   footer: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingHorizontal: 14, paddingTop: 10, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
-  saveBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 13, borderRadius: 12, backgroundColor: colors.primary },
+  saveBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 14, borderRadius: 12, backgroundColor: colors.primary },
   saveText: { fontSize: 14, fontWeight: '800', color: colors.onPrimary },
 });

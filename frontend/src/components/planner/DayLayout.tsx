@@ -5,6 +5,7 @@
  * office timetable; the office's weekly plan lives in Schedule → Agenda.
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, ScrollView, TextInput, TouchableOpacity, Pressable, Switch, ActivityIndicator } from 'react-native';
 import { OriginModal as Modal } from '../ui/OriginModal';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -110,9 +111,9 @@ export function RowEditor({ layout, onClose, onSave }: {
             <Text style={s.edCancel}>Cancel</Text>
           </TouchableOpacity>
         </View>
-        <Text style={s.hint}>
+        <HelpTip id="DayLayout-just-for-you-set-the" style={s.hint}>
           Just for you. Set the order, the names and a usual time for each box on your day pages (24-hour, like 10:30, or blank), and switch off any you don't use. To give a box a time on one day only, use the clock box on that day.
-        </Text>
+        </HelpTip>
         <View style={s.edActions}>
           <TouchableOpacity onPress={() => setRows(sortByTime)} style={s.printBtn} accessibilityRole="button">
             <Ionicons name="time-outline" size={15} color={c.primary} />
@@ -165,7 +166,7 @@ export function RowEditor({ layout, onClose, onSave }: {
 }
 
 const styles = (c: any) => StyleSheet.create({
-  hint: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  hint: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   printBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, minHeight: 34, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   printTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   edRoot: { flex: 1, backgroundColor: c.page, paddingHorizontal: 16 },
@@ -179,6 +180,6 @@ const styles = (c: any) => StyleSheet.create({
   edLabel: { flex: 1, minWidth: 0, borderWidth: 1, borderColor: c.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 14, color: c.text, backgroundColor: c.background },
   edSheet: { alignItems: 'center' },
   edSheetTxt: { fontFamily: fonts.body, fontSize: 10, color: c.textMuted },
-  edSave: { marginTop: 10, borderRadius: 12, paddingVertical: 13, alignItems: 'center', backgroundColor: c.primary },
+  edSave: { marginTop: 10, borderRadius: 12, paddingVertical: 14, alignItems: 'center', backgroundColor: c.primary },
   edSaveTxt: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },
 });

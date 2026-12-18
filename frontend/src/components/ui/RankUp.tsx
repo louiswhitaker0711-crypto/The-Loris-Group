@@ -183,7 +183,7 @@ const styles = StyleSheet.create({
   },
   tapAnywhere: { fontSize: 11, color: 'rgba(255,255,255,0.5)', marginTop: 16 },
   subtitle: {
-    fontSize: 13.5, color: 'rgba(255,255,255,0.75)', marginTop: 8, textAlign: 'center',
+    fontSize: 14, color: 'rgba(255,255,255,0.75)', marginTop: 8, textAlign: 'center',
     maxWidth: 280, lineHeight: 19,
   },
 });

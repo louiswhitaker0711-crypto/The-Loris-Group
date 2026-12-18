@@ -35,7 +35,7 @@ export default function Day2Page() {
       <Section id="sk" n={1} title="Sticky products" sub="What every week is built on">
         <Teach>
           <Panel label="Sticky products" hi>
-            <Text style={[s.bold, { fontFamily: fonts.display, fontSize: 17 }]}>Milk · Eggs · Bread · Juice · Milkshakes · Butter · Yoghurt · Cheese</Text>
+            <Text style={[s.bold, { fontFamily: fonts.display, fontSize: 18 }]}>Milk · Eggs · Bread · Juice · Milkshakes · Butter · Yoghurt · Cheese</Text>
             <P muted small>The products customers reorder every week. They stay in the order, so the customer stays.</P>
           </Panel>
           <Points items={[
@@ -462,15 +462,15 @@ const x = StyleSheet.create({
   stepNText: { fontFamily: fonts.monoSemibold, fontSize: 12 },
   stepText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 15 },
   minis: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  mini: { flexGrow: 1, flexBasis: 140, borderWidth: 1, borderRadius: 12, padding: 12, gap: 3 },
+  mini: { flexGrow: 1, flexBasis: 140, borderWidth: 1, borderRadius: 12, padding: 12, gap: 4 },
   miniBig: { fontFamily: fonts.display, fontSize: 20 },
   chain: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   link: { fontFamily: fonts.bodyMedium, fontSize: 13, borderWidth: 1, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 4, overflow: 'hidden' },
   final: { borderRadius: 16, padding: 22, gap: 10, alignItems: 'center', marginBottom: 16 },
   finalTitle: { fontFamily: fonts.display, fontSize: 26 },
-  finalBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 13, marginTop: 6 },
+  finalBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, borderRadius: 999, paddingHorizontal: 22, paddingVertical: 14, marginTop: 6 },
   finalBtnText: { fontFamily: fonts.bodySemibold, fontSize: 16 },
   pitch: { borderWidth: 1, borderLeftWidth: 4, borderRadius: 12, padding: 14, gap: 8 },
-  dl: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 9 },
+  dl: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', borderWidth: 1.5, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 10 },
   dlText: { fontFamily: fonts.bodySemibold, fontSize: 15 },
 });

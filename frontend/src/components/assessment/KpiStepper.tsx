@@ -74,9 +74,9 @@ export function KpiStepper({ label, value, onChange, target, max = 200, disabled
 }
 
 const createStyles = (colors: any) => StyleSheet.create({
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7 },
-  label: { fontSize: 13.5, fontWeight: '600', color: colors.text },
-  target: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textMuted, marginTop: 1 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
+  label: { fontSize: 14, fontWeight: '600', color: colors.text },
+  target: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, marginTop: 1 },
   btn: {
     width: 36, height: 36, borderRadius: 18, alignItems: 'center', justifyContent: 'center',
     borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface,

@@ -438,11 +438,11 @@ const styles = StyleSheet.create({
   teamLogoTile: {
     width: CUBE_SIZE,
     height: CUBE_SIZE,
-    borderRadius: 13,
+    borderRadius: 14,
     backgroundColor: '#ffffff',
     alignItems: 'center',
     justifyContent: 'center',
-    padding: 5,
+    padding: 6,
   },
   // The white team look: the logo sits on the white band as it is.
   teamLogoBare: { width: '100%', height: '100%' },

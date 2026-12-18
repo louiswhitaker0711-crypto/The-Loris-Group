@@ -786,7 +786,7 @@ export default function HomeScreen() {
               hitSlop={{ top: 6, bottom: 6 }}
               style={{ marginTop: 8 }}
             >
-              <Text style={{ fontSize: 12.5, fontWeight: '700', color: colors.primary }}>
+              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.primary }}>
                 New here? How the path works →
               </Text>
             </TouchableOpacity>
@@ -1876,13 +1876,13 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // The date sits where the dark nebula's bright lobe drifts, and 11.5px inkMuted
   // measured 4.1:1 there (spec §6.5 wants ≥4.5:1 on ink) — so it runs inkText at
   // 0.92, which keeps the muted voice under the name and stays ≥5:1 on the lobe.
-  headerDate: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.inkText, opacity: 0.92, marginTop: 6, letterSpacing: 0.6 },
-  headerAvatar: { width: 48, height: 48, borderRadius: 15, borderWidth: 2, borderColor: surface.accent },
+  headerDate: { fontFamily: fonts.mono, fontSize: 12, color: colors.inkText, opacity: 0.92, marginTop: 6, letterSpacing: 0.6 },
+  headerAvatar: { width: 48, height: 48, borderRadius: 16, borderWidth: 2, borderColor: surface.accent },
   headerAvatarFallback: { backgroundColor: surface.mid, alignItems: 'center', justifyContent: 'center' },
   heroMarkWatermark: { position: 'absolute', right: -40, top: 10 },
   heroTeamMark: { position: 'absolute', right: -40, top: 10, width: 230, height: 230, opacity: 0.16 },
   heroTeamRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  heroTeamTile: { width: 44, height: 44, borderRadius: 13, backgroundColor: '#ffffff', padding: 5 },
+  heroTeamTile: { width: 44, height: 44, borderRadius: 14, backgroundColor: '#ffffff', padding: 6 },
   heroTeamLogoWide: { width: 190, height: 84, marginVertical: -6 },
   heroTeamName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 15, letterSpacing: 1.6, color: surface.text },
   poweredRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6 },
@@ -1896,7 +1896,7 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   levelMeta: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8 },
   levelName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text, flexShrink: 1 },
   levelSub: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted },
-  levelTrack: { height: 5, borderRadius: 3, backgroundColor: colors.surfaceAlt, overflow: 'hidden', marginTop: 7 },
+  levelTrack: { height: 5, borderRadius: 3, backgroundColor: colors.surfaceAlt, overflow: 'hidden', marginTop: 8 },
   levelFill: { height: 5, borderRadius: 3, backgroundColor: colors.primary },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 8, marginBottom: 10 },
   kickerBar: { width: 18, height: 3, borderRadius: 1.5, backgroundColor: colors.primary },
@@ -1923,11 +1923,11 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
     backgroundColor: colors.glass, borderWidth: 1, borderColor: colors.glassBorder,
   },
   bellBadge: {
-    position: 'absolute', top: -3, right: -5, minWidth: 17, height: 17, borderRadius: 9,
+    position: 'absolute', top: -3, right: -5, minWidth: 17, height: 17, borderRadius: 10,
     paddingHorizontal: 4, alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.red, borderWidth: 1.5, borderColor: colors.ink,
   },
-  bellBadgeText: { color: '#fff', fontSize: 9.5, fontWeight: '800' },
+  bellBadgeText: { color: '#fff', fontSize: 10, fontWeight: '800' },
 
 
   // Start Here banner (trainee) — a breathing GlowButton (gradient face, sheen, glow shadow)
@@ -1935,10 +1935,10 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
     justifyContent: 'flex-start', gap: 12,
     borderRadius: 18, paddingVertical: 18, paddingHorizontal: 18, marginBottom: 14,
   },
-  startHereTitle: { fontFamily: fonts.display, color: '#fff', fontSize: 17, fontWeight: '800' },
-  startHereSub: { color: 'rgba(255,255,255,0.9)', fontSize: 12.5, lineHeight: 18, marginTop: 3 },
+  startHereTitle: { fontFamily: fonts.display, color: '#fff', fontSize: 18, fontWeight: '800' },
+  startHereSub: { color: 'rgba(255,255,255,0.9)', fontSize: 13, lineHeight: 18, marginTop: 4 },
   startHereArrow: {
-    width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center',
+    width: 34, height: 34, borderRadius: 18, alignItems: 'center', justifyContent: 'center',
     backgroundColor: 'rgba(255,255,255,0.18)',
   },
 
@@ -1951,11 +1951,11 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // in the style, not the deprecated prop rnw warns about on every render)
   cardAccent: { position: 'absolute', left: 0, top: 16, bottom: 16, width: 3, borderRadius: 2, pointerEvents: 'none' },
   cardHeaderRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 10 },
-  cardTitle: { fontFamily: fonts.displayWide, fontSize: 12.5, letterSpacing: 0.9, textTransform: 'uppercase', color: colors.text },
-  cardLink: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: colors.primary },
-  cardLead: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: colors.textSecondary, marginBottom: 12 },
+  cardTitle: { fontFamily: fonts.displayWide, fontSize: 13, letterSpacing: 0.9, textTransform: 'uppercase', color: colors.text },
+  cardLink: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.primary },
+  cardLead: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: colors.textSecondary, marginBottom: 12 },
   // Ramp week: lead-in · the week's figure at 26px gradient · the tail.
-  rampLead: { fontFamily: fonts.body, fontSize: 13.5, color: colors.textSecondary },
+  rampLead: { fontFamily: fonts.body, fontSize: 14, color: colors.textSecondary },
   rampFigure: {
     fontFamily: fonts.displayBlack, // Unbounded: never add fontWeight
     fontSize: 26,
@@ -1971,8 +1971,8 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // Trainee journey
   journeyBars: { flexDirection: 'row', gap: 14 },
   // label · (tick when the phase is done) · count
-  journeyBarLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 5 },
-  journeyBarLabel: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.textSecondary },
+  journeyBarLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 6 },
+  journeyBarLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase', color: colors.textSecondary },
   journeyBarPct: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, marginLeft: 'auto' },
 
   // Team pulse
@@ -1986,43 +1986,43 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   pulseNumber: {
     fontFamily: fonts.displayBlack, fontSize: 26, letterSpacing: -0.8, color: colors.primary,
   },
-  pulseLabel: { fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.9, textTransform: 'uppercase', color: colors.textMuted, marginTop: 2 },
+  pulseLabel: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 0.9, textTransform: 'uppercase', color: colors.textMuted, marginTop: 2 },
   pulseWeek: { fontFamily: fonts.mono, fontSize: 9, color: colors.textMuted, marginTop: 2, letterSpacing: 0.3 },
-  pulseGoal: { fontFamily: fonts.mono, fontSize: 14, fontWeight: '700', color: colors.textMuted, marginBottom: 3 },
+  pulseGoal: { fontFamily: fonts.mono, fontSize: 14, fontWeight: '700', color: colors.textMuted, marginBottom: 4 },
   goalBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24 },
   goalCard: { width: '100%', maxWidth: 380, backgroundColor: colors.surface, borderRadius: 16, padding: 22, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 12 },
   goalTitle: { fontSize: 18, fontWeight: '800', color: colors.text, marginBottom: 6 },
   goalSub: { fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginBottom: 16 },
   goalInput: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, color: colors.text, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, marginBottom: 18 },
   goalRowBtns: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10 },
-  goalBtn: { paddingHorizontal: 18, paddingVertical: 11, borderRadius: 10, minWidth: 88, alignItems: 'center', justifyContent: 'center' },
+  goalBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 10, minWidth: 88, alignItems: 'center', justifyContent: 'center' },
   goalBtnGhost: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
   goalBtnGhostText: { color: colors.text, fontWeight: '700', fontSize: 15 },
   goalBtnPrimary: { backgroundColor: colors.primary },
   goalBtnPrimaryText: { color: colors.onPrimary, fontWeight: '800', fontSize: 15 },
   statusChips: { flex: 1, flexDirection: 'row', flexWrap: 'wrap', gap: 6, justifyContent: 'flex-end' },
-  statusChip: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6 },
+  statusChip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6 },
   statusChipText: { fontFamily: fonts.bodySemibold, fontSize: 11 },
 
   // Grading queue
   // "N waiting" — brand-gradient pill with a red glow (urgency without a red fill)
   awaitingChip: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, boxShadow: '0 4px 12px rgba(220,38,38,0.45)' },
-  awaitingChipText: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 0.6, textTransform: 'uppercase', color: '#fff' },
+  awaitingChipText: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.6, textTransform: 'uppercase', color: '#fff' },
   caughtUpRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  caughtUpText: { flex: 1, fontFamily: fonts.body, fontSize: 13.5, color: colors.textSecondary, lineHeight: 19 },
-  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 11 },
+  caughtUpText: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: colors.textSecondary, lineHeight: 19 },
+  gradeRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 12 },
   // Card title with a lit lime tick and a mono count, HUD style.
   hudTitle: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   hudTick: { width: 4, height: 14, borderRadius: 2, backgroundColor: brandLime, boxShadow: lks('0 0 8px rgba(34,208,236,0.8)') },
-  hudCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, borderWidth: 1, borderColor: colors.border },
+  hudCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, borderWidth: 1, borderColor: colors.border },
   // COD 1 / COD 2: how much is marked off.
-  codRow: { flexDirection: 'row', gap: 10, marginTop: 7 },
-  startToday: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 17, color: colors.text, marginTop: 3 },
-  signoffBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999, borderWidth: 1, borderColor: colors.primary },
-  signoffBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: colors.primary },
+  codRow: { flexDirection: 'row', gap: 10, marginTop: 8 },
+  startToday: { fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: colors.text, marginTop: 4 },
+  signoffBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', marginTop: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.primary },
+  signoffBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.primary },
   codMeter: { flex: 1, maxWidth: 150 },
-  codMeterHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 3 },
-  codMeterLabel: { fontFamily: fonts.mono, fontSize: 9.5, letterSpacing: 0.8, color: colors.textMuted },
+  codMeterHead: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'baseline', marginBottom: 4 },
+  codMeterLabel: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 0.8, color: colors.textMuted },
   codMeterValue: { fontFamily: fonts.mono, fontSize: 10, color: colors.textSecondary },
   codMeterDone: { color: greenText },
   codTrack: { height: 4, borderRadius: 2, backgroundColor: colors.surfaceAlt, overflow: 'hidden' },
@@ -2030,20 +2030,20 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   gradeBtn: { paddingHorizontal: 12, minHeight: 32, borderRadius: 999, justifyContent: 'center', backgroundColor: colors.ink },
   gradeBtnText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.inkText },
   gradeAvatar: {
-    width: 34, height: 34, borderRadius: 17, backgroundColor: colors.primary + '22',
+    width: 34, height: 34, borderRadius: 18, backgroundColor: colors.primary + '22',
     alignItems: 'center', justifyContent: 'center',
   },
   gradeAvatarText: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.primary },
-  gradeSub: { fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 0.2, color: colors.textMuted, marginTop: 2 },
-  behindChip: { backgroundColor: colors.yellowBg, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 5 },
+  gradeSub: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.2, color: colors.textMuted, marginTop: 2 },
+  behindChip: { backgroundColor: colors.yellowBg, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6 },
   behindChipText: { fontFamily: fonts.bodyBold, fontSize: 10, color: colors.yellow },
-  readChip: { backgroundColor: colors.greenBg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 5 },
+  readChip: { backgroundColor: colors.greenBg, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 6 },
   // 'greenText', not colors.green: the tick LABEL is text on greenBg (4.6:1).
   readChipText: { fontSize: 10, fontWeight: '800', color: greenText },
   unreadDot: { width: 7, height: 7, borderRadius: 4, backgroundColor: colors.textMuted, opacity: 0.45 },
   remindBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 3,
-    paddingHorizontal: 8, paddingVertical: 4, borderRadius: 7,
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8,
     borderWidth: 1, borderColor: colors.borderDark, backgroundColor: colors.surfaceAlt,
   },
   remindBtnText: { fontFamily: fonts.bodyBold, fontSize: 10, color: colors.primary },
@@ -2068,14 +2068,14 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   planRosterCount: { fontFamily: fonts.mono, fontSize: 13, fontWeight: '800', color: colors.primary },
   collapseHeaderRight: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   headerBar: { width: 64 },
-  planRosterRow: { flexDirection: 'row', alignItems: 'center', gap: 9, paddingVertical: 8, borderTopWidth: 1, borderTopColor: 'rgba(0,0,0,0.04)' },
-  planRosterName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13.5, color: colors.text },
+  planRosterRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, borderTopWidth: 1, borderTopColor: 'rgba(0,0,0,0.04)' },
+  planRosterName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text },
   planRosterMeta: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.textMuted },
 
   // Leader Breakdown (Team / Personal quality + sales, last week)
-  kpulseWhen: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textMuted, marginBottom: 8 },
-  kpulseLabel: { fontFamily: fonts.mono, fontSize: 9.5, color: colors.textMuted, letterSpacing: 1, marginBottom: 5 },
-  kpulseRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 7 },
+  kpulseWhen: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, marginBottom: 8 },
+  kpulseLabel: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, letterSpacing: 1, marginBottom: 6 },
+  kpulseRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   // Three per row: the tile is now a StatBlock well (26px Unbounded numeral +
   // gradient accent + mono caption), not a 13px mono pill.
   kpulseChip: {
@@ -2084,29 +2084,29 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
     backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border,
     flexBasis: '30%', flexGrow: 1, minWidth: 96,
   },
-  kpulseChipLabel: { fontSize: 8.5, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.3, textTransform: 'uppercase' },
+  kpulseChipLabel: { fontSize: 9, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.3, textTransform: 'uppercase' },
   kpulseChipValue: { fontFamily: fonts.mono, fontSize: 13, fontWeight: '800', color: colors.text, marginTop: 1 },
-  kpulseNote: { fontSize: 10, fontStyle: 'italic', color: colors.textMuted, marginTop: 7 },
+  kpulseNote: { fontSize: 10, fontStyle: 'italic', color: colors.textMuted, marginTop: 8 },
 
   // Weekly Planner hero (leaders) — big branded CTA that reflects today's state
   // Planner / bulletin CTAs — GlowButtons (gradient face, sheen, glow shadow; green tone for bulletins)
   plannerHero: { justifyContent: 'flex-start', gap: 12, borderRadius: 18, paddingVertical: 16, paddingHorizontal: 16, marginBottom: 14 },
   plannerHeroIcon: { width: 42, height: 42, borderRadius: 12, backgroundColor: 'rgba(255,255,255,0.16)', alignItems: 'center', justifyContent: 'center' },
   plannerHeroTitle: { fontFamily: fonts.display, fontSize: 16, fontWeight: '800', color: '#fff', letterSpacing: -0.2 },
-  plannerHeroSub: { fontFamily: fonts.body, fontSize: 11.5, color: 'rgba(255,255,255,0.85)', marginTop: 2, lineHeight: 16 },
-  checkTitle: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: colors.text },
-  checkSub: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, marginTop: 1 },
+  plannerHeroSub: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(255,255,255,0.85)', marginTop: 2, lineHeight: 16 },
+  checkTitle: { fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text },
+  checkSub: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginTop: 1 },
 
   // Team-health flags & briefing stats
   healthRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 },
-  healthText: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: colors.textSecondary, lineHeight: 17 },
-  trendRow: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  healthText: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: colors.textSecondary, lineHeight: 17 },
+  trendRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   // Five stages across 358px: let each column share the row and wrap its label
   // instead of running off the card (the Unbounded numerals are wider than the
   // mono ones they replaced).
 
   attentionBlock: { marginTop: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border },
-  attentionTitle: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textMuted, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
+  attentionTitle: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, letterSpacing: 1.2, textTransform: 'uppercase', marginBottom: 8 },
   attentionRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6 },
   attentionDot: { width: 8, height: 8, borderRadius: 4 },
   attentionName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text },
@@ -2114,10 +2114,10 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
 
   // Schedule
   scheduleEmpty: { fontFamily: fonts.body, fontSize: 13, color: colors.textMuted, lineHeight: 19 },
-  scheduleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9 },
+  scheduleRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10 },
   scheduleDot: { width: 8, height: 8, borderRadius: 4 },
-  scheduleTime: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.textSecondary, width: 96 },
-  scheduleTitle: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13.5, color: colors.text },
+  scheduleTime: { fontFamily: fonts.mono, fontSize: 12, color: colors.textSecondary, width: 96 },
+  scheduleTitle: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: colors.text },
 
   // Quick actions — SectionHead + a grid of paper DepthCards
   sectionHead: { marginTop: 6, marginBottom: 12 },

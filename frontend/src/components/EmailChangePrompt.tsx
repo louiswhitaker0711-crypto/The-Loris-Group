@@ -158,11 +158,11 @@ const createStyles = (c: any) => StyleSheet.create({
     borderWidth: 1, borderColor: c.border, borderRadius: 20, padding: 22,
   },
   iconBubble: {
-    width: 44, height: 44, borderRadius: 13, backgroundColor: c.primary,
+    width: 44, height: 44, borderRadius: 14, backgroundColor: c.primary,
     alignItems: 'center', justifyContent: 'center', marginBottom: 12,
   },
-  title: { fontFamily: fonts.display, fontSize: 19, color: c.text },
-  body: { fontFamily: fonts.body, fontSize: 13.5, color: c.textMuted, marginTop: 6, lineHeight: 19 },
+  title: { fontFamily: fonts.display, fontSize: 20, color: c.text },
+  body: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted, marginTop: 6, lineHeight: 19 },
   emailHighlight: { fontFamily: fonts.bodySemibold, color: c.text },
   input: {
     marginTop: 14, borderWidth: 1, borderColor: c.border, borderRadius: 12,
@@ -170,14 +170,14 @@ const createStyles = (c: any) => StyleSheet.create({
     fontSize: 15, color: c.text, backgroundColor: c.background,
   },
   codeInput: { fontFamily: fonts.mono, fontSize: 22, letterSpacing: 8, textAlign: 'center' },
-  linkTxt: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary, marginTop: 10 },
-  errorTxt: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: '#e5484d', marginTop: 10 },
+  linkTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary, marginTop: 10 },
+  errorTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: '#e5484d', marginTop: 10 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 18 },
   laterBtn: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10 },
-  laterTxt: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.textMuted },
+  laterTxt: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.textMuted },
   primaryBtn: {
     paddingHorizontal: 20, paddingVertical: 10, borderRadius: 10,
     backgroundColor: c.primary, minWidth: 110, alignItems: 'center',
   },
-  primaryTxt: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: c.onPrimary },
+  primaryTxt: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
 });

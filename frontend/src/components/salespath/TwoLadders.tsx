@@ -339,7 +339,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   sub: { fontSize: 12, color: colors.inkMuted, marginTop: 4, lineHeight: 17 },
   divider: { width: 1, backgroundColor: 'rgba(255,255,255,0.12)' },
   colHead: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 6 },
-  colHeadText: { fontFamily: fonts.displayWide, fontSize: 9.5, letterSpacing: 1 },
+  colHeadText: { fontFamily: fonts.displayWide, fontSize: 10, letterSpacing: 1 },
 
   // Skill tree: gutter (rail + nodes) | chips
   tree: { position: 'relative' },
@@ -352,7 +352,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   node: { width: GUTTER, height: ROW_H, alignItems: 'center', justifyContent: 'center' },
   halo: { position: 'absolute', width: COIN, height: COIN, borderRadius: COIN / 2 },
   coinEmoji: { fontSize: 12 },
-  dotDone: { width: 10, height: 10, borderRadius: 5, boxShadow: lks('0 0 6px rgba(10,155,203,0.7)') },
+  dotDone: { width: 10, height: 10, borderRadius: 6, boxShadow: lks('0 0 6px rgba(10,155,203,0.7)') },
   dotUpcoming: {
     width: 8, height: 8, borderRadius: 4, borderWidth: 1.5,
     borderColor: 'rgba(255,255,255,0.35)', backgroundColor: 'transparent',
@@ -365,8 +365,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   // in each column is where you are now.
   chip: {
     flex: 1, minWidth: 0, height: ROW_H - 4, marginLeft: CHIP_GAP,
-    flexDirection: 'row', alignItems: 'center', gap: 5,
-    paddingHorizontal: 7, borderRadius: 9,
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    paddingHorizontal: 8, borderRadius: 10,
     backgroundColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)',
   },
   chipDone: {
@@ -398,17 +398,17 @@ const createStyles = (colors: any) => StyleSheet.create({
   // the ones you already own. Locked labels stay at FULL inkMuted (7.2:1 on
   // the dimmed light chip, 6.5:1 on the dark one); the lock glyph and the
   // fainter chip carry the locked state instead.
-  stepText: { flex: 1, fontSize: 10.5, fontFamily: fonts.bodySemibold, color: colors.inkMuted },
+  stepText: { flex: 1, fontSize: 11, fontFamily: fonts.bodySemibold, color: colors.inkMuted },
   stepTextDone: { color: colors.inkText, opacity: 0.9 },
 
   nextTouch: { marginTop: 8 },
-  nextBox: { borderRadius: 14, padding: 9 },
-  nextKick: { fontFamily: fonts.displayWide, fontSize: 8.5, letterSpacing: 1 },
-  nextTitle: { fontSize: 12, fontFamily: fonts.bodyBold, color: colors.text, marginTop: 3, lineHeight: 16 },
-  nextSub: { fontSize: 10.5, color: colors.textSecondary, marginTop: 2, lineHeight: 14.5 },
+  nextBox: { borderRadius: 14, padding: 10 },
+  nextKick: { fontFamily: fonts.displayWide, fontSize: 9, letterSpacing: 1 },
+  nextTitle: { fontSize: 12, fontFamily: fonts.bodyBold, color: colors.text, marginTop: 4, lineHeight: 16 },
+  nextSub: { fontSize: 11, color: colors.textSecondary, marginTop: 2, lineHeight: 14.5 },
   goChip: {
-    alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 3,
-    marginTop: 6, paddingHorizontal: 9, paddingVertical: 3, borderRadius: 999,
+    alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4,
+    marginTop: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999,
     boxShadow: lks('0 4px 10px rgba(40,100,217,0.35)'),
   },
   nextGo: { fontSize: 11, fontFamily: fonts.bodyBold, color: '#fff' },

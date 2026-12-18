@@ -270,7 +270,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.surface },
   headerIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: `${colors.primary}1A`, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary },
   headerBtn: { padding: 6 },
-  title: { fontSize: 17, fontWeight: '900', color: colors.text },
+  title: { fontSize: 18, fontWeight: '900', color: colors.text },
   subtitle: { fontSize: 11, color: colors.textMuted, marginTop: 2 },
 
   repsRowWrap: { maxHeight: 56 },
@@ -297,7 +297,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   tallyDelta: { fontSize: 11, fontWeight: '900', color: colors.primary, height: 14 },
   tallyDeltaPlaceholder: { fontSize: 11, height: 14, opacity: 0 },
   tallyButtons: { flexDirection: 'row', gap: 6, marginTop: 6 },
-  tallyMinus: { width: 34, height: 34, borderRadius: 17, borderWidth: 1, borderColor: colors.borderDark, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
+  tallyMinus: { width: 34, height: 34, borderRadius: 18, borderWidth: 1, borderColor: colors.borderDark, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.background },
   tallyPlus: { width: 44, height: 44, borderRadius: 22, alignItems: 'center', justifyContent: 'center', backgroundColor: colors.primary, shadowColor: colors.primary, shadowOffset: { width: 0, height: 3 }, shadowOpacity: 0.35, shadowRadius: 5, elevation: 4 },
 
   saveRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 14, paddingTop: 12, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface },

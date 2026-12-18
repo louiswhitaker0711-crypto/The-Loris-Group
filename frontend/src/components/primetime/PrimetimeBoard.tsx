@@ -10,6 +10,7 @@
  * but you can't move them.
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, LayoutChangeEvent } from 'react-native';
 import Svg, { Polygon } from 'react-native-svg';
 import { Ionicons } from '@expo/vector-icons';
@@ -183,7 +184,7 @@ export default function PrimetimeBoard({ data, week, dayIndex, office, canEdit, 
 
   return (
     <View style={s.wrap}>
-      {board.length === 0 && <Text style={s.muted}>Nothing planned yet. Add a topic: who's running it, the topic, then who's watching and who's learning.</Text>}
+      {board.length === 0 && <HelpTip id="PrimetimeBoard-nothing-planned-yet-add-a" style={s.muted}>Nothing planned yet. Add a topic: who's running it, the topic, then who's watching and who's learning.</HelpTip>}
 
       {/* Triangles sit side by side on one line, like the whiteboard; they wrap
           only when the screen runs out of room. Pitch practice lists go under. */}
@@ -279,7 +280,7 @@ function TriangleCard({ b, s, c, nameOf, canPlace, canEdit, onHost, onTopic, onA
         </Pressable>
       )}
       {/* Top of the triangle: who's running it. */}
-      <View style={{ alignItems: 'center', gap: 3 }}>
+      <View style={{ alignItems: 'center', gap: 4 }}>
         <Text style={s.cornerHead}>Running it</Text>
         <Pressable onPress={mine ? onHost : undefined} disabled={!mine} style={s.host} accessibilityRole={mine ? 'button' : undefined}>
           <Text style={s.hostText} numberOfLines={1}>{nameOf(b.host_id) || 'Pick someone'}</Text>
@@ -351,22 +352,22 @@ const styles = (c: any) => StyleSheet.create({
   wrap: { gap: 10 },
   triRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, alignItems: 'flex-start' },
   triCard: { flexGrow: 1, flexBasis: 150, minWidth: 150, maxWidth: 210, paddingHorizontal: 8, paddingVertical: 8 },
-  card: { backgroundColor: c.background, borderRadius: 14, borderWidth: 1, borderColor: c.border, paddingHorizontal: 12, paddingVertical: 10, gap: 5 },
+  card: { backgroundColor: c.background, borderRadius: 14, borderWidth: 1, borderColor: c.border, paddingHorizontal: 12, paddingVertical: 10, gap: 6 },
   remove: { position: 'absolute', top: 8, right: 8, zIndex: 2 },
   rowBetween: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  host: { flexDirection: 'row', alignItems: 'center', gap: 5, backgroundColor: c.primary, borderRadius: 999, paddingHorizontal: 11, paddingVertical: 4, maxWidth: 220 },
+  host: { flexDirection: 'row', alignItems: 'center', gap: 6, backgroundColor: c.primary, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 4, maxWidth: 220 },
   hostText: { fontFamily: fonts.bodyBold, fontSize: 12, color: c.onPrimary },
   topicWrap: { position: 'absolute', alignItems: 'center', justifyContent: 'center' },
-  topicInput: { width: '100%', height: 30, textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 11.5, lineHeight: 14, color: c.text, padding: 0, overflow: 'hidden' },
-  topicText: { textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 11.5, lineHeight: 14, color: c.text },
+  topicInput: { width: '100%', height: 30, textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 14, color: c.text, padding: 0, overflow: 'hidden' },
+  topicText: { textAlign: 'center', fontFamily: fonts.bodyBold, fontSize: 12, lineHeight: 14, color: c.text },
   corners: { flexDirection: 'row', gap: 6 },
   corner: { flex: 1, gap: 4, alignItems: 'flex-start' },
-  cornerHead: { fontFamily: fonts.bodySemibold, fontSize: 9.5, letterSpacing: 0.5, textTransform: 'uppercase', color: c.primary },
-  person: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, maxWidth: '100%' },
-  personText: { fontFamily: fonts.bodySemibold, fontSize: 11.5, color: c.text, flexShrink: 1 },
+  cornerHead: { fontFamily: fonts.bodySemibold, fontSize: 10, letterSpacing: 0.5, textTransform: 'uppercase', color: c.primary },
+  person: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface, maxWidth: '100%' },
+  personText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.text, flexShrink: 1 },
   personX: { color: c.textMuted },
-  addPerson: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderStyle: 'dashed', borderColor: c.primary },
-  addPersonText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary },
+  addPerson: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 999, borderWidth: 1, borderStyle: 'dashed', borderColor: c.primary },
+  addPersonText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   listTitle: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   ppLine: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 6 },
   ppHost: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.primary },
@@ -375,14 +376,14 @@ const styles = (c: any) => StyleSheet.create({
   pickTitle: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.text },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   chipElsewhere: { opacity: 0.6 },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   addRow: { flexDirection: 'row', gap: 8 },
-  add: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 13, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.primary },
-  addText: { fontFamily: fonts.bodyBold, fontSize: 14.5, color: c.primary },
-  save: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingVertical: 14, borderRadius: 12, backgroundColor: c.primary },
+  add: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 14, borderRadius: 14, borderWidth: 1.5, borderStyle: 'dashed', borderColor: c.primary },
+  addText: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.primary },
+  save: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingVertical: 14, borderRadius: 12, backgroundColor: c.primary },
   saveText: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
-  small: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
+  small: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
 });

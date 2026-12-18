@@ -313,13 +313,13 @@ const s = StyleSheet.create({
   // first and last dot whether the topic wraps to one line or two.
   rail: { position: 'absolute', left: 3.5, top: 22, bottom: 22, width: 2, borderRadius: 1, overflow: 'hidden' },
   railFill: { position: 'absolute', top: 0, left: 0, right: 0, borderRadius: 1, minHeight: 4 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 9 },
-  dot: { width: 9, height: 9, borderRadius: 5 },
-  topic: { flex: 1, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 18 },
-  pendingNote: { fontFamily: fonts.body, fontSize: 11.5, marginTop: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 10 },
+  dot: { width: 9, height: 9, borderRadius: 6 },
+  topic: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 18 },
+  pendingNote: { fontFamily: fonts.body, fontSize: 12, marginTop: 2 },
   boxRow: { flexDirection: 'row' },
   // Flat key: Keycap's geometry, none of its bevel/drop shadow (see header).
   rung: { alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   // Unbounded SemiBold — never add fontWeight to displayWide (faux-bold on web)
-  boxLetter: { fontFamily: fonts.displayWide, fontSize: 10.5 },
+  boxLetter: { fontFamily: fonts.displayWide, fontSize: 11 },
 });

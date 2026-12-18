@@ -4,6 +4,7 @@
 // a Coach can start it by hand, restart it from tomorrow if someone needs to
 // go again, or stop it. Coaches see their people, Admins the office.
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -49,7 +50,7 @@ export default function CodCalendarWatch() {
   return (
     <View style={s.card} testID="cod-calendar-watch">
       <Text style={s.title}>📅 COD 2 calendars</Text>
-      <Text style={s.muted}>One topic (or a pair) a field day from the day after the evaluation. A day is taught once its items are at Know.</Text>
+      <HelpTip id="CodCalendarWatch-one-topic-or-a-pair" style={s.muted}>One topic (or a pair) a field day from the day after the evaluation. A day is taught once its items are at Know.</HelpTip>
       {people.length === 0 && <Text style={s.muted}>Nobody's on one right now.</Text>}
       {people.map((p) => (
         <Pressable key={p.user_id} onPress={() => manage(p.user_id, p.name)} style={s.row} accessibilityRole="button">
@@ -87,15 +88,15 @@ export default function CodCalendarWatch() {
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 4, marginBottom: 12 },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, marginBottom: 4 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 9, borderTopWidth: 1, borderTopColor: c.border },
+  muted: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginBottom: 4 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
   name: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
-  sub: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
-  behindTag: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, borderWidth: 1, borderColor: c.red },
-  behindText: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: c.red },
+  sub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  behindTag: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, borderWidth: 1, borderColor: c.red },
+  behindText: { fontFamily: fonts.bodyBold, fontSize: 12, color: c.red },
   toggle: { paddingTop: 8 },
   link: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, paddingTop: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
 });

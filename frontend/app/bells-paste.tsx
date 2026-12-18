@@ -5,6 +5,7 @@
 // Reads 🥇 🥈 ⭕️ lines, or plain text like "Mason 2G 1S 1R" or
 // "Mason - Gold 2, Silver 1, Round 1" (routes/bells_parser.py).
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -111,7 +112,7 @@ export default function BellsPasteScreen() {
 
       <View style={s.card}>
         <Text style={s.h}>2. Paste the message</Text>
-        <Text style={s.muted}>Copy the end-of-day message from the WhatsApp group and paste it here. One person per block (🥇 🥈 ⭕️ lines) or per line, like "Mason 2G 1S 1R".</Text>
+        <HelpTip id="bells-paste-copy-the-end-of-day-message-from" style={s.muted}>Copy the end-of-day message from the WhatsApp group and paste it here. One person per block (🥇 🥈 ⭕️ lines) or per line, like "Mason 2G 1S 1R".</HelpTip>
         <TextInput value={text} onChangeText={setText} multiline placeholder={'Mason 3\n🥇⭕️\n🥇\n🥈\n\nRosa 1G 1S 1R'}
           placeholderTextColor={c.textMuted} style={[s.input, { minHeight: 160 }]} textAlignVertical="top" />
         <Pressable onPress={read} disabled={!!busy || !text.trim()} style={[s.btn, (!!busy || !text.trim()) && { opacity: 0.5 }]} accessibilityRole="button">
@@ -186,26 +187,26 @@ const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 16, gap: 10 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   label: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text, flexShrink: 1 },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   iconBtn: { width: 32, height: 32, borderRadius: 16, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
   person: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 10, gap: 6 },
   personHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
-  pick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  pick: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   pickMissing: { borderColor: c.red || c.border },
   picker: { borderWidth: 1, borderColor: c.border, borderRadius: 10, padding: 8, gap: 2, backgroundColor: c.surface },
-  search: { borderWidth: 1, borderColor: c.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7, fontFamily: fonts.body, fontSize: 14, color: c.text, marginBottom: 4 },
+  search: { borderWidth: 1, borderColor: c.border, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 14, color: c.text, marginBottom: 4 },
   pickRow: { paddingVertical: 8, paddingHorizontal: 6 },
   pickText: { fontFamily: fonts.body, fontSize: 14, color: c.text },
   counts: { flexDirection: 'row', gap: 10, flexWrap: 'wrap' },
   count: { gap: 2, minWidth: 96 },
   stepper: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  countVal: { fontFamily: fonts.bodyBold, fontSize: 17, color: c.text, minWidth: 20, textAlign: 'center' },
+  countVal: { fontFamily: fonts.bodyBold, fontSize: 18, color: c.text, minWidth: 20, textAlign: 'center' },
 });

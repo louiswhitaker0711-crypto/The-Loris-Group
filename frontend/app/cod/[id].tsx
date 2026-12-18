@@ -362,7 +362,7 @@ export default function CodReaderScreen() {
                         <LinearGradient colors={GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.takeawayBadge}>
                           <Text style={styles.takeawayBadgeText}>{i + 1}</Text>
                         </LinearGradient>
-                        <Text style={[styles.takeawayText, { fontSize: 14.5, lineHeight: 21 }]}>{kt}</Text>
+                        <Text style={[styles.takeawayText, { fontSize: 15, lineHeight: 21 }]}>{kt}</Text>
                       </View>
                     ))}
                   </View>
@@ -440,32 +440,32 @@ const createStyles = (colors: any) => StyleSheet.create({
   screen: { flex: 1 },
   // Meta strip under the masthead — no fill, the page field shows through.
   header: { paddingHorizontal: 16, paddingTop: 2, paddingBottom: 12 },
-  eyebrow: { fontFamily: fonts.mono, fontSize: 9.5, color: colors.textSecondary, letterSpacing: 1.8 },
+  eyebrow: { fontFamily: fonts.mono, fontSize: 10, color: colors.textSecondary, letterSpacing: 1.8 },
   // The note's name, in full (wraps). Unbounded-Black — never stack fontWeight.
   title: {
     fontFamily: fonts.displayBlack, fontSize: 20, lineHeight: 26,
-    letterSpacing: -0.5, color: colors.text, marginTop: 5,
+    letterSpacing: -0.5, color: colors.text, marginTop: 6,
   },
-  metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 7, marginTop: 9 },
-  stageChip: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, borderWidth: 1 },
+  metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginTop: 10 },
+  stageChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, borderWidth: 1 },
   stageDot: { width: 6, height: 6, borderRadius: 3 },
   stageChipText: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 0.6 },
-  metaText: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textSecondary },
-  passedChip: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.greenBg },
-  passedChipText: { fontFamily: fonts.bodyBold, fontSize: 10.5, color: colors.text },
+  metaText: { fontFamily: fonts.mono, fontSize: 11, color: colors.textSecondary },
+  passedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.greenBg },
+  passedChipText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.text },
 
   segWrap: { marginHorizontal: 16, marginBottom: 12 },
 
   // Notes mode
-  lead: { fontFamily: fonts.bodyMedium, fontSize: 16.5, lineHeight: 26, color: colors.text, marginBottom: 18 },
+  lead: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 26, color: colors.text, marginBottom: 18 },
   callout: { borderRadius: 20, padding: 18, marginBottom: 20 },
   calloutLabel: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 1.5, color: colors.inkMuted, marginBottom: 12 },
   takeawayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  takeawayDot: { width: 6, height: 6, borderRadius: 3, marginTop: 7.5 },
-  takeawayDotInk: { width: 6, height: 6, borderRadius: 3, marginTop: 7.5, backgroundColor: colors.inkMuted },
+  takeawayDot: { width: 6, height: 6, borderRadius: 3, marginTop: 8 },
+  takeawayDotInk: { width: 6, height: 6, borderRadius: 3, marginTop: 8, backgroundColor: colors.inkMuted },
   takeawayText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, lineHeight: 20.5, color: colors.text },
   takeawayTextInk: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, lineHeight: 20.5, color: colors.inkText },
-  takeawayBadge: { width: 26, height: 26, borderRadius: 13, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
+  takeawayBadge: { width: 26, height: 26, borderRadius: 14, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   takeawayBadgeText: { fontFamily: fonts.displayWide, fontSize: 12, color: colors.textLight },
   notesLabel: { fontFamily: fonts.displayWide, fontSize: 11, color: colors.textSecondary, letterSpacing: 1.5, marginBottom: 10 },
   sourceRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 18, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.border },
@@ -490,13 +490,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   cardKicker: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 1.5 },
   // Unbounded-Black — never stack fontWeight on displayBlack.
   cardTitle: { fontFamily: fonts.displayBlack, fontSize: 22, color: colors.text, lineHeight: 28, letterSpacing: -0.6, marginTop: 8 },
-  cardLead: { fontFamily: fonts.body, fontSize: 14.5, lineHeight: 22, color: colors.textSecondary, marginTop: 12 },
+  cardLead: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: colors.textSecondary, marginTop: 12 },
   introMetaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 18 },
   introMetaChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 5,
+    flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6,
     borderRadius: 999, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border,
   },
-  introMetaText: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textSecondary },
+  introMetaText: { fontFamily: fonts.mono, fontSize: 11, color: colors.textSecondary },
   quizWaitText: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, textAlign: 'center', marginTop: 4 },
   doneBadge: { width: 84, height: 84, borderRadius: 42, alignItems: 'center', justifyContent: 'center' },
   doneBtn: { alignSelf: 'stretch', marginTop: 22, borderRadius: 16 },
@@ -508,10 +508,10 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface,
   },
   navBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 15,
+    flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 16,
     borderRadius: 14, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border,
   },
   navBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.text },
-  navBtnGradient: { flex: 1, borderRadius: 14, paddingVertical: 13, minHeight: 48 },
-  navBtnPrimaryText: { fontFamily: fonts.bodyBold, color: colors.textLight, fontSize: 14.5 },
+  navBtnGradient: { flex: 1, borderRadius: 14, paddingVertical: 14, minHeight: 48 },
+  navBtnPrimaryText: { fontFamily: fonts.bodyBold, color: colors.textLight, fontSize: 15 },
 });

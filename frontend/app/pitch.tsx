@@ -12,6 +12,7 @@
  * (GET/PUT /pitch, PUT /pitch/words; content in src/academy/pitch.ts)
  */
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, TextInput, Platform } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -191,7 +192,7 @@ export default function PitchScreen() {
         <View style={s.shell}>
           {tab === 'read' && (
             <>
-              {mode === 'pitch' && <Text style={s.muted}>What you’ll say at every door: four steps, about 30 seconds. Learn what each line is for, not just the words, so you always know where you are.</Text>}
+              {mode === 'pitch' && <HelpTip id="pitch-what-you-ll-say-at-every" style={s.muted}>What you’ll say at every door: four steps, about 30 seconds. Learn what each line is for, not just the words, so you always know where you are.</HelpTip>}
               <View style={s.full}>
                 <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 8 }}>
                   <View style={{ flex: 1, minWidth: 0 }}>
@@ -235,7 +236,7 @@ export default function PitchScreen() {
                     </View>
                   </>
                 ) : shownSteps.map((b) => (
-                  <View key={b.n} style={{ gap: 3 }}>
+                  <View key={b.n} style={{ gap: 4 }}>
                     <Text style={[s.kicker, { color: stepColour(b.c) }]}>{b.n} · {b.t}</Text>
                     {/* One line each, like the Owner's own pitch sheet. */}
                     {b.lines.map((l, i) => (
@@ -266,7 +267,7 @@ export default function PitchScreen() {
           {tab === 'say' && !locked('say') && (
             <>
               <Text style={s.h2}>Practise it 30 times</Text>
-              <Text style={s.muted}>The full pitch, start to finish, every time. Tick each one off as you go.</Text>
+              <HelpTip id="pitch-the-full-pitch-start-to" style={s.muted}>The full pitch, start to finish, every time. Tick each one off as you go.</HelpTip>
               {COUNTERS.map((x) => {
                 const n = st.counts[x.id] || 0;
                 return (
@@ -308,7 +309,7 @@ export default function PitchScreen() {
 
           {tab === 'learn' && !locked('learn') && (
             <>
-              <Text style={s.muted}>Each line is hidden down to its first couple of words. Say it out loud, then tap the line to check.</Text>
+              <HelpTip id="pitch-each-line-is-hidden-down" style={s.muted}>Each line is hidden down to its first couple of words. Say it out loud, then tap the line to check.</HelpTip>
               <View style={{ flexDirection: 'row', gap: 8 }}>
                 <Pressable onPress={() => update((p) => ({ ...p, shown: {} }))} style={s.btn}><Text style={s.btnT}>Hide all</Text></Pressable>
                 <Pressable onPress={() => update((p) => ({ ...p, shown: Object.fromEntries(shownSteps.flatMap((b) => b.lines.map((_, i) => [lineId(b.n, i), true]))) }))} style={s.btn}><Text style={s.btnT}>Show all</Text></Pressable>
@@ -357,7 +358,7 @@ const styles = (c: any) => StyleSheet.create({
   mode: { flex: 1, alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 12, borderRadius: 14, borderWidth: 1.5, borderColor: c.primary, backgroundColor: c.background },
   modeOn: { backgroundColor: c.primary },
   modeT: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
-  tabs: { flexDirection: 'row', gap: 4, margin: 12, marginBottom: 0, padding: 3, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  tabs: { flexDirection: 'row', gap: 4, margin: 12, marginBottom: 0, padding: 4, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   tab: { flex: 1, flexDirection: 'row', gap: 4, alignItems: 'center', justifyContent: 'center', paddingVertical: 8, borderRadius: 999 },
   tabOn: { backgroundColor: c.primary },
   tabT: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textMuted },
@@ -369,24 +370,24 @@ const styles = (c: any) => StyleSheet.create({
   muted: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   full: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, gap: 12 },
-  fullP: { fontFamily: fonts.bodyMedium, fontSize: 16.5, lineHeight: 25, color: c.text },
+  fullP: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 25, color: c.text },
   block: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderRadius: 14, overflow: 'hidden' },
   blockHead: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingTop: 14, paddingBottom: 4, flexWrap: 'wrap' },
-  num: { width: 28, height: 28, borderRadius: 7, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
+  num: { width: 28, height: 28, borderRadius: 8, borderWidth: 1.5, alignItems: 'center', justifyContent: 'center' },
   numT: { fontFamily: fonts.monoSemibold, fontSize: 12 },
-  blockT: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  blockT: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   job: { fontFamily: fonts.mono, fontSize: 11, color: c.textMuted, marginLeft: 'auto' },
-  line: { paddingHorizontal: 14, paddingVertical: 11, borderTopWidth: 1, borderTopColor: c.border, gap: 6 },
-  say: { fontFamily: fonts.bodySemibold, fontSize: 17, lineHeight: 25, color: c.text },
+  line: { paddingHorizontal: 14, paddingVertical: 12, borderTopWidth: 1, borderTopColor: c.border, gap: 6 },
+  say: { fontFamily: fonts.bodySemibold, fontSize: 18, lineHeight: 25, color: c.text },
   hiddenSay: { fontFamily: fonts.mono, fontSize: 15, color: c.textMuted, letterSpacing: 0.5 },
   q: { fontFamily: fonts.body, color: c.textMuted, fontStyle: 'italic' },
   why: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textMuted },
   whyB: { fontFamily: fonts.bodySemibold, color: c.text },
-  how: { flexDirection: 'row', gap: 8, backgroundColor: c.yellowBg, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 7 },
-  howB: { fontFamily: fonts.monoSemibold, fontSize: 10.5, color: c.yellow, paddingTop: 2 },
+  how: { flexDirection: 'row', gap: 8, backgroundColor: c.yellowBg, borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8 },
+  howB: { fontFamily: fonts.monoSemibold, fontSize: 11, color: c.yellow, paddingTop: 2 },
   howT: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.text },
-  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 5 },
-  tag: { fontFamily: fonts.mono, fontSize: 10.5, color: c.primary, backgroundColor: c.primary + '14', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
+  tags: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
+  tag: { fontFamily: fonts.mono, fontSize: 11, color: c.primary, backgroundColor: c.primary + '14', borderRadius: 999, paddingHorizontal: 8, paddingVertical: 2, overflow: 'hidden' },
   tagG: { color: c.yellow, backgroundColor: c.yellowBg },
   tagQ: { color: c.sgreenInk, backgroundColor: c.sgreenBg },
   after: { backgroundColor: c.ink, borderRadius: 14, padding: 16, gap: 6 },
@@ -401,7 +402,7 @@ const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 14, padding: 14, gap: 8 },
   tick: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', borderWidth: 1, borderColor: c.border, borderRadius: 10, padding: 10 },
   tickOn: { borderColor: c.sgreen, backgroundColor: c.sgreenBg },
-  tickT: { flex: 1, fontFamily: fonts.body, fontSize: 14.5, color: c.text },
+  tickT: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: c.text },
   tips: { gap: 10 },
   tip: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, gap: 2 },
   quiz: { backgroundColor: c.ink, borderRadius: 16, padding: 18, gap: 16 },
@@ -411,6 +412,6 @@ const styles = (c: any) => StyleSheet.create({
   optW: { backgroundColor: 'rgba(239,68,68,0.22)', borderColor: '#ff8a8a' },
   optT: { fontFamily: fonts.body, fontSize: 15, color: c.inkText },
   edit: { fontFamily: fonts.bodyMedium, fontSize: 16, lineHeight: 23, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, backgroundColor: c.surface, ...(Platform.OS === 'web' ? { outlineStyle: 'none' } : {}) } as any,
-  qw: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: c.inkMuted },
+  qw: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.inkMuted },
   score: { fontFamily: fonts.display, fontSize: 18, color: c.markOnInk },
 });

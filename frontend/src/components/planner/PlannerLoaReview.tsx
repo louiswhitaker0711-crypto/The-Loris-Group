@@ -141,7 +141,7 @@ const createStyles = (c: any) => StyleSheet.create({
   tabTxtOn: { color: c.onPrimary },
   weekTag: { marginLeft: 'auto', fontFamily: fonts.body, fontSize: 10, color: c.textMuted },
 
-  lbl: { fontFamily: fonts.bodyBold, fontSize: 9.5, letterSpacing: 0.4, textTransform: 'uppercase', color: c.textMuted, marginTop: 12, marginBottom: 6 },
+  lbl: { fontFamily: fonts.bodyBold, fontSize: 10, letterSpacing: 0.4, textTransform: 'uppercase', color: c.textMuted, marginTop: 12, marginBottom: 6 },
   avgRow: { flexDirection: 'row', backgroundColor: c.background, borderRadius: 10, paddingVertical: 10 },
   avgItem: { flex: 1, alignItems: 'center' },
   avgDivider: { borderRightWidth: 1, borderRightColor: c.border },

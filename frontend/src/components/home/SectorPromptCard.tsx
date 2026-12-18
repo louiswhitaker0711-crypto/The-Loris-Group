@@ -104,12 +104,12 @@ export default function SectorPromptCard() {
 
 const styles = (c: any) => StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16, backgroundColor: c.primary, marginBottom: 12 },
-  icon: { width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  icon: { width: 38, height: 38, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.onPrimary },
   sub: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.onPrimary, opacity: 0.9 },
   plain: { padding: 14, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, gap: 4, marginBottom: 12 },
   plainTitle: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   mapLink: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6, marginBottom: 6 },
   mapLinkText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
-  plainSub: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  plainSub: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
 });

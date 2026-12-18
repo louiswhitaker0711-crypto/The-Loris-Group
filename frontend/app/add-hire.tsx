@@ -286,7 +286,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   submitButtonText: {
     color: colors.textLight,
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '600',
   },
   leaderGrid: { gap: 8 },

@@ -227,7 +227,7 @@ function LineView({ l, c }: { l: Line; c: any }) {
         <Pressable onPress={() => Linking.openURL(l.url).catch(() => {})} accessibilityRole="link"
           style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 14, backgroundColor: c.primary }}>
           <Ionicons name="play-circle" size={30} color={c.onPrimary} />
-          <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 17, color: c.onPrimary }}>{l.title}</Text>
+          <Text style={{ flex: 1, fontFamily: fonts.bodyBold, fontSize: 18, color: c.onPrimary }}>{l.title}</Text>
         </Pressable>
       );
     case 'timer':

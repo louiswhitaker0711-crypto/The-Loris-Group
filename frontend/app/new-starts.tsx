@@ -1,4 +1,5 @@
 import { lk } from '../src/theme/look';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 /**
  * Set up today's new starts (route: /new-starts). The Owner's call
@@ -131,7 +132,7 @@ export default function NewStartsScreen() {
           ) : (
             <Text style={s.error}>{codeQ.error ? errText(codeQ.error) : 'Open this on the web app to show the QR code.'}</Text>
           )}
-          <Text style={s.hint}>They type their name and email, choose a password, and they’re in. The app then shows them how to add it to their home screen. This code works until midnight, or until you tap All done.</Text>
+          <HelpTip id="new-starts-they-type-their-name-and" style={s.hint}>They type their name and email, choose a password, and they’re in. The app then shows them how to add it to their home screen. This code works until midnight, or until you tap All done.</HelpTip>
         </View>
 
         {/* 2 ─ Who's in */}
@@ -198,7 +199,7 @@ export default function NewStartsScreen() {
                   <View style={s.qrBox}><QRCode value={joinLink(issued.join_token)} size={200} color={lk("#0c2340")} backgroundColor="#ffffff" /></View>
                 </>
               )}
-              <Text style={s.hint}>Either way, they choose their own password first. Their code works once, for 3 days.</Text>
+              <HelpTip id="new-starts-either-way-they-choose-their" style={s.hint}>Either way, they choose their own password first. Their code works once, for 3 days.</HelpTip>
               <Pressable onPress={() => setIssued(null)} style={[s.btn, s.btnPrimary]} accessibilityRole="button">
                 <Text style={s.btnPrimaryText}>Next person</Text>
               </Pressable>
@@ -241,7 +242,7 @@ const styles = (c: any) => StyleSheet.create({
   step: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   qrBox: { alignSelf: 'center', padding: 14, backgroundColor: '#ffffff', borderRadius: 16, borderWidth: 1, borderColor: c.border },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textMuted },
-  input: { fontFamily: fonts.body, fontSize: 17, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: c.surface },
+  input: { fontFamily: fonts.body, fontSize: 18, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: c.surface },
   btn: { borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8, alignItems: 'center' },
   iconBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   btnText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
@@ -251,10 +252,10 @@ const styles = (c: any) => StyleSheet.create({
   issuedName: { fontFamily: fonts.display, fontSize: 24, color: c.text },
   creds: { backgroundColor: c.surface, borderRadius: 14, padding: 14, gap: 2 },
   credLabel: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
-  credValue: { fontFamily: fonts.bodySemibold, fontSize: 17, color: c.text },
+  credValue: { fontFamily: fonts.bodySemibold, fontSize: 18, color: c.text },
   password: { fontFamily: fonts.monoSemibold, fontSize: 30, color: c.primary, letterSpacing: 1 },
   error: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.red },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
   rowName: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
-  rowSub: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  rowSub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
 });

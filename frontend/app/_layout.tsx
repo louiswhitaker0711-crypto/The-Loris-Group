@@ -250,7 +250,7 @@ function RootNavigator() {
           headerShadowVisible: false,
           headerTintColor: colors.text,
           // fontSize 17 matches the iOS default; web would otherwise use 18.
-          headerTitleStyle: { fontFamily: 'SpaceGrotesk-Bold', fontWeight: '700', fontSize: 17 },
+          headerTitleStyle: { fontFamily: 'SpaceGrotesk-Bold', fontWeight: '700', fontSize: 18 },
           // React Navigation centers the title on iOS native but LEFT-aligns it
           // on web/Android, so every stack-header screen looked different on the
           // PWA. Pin it centered everywhere to match the native app.

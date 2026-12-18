@@ -26,6 +26,7 @@
 import React, { useCallback, useEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, Platform, Linking, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
+import { HelpTip } from '../ui/HelpTip';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { apiService } from '../../api/client';
 import { toast } from '../../utils/toast';
@@ -686,12 +687,12 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
         <Text style={[s.small, { color: c.text }]}>{data?.days_ago === 1 ? 'Yesterday’s map' : 'A past day’s map'}: press Mark done and draw any streets you forgot. They go straight on the worked map in black, no need to save.</Text>
       )}
       {!!data?.can_draw && kind === 'move' && (
-        <Text style={s.small}>
+        <HelpTip id={`sector-map-move-${leads ? 'lead' : plans ? 'plan' : 'ba'}`} style={s.small}>
           {leads ? 'One finger moves the map. Press Plan areas or Mark done to draw.' : plans ? 'One finger moves the map. Press Plan areas to draw the hops\u2019 areas, Mark done to mark off your streets, or Request more streets to ask for more.' : 'One finger moves the map. Press Mark done to mark off your streets, or Request more streets to ask for more.'}
-        </Text>
+        </HelpTip>
       )}
       {drawing && (
-        <Text style={s.small}>
+        <HelpTip id={`sector-map-draw-${kind}`} style={s.small}>
           {kind === 'route' ? (routeTool === 'draw'
               ? `Draw the ${hopLabel(plans ? colour : (myColour || colour)).toLowerCase()} hop's route with one finger, the way they'll walk it: arrows show the way it's drawn. Draw on the side of the road they’ll work. `
               : `Tap the map where the ${routeTool === 'start' ? 'start' : 'finish'} flag goes. `)
@@ -702,7 +703,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
             : 'Draw over the streets you’ve done in black with one finger, on top of the coloured area. '}
           {snap ? 'Lines snap to the streets. ' : 'Freehand: lines stay where you draw them. '}
           Two fingers move and zoom. Tap a line to remove it.
-        </Text>
+        </HelpTip>
       )}
       {leads && (data?.requests || 0) > 0 && (
         <View style={s.requests}>
@@ -858,28 +859,28 @@ function HopsEditor({ date, data, onSaved, s, c }: any) {
 const styles = (c: any) => StyleSheet.create({
   info: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   code: { fontFamily: fonts.display, fontSize: 22, color: c.text },
-  line: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text, flexShrink: 1 },
+  line: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text, flexShrink: 1 },
   myHop: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-  bigDot: { width: 18, height: 18, borderRadius: 9 },
+  bigDot: { width: 18, height: 18, borderRadius: 10 },
   tools: { flexDirection: 'row', alignItems: 'center', gap: 12, flexWrap: 'wrap' },
-  seg: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, minWidth: 0, padding: 3, gap: 2, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-  segBtn: { flexGrow: 1, alignItems: 'center', paddingHorizontal: 8, paddingVertical: 7, borderRadius: 8 },
+  seg: { flexDirection: 'row', flexWrap: 'wrap', alignSelf: 'stretch', flexGrow: 1, flexShrink: 1, minWidth: 0, padding: 4, gap: 2, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  segBtn: { flexGrow: 1, alignItems: 'center', paddingHorizontal: 8, paddingVertical: 8, borderRadius: 8 },
   segOn: { backgroundColor: c.primary },
   segText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
-  undo: { position: 'absolute', left: 10, bottom: 24, zIndex: 1000, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 38, borderRadius: 19, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
+  undo: { position: 'absolute', left: 10, bottom: 24, zIndex: 1000, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, height: 38, borderRadius: 20, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
   switches: { flexDirection: 'row', alignItems: 'center', gap: 16, flexWrap: 'wrap' },
   switchRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 4 },
-  switch: { width: 38, height: 22, borderRadius: 11, backgroundColor: c.border, padding: 2, justifyContent: 'center' },
+  switch: { width: 38, height: 22, borderRadius: 12, backgroundColor: c.border, padding: 2, justifyContent: 'center' },
   switchOn: { backgroundColor: c.primary },
-  knob: { width: 18, height: 18, borderRadius: 9, backgroundColor: '#fff' },
+  knob: { width: 18, height: 18, borderRadius: 10, backgroundColor: '#fff' },
   knobOn: { alignSelf: 'flex-end' },
-  undoText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  undoText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   colours: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   swatchBtn: { width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: 'transparent' },
   swatchOn: { borderColor: c.text },
   mapBox: { borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   overlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 900 },
-  locate: { position: 'absolute', right: 10, bottom: 24, zIndex: 1000, width: 38, height: 38, borderRadius: 19, backgroundColor: c.background, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
+  locate: { position: 'absolute', right: 10, bottom: 24, zIndex: 1000, width: 38, height: 38, borderRadius: 20, backgroundColor: c.background, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   legend: { flexDirection: 'row', gap: 14, flexWrap: 'wrap' },
   key: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   swatch: { width: 18, height: 5, borderRadius: 3 },
@@ -889,15 +890,15 @@ const styles = (c: any) => StyleSheet.create({
   hops: { gap: 8, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   people: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   person: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1.5, borderColor: c.border, backgroundColor: c.background },
-  personText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
-  dotSm: { width: 10, height: 10, borderRadius: 5 },
+  personText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
+  dotSm: { width: 10, height: 10, borderRadius: 6 },
   requests: { gap: 6, padding: 12, borderRadius: 12, borderWidth: 1.5, borderColor: c.primary, backgroundColor: c.surface },
   reqRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingTop: 6, borderTopWidth: 1, borderTopColor: c.border },
   reqName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, alignSelf: 'flex-start', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  btnDark: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: '#000' },
+  btnDark: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: '#000' },
   btnDarkText: { fontFamily: fonts.bodyBold, fontSize: 14, color: '#fff' },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

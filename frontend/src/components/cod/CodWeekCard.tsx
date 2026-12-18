@@ -6,6 +6,7 @@
  * (GET /cod-focus/me → focus, next)
  */
 import React, { useMemo } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -34,7 +35,7 @@ export default function CodWeekCard({ week }: { week?: string }) {
         <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={s.kicker}>Your COD this week</Text>
           <Text style={s.title}>Pick your COD focus</Text>
-          <Text style={s.sub}>One thing to work on all week. It fills your set-up, and you look back on it at the breakdown.</Text>
+          <HelpTip id="CodWeekCard-one-thing-to-work-on" style={s.sub}>One thing to work on all week. It fills your set-up, and you look back on it at the breakdown.</HelpTip>
         </View>
         <Ionicons name="chevron-forward" size={18} color={c.textMuted} />
       </Pressable>
@@ -52,7 +53,7 @@ export default function CodWeekCard({ week }: { week?: string }) {
           </View>
         )}
         {!!next?.good?.length && (
-          <View style={{ gap: 3 }}>
+          <View style={{ gap: 4 }}>
             <Text style={s.kicker}>What good looks like</Text>
             {next.good.map((g) => <Text key={g} style={s.sub}>• {g}</Text>)}
           </View>
@@ -68,8 +69,8 @@ const styles = (c: any) => StyleSheet.create({
   cardPick: { borderColor: c.yellow },
   kicker: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
   title: { fontFamily: fonts.display, fontSize: 18, color: c.text },
-  sub: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  sub: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   next: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: c.primary + '10', borderRadius: 10, padding: 10 },
-  rung: { fontFamily: fonts.monoSemibold, fontSize: 11, color: c.onPrimary, backgroundColor: c.primary, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 3, overflow: 'hidden' },
+  rung: { fontFamily: fonts.monoSemibold, fontSize: 11, color: c.onPrimary, backgroundColor: c.primary, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, overflow: 'hidden' },
   nextText: { flex: 1, fontFamily: fonts.bodyMedium, fontSize: 14, lineHeight: 20, color: c.text },
 });

@@ -465,7 +465,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     marginBottom: 20,
   },
   sectionTitle: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '600',
     color: colors.text,
     marginBottom: 12,
@@ -528,7 +528,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   miniStatusBadge: {
     paddingHorizontal: 8,
-    paddingVertical: 3,
+    paddingVertical: 4,
     borderRadius: 4,
   },
   miniStatusText: {

@@ -6,6 +6,7 @@
  * on the day (POST /new-starts/signup/check, POST /new-starts/signup).
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../../src/components/ui/HelpTip';
 import { View, Text, TextInput, StyleSheet, Pressable, ActivityIndicator, Image, ScrollView, Platform } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -173,7 +174,7 @@ export default function SignupScreen() {
                 ))}
               </View>
             )}
-            <Text style={s.hint}>When you open it from your home screen, sign in with the email and password you just chose.</Text>
+            <HelpTip id="signup-when-you-open-it-from" style={s.hint}>When you open it from your home screen, sign in with the email and password you just chose.</HelpTip>
             <Pressable onPress={() => router.replace('/academy/1' as never)} style={s.btn} accessibilityRole="button" testID="signup-open-workbook">
               <Text style={s.btnText}>Open my Day 1 workbook</Text>
             </Pressable>
@@ -207,17 +208,17 @@ const styles = (c: any) => StyleSheet.create({
   h1: { fontFamily: fonts.display, fontSize: 28, color: c.text, textAlign: 'center' },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.textMuted, textAlign: 'center' },
   label: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
-  input: { fontFamily: fonts.body, fontSize: 17, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: c.background, width: '100%' },
+  input: { fontFamily: fonts.body, fontSize: 18, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 14, paddingVertical: 12, backgroundColor: c.background, width: '100%' },
   link: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
-  hint: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   error: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.red, textAlign: 'center' },
   btn: { borderWidth: 1, borderColor: c.border, borderRadius: 999, paddingHorizontal: 18, paddingVertical: 12, alignItems: 'center', width: '100%' },
   btnText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
-  btnPrimary: { backgroundColor: c.primary, borderColor: c.primary, paddingVertical: 15 },
+  btnPrimary: { backgroundColor: c.primary, borderColor: c.primary, paddingVertical: 16 },
   btnPrimaryText: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.onPrimary },
   steps: { width: '100%', backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 14, gap: 12 },
   stepRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  stepNum: { width: 30, height: 30, borderRadius: 15, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
+  stepNum: { width: 30, height: 30, borderRadius: 16, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
   stepNumText: { fontFamily: fonts.monoSemibold, fontSize: 14, color: c.onPrimary },
   stepTitle: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
 });

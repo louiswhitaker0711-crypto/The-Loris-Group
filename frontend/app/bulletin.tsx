@@ -566,7 +566,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   bannerWeek: { color: colors.inkMuted, fontWeight: '700', fontSize: 11, marginTop: 2 },
 
   boardCard: { backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1.5, overflow: 'hidden' },
-  boardHeader: { paddingHorizontal: 12, paddingVertical: 9 },
+  boardHeader: { paddingHorizontal: 12, paddingVertical: 10 },
   boardTitle: { fontWeight: '900', fontSize: 13, letterSpacing: 0.4 },
   boardEmpty: { padding: 18, alignItems: 'center' },
   boardEmptyText: { fontSize: 12, color: colors.textMuted, fontStyle: 'italic' },
@@ -577,7 +577,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   boardRowFirst: { backgroundColor: lk('rgba(34,208,236,0.10)') },
   rankBadge: {
-    backgroundColor: POSTER.mid, borderRadius: 6, paddingHorizontal: 7, paddingVertical: 4,
+    backgroundColor: POSTER.mid, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4,
     minWidth: 30, alignItems: 'center',
   },
   rankBadgeFirst: { backgroundColor: POSTER.lime },
@@ -599,7 +599,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   pickerBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.4)', justifyContent: 'flex-end' },
   pickerSheet: { borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24 },
   pickerHandle: { alignSelf: 'center', width: 38, height: 4, backgroundColor: colors.border, borderRadius: 2, marginBottom: 12 },
-  pickerTitle: { fontSize: 17, fontWeight: '900', color: colors.text, marginBottom: 12 },
+  pickerTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 12 },
   pickerRow: { paddingVertical: 12, paddingHorizontal: 6, borderBottomWidth: 0.5, borderBottomColor: colors.border },
   pickerRowActive: { backgroundColor: colors.surfaceAlt, borderRadius: 10 },
   pickerRowText: { fontSize: 14, fontWeight: '800', color: colors.text },

@@ -76,7 +76,7 @@ export default function PrimetimeDayBoard({ week, dayIndex, editable = true, sho
 }
 
 const styles = (c: any) => StyleSheet.create({
-  muted: { fontFamily: fonts.body, fontSize: 13.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   mine: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: c.surface },
-  mineText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  mineText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
 });

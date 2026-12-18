@@ -150,9 +150,9 @@ const createStyles = (c: any) => StyleSheet.create({
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   // Live indicator — a lit green dot (glow via boxShadow string; rnw → CSS).
   liveDot: { width: 8, height: 8, borderRadius: 4, backgroundColor: '#22c55e', boxShadow: '0 0 8px rgba(34,197,94,0.85)' },
-  title: { fontFamily: fonts.displayWide, fontSize: 12.5, letterSpacing: 0.9, textTransform: 'uppercase', color: c.inkText },
+  title: { fontFamily: fonts.displayWide, fontSize: 13, letterSpacing: 0.9, textTransform: 'uppercase', color: c.inkText },
   openRow: { flexDirection: 'row', alignItems: 'center', gap: 1 },
-  openTxt: { fontFamily: fonts.bodySemibold, fontSize: 11.5, color: c.inkText },
+  openTxt: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.inkText },
 
   // Inset well ON the ink block (a translucent white wash, not the page glass
   // token — it must read the same in both themes on the dark gradient).
@@ -161,7 +161,7 @@ const createStyles = (c: any) => StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.07)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.12)',
     borderRadius: 14, paddingVertical: 14, paddingHorizontal: 14,
   },
-  emptyTxt: { fontFamily: fonts.body, fontSize: 12.5, color: c.inkMuted, flex: 1 },
+  emptyTxt: { fontFamily: fonts.body, fontSize: 13, color: c.inkMuted, flex: 1 },
 
   statRow: { flexDirection: 'row', alignItems: 'center', marginTop: 16, paddingVertical: 2 },
   stat: { flex: 1 },

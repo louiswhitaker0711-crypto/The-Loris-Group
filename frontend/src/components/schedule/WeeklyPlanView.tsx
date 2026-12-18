@@ -972,7 +972,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
                       {isAdmin && (
                         <Pressable
                           onPress={() => update((c) => ({ ...c, photos: (c.photos || []).filter((_, j) => j !== i) }))}
-                          style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}
+                          style={{ position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 12, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center' }}
                           accessibilityRole="button" accessibilityLabel="Remove photo" hitSlop={6}
                         >
                           <Ionicons name="close" size={14} color={colors.onPrimary} />
@@ -1535,7 +1535,7 @@ const createStyles = (colors: any, isDark = false) => {
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   kickerBar: { width: 4, height: 18, borderRadius: 2 },
   kicker: {
-    flex: 1, fontFamily: fonts.displayWide, fontSize: 12.5, color: colors.text,
+    flex: 1, fontFamily: fonts.displayWide, fontSize: 13, color: colors.text,
     letterSpacing: 1.1, textTransform: 'uppercase',
   },
   subtitle: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginTop: 4, marginLeft: 12 },
@@ -1588,12 +1588,12 @@ const createStyles = (colors: any, isDark = false) => {
 
   // "Start this week" hero
   heroCard: { backgroundColor: colors.surface, borderRadius: 16, borderWidth: 1, borderColor: `${colors.primary}30`, padding: 16, marginBottom: 14, gap: 8, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 2 }, shadowOpacity: 0.08, shadowRadius: 6, elevation: 2 },
-  heroTitle: { fontFamily: fonts.display, fontSize: 17, fontWeight: '800', color: colors.text, letterSpacing: -0.2 },
+  heroTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '800', color: colors.text, letterSpacing: -0.2 },
   heroSub: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, lineHeight: 17, marginBottom: 2 },
-  heroBtnPrimary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 13 },
+  heroBtnPrimary: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 14 },
   heroBtnPrimaryText: { fontFamily: fonts.bodySemibold, color: colors.onPrimary, fontSize: 14, fontWeight: '800' },
   heroBtnRow: { flexDirection: 'row', gap: 8 },
-  heroBtnLight: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 11, borderRadius: 12, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.06)') },
+  heroBtnLight: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 12, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.06)') },
   heroBtnLightText: { fontFamily: fonts.bodySemibold, fontSize: 12, fontWeight: '700', color: colors.primary },
   heroDismiss: { alignSelf: 'center', paddingVertical: 4, paddingHorizontal: 8 },
   heroDismissText: { fontSize: 12, color: colors.textMuted, fontWeight: '600', textDecorationLine: 'underline' },
@@ -1605,7 +1605,7 @@ const createStyles = (colors: any, isDark = false) => {
   themeReadValue: { fontSize: 13, color: colors.text, paddingVertical: 2 },
   themesEmptyHint: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginBottom: 8, fontStyle: 'italic' },
   themeChipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
-  themeChip: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingVertical: 5, paddingHorizontal: 9, borderRadius: 999, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.05)') },
+  themeChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.05)') },
   themeChipText: { fontFamily: fonts.bodyMedium, fontSize: 11, fontWeight: '600', color: colors.primary },
 
   // Weekly Stats card (Goal / Leaders / ER's / Sales / Advancements)
@@ -1614,7 +1614,7 @@ const createStyles = (colors: any, isDark = false) => {
   statRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 4 },
   statLabel: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   statInput: { fontFamily: fonts.mono, fontSize: 18, fontWeight: '800', color: colors.text, paddingVertical: 2 },
-  goalActualRow: { flexDirection: 'row', alignItems: 'center', gap: 3, marginTop: 4 },
+  goalActualRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginTop: 4 },
   goalActualText: { fontSize: 10, fontWeight: '700', color: colors.textMuted, fontVariant: ['tabular-nums'] as any, letterSpacing: 0.2 },
   goalActualLoading: { fontSize: 10, fontStyle: 'italic', color: colors.textMuted, marginTop: 4 },
 
@@ -1637,18 +1637,18 @@ const createStyles = (colors: any, isDark = false) => {
   rowTimeRO: { fontSize: 11, color: colors.textMuted },
 
   // Fill · compact row header
-  fillRowHead: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingVertical: 2 },
+  fillRowHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 2 },
   fillRowLabel: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, fontWeight: '800', color: colors.text },
   fillRowTime: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted },
-  fillRowPill: { minWidth: 34, alignItems: 'center', paddingVertical: 2, paddingHorizontal: 7, borderRadius: 999, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
+  fillRowPill: { minWidth: 34, alignItems: 'center', paddingVertical: 2, paddingHorizontal: 8, borderRadius: 999, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
   fillRowPillDone: { backgroundColor: DONE_BG(isDark), borderColor: DONE_BORDER(isDark) },
   fillRowPillText: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '800', color: colors.textMuted },
   fillRowPillTextDone: { color: DONE_FG_SOFT(isDark) },
 
   oneOffTag: { alignSelf: 'flex-start', backgroundColor: WARN_BG(isDark), borderRadius: 4, paddingHorizontal: 4, paddingVertical: 1, marginTop: 2 },
-  oneOffTagText: { fontSize: 8, fontWeight: '800', color: WARN_FG(isDark), letterSpacing: 0.3, textTransform: 'uppercase' },
+  oneOffTagText: { fontSize: 9, fontWeight: '800', color: WARN_FG(isDark), letterSpacing: 0.3, textTransform: 'uppercase' },
 
-  addDayLink: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 7, paddingHorizontal: 4 },
+  addDayLink: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 4 },
   addDayLinkText: { fontSize: 11, fontWeight: '600', color: colors.textMuted },
   addDayRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, paddingVertical: 6, paddingHorizontal: 4 },
   addDayChip: { paddingVertical: 4, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.05)') },
@@ -1660,33 +1660,33 @@ const createStyles = (colors: any, isDark = false) => {
   dayHeaderCount: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.textMuted },
   slotCard: { backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, padding: 10, marginBottom: 8, shadowColor: colors.shadow, shadowOffset: { width: 0, height: 1 }, shadowOpacity: 0.06, shadowRadius: 4, elevation: 1 },
   slotCardFilled: { borderColor: 'rgba(34, 197, 94, 0.35)' },
-  slotHead: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 6 },
+  slotHead: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 6 },
   slotTime: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.primary },
   slotLabel: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13, fontWeight: '800', color: colors.text },
   oneOffSection: { marginTop: 4, marginBottom: 8, padding: 10, borderRadius: 12, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, backgroundColor: colors.surface },
-  oneOffSectionTitle: { fontSize: 10, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.4, textTransform: 'uppercase', marginBottom: 7 },
+  oneOffSectionTitle: { fontSize: 10, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.4, textTransform: 'uppercase', marginBottom: 8 },
   oneOffChipsRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  oneOffChip: { flexDirection: 'row', alignItems: 'center', gap: 3, maxWidth: '100%', paddingVertical: 4, paddingHorizontal: 9, borderRadius: 999, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.05)') },
+  oneOffChip: { flexDirection: 'row', alignItems: 'center', gap: 4, maxWidth: '100%', paddingVertical: 4, paddingHorizontal: 10, borderRadius: 999, borderWidth: 1, borderColor: `${colors.primary}30`, backgroundColor: lk('rgba(40, 100, 217, 0.05)') },
   oneOffChipText: { fontSize: 11, fontWeight: '700', color: colors.primary, flexShrink: 1 },
 
   // Structure view
   structInfo: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, paddingHorizontal: 4, marginBottom: 12 },
   structInfoText: { flex: 1, fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 16 },
   structFootnote: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 16, paddingHorizontal: 4, marginBottom: 14 },
-  activeDaysRow: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 4, marginBottom: 6 },
+  activeDaysRow: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 4, marginBottom: 6 },
   activeDaysText: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.2 },
 
   matchRow: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 8, borderRadius: 8, backgroundColor: colors.surfaceAlt, marginBottom: 2 },
   matchText: { flex: 1, fontSize: 11, color: colors.textMuted, fontWeight: '600' },
 
-  cell: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 5, paddingHorizontal: 4, borderTopWidth: 1, borderTopColor: hair },
+  cell: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, paddingVertical: 6, paddingHorizontal: 4, borderTopWidth: 1, borderTopColor: hair },
   cellFilled: { backgroundColor: fillWash },
   cellDay: { fontSize: 11, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.3 },
   // Presenter is the primary input — bolder, slightly larger
   cellPresenterInput: { fontFamily: fonts.bodySemibold, backgroundColor: colors.surfaceAlt, borderRadius: 6, paddingHorizontal: 8, paddingVertical: 6, fontSize: 13, fontWeight: '700', color: colors.text, borderWidth: 1, borderColor: colors.border },
   // Topic is now the secondary detail — smaller, muted
-  cellTimeInput: { fontFamily: fonts.mono, backgroundColor: 'transparent', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, fontSize: 11, color: colors.textSecondary, marginTop: 3, borderWidth: 1, borderColor: hair, borderStyle: 'dashed' },
-  cellTopicInput: { fontFamily: fonts.body, backgroundColor: 'transparent', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, fontSize: 11, fontWeight: '500', fontStyle: 'italic', color: colors.textMuted, marginTop: 3, borderWidth: 1, borderColor: hair, borderStyle: 'dashed' },
+  cellTimeInput: { fontFamily: fonts.mono, backgroundColor: 'transparent', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, fontSize: 11, color: colors.textSecondary, marginTop: 4, borderWidth: 1, borderColor: hair, borderStyle: 'dashed' },
+  cellTopicInput: { fontFamily: fonts.body, backgroundColor: 'transparent', borderRadius: 6, paddingHorizontal: 8, paddingVertical: 4, fontSize: 11, fontWeight: '500', fontStyle: 'italic', color: colors.textMuted, marginTop: 4, borderWidth: 1, borderColor: hair, borderStyle: 'dashed' },
   // Read-only versions for legacy non-admin path
   cellPresenterRO: { fontSize: 13, fontWeight: '700', color: colors.text, paddingVertical: 2 },
   cellTopicRO: { fontSize: 11, fontWeight: '500', fontStyle: 'italic', color: colors.textMuted, marginTop: 2 },
@@ -1694,13 +1694,13 @@ const createStyles = (colors: any, isDark = false) => {
   addRowBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.surface, borderRadius: 10, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed', paddingVertical: 12, marginTop: 4, marginBottom: 14 },
   addRowBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, fontWeight: '700', color: colors.primary },
 
-  hiddenNote: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 8 },
+  hiddenNote: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 8 },
   hiddenNoteText: { fontSize: 11, fontWeight: '600', color: colors.textMuted, textDecorationLine: 'underline' },
 
   publishRow: { flexDirection: 'row', gap: 10, marginTop: 8 },
   btnPrimary: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 14 },
   btnPrimaryText: { fontFamily: fonts.bodySemibold, color: colors.onPrimary, fontSize: 14, fontWeight: '800' },
-  btnSecondary: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 12, borderWidth: 1, borderColor: colors.primary, backgroundColor: lk('rgba(40, 100, 217, 0.06)') },
+  btnSecondary: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 14, paddingHorizontal: 16, borderRadius: 12, borderWidth: 1, borderColor: colors.primary, backgroundColor: lk('rgba(40, 100, 217, 0.06)') },
   btnSecondaryText: { color: colors.primary, fontSize: 13, fontWeight: '800' },
 
   btnLight: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },

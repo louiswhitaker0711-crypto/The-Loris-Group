@@ -42,9 +42,9 @@ export default function OfficeToggle({ style }: { style?: any }) {
 const createStyles = (colors: any) => StyleSheet.create({
   wrap: {
     flexDirection: 'row', alignItems: 'center', gap: 4,
-    backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: 3,
+    backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: 4,
   },
-  seg: { flex: 1, paddingVertical: 7, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center' },
+  seg: { flex: 1, paddingVertical: 8, paddingHorizontal: 8, borderRadius: 8, alignItems: 'center' },
   segActive: {
     backgroundColor: colors.background,
     shadowColor: '#000', shadowOpacity: 0.06, shadowRadius: 3, shadowOffset: { width: 0, height: 1 }, elevation: 1,

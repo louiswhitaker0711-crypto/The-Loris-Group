@@ -918,7 +918,7 @@ function TickGrid({ count, ticked, canEdit, onChange }: { count: number; ticked:
   const colors = useColors();
   const set = new Set(ticked || []);
   return (
-    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 8 }}>
+    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 8 }}>
       {Array.from({ length: count }, (_, i) => i + 1).map((n) => {
         const on = set.has(n);
         return (
@@ -934,7 +934,7 @@ function TickGrid({ count, ticked, canEdit, onChange }: { count: number; ticked:
             }}
             accessibilityLabel={`Box ${n}${on ? ', ticked' : ''}`}
             style={{
-              width: '9%', aspectRatio: 1, borderRadius: 7, borderWidth: 1,
+              width: '9%', aspectRatio: 1, borderRadius: 8, borderWidth: 1,
               borderColor: on ? colors.primary : colors.border,
               backgroundColor: on ? colors.primary : colors.surface,
               alignItems: 'center', justifyContent: 'center',
@@ -976,7 +976,7 @@ function GrowthKpis({ rows, goals, canEdit, onChange }: { rows: any[]; goals: Re
         const hit = goal > 0 && actual >= goal ? true : (r.hit === false ? false : null);
         return (
           <View key={k} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 10, backgroundColor: i % 2 ? colors.background : colors.surface }}>
-            <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '600', color: colors.text }}>{GROWTH_LABELS[k]}</Text>
+            <Text style={{ flex: 1, fontSize: 13, fontWeight: '600', color: colors.text }}>{GROWTH_LABELS[k]}</Text>
             <TextInput
               editable={canEdit}
               keyboardType="numeric"
@@ -985,7 +985,7 @@ function GrowthKpis({ rows, goals, canEdit, onChange }: { rows: any[]; goals: Re
               placeholderTextColor={colors.textMuted}
               onChangeText={(v) => onChange({ ...(goals || {}), [k]: parseInt(v.replace(/[^0-9]/g, ''), 10) || 0 })}
               maxLength={4}
-              style={{ width: 54, marginHorizontal: 4, paddingVertical: 5, borderRadius: 7, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, textAlign: 'center', fontWeight: '800', opacity: canEdit ? 1 : 0.6 }}
+              style={{ width: 54, marginHorizontal: 4, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, color: colors.text, textAlign: 'center', fontWeight: '800', opacity: canEdit ? 1 : 0.6 }}
             />
             <Text style={{ width: 44, textAlign: 'center', fontWeight: '800', color: colors.text }}>{actual}</Text>
             <View style={{ width: 44, alignItems: 'center' }}>
@@ -1004,13 +1004,13 @@ function GrowthKpis({ rows, goals, canEdit, onChange }: { rows: any[]; goals: Re
 function NewStartsDue({ rows }: { rows: any[] }) {
   const colors = useColors();
   if (!rows?.length) {
-    return <Text style={{ color: colors.textMuted, fontSize: 12.5, marginTop: 4 }}>No new starts due this month yet.</Text>;
+    return <Text style={{ color: colors.textMuted, fontSize: 13, marginTop: 4 }}>No new starts due this month yet.</Text>;
   }
   const fmt = (iso: string) => {
     const [y, m, d] = String(iso || '').split('-');
     return d ? `${d}/${m}` : '';
   };
-  const head = { color: colors.onPrimary, fontSize: 10.5, fontWeight: '800' as const, textAlign: 'center' as const };
+  const head = { color: colors.onPrimary, fontSize: 11, fontWeight: '800' as const, textAlign: 'center' as const };
   return (
     <View style={{ borderWidth: 1, borderColor: colors.border, borderRadius: 12, overflow: 'hidden', marginTop: 6 }}>
       <View style={{ flexDirection: 'row', backgroundColor: colors.primary, paddingVertical: 8, paddingHorizontal: 10 }}>
@@ -1021,9 +1021,9 @@ function NewStartsDue({ rows }: { rows: any[] }) {
       </View>
       {rows.map((r: any, i: number) => (
         <View key={r.id} style={{ flexDirection: 'row', alignItems: 'center', paddingVertical: 8, paddingHorizontal: 10, backgroundColor: i % 2 ? colors.background : colors.surface }}>
-          <Text style={{ flex: 1, fontSize: 12.5, fontWeight: '700', color: colors.text }} numberOfLines={1}>{r.name}</Text>
+          <Text style={{ flex: 1, fontSize: 13, fontWeight: '700', color: colors.text }} numberOfLines={1}>{r.name}</Text>
           <Text style={{ width: 50, textAlign: 'center', fontSize: 12, color: colors.text }}>{fmt(r.start_date)}</Text>
-          <Text style={{ width: 66, textAlign: 'center', fontSize: 12.5, fontWeight: '800', color: colors.text }}>{r.sign_ups_first_3 ?? '–'}</Text>
+          <Text style={{ width: 66, textAlign: 'center', fontSize: 13, fontWeight: '800', color: colors.text }}>{r.sign_ups_first_3 ?? '–'}</Text>
           <View style={{ width: 66, alignItems: 'center' }}>
             {r.completed_6
               ? <Ionicons name="checkmark-circle" size={18} color={colors.green} />
@@ -1141,12 +1141,12 @@ const createS = (colors: any) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   title: { fontFamily: fonts.bodyBold, fontSize: 22, color: colors.text },
   subtitle: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.textSecondary },
-  savePill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 5, paddingHorizontal: 10, borderRadius: 999, backgroundColor: lk('rgba(40, 100, 217,0.1)') },
+  savePill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 999, backgroundColor: lk('rgba(40, 100, 217,0.1)') },
   savePillText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.primary },
   printBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, height: 36, paddingHorizontal: 12, borderRadius: 10, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
-  printBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: colors.text },
+  printBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.text },
   monthNav: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  monthPill: { flexDirection: 'row', alignItems: 'center', gap: 7, height: 36, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
+  monthPill: { flexDirection: 'row', alignItems: 'center', gap: 8, height: 36, paddingHorizontal: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   monthBtn: { width: 36, height: 36, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   monthLabel: { fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.text },
   monthSubLabel: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginTop: 1 },
@@ -1154,7 +1154,7 @@ const createS = (colors: any) => StyleSheet.create({
   ringsCard: { backgroundColor: colors.surface, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: colors.border, marginBottom: 12 },
   ringsTitle: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.textMuted, letterSpacing: 0.6, textTransform: 'uppercase', marginBottom: 10 },
   ringsRow: { flexDirection: 'row', justifyContent: 'space-around', alignItems: 'center', flexWrap: 'wrap', gap: 6 },
-  aiBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 999, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}1A` },
+  aiBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}1A` },
   aiBtnText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.primary },
   aiBtnInline: { width: 24, height: 24, borderRadius: 12, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}1A`, marginLeft: 6 },
   reminderTitle: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.yellow },
@@ -1162,11 +1162,11 @@ const createS = (colors: any) => StyleSheet.create({
   reminderBtn: { paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, backgroundColor: colors.yellow },
   reminderBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: '#fff' },
   startCard: { alignItems: 'center', padding: 20, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, gap: 8, marginBottom: 14 },
-  startTitle: { fontFamily: fonts.bodyBold, fontSize: 17, color: colors.text },
+  startTitle: { fontFamily: fonts.bodyBold, fontSize: 18, color: colors.text },
   startText: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, textAlign: 'center', lineHeight: 17 },
   startBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingVertical: 10, paddingHorizontal: 16, borderRadius: 10, backgroundColor: colors.primary, marginTop: 4 },
   startBtnText: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.onPrimary },
-  empty: { alignItems: 'center', padding: 30, gap: 10 },
+  empty: { alignItems: 'center', padding: 32, gap: 10 },
   emptyText: { color: colors.textMuted, fontFamily: fonts.body, fontSize: 13, textAlign: 'center' },
   section: { backgroundColor: colors.surface, borderRadius: 14, padding: 14, borderWidth: 1, borderColor: colors.border, marginBottom: 12 },
   sectionHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
@@ -1184,11 +1184,11 @@ const createS = (colors: any) => StyleSheet.create({
   tblHeader: { flexDirection: 'row', gap: 6, paddingHorizontal: 4, paddingVertical: 6, borderBottomWidth: 1, borderBottomColor: colors.border },
   tblHCell: { fontFamily: fonts.bodyBold, fontSize: 10, color: colors.textMuted, textTransform: 'uppercase', letterSpacing: 0.5 },
   tblRow: { flexDirection: 'row', gap: 6, paddingVertical: 4, alignItems: 'center' },
-  tblInput: { minWidth: 0, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 6, paddingVertical: 7, paddingHorizontal: 8, fontFamily: fonts.body, fontSize: 12, color: colors.text },
+  tblInput: { minWidth: 0, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 6, paddingVertical: 8, paddingHorizontal: 8, fontFamily: fonts.body, fontSize: 12, color: colors.text },
   tblTotal: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', marginTop: 6, paddingTop: 6, borderTopWidth: 1, borderTopColor: colors.border },
   tblTotalLabel: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textMuted },
   tblTotalNum: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.text },
-  addRowBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 8, marginTop: 6, borderRadius: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, backgroundColor: lk('rgba(40, 100, 217,0.04)') },
+  addRowBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 8, marginTop: 6, borderRadius: 8, borderWidth: 1, borderStyle: 'dashed', borderColor: colors.border, backgroundColor: lk('rgba(40, 100, 217,0.04)') },
   addRowText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.primary },
   swotGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   swotCell: { width: '48%', borderWidth: 2, borderRadius: 10, padding: 8, backgroundColor: colors.background },
@@ -1210,7 +1210,7 @@ const createS = (colors: any) => StyleSheet.create({
   monthRowActive: { backgroundColor: lk('rgba(40, 100, 217,0.08)') },
   monthRowText: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: colors.text },
   learnRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6 },
-  learnInput: { minWidth: 0, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 6, paddingVertical: 7, paddingHorizontal: 8, fontFamily: fonts.body, fontSize: 12, color: colors.text },
+  learnInput: { minWidth: 0, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 6, paddingVertical: 8, paddingHorizontal: 8, fontFamily: fonts.body, fontSize: 12, color: colors.text },
 });
 
 /* __theme_static_fallback__ */

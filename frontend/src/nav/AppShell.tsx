@@ -414,7 +414,7 @@ function TabStrip({ tabs, activeKey, onClose, topInset, onMenu, unread, inboxAct
         return (
           <View style={{ flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, height: phone ? 46 : TAB_H, paddingLeft: phone ? 0 : 14 }}>
             {cur ? <Ionicons name={cur.icon as any} size={17} color={surface.barAccent} /> : null}
-            <Text style={{ color: C.text, fontSize: 15.5, fontFamily: fonts.bodySemibold }} numberOfLines={1}>{cur?.label || ''}</Text>
+            <Text style={{ color: C.text, fontSize: 16, fontFamily: fonts.bodySemibold }} numberOfLines={1}>{cur?.label || ''}</Text>
           </View>
         );
       })()}
@@ -526,31 +526,31 @@ const s = StyleSheet.create({
   rowActive: { backgroundColor: C.activeBg },
   rowLabel: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: '#cdd6de' },
   activeBar: { position: 'absolute', left: -10, top: 9, bottom: 9, width: 3, borderRadius: 2, backgroundColor: C.lime, boxShadow: lks('0 0 10px rgba(34,208,236,0.8)') } as any,
-  railItem: { alignItems: 'center', justifyContent: 'center', height: 56, borderRadius: 12, marginBottom: 4, gap: 3 },
-  railLabel: { fontFamily: fonts.bodySemibold, fontSize: 9.5, color: C.muted, maxWidth: RAIL_W - 14 },
+  railItem: { alignItems: 'center', justifyContent: 'center', height: 56, borderRadius: 12, marginBottom: 4, gap: 4 },
+  railLabel: { fontFamily: fonts.bodySemibold, fontSize: 10, color: C.muted, maxWidth: RAIL_W - 14 },
   railRule: { height: 1, backgroundColor: C.sideEdge, marginVertical: 6, marginHorizontal: 8 },
   tip: { position: 'absolute', left: RAIL_W - 4, top: 14, backgroundColor: lk('#163e7a'), paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.25)'), zIndex: 99, boxShadow: '0 8px 20px rgba(0,0,0,0.35)' } as any,
   tipText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: C.text, whiteSpace: 'nowrap' } as any,
   foot: { borderTopWidth: 1, borderTopColor: C.sideEdge, padding: 10, gap: 4 },
   me: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 8, borderRadius: 12 },
   meRail: { padding: 6, justifyContent: 'center' },
-  avatar: { width: 34, height: 34, borderRadius: 17, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' },
+  avatar: { width: 34, height: 34, borderRadius: 18, backgroundColor: C.lime, alignItems: 'center', justifyContent: 'center' },
   avatarText: { fontFamily: fonts.bodyBold, fontSize: 13, color: C.onLime },
-  meName: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: C.text },
+  meName: { fontFamily: fonts.bodySemibold, fontSize: 14, color: C.text },
   meRole: { fontFamily: fonts.mono, fontSize: 10, color: C.muted, marginTop: 1, letterSpacing: 0.6 },
 
   strip: { flexDirection: 'row', alignItems: 'flex-end', backgroundColor: C.side, borderBottomWidth: 1, borderBottomColor: C.sideEdge, zIndex: 20 },
   menuBtn: { width: 48, height: 46, alignItems: 'center', justifyContent: 'center' },
   bell: { width: 48, height: TAB_H, alignItems: 'center', justifyContent: 'center' },
-  bellBadge: { position: 'absolute', top: 5, right: 5, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 9,
+  bellBadge: { position: 'absolute', top: 5, right: 5, minWidth: 18, height: 18, paddingHorizontal: 4, borderRadius: 10,
     backgroundColor: '#ef4444', borderWidth: 1.5, borderColor: C.side, alignItems: 'center', justifyContent: 'center' },
-  badge: { minWidth: 20, height: 20, paddingHorizontal: 5, borderRadius: 10, backgroundColor: '#ef4444', alignItems: 'center', justifyContent: 'center' },
+  badge: { minWidth: 20, height: 20, paddingHorizontal: 6, borderRadius: 10, backgroundColor: '#ef4444', alignItems: 'center', justifyContent: 'center' },
   badgeRail: { position: 'absolute', top: 4, right: 12, minWidth: 18, height: 18, borderWidth: 1.5, borderColor: C.side },
-  badgeText: { fontFamily: fonts.bodyBold, fontSize: 10.5, lineHeight: 13, color: '#ffffff', fontVariant: ['tabular-nums'] as any },
-  tab: { flexDirection: 'row', alignItems: 'center', gap: 7, height: TAB_H - 4, paddingLeft: 12, paddingRight: 6, marginRight: 2, borderTopLeftRadius: 10, borderTopRightRadius: 10, maxWidth: 220, minWidth: 0 },
+  badgeText: { fontFamily: fonts.bodyBold, fontSize: 11, lineHeight: 13, color: '#ffffff', fontVariant: ['tabular-nums'] as any },
+  tab: { flexDirection: 'row', alignItems: 'center', gap: 8, height: TAB_H - 4, paddingLeft: 12, paddingRight: 6, marginRight: 2, borderTopLeftRadius: 10, borderTopRightRadius: 10, maxWidth: 220, minWidth: 0 },
   tabPhone: { height: 40, paddingLeft: 10 },
   tabTopLine: { position: 'absolute', left: 10, right: 10, top: 0, height: 2, borderRadius: 1, backgroundColor: C.lime, boxShadow: lks('0 0 8px rgba(34,208,236,0.7)') } as any,
-  tabText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, flexShrink: 1 },
+  tabText: { fontFamily: fonts.bodySemibold, fontSize: 13, flexShrink: 1 },
   tabClose: { width: 22, height: 22, borderRadius: 6, alignItems: 'center', justifyContent: 'center' },
 
   backdrop: { backgroundColor: lk('rgba(6,14,24,0.55)') },

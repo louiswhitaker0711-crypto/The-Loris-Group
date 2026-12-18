@@ -89,10 +89,10 @@ export default function HomeSearch() {
 
 const styles = (c: any) => StyleSheet.create({
   wrap: { marginBottom: 12 },
-  bar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 9 },
+  bar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10 },
   input: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: c.text, paddingVertical: 0 },
   list: { marginTop: 6, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 12, overflow: 'hidden' },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 11, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 12, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: c.border },
   rowTxt: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   none: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, padding: 12 },
 });

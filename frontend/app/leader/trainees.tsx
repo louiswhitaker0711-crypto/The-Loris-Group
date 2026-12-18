@@ -203,7 +203,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     marginBottom: 10,
   },
   avatar: {
-    width: 42, height: 42, borderRadius: 21, backgroundColor: colors.primaryDark,
+    width: 42, height: 42, borderRadius: 22, backgroundColor: colors.primaryDark,
     alignItems: 'center', justifyContent: 'center',
   },
   // White initials on every avatar fill (primaryDark / leader green / hire amber).

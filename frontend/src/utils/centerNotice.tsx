@@ -129,7 +129,7 @@ const styles = StyleSheet.create({
     width: '100%',
     maxWidth: 320,
     alignItems: 'center',
-    paddingVertical: 26,
+    paddingVertical: 24,
     paddingHorizontal: 22,
     borderRadius: 20,
     borderWidth: 1.5,

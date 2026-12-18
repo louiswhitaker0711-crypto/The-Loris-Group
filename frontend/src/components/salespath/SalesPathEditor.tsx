@@ -162,16 +162,16 @@ const createStyles = (colors: any) => StyleSheet.create({
     fontSize: 11, fontWeight: '900', letterSpacing: 0.5, textTransform: 'uppercase',
     color: colors.textMuted, marginTop: 14, marginBottom: 6,
   },
-  levelLabel: { fontSize: 11.5, fontWeight: '800', color: colors.primary, marginTop: 8, marginBottom: 4 },
+  levelLabel: { fontSize: 12, fontWeight: '800', color: colors.primary, marginTop: 8, marginBottom: 4 },
   input: {
     borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12,
-    paddingVertical: 10, fontSize: 13.5, color: colors.text, backgroundColor: colors.background,
+    paddingVertical: 10, fontSize: 14, color: colors.text, backgroundColor: colors.background,
   },
   inputMulti: { minHeight: 84, textAlignVertical: 'top' },
   hint: { fontSize: 11, color: colors.textMuted, marginTop: 6, lineHeight: 15 },
   saveBtn: {
-    backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 13,
+    backgroundColor: colors.primary, borderRadius: 12, paddingVertical: 14,
     alignItems: 'center', marginTop: 8,
   },
-  saveBtnText: { color: colors.onPrimary, fontSize: 14.5, fontWeight: '800' },
+  saveBtnText: { color: colors.onPrimary, fontSize: 15, fontWeight: '800' },
 });

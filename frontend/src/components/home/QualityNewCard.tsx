@@ -41,6 +41,6 @@ export default function QualityNewCard() {
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.primary, padding: 14, gap: 10, marginBottom: 12 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 32 },
-  title: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 15.5, color: c.text },
-  open: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
+  title: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
+  open: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

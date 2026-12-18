@@ -3,6 +3,7 @@
 // want them to test on and send. Opened from "Sign off COD" on Home.
 //   /cod-signoff?user_id=…&stage=1&name=…
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -80,10 +81,10 @@ export default function CodSignoffScreen() {
     <View style={{ flex: 1, backgroundColor: c.page }}>
       <ScrollView contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 110 }]}>
         <Text style={s.title}>{params.name || 'COD'}</Text>
-        <Text style={s.muted}>
+        <HelpTip id="cod-signoff-tap-the-level-you-ve-seen" style={s.muted}>
           Tap the level you've seen them at; tap it again to take it back. Tick "Test" on anything you want them to
           test themselves on, then send.
-        </Text>
+        </HelpTip>
         <View style={s.stages}>
           {COD_STAGE_ORDER.map((st) => (
             <Pressable key={st} onPress={() => { setStage(st); setTestPick(new Set()); }} style={[s.stage, stage === st && s.stageOn]} accessibilityRole="button">
@@ -143,24 +144,24 @@ export default function CodSignoffScreen() {
 const styles = (c: any) => StyleSheet.create({
   scroll: { padding: 16, gap: 10, width: '100%', maxWidth: 720, alignSelf: 'center' },
   title: { fontFamily: fonts.display, fontSize: 24, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
   stages: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  stage: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  stage: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   stageOn: { backgroundColor: c.primary, borderColor: c.primary },
   stageText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   card: { backgroundColor: c.background, borderRadius: 14, borderWidth: 1, borderColor: c.border, padding: 12, gap: 2 },
   cat: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.text, marginBottom: 4 },
   item: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 8, borderTopWidth: 1, borderTopColor: c.border, flexWrap: 'wrap' },
-  itemTitle: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
-  testing: { fontFamily: fonts.body, fontSize: 11.5, color: c.primary, marginTop: 2 },
+  itemTitle: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
+  testing: { fontFamily: fonts.body, fontSize: 12, color: c.primary, marginTop: 2 },
   rungs: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   rung: { width: 32, height: 32, borderRadius: 8, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface },
   rungOn: { backgroundColor: c.green || c.primary, borderColor: c.green || c.primary },
   rungText: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.text },
   test: { flexDirection: 'row', alignItems: 'center', gap: 4, height: 32, paddingHorizontal: 8, borderRadius: 8, borderWidth: 1, borderColor: c.border, marginLeft: 4 },
   testOn: { backgroundColor: c.primary, borderColor: c.primary },
-  testText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.textMuted },
+  testText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textMuted },
   bar: { position: 'absolute', left: 0, right: 0, bottom: 0, paddingTop: 12, paddingHorizontal: 16, backgroundColor: c.background, borderTopWidth: 1, borderTopColor: c.border, alignItems: 'center' },
   btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 18, paddingVertical: 12, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },

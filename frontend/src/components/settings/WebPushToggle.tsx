@@ -49,7 +49,7 @@ function IconWell({ children }: { children: React.ReactNode }) {
       colors={GRADIENT}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={{ width: ICON_WELL, height: ICON_WELL, borderRadius: ICON_WELL_RADIUS, padding: 1.5 }}
+      style={{ width: ICON_WELL, height: ICON_WELL, borderRadius: ICON_WELL_RADIUS, padding: 2 }}
     >
       <View style={{ flex: 1, borderRadius: ICON_WELL_RADIUS - 1.5, backgroundColor: fill, alignItems: 'center', justifyContent: 'center' }}>
         {children}
@@ -152,5 +152,5 @@ const createStyles = (c: any) => StyleSheet.create({
   label: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
   sub: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 2, lineHeight: 16 },
   hintRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12 },
-  hintText: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: c.textSecondary, lineHeight: 18 },
+  hintText: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, lineHeight: 18 },
 });

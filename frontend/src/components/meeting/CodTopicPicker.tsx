@@ -66,12 +66,12 @@ export function CodTopicPicker({ selected, onChange }: { selected: string[]; onC
 }
 
 const styles = (c: any) => StyleSheet.create({
-  muted: { fontFamily: fonts.body, fontSize: 13.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   stage: { borderWidth: 1, borderColor: c.border, borderRadius: 12, overflow: 'hidden', backgroundColor: c.surface },
-  stageHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 11 },
+  stageHead: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 12, paddingVertical: 12 },
   stageTitle: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   count: { minWidth: 20, paddingHorizontal: 6, height: 20, borderRadius: 10, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
-  countText: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: c.onPrimary },
-  topic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 9, borderTopWidth: 1, borderTopColor: c.border },
+  countText: { fontFamily: fonts.bodyBold, fontSize: 12, color: c.onPrimary },
+  topic: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10, borderTopWidth: 1, borderTopColor: c.border },
   topicText: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: c.text },
 });

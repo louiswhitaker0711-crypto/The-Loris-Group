@@ -243,7 +243,7 @@ const createS = (colors: any) => StyleSheet.create({
   title: { fontSize: 22, fontWeight: '900', color: colors.text },
   subtitle: { fontSize: 12, color: colors.textMuted, marginTop: 2, marginBottom: 12 },
   modeRow: { flexDirection: 'row', gap: 4, padding: 4, backgroundColor: colors.surface, borderRadius: 10, borderWidth: 1, borderColor: colors.border, marginBottom: 12 },
-  modeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5, paddingVertical: 8, borderRadius: 8 },
+  modeBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 8, borderRadius: 8 },
   modeBtnActive: { backgroundColor: colors.primary },
   modeText: { fontSize: 11, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.4, textTransform: 'uppercase' },
   modeTextActive: { color: colors.onPrimary },

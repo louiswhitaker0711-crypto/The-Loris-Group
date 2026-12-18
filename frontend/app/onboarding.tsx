@@ -1,4 +1,5 @@
 import { lk } from '../src/theme/look';
+import { HelpTip } from '../src/components/ui/HelpTip';
 /**
  * Start Here — the all-in-one onboarding hub for new starters.
  *
@@ -594,7 +595,7 @@ export default function OnboardingScreen() {
           ) : isTrainee ? (
             <View style={styles.noteRow}>
               <Ionicons name="person-outline" size={16} color={colors.textMuted} />
-              <Text style={styles.noteText}>Your coach will be assigned before Day 3 — check back here for their contact details.</Text>
+              <HelpTip id="onboarding-your-coach-will-be-assigned" style={styles.noteText}>Your coach will be assigned before Day 3 — check back here for their contact details.</HelpTip>
             </View>
           ) : null}
           {contacts.map((c, i) => (
@@ -800,22 +801,22 @@ const createStyles = (colors: any) => StyleSheet.create({
     gap: 10, marginBottom: 14,
   },
   editBtn: {
-    width: 34, height: 34, borderRadius: 17, alignItems: 'center', justifyContent: 'center',
+    width: 34, height: 34, borderRadius: 18, alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.glass, borderWidth: 1, borderColor: colors.glassBorder,
     // Sits beside the office chip at the flat left end of the gradient — the
     // depth shadow is what makes it read as a raised control there.
     boxShadow: colors.depthShadow,
   },
   officeChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 5,
+    flexDirection: 'row', alignItems: 'center', gap: 6,
     backgroundColor: colors.glass, borderWidth: 1, borderColor: colors.glassBorder,
-    paddingHorizontal: 10, paddingVertical: 5, borderRadius: 20,
+    paddingHorizontal: 10, paddingVertical: 6, borderRadius: 20,
   },
   // Unbounded stays >= 11px (spec §2.4/§7 — it smears below that).
   officeChipText: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 0.8, textTransform: 'uppercase' },
   // Unbounded-Black: never add fontWeight (faux-bold on web).
   heroTitle: { fontFamily: fonts.displayBlack, fontSize: 34, lineHeight: 38, letterSpacing: -1, color: '#fff' },
-  heroBody: { color: 'rgba(255,255,255,0.92)', fontSize: 14.5, lineHeight: 22, marginTop: 10 },
+  heroBody: { color: 'rgba(255,255,255,0.92)', fontSize: 15, lineHeight: 22, marginTop: 10 },
   heroFooter: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 14 },
   heroFooterText: { color: 'rgba(255,255,255,0.9)', fontSize: 13, fontWeight: '600', fontStyle: 'italic' },
 
@@ -824,7 +825,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   card: { borderRadius: 20, padding: 16, marginBottom: 22 },
 
   noteRow: { flexDirection: 'row', gap: 10, marginBottom: 14 },
-  noteText: { flex: 1, fontSize: 13.5, lineHeight: 20, color: colors.textSecondary },
+  noteText: { flex: 1, fontSize: 14, lineHeight: 20, color: colors.textSecondary },
   // Body copy on the ink block (8.6:1 on ink in both themes).
   noteTextInk: { color: colors.inkMuted },
 
@@ -833,8 +834,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   // narrower device breaks the row each connector still carries its own lit
   // segment, so it reads as a ladder either way.
   ladder: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', rowGap: 8, marginBottom: 14 },
-  ladderChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 7, paddingVertical: 5 },
-  ladderChipText: { fontFamily: fonts.display, fontSize: 11.5, letterSpacing: -0.1 },
+  ladderChip: { borderWidth: 1, borderRadius: 999, paddingHorizontal: 8, paddingVertical: 6 },
+  ladderChipText: { fontFamily: fonts.display, fontSize: 12, letterSpacing: -0.1 },
   // The rail between two rungs: a 2px lit wire with the sentence's own arrow on it.
   ladderLink: { width: 16, height: 16, alignItems: 'center', justifyContent: 'center' },
   ladderLinkBar: { position: 'absolute', left: -1, right: -1, height: 2, borderRadius: 1 },
@@ -843,15 +844,15 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Pay card — 38px Keycaps replace the 16px line icons, money set big.
   payRow: { flexDirection: 'row', gap: 12, alignItems: 'flex-start', marginBottom: 14 },
-  payText: { flex: 1, fontSize: 13.5, lineHeight: 22, color: colors.textSecondary },
+  payText: { flex: 1, fontSize: 14, lineHeight: 22, color: colors.textSecondary },
   // Inline money: Unbounded Black never takes a fontWeight. No lineHeight —
   // the paragraph's fixed leading keeps every line on the same rhythm.
-  money: { fontFamily: fonts.displayBlack, fontSize: 17, letterSpacing: -0.6, color: colors.primary },
+  money: { fontFamily: fonts.displayBlack, fontSize: 18, letterSpacing: -0.6, color: colors.primary },
 
   // Journey timeline
   phaseRow: { flexDirection: 'row' },
   railCol: { width: 34, alignItems: 'center' },
-  railLine: { flex: 1, width: 3, borderRadius: 1.5, marginVertical: 3 },
+  railLine: { flex: 1, width: 3, borderRadius: 1.5, marginVertical: 4 },
   // Unlit segments: surfaceAlt reads on the card in BOTH themes (trackBg is darker than the dark card and vanished).
   railLineDark: { backgroundColor: colors.surfaceAlt },
   // Reference ladder (no live progress): lit end to end, at half strength so
@@ -861,8 +862,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   railLit: { position: 'absolute', left: 0, right: 0, top: 0, height: '42%', borderRadius: 1.5 },
   phaseBody: { flex: 1, paddingLeft: 10 },
   phaseTitle: { fontFamily: fonts.display, fontSize: 16, lineHeight: 21, color: colors.text },
-  phaseText: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 3 },
-  phaseProgress: { fontSize: 12, fontWeight: '700', color: colors.primary, marginTop: 5 },
+  phaseText: { fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
+  phaseProgress: { fontSize: 12, fontWeight: '700', color: colors.primary, marginTop: 6 },
   phaseBar: { marginTop: 8, marginRight: 8 },
 
   // Link rows
@@ -870,7 +871,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', gap: 12,
     borderTopWidth: 1, borderTopColor: colors.border, paddingTop: 14,
   },
-  linkTitle: { fontSize: 14.5, fontWeight: '700', color: colors.text },
+  linkTitle: { fontSize: 15, fontWeight: '700', color: colors.text },
   linkSub: { fontSize: 12, color: colors.textMuted, marginTop: 1 },
   // The same row on the ink block: a lit hairline instead of the paper border.
   linkRowInk: { borderTopColor: colors.glassBorder },
@@ -885,9 +886,9 @@ const createStyles = (colors: any) => StyleSheet.create({
   contactHex: { marginVertical: 2 },
   contactAvatarText: { color: colors.text, fontSize: 16, fontWeight: '700' },
   contactName: { fontSize: 15, fontWeight: '700', color: colors.text },
-  contactRole: { fontSize: 12.5, color: colors.textMuted, marginTop: 1 },
+  contactRole: { fontSize: 13, color: colors.textMuted, marginTop: 1 },
   contactAction: {
-    width: 38, height: 38, borderRadius: 19, alignItems: 'center', justifyContent: 'center',
+    width: 38, height: 38, borderRadius: 20, alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border,
   },
 
@@ -898,7 +899,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   // Keycap owns the tile; this is placement only.
   toolIcon: { marginBottom: 10 },
   toolTitle: { fontFamily: fonts.display, fontSize: 14, color: colors.text },
-  toolSub: { fontSize: 11.5, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
+  toolSub: { fontSize: 12, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
 
   // Editor (a sheet — stays opaque)
   editorBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.45)', justifyContent: 'flex-end' },
@@ -929,6 +930,6 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderWidth: 1.5, borderColor: colors.primary, borderStyle: 'dashed', borderRadius: 10,
     paddingVertical: 10, marginTop: 2,
   },
-  addContactText: { color: colors.primary, fontSize: 13.5, fontWeight: '700' },
+  addContactText: { color: colors.primary, fontSize: 14, fontWeight: '700' },
   saveBtn: { marginTop: 10 },
 });
