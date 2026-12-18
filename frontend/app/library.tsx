@@ -58,6 +58,6 @@ const styles = (c: any) => StyleSheet.create({
   row: { flexDirection: 'row', alignItems: 'center', gap: 14, paddingHorizontal: 14, paddingVertical: 14, minHeight: 64 },
   rowLine: { borderTopWidth: 1, borderTopColor: c.border },
   icon: { width: 42, height: 42, borderRadius: 12, alignItems: 'center', justifyContent: 'center', backgroundColor: `${c.primary}14` },
-  title: { fontFamily: fonts.bodySemibold, fontSize: 15.5, color: c.text },
+  title: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   sub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 2 },
 });

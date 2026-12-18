@@ -8,6 +8,7 @@
  * /ai/connector-link, GET /ai/connector-people, PUT /ai/connector-allowed/{id}).
  */
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, ScrollView, StyleSheet, Pressable, ActivityIndicator, Switch, Platform } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -114,7 +115,7 @@ export default function ConnectClaudeScreen() {
     <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 + tabClear }]}>
       <View style={s.shell}>
         <Text style={s.h1}>Connect Claude</Text>
-        <Text style={s.hint}>Talk to Claude about your numbers and plans, and have it fill them in here: your weekly goal, sector set-ups, your planner and bunny hops. Claude sees what you can see in the app and asks you before it changes anything. It uses your own Claude account, so it costs the app nothing.</Text>
+        <HelpTip id="connect-claude-talk-to-claude-about-your" style={s.hint}>Talk to Claude about your numbers and plans, and have it fill them in here: your weekly goal, sector set-ups, your planner and bunny hops. Claude sees what you can see in the app and asks you before it changes anything. It uses your own Claude account, so it costs the app nothing.</HelpTip>
 
         <View style={s.card}>
           <Text style={s.label}>{st.has_link ? 'Connected' : 'Not connected yet'}</Text>
@@ -148,7 +149,7 @@ export default function ConnectClaudeScreen() {
         {isAdmin && (
           <View style={s.card}>
             <Text style={s.h2}>Who can connect Claude</Text>
-            <Text style={s.hint}>Admins always can. Switch it on for anyone else and they’ll see Connect Claude on their Profile. Each person’s Claude only sees what they can see in the app.</Text>
+            <HelpTip id="connect-claude-admins-always-can-switch-it" style={s.hint}>Admins always can. Switch it on for anyone else and they’ll see Connect Claude on their Profile. Each person’s Claude only sees what they can see in the app.</HelpTip>
             {peopleQ.isLoading && <LoadingSkeleton kind="rows" color={c.primary} />}
             {(peopleQ.data || []).filter((p) => p.role !== 'admin').map((p) => (
               <View key={p.id} style={s.personRow}>
@@ -172,14 +173,14 @@ const styles = (c: any) => StyleSheet.create({
   content: { padding: 16 },
   shell: { width: '100%', maxWidth: 600, alignSelf: 'center', gap: 12 },
   h1: { fontFamily: fonts.display, fontSize: 28, color: c.text },
-  h2: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  h2: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, gap: 10 },
   label: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.text },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textMuted },
-  small: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: c.textMuted },
-  link: { fontFamily: fonts.mono, fontSize: 12.5, color: c.text, backgroundColor: c.surface, borderRadius: 10, padding: 10 },
-  primary: { flexDirection: 'row', gap: 8, justifyContent: 'center', backgroundColor: c.primary, borderRadius: 999, paddingVertical: 13, alignItems: 'center' },
+  small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
+  link: { fontFamily: fonts.mono, fontSize: 13, color: c.text, backgroundColor: c.surface, borderRadius: 10, padding: 10 },
+  primary: { flexDirection: 'row', gap: 8, justifyContent: 'center', backgroundColor: c.primary, borderRadius: 999, paddingVertical: 14, alignItems: 'center' },
   primaryText: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },
   danger: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.danger || c.error || c.textMuted },
   personRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 6, borderTopWidth: 1, borderTopColor: c.border },

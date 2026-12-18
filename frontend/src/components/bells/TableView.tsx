@@ -75,8 +75,8 @@ function RecruitBadge({ e, colors, z = 1 }: { e: Entry; colors: any; z?: number 
   const pr = e.recruit_badge === 'PR';
   const unset = !e.recruit_badge;
   const label = (
-    <Text style={{ fontSize: 9.5 * z, fontFamily: fonts.bodyBold, letterSpacing: 0.4, paddingHorizontal: 5, paddingVertical: 1.5,
-      borderRadius: 5, overflow: 'hidden',
+    <Text style={{ fontSize: 10 * z, fontFamily: fonts.bodyBold, letterSpacing: 0.4, paddingHorizontal: 6, paddingVertical: 2,
+      borderRadius: 6, overflow: 'hidden',
       color: unset ? colors.textMuted : pr ? '#ffffff' : colors.textSecondary,
       backgroundColor: unset ? 'transparent' : pr ? colors.ink : colors.surfaceAlt,
       borderWidth: unset ? 1 : 0, borderColor: colors.border, borderStyle: unset ? 'dashed' : 'solid' }}>
@@ -1237,10 +1237,10 @@ function BodyContent({ groups, office, colors, isDark, styles, z, w, totalW, sho
     const bandBg = isDark ? tint.border + '26' : tint.pill;
     const bandText = isDark ? tint.pill : tint.text;
     return (
-      <View key={`team-${g.key}`} style={[styles.teamHeader, { backgroundColor: bandBg, borderLeftColor: tint.border, width: totalW, minHeight: 26 * z, paddingVertical: 3 }]}>
+      <View key={`team-${g.key}`} style={[styles.teamHeader, { backgroundColor: bandBg, borderLeftColor: tint.border, width: totalW, minHeight: 26 * z, paddingVertical: 4 }]}>
         <View style={[styles.teamHeaderLeft, isWebSticky(stickyNameCol) && ({ position: 'sticky', left: 10 } as any)]}>
-          <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 11.5 * z }]} numberOfLines={1}>{teamTitle(g).name}</Text>
-          {teamTitle(g).leader ? <Text style={[styles.teamHeaderLeader, { color: bandText, fontSize: 10.5 * z }]} numberOfLines={1}>led by {firstName(teamTitle(g).leader)}</Text> : null}
+          <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 12 * z }]} numberOfLines={1}>{teamTitle(g).name}</Text>
+          {teamTitle(g).leader ? <Text style={[styles.teamHeaderLeader, { color: bandText, fontSize: 11 * z }]} numberOfLines={1}>led by {firstName(teamTitle(g).leader)}</Text> : null}
         </View>
       </View>
     );
@@ -1250,7 +1250,7 @@ function BodyContent({ groups, office, colors, isDark, styles, z, w, totalW, sho
           {everyone.length > 0 && (
             <View style={[styles.teamHeader, stickyTeam, styles.officeBand, { width: totalW }]}>
               <View style={[styles.teamHeaderLeft, isWebSticky(stickyNameCol) && ({ position: 'sticky', left: 10 } as any)]}>
-                <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 12.5 * z }]}>Everyone</Text>
+                <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 13 * z }]}>Everyone</Text>
                 <Text style={[styles.teamHeaderLeader, { color: colors.onPrimary, fontSize: 11 * z }]}>{order === 'sales' ? 'most sign-ups first' : 'by team'}</Text>
               </View>
             </View>
@@ -1261,7 +1261,7 @@ function BodyContent({ groups, office, colors, isDark, styles, z, w, totalW, sho
             <View>
               <View style={[styles.teamHeader, stickyTeam, styles.officeBand, { width: totalW }]}>
                 <View style={[styles.teamHeaderLeft, isWebSticky(stickyNameCol) && ({ position: 'sticky', left: 10 } as any)]}>
-                  <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 12.5 * z }]}>Office</Text>
+                  <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 13 * z }]}>Office</Text>
                   <Text style={[styles.teamHeaderLeader, { color: colors.onPrimary, fontSize: 11 * z }]}>{entries.length} people on the sheet</Text>
                 </View>
               </View>
@@ -1291,17 +1291,17 @@ function BodyContent({ groups, office, colors, isDark, styles, z, w, totalW, sho
                 <View style={[styles.teamHeader, stickyTeam, { backgroundColor: bandBg, borderLeftColor: tint.border, width: totalW }]}>
                   <View style={[styles.teamHeaderLeft, isWebSticky(stickyNameCol) && ({ position: 'sticky', left: 10 } as any)]}>
                     {g.team_logo ? <Image source={{ uri: g.team_logo }} style={[styles.teamLogo, { width: 20 * z, height: 20 * z, borderRadius: 6 * z }]} /> : null}
-                    <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 12.5 * z }]} numberOfLines={1}>{g.team_name}</Text>
+                    <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 13 * z }]} numberOfLines={1}>{g.team_name}</Text>
                     {g.leader_name ? (
                       <Text style={[styles.teamHeaderLeader, { color: bandText, fontSize: 11 * z }]} numberOfLines={1}>led by {firstName(g.leader_name)}</Text>
                     ) : null}
                     <View style={[styles.bandChip, { borderColor: bandText }]}>
-                      <Text style={[styles.bandChipText, { color: bandText, fontSize: 10.5 * z }]}>
+                      <Text style={[styles.bandChipText, { color: bandText, fontSize: 11 * z }]}>
                         {g.crew_goal != null ? `${hit} / ${g.crew_goal} goal${hit >= g.crew_goal ? ' ✓' : ''}` : `${g.total_sales} sign-up${g.total_sales === 1 ? '' : 's'}`}
                       </Text>
                     </View>
                     <View style={[styles.bandChip, { borderColor: bandText }]}>
-                      <Text style={[styles.bandChipText, { color: bandText, fontSize: 10.5 * z }]}>{pct(g.total_sales, office.total)} of office</Text>
+                      <Text style={[styles.bandChipText, { color: bandText, fontSize: 11 * z }]}>{pct(g.total_sales, office.total)} of office</Text>
                     </View>
                   </View>
                 </View>
@@ -1509,7 +1509,7 @@ function PhoneSheet({ groups, office, entries, colors, isDark, styles, showMc, w
       {entries.length > 0 ? (
         <View style={styles.pSection}>
           <View style={[styles.pBand, styles.officeBand]}>
-            <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 12.5, flex: 1 }]}>Office</Text>
+            <Text style={[styles.teamHeaderText, { color: colors.onPrimary, fontSize: 13, flex: 1 }]}>Office</Text>
             <Text style={[styles.teamHeaderLeader, { color: colors.onPrimary, fontSize: 11 }]}>{entries.length} people</Text>
           </View>
           {summary('Office total', office, null, null,
@@ -1531,7 +1531,7 @@ function PhoneSheet({ groups, office, entries, colors, isDark, styles, showMc, w
             <View style={[styles.pBand, { backgroundColor: bandBg, borderLeftColor: tint.border }]}>
               {g.team_logo ? <Image source={{ uri: g.team_logo }} style={[styles.teamLogo, { width: 26, height: 26, borderRadius: 8, marginRight: 8 }]} /> : null}
               <View style={{ flex: 1, minWidth: 0 }}>
-                <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 12.5 }]} numberOfLines={1}>{g.team_name}</Text>
+                <Text style={[styles.teamHeaderText, { color: bandText, fontSize: 13 }]} numberOfLines={1}>{g.team_name}</Text>
                 {g.leader_name ? <Text style={[styles.teamHeaderLeader, { color: bandText, fontSize: 11 }]} numberOfLines={1}>led by {firstName(g.leader_name)}</Text> : null}
               </View>
               <View style={[styles.bandChip, { borderColor: bandText }]}>
@@ -1571,21 +1571,21 @@ const createStyles = (colors: any) => StyleSheet.create({
     overflow: 'hidden',
   },
   webScroll: ({ overflow: 'auto', WebkitOverflowScrolling: 'touch' } as any),
-  zoomBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 7, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 8 },
-  zoomHint: { flex: 1, fontSize: 11.5, color: colors.textMuted, fontFamily: fonts.body },
+  zoomBar: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 12, paddingVertical: 8, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border, gap: 8 },
+  zoomHint: { flex: 1, fontSize: 12, color: colors.textMuted, fontFamily: fonts.body },
   zoomBtns: { flexDirection: 'row', alignItems: 'center', gap: 4, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 4, paddingVertical: 2 },
   zoomBtn: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   zoomBtnDisabled: { opacity: 0.4 },
   zoomLabel: { fontSize: 11, fontFamily: fonts.bodySemibold, color: colors.text, minWidth: 36, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
   fitBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, height: 26, borderRadius: 8, borderWidth: 1, borderColor: colors.border, marginLeft: 2 },
   fitBtnActive: { backgroundColor: colors.primary, borderColor: colors.primary },
-  fitBtnText: { fontSize: 10.5, fontFamily: fonts.bodyBold, color: colors.text },
+  fitBtnText: { fontSize: 11, fontFamily: fonts.bodyBold, color: colors.text },
   // Day-cell editor
   ceNumRow: { flexDirection: 'row', gap: 8, marginBottom: 12 },
-  ceNumLabel: { fontSize: 10, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.3, marginBottom: 3 },
+  ceNumLabel: { fontSize: 10, fontWeight: '800', color: colors.textMuted, letterSpacing: 0.3, marginBottom: 4 },
   ceNumInput: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, color: colors.text, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 10, fontSize: 16, textAlign: 'center', fontVariant: ['tabular-nums'] as any },
   ceStatusRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 12 },
-  ceStatusChip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
+  ceStatusChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   ceStatusChipActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   ceStatusChipText: { fontSize: 11, fontWeight: '800', color: colors.textSecondary },
   ceAbBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: '#fde68a', backgroundColor: '#fef3c7', marginBottom: 4 },
@@ -1593,8 +1593,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   ceAbBox: { borderRadius: 10, borderWidth: 1, borderColor: '#fde68a', backgroundColor: '#fffbeb', padding: 10, marginBottom: 4, gap: 8 },
   ceAbReasonInput: { borderWidth: 1, borderColor: '#fde68a', backgroundColor: '#fff', color: '#0A0610', borderRadius: 8, paddingHorizontal: 10, paddingVertical: 8, fontSize: 13, minHeight: 44, textAlignVertical: 'top' },
   ceAbHint: { fontSize: 11, color: '#b45309', marginTop: 6, marginBottom: 2, fontWeight: '600' },
-  abDetailBox: { backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a', borderRadius: 10, padding: 10, marginTop: 10, marginBottom: 2, gap: 3 },
-  abDetailHead: { flexDirection: 'row', alignItems: 'center', gap: 5 },
+  abDetailBox: { backgroundColor: '#fffbeb', borderWidth: 1, borderColor: '#fde68a', borderRadius: 10, padding: 10, marginTop: 10, marginBottom: 2, gap: 4 },
+  abDetailHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   abDetailHeadText: { fontSize: 10, fontWeight: '900', color: '#b45309', letterSpacing: 0.4, textTransform: 'uppercase' },
   abDetailReason: { fontSize: 13, color: '#0A0610', lineHeight: 18, marginTop: 2 },
   abDetailMeta: { fontSize: 11, color: '#92400e', lineHeight: 15 },
@@ -1606,7 +1606,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   nameCell: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', paddingLeft: 10, paddingRight: 6 },
   bodyRow: { flexDirection: 'row', borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.background },
   nameText: { flex: 1, color: colors.text },
-  lightDot: { width: 7, height: 7, borderRadius: 4, marginRight: 7 },
+  lightDot: { width: 7, height: 7, borderRadius: 4, marginRight: 8 },
   teamLogo: { marginRight: 6, backgroundColor: '#ffffff' },
   cellText: { fontFamily: fonts.body, color: colors.text, fontVariant: ['tabular-nums'] as any },
   softText: { fontFamily: fonts.body, color: colors.textMuted, fontVariant: ['tabular-nums'] as any },
@@ -1614,13 +1614,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   dayPill: { alignItems: 'center', justifyContent: 'center', paddingHorizontal: 4 },
   gsHalf: { flex: 1, alignItems: 'center', justifyContent: 'center' },
   totChip: { fontFamily: fonts.bodyBold, fontVariant: ['tabular-nums'] as any, minWidth: 26, textAlign: 'center', paddingVertical: 2, overflow: 'hidden' },
-  marks: { flexDirection: 'row', alignItems: 'stretch', height: 6, gap: 1.5, marginTop: 2 },
+  marks: { flexDirection: 'row', alignItems: 'stretch', height: 6, gap: 2, marginTop: 2 },
   mark: { width: 2, borderRadius: 1 },
-  markMore: { fontFamily: fonts.bodyBold, fontSize: 8, lineHeight: 8, marginLeft: 1 },
+  markMore: { fontFamily: fonts.bodyBold, fontSize: 9, lineHeight: 8, marginLeft: 1 },
   dayText: { fontFamily: fonts.bodyBold, fontVariant: ['tabular-nums'] as any },
 
   // Team band
-  teamHeader: { flexDirection: 'row', alignItems: 'center', minHeight: 32, paddingHorizontal: 10, paddingVertical: 5, borderLeftWidth: 4, borderLeftColor: 'transparent' },
+  teamHeader: { flexDirection: 'row', alignItems: 'center', minHeight: 32, paddingHorizontal: 10, paddingVertical: 6, borderLeftWidth: 4, borderLeftColor: 'transparent' },
   teamHeaderLeft: { flexDirection: 'row', alignItems: 'center', gap: 8, minWidth: 0 },
   teamHeaderText: { fontFamily: fonts.displayWide, letterSpacing: 0.6, textTransform: 'uppercase' },
   teamHeaderLeader: { fontFamily: fonts.body, opacity: 0.85, flexShrink: 1 },
@@ -1632,26 +1632,26 @@ const createStyles = (colors: any) => StyleSheet.create({
   phoneWrap: { marginTop: 10 },
   pHint: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginBottom: 8, marginLeft: 2 },
   pTopRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
-  orderWrap: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 12, padding: 3, gap: 2 },
-  orderBtn: { paddingHorizontal: 11, paddingVertical: 7, borderRadius: 9 },
-  orderText: { fontFamily: fonts.bodySemibold, fontSize: 12.5 },
+  orderWrap: { flexDirection: 'row', backgroundColor: colors.surfaceAlt, borderRadius: 12, padding: 4, gap: 2 },
+  orderBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10 },
+  orderText: { fontFamily: fonts.bodySemibold, fontSize: 13 },
   lTeamHead: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 4, borderLeftWidth: 4, borderTopWidth: 1, borderTopColor: colors.border },
-  lTeamHeadText: { fontFamily: fonts.bodyBold, fontSize: 11.5, letterSpacing: 0.3, textTransform: 'uppercase', flexShrink: 1 },
-  lTeamHeadLeader: { fontFamily: fonts.body, fontSize: 10.5 },
+  lTeamHeadText: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.3, textTransform: 'uppercase', flexShrink: 1 },
+  lTeamHeadLeader: { fontFamily: fonts.body, fontSize: 11 },
   pSection: { marginBottom: 14, borderRadius: 20, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, overflow: 'hidden' },
-  pBand: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 12, paddingVertical: 7, borderLeftWidth: 4, borderLeftColor: 'transparent' },
+  pBand: { flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 44, paddingHorizontal: 12, paddingVertical: 8, borderLeftWidth: 4, borderLeftColor: 'transparent' },
   lRow: { flexDirection: 'row', alignItems: 'center', gap: 2, paddingHorizontal: 6, paddingVertical: 2, borderTopWidth: 1, borderTopColor: colors.border, minHeight: 30 },
-  lHead: { fontFamily: fonts.bodyBold, fontSize: 10.5, color: colors.textMuted, textAlign: 'center' },
-  lTeam: { width: 3, alignSelf: 'stretch', borderRadius: 2, marginRight: 3 },
+  lHead: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.textMuted, textAlign: 'center' },
+  lTeam: { width: 3, alignSelf: 'stretch', borderRadius: 2, marginRight: 4 },
   lNameWrap: { flex: 1, minWidth: 0, flexDirection: 'row', alignItems: 'center', paddingVertical: 4 },
   lLine: { flexDirection: 'row', alignItems: 'center', minWidth: 0 },
   lPill: { fontFamily: fonts.bodySemibold, fontSize: 10, paddingHorizontal: 4, paddingVertical: 1, borderRadius: 4, overflow: 'hidden' },
-  lName: { flexShrink: 1, fontFamily: fonts.bodySemibold, fontSize: 12.5, color: colors.text },
+  lName: { flexShrink: 1, fontFamily: fonts.bodySemibold, fontSize: 13, color: colors.text },
   lGoal: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginLeft: 2 },
   lDayW: { width: 30 },
   lTotW: { width: 32 },
   lDay: { height: 34, alignItems: 'center', justifyContent: 'center', borderLeftWidth: 2 },
-  lDayText: { fontFamily: fonts.bodyBold, fontSize: 11.5 },
+  lDayText: { fontFamily: fonts.bodyBold, fontSize: 12 },
   lTot: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.text, textAlign: 'center' },
   // Cleaner phone sheet (Nov 2026)
   nRow: { flexDirection: 'row', alignItems: 'center', paddingRight: 8, borderTopWidth: 1, borderTopColor: colors.border, minHeight: 34 },
@@ -1664,8 +1664,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   nCell: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   nCellText: { fontFamily: fonts.displayBlack, fontSize: 14 },
   nTot: { fontFamily: fonts.displayBlack, fontSize: 16 },
-  nTeam: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 9, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
-  nTeamLogo: { width: 28, height: 28, borderRadius: 9 },
+  nTeam: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: colors.surface, borderTopWidth: 1, borderTopColor: colors.border },
+  nTeamLogo: { width: 28, height: 28, borderRadius: 10 },
   nTeamInitial: { fontFamily: fonts.displayBlack, fontSize: 13 },
   nTeamName: { fontFamily: fonts.displayBlack, fontSize: 14, color: colors.text },
   nTeamLead: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted },
@@ -1681,23 +1681,23 @@ const createStyles = (colors: any) => StyleSheet.create({
   lTeamsHead: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.6, textTransform: 'uppercase', color: colors.textMuted, marginTop: 14, marginBottom: 4, paddingHorizontal: 4 },
   pCard: { paddingHorizontal: 12, paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border },
   pHead: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  pName: { flex: 1, fontSize: 14.5, color: colors.text },
-  pGoal: { minHeight: 26, paddingHorizontal: 9, borderRadius: 13, justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
-  pGoalText: { fontFamily: fonts.bodySemibold, fontSize: 11.5, color: colors.primary },
-  pTot: { minWidth: 30, textAlign: 'right', fontFamily: fonts.display, fontSize: 19, color: colors.text, fontVariant: ['tabular-nums'] as any },
-  pPills: { flexDirection: 'row', gap: 5, marginTop: 8 },
+  pName: { flex: 1, fontSize: 15, color: colors.text },
+  pGoal: { minHeight: 26, paddingHorizontal: 10, borderRadius: 14, justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  pGoalText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: colors.primary },
+  pTot: { minWidth: 30, textAlign: 'right', fontFamily: fonts.display, fontSize: 20, color: colors.text, fontVariant: ['tabular-nums'] as any },
+  pPills: { flexDirection: 'row', gap: 6, marginTop: 8 },
   // 44px tall: a comfortable thumb target.
   pPill: { flex: 1, height: 44, borderRadius: 10, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   pPillDay: { fontFamily: fonts.mono, fontSize: 9, color: colors.textMuted },
   pPillNum: { fontFamily: fonts.bodyBold, fontSize: 14, marginTop: 1, fontVariant: ['tabular-nums'] as any },
-  pMeta: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, color: colors.textMuted, marginTop: 7 },
+  pMeta: { fontFamily: fonts.body, fontSize: 12, lineHeight: 16, color: colors.textMuted, marginTop: 8 },
   pTotal: { paddingHorizontal: 12, paddingVertical: 10, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surfaceAlt },
-  pTotalLabel: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: colors.text, marginRight: 4 },
+  pTotalLabel: { fontFamily: fonts.bodyBold, fontSize: 14, color: colors.text, marginRight: 4 },
   pTotalNum: { fontFamily: fonts.display, fontSize: 20, color: colors.text, fontVariant: ['tabular-nums'] as any },
   pTotalUnit: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted },
   pStatRow: { flexDirection: 'row', alignItems: 'center', minHeight: 22, marginTop: 2 },
   pStatLabel: { width: 86, fontFamily: fonts.body, fontSize: 11, color: colors.textMuted },
-  pStat: { flex: 1, textAlign: 'center', fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, fontVariant: ['tabular-nums'] as any },
+  pStat: { flex: 1, textAlign: 'center', fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, fontVariant: ['tabular-nums'] as any },
   pStatStrong: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.text },
 
   // Total row + the three slim rows under it
@@ -1705,7 +1705,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   totalLabel: { fontFamily: fonts.bodyBold, color: colors.text, marginLeft: 14 },
   totalText: { fontFamily: fonts.bodyBold, color: colors.text, fontVariant: ['tabular-nums'] as any },
   totalBig: { fontFamily: fonts.display, color: colors.text },
-  goalBtn: { flexDirection: 'row', alignItems: 'center', gap: 3 },
+  goalBtn: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   slimRow: { flexDirection: 'row', backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border },
   slimLabel: { fontFamily: fonts.body, color: colors.textMuted, marginLeft: 14 },
   slimText: { fontFamily: fonts.body, color: colors.textMuted, fontVariant: ['tabular-nums'] as any },
@@ -1716,13 +1716,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   cgSub: { fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginBottom: 16 },
   cgInput: { borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background, color: colors.text, borderRadius: 10, paddingHorizontal: 14, paddingVertical: 12, fontSize: 16, marginBottom: 18 },
   cgRowBtns: { flexDirection: 'row', justifyContent: 'flex-end', gap: 10 },
-  cgBtn: { paddingHorizontal: 18, paddingVertical: 11, borderRadius: 10, minWidth: 88, alignItems: 'center', justifyContent: 'center' },
+  cgBtn: { paddingHorizontal: 18, paddingVertical: 12, borderRadius: 10, minWidth: 88, alignItems: 'center', justifyContent: 'center' },
   cgBtnGhost: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
   cgBtnGhostText: { color: colors.text, fontWeight: '700', fontSize: 15 },
   cgBtnPrimary: { backgroundColor: colors.primary },
   cgBtnPrimaryText: { color: '#fff', fontWeight: '800', fontSize: 15 },
 
-  emptyRow: { paddingVertical: 30, alignItems: 'center' },
+  emptyRow: { paddingVertical: 32, alignItems: 'center' },
   emptyText: { color: colors.textMuted, fontSize: 12 },
 
   hint: { fontSize: 10, color: colors.textMuted, textAlign: 'center', paddingVertical: 6, fontStyle: 'italic', backgroundColor: colors.surface },

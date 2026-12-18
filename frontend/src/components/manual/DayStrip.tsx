@@ -89,7 +89,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   row: { gap: CARD_GAP, paddingHorizontal: 12, paddingVertical: 10 },
   card: {
-    width: CARD_W, borderRadius: 16, paddingVertical: 9, paddingHorizontal: 11,
+    width: CARD_W, borderRadius: 16, paddingVertical: 10, paddingHorizontal: 12,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
   },
   cardActive: {
@@ -97,11 +97,11 @@ const createStyles = (colors: any) => StyleSheet.create({
     shadowColor: brand.mid, shadowOffset: { width: 0, height: 4 },
     shadowOpacity: 0.32, shadowRadius: 9, elevation: 4,
   },
-  kicker: { fontFamily: fonts.mono, fontSize: 8, fontWeight: '700', color: colors.textMuted, letterSpacing: 1 },
+  kicker: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.textMuted, letterSpacing: 1 },
   kickerActive: { color: 'rgba(255,255,255,0.85)' },
-  day: { fontFamily: fonts.display, fontSize: 16, fontWeight: '800', color: colors.text, marginTop: 3 },
+  day: { fontFamily: fonts.display, fontSize: 16, fontWeight: '800', color: colors.text, marginTop: 4 },
   dayActive: { color: colors.textLight },
-  count: { fontFamily: fonts.body, fontSize: 10.5, fontWeight: '600', color: colors.textMuted, marginTop: 2 },
+  count: { fontFamily: fonts.body, fontSize: 11, fontWeight: '600', color: colors.textMuted, marginTop: 2 },
   countActive: { color: 'rgba(255,255,255,0.9)' },
   trailing: { justifyContent: 'center', alignItems: 'center', paddingRight: 4 },
 });

@@ -2,6 +2,7 @@
 // the reconnect screen. Hidden for everyone else and when connected.
 // (GET /owneriq/connect — super-admin only)
 import React, { useMemo } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -28,7 +29,7 @@ export default function OwnerIQBanner() {
       <Ionicons name="flash-outline" size={20} color={c.onPrimary} />
       <View style={{ flex: 1 }}>
         <Text style={s.title}>OwnerIQ needs reconnecting</Text>
-        <Text style={s.sub}>Tap to paste a fresh session. Until then the team’s numbers come from the breakdowns.</Text>
+        <HelpTip id="OwnerIQBanner-tap-to-paste-a-fresh" style={s.sub}>Tap to paste a fresh session. Until then the team’s numbers come from the breakdowns.</HelpTip>
       </View>
       <Ionicons name="arrow-forward" size={18} color={c.onPrimary} />
     </Pressable>
@@ -38,5 +39,5 @@ export default function OwnerIQBanner() {
 const styles = (c: any) => StyleSheet.create({
   card: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14, borderRadius: 16, backgroundColor: c.red, marginBottom: 12 },
   title: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },
-  sub: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 17, color: c.onPrimary, opacity: 0.92 },
+  sub: { fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: c.onPrimary, opacity: 0.92 },
 });

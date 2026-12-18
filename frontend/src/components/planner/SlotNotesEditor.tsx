@@ -114,8 +114,8 @@ const styles = (c: any) => StyleSheet.create({
   photos: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   photo: { width: 84, height: 84, borderRadius: 10, backgroundColor: c.surface },
   addPhoto: { borderWidth: 1, borderColor: c.border, borderStyle: 'dashed', alignItems: 'center', justifyContent: 'center' },
-  photoX: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 11, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
+  photoX: { position: 'absolute', top: 4, right: 4, width: 22, height: 22, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
   add: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, borderRadius: 12, borderWidth: 1, borderColor: c.primary, borderStyle: 'dashed' },
   addText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.primary },
-  muted: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
 });

@@ -8,6 +8,7 @@
 //     running average), with week by week underneath.
 // (backend routes/quality.py)
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, Platform, TextInput, Image } from 'react-native';
 import { OriginModal as Modal } from '../src/components/ui/OriginModal';
@@ -204,7 +205,7 @@ export default function QualityScreen() {
       {preview && <BulletinPreview img={preview} onClose={() => setPreview(null)} />}
       {isAdmin && <Upload onSaved={(w) => { setKind('quality'); setView('week'); setWeek(w); }} />}
 
-      {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 30 }} /> : !d?.week_ending ? (
+      {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 32 }} /> : !d?.week_ending ? (
         <View style={s.card}>
           <Text style={s.h}>No quality report yet</Text>
           <Text style={s.muted}>{isAdmin ? 'Add this week’s screenshot above and everyone’s numbers will appear here.' : 'Your quality numbers will appear here once the Owner adds the weekly report.'}</Text>
@@ -260,7 +261,7 @@ export default function QualityScreen() {
 
           {d.kind === 'fourth' && <Text style={s.note}>4th week for the customers signed up {d.view === 'week' ? 'in' : 'up to'} {d.label}: the sales that week, and how many were still ordering at their 4th delivery (e.g. 32 of 73 sales = 43.8%).</Text>}
           {d.kind === 'fourth' && d.box?.metrics?.fourth_week != null && d.box?.metrics?.fourth_week_of == null && (
-            <Text style={s.note}>This week went in before the Hub read the sales and 4th week counts. Upload its 4th Delivery page again (PDF or Excel) to add them.</Text>
+            <HelpTip id="quality-this-week-went-in-before" style={s.note}>This week went in before the Hub read the sales and 4th week counts. Upload its 4th Delivery page again (PDF or Excel) to add them.</HelpTip>
           )}
           {d.me && statBox('quality-me', `${d.kind === 'fourth' ? 'Your 4th week' : 'Your quality'} · ${d.label}`, d.me,
             multi ? `Your average over ${d.me.weeks} week${d.me.weeks === 1 ? '' : 's'} on the report (sales added up).` : null)}
@@ -275,7 +276,7 @@ export default function QualityScreen() {
             <View style={s.card} testID="quality-team">
               <Text style={s.h}>{d.box?.kind === 'office' ? 'Every BA' : 'Your team’s BAs'} · {d.label}</Text>
               {multi && <Text style={s.note}>Averages for the period. Tap a name to see their week by week.</Text>}
-              {(d.teams || []).length > 1 && <Text style={s.note}>Each team's line adds up everyone in it, including the teams under it, weighted by their sales.</Text>}
+              {(d.teams || []).length > 1 && <HelpTip id="quality-each-team-s-line-adds-up" style={s.note}>Each team's line adds up everyone in it, including the teams under it, weighted by their sales.</HelpTip>}
               <FitTable>
                 <View>
                   {header('BA')}
@@ -304,7 +305,7 @@ export default function QualityScreen() {
                   })()}
                 </View>
               </FitTable>
-              {(d.team || []).some((r: any) => !r.linked) && <Text style={s.note}>⚠︎ not linked to anyone in the app yet. Link them next time you add a report.</Text>}
+              {(d.team || []).some((r: any) => !r.linked) && <HelpTip id="quality-not-linked-to-anyone" style={s.note}>⚠︎ not linked to anyone in the app yet. Link them next time you add a report.</HelpTip>}
             </View>
           )}
         </>
@@ -344,7 +345,7 @@ function FitTable({ children }: { children: React.ReactNode }) {
       {box > 0 && inner.w > box + 2 && (
         <Pressable onPress={() => setFull(!full)} style={{ flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-end', paddingVertical: 6 }} accessibilityRole="button">
           <Ionicons name={full ? 'contract-outline' : 'expand-outline'} size={14} color={c.primary} />
-          <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary }}>{full ? 'Fit to screen' : 'Zoom in'}</Text>
+          <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary }}>{full ? 'Fit to screen' : 'Zoom in'}</Text>
         </Pressable>
       )}
     </View>
@@ -479,7 +480,7 @@ function Upload({ onSaved }: { onSaved: (week: string) => void }) {
       <Text style={s.h}>Add this week's quality report</Text>
       {!preview ? (
         <>
-          <Text style={s.muted}>In Power BI, export the Modern Milkman KPI report as a PDF (File → Export → PDF) and drop it here. The numbers are read exactly. A screenshot or an Excel export works too.</Text>
+          <HelpTip id="quality-in-power-bi-export-the" style={s.muted}>In Power BI, export the Modern Milkman KPI report as a PDF (File → Export → PDF) and drop it here. The numbers are read exactly. A screenshot or an Excel export works too.</HelpTip>
           <View ref={drop} style={[s.drop, over && { borderColor: c.primary, backgroundColor: c.surface }]}>
             {busy === 'read' ? (
               <>
@@ -516,8 +517,8 @@ function Upload({ onSaved }: { onSaved: (week: string) => void }) {
           </View>
           {preview.total?.signups_n != null ? <Text style={s.note}>The office: {preview.total.signups_n} signed up{preview.total.fails_n != null ? `, ${preview.total.fails_n} failed` : ''}{(preview.fail_reasons || []).length ? ` (${preview.fail_reasons.map((r: any) => `${r.reason} ${r.count}`).join(' · ')})` : ''}.</Text> : null}
           {preview.fourth_week ? <Text style={s.note}>4th week for WE {ukDate(preview.fourth_week.week_ending)} ({preview.fourth_week.total?.fourth_week_n ?? '?'} of {preview.fourth_week.total?.fourth_week_of ?? '?'}) is saved too, under 4th weeks{preview.fourth_week.existing ? ', added to what’s there' : ''}.</Text> : null}
-          {(preview.rows || []).some((r: any) => !links[r.badge]) ? <Text style={s.note}>Anyone not on the Hub is a stray batch number and is left out. Tap a row to link it to someone if it's really them.</Text> : null}
-          {preview.fourth_week_due === false && <Text style={s.note}>4th week is 0% for everyone this week, so it's left blank until it's due.</Text>}
+          {(preview.rows || []).some((r: any) => !links[r.badge]) ? <HelpTip id="quality-anyone-not-on-the-hub" style={s.note}>Anyone not on the Hub is a stray batch number and is left out. Tap a row to link it to someone if it's really them.</HelpTip> : null}
+          {preview.fourth_week_due === false && <HelpTip id="quality-4th-week-is-0-for" style={s.note}>4th week is 0% for everyone this week, so it's left blank until it's due.</HelpTip>}
           {(preview.rows || []).map((r: any) => {
             const linked = links[r.badge];
             const bits = measures.filter((m) => r.metrics[m.key] != null).map((m) => `${m.label} ${fmt(m.key, r.metrics[m.key])}${m.key === 'fourth_week' && r.metrics.fourth_week_of != null ? ` (${r.metrics.fourth_week_n ?? 0} of ${r.metrics.fourth_week_of})` : ''}`);
@@ -572,9 +573,9 @@ const styles = (c: any) => StyleSheet.create({
   scroll: { padding: 16, gap: 12, maxWidth: 900, width: '100%', alignSelf: 'center' },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10 },
   h: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
-  note: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
-  label: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
+  note: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  label: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   weeks: { gap: 8, paddingVertical: 2 },
   views: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   bulletinChip: { flexDirection: 'row', alignItems: 'center', gap: 6, borderColor: c.primary },
@@ -583,15 +584,15 @@ const styles = (c: any) => StyleSheet.create({
   pairLabel: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.textMuted, height: 33, lineHeight: 33 },
   pairCol: { gap: 8, alignItems: 'stretch' },
   chipEmpty: { borderStyle: 'dashed', alignItems: 'center' },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   tile: { flexGrow: 1, flexBasis: '30%', minWidth: 96, borderRadius: 12, padding: 10, gap: 2 },
   tileLabel: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.text },
   tileRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
   tileValue: { fontFamily: fonts.bodyBold, fontSize: 20 },
-  tileTarget: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted },
-  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, borderTopWidth: 1, borderTopColor: c.border },
+  tileTarget: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
+  tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: 1, borderTopColor: c.border },
   thRow: { borderTopWidth: 0, alignItems: 'flex-end' },
   teamRow: { backgroundColor: c.surface, borderTopWidth: 2, borderTopColor: c.borderDark },
   teamBlock: { marginTop: 6 },
@@ -599,16 +600,16 @@ const styles = (c: any) => StyleSheet.create({
   th: { fontFamily: fonts.bodyBold, fontSize: 12, color: c.text, textAlign: 'center' },
   thTarget: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, textAlign: 'center' },
   nameCol: { width: 130, paddingRight: 6, textAlign: 'left' },
-  nameWrap: { flexDirection: 'row', alignItems: 'center', gap: 3 },
-  subRow: { borderTopWidth: 0, paddingVertical: 3 },
-  subName: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, paddingLeft: 16, flexShrink: 1 },
+  nameWrap: { flexDirection: 'row', alignItems: 'center', gap: 4 },
+  subRow: { borderTopWidth: 0, paddingVertical: 4 },
+  subName: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, paddingLeft: 16, flexShrink: 1 },
   pillSub: { fontSize: 12, paddingVertical: 2 },
   col: { width: 78, alignItems: 'center' },
   failCol: { width: 86 },
   failCount: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 1 },
   tileExtra: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.text },
   name: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text, flexShrink: 1 },
-  pill: { fontFamily: fonts.bodySemibold, fontSize: 12.5, paddingHorizontal: 7, paddingVertical: 3, borderRadius: 8, overflow: 'hidden', textAlign: 'center', minWidth: 58 },
+  pill: { fontFamily: fonts.bodySemibold, fontSize: 13, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, overflow: 'hidden', textAlign: 'center', minWidth: 58 },
   pillBold: { fontFamily: fonts.bodyBold },
   drop: { alignItems: 'center', gap: 10, paddingVertical: 22, paddingHorizontal: 14, borderRadius: 14, borderWidth: 2, borderStyle: 'dashed', borderColor: c.border },
   btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary, minWidth: 110 },
@@ -618,9 +619,9 @@ const styles = (c: any) => StyleSheet.create({
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 16, color: c.text, width: 140, backgroundColor: c.background },
   prow: { gap: 4, paddingTop: 8, borderTopWidth: 1, borderTopColor: c.border },
   prowHead: { flexDirection: 'row', alignItems: 'center', gap: 8, justifyContent: 'space-between' },
-  pline: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
-  match: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 999, maxWidth: '55%' },
-  matchText: { fontFamily: fonts.bodySemibold, fontSize: 12.5 },
+  pline: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  match: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, maxWidth: '55%' },
+  matchText: { fontFamily: fonts.bodySemibold, fontSize: 13 },
   chooser: { borderWidth: 1, borderColor: c.border, borderRadius: 10, maxHeight: 220, overflow: 'scroll' as any },
   choice: { paddingHorizontal: 10, paddingVertical: 8, borderBottomWidth: 1, borderBottomColor: c.border },
   choiceText: { fontFamily: fonts.body, fontSize: 14, color: c.text },

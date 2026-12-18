@@ -467,10 +467,10 @@ const createStyles = (colors: any) => StyleSheet.create({
   name: { fontFamily: fonts.displayBlack, fontSize: 24, lineHeight: 29, letterSpacing: -0.6 },
   leader: { fontFamily: fonts.body, fontSize: 14, color: colors.inkMuted, marginTop: 4 },
   badgeRow: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', gap: 8, marginTop: 10 },
-  statusBadge: { paddingHorizontal: 12, paddingVertical: 5, borderRadius: 999 },
-  statusText: { fontFamily: fonts.bodyBold, fontSize: 12.5 },
-  outcomeBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 5, borderRadius: 999 },
-  outcomeText: { fontFamily: fonts.bodyBold, fontSize: 12.5 },
+  statusBadge: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
+  statusText: { fontFamily: fonts.bodyBold, fontSize: 13 },
+  outcomeBadge: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999 },
+  outcomeText: { fontFamily: fonts.bodyBold, fontSize: 13 },
 
   // ── Journey hero (paper block riding the ink overlap) ──
   heroLift: { zIndex: 2 },
@@ -484,7 +484,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   // ── The long game (depth card) ──
   longGameCard: { borderRadius: 20, padding: 18, marginTop: 18 },
   longGameKicker: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.primary, letterSpacing: 2 },
-  longGameTitle: { fontFamily: fonts.display, fontSize: 17, color: colors.text, marginTop: 6 },
-  longGameBody: { fontFamily: fonts.body, fontSize: 12.5, color: colors.textSecondary, lineHeight: 19, marginTop: 6 },
-  longGameLink: { fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.primary, marginTop: 10 },
+  longGameTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.text, marginTop: 6 },
+  longGameBody: { fontFamily: fonts.body, fontSize: 13, color: colors.textSecondary, lineHeight: 19, marginTop: 6 },
+  longGameLink: { fontFamily: fonts.bodyBold, fontSize: 13, color: colors.primary, marginTop: 10 },
 });

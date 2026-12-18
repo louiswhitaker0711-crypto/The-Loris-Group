@@ -149,7 +149,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderBottomWidth: 1, borderBottomColor: colors.border,
   },
   backBtn: { padding: 4 },
-  headerTitle: { fontSize: 17, fontWeight: '800', color: colors.text },
+  headerTitle: { fontSize: 18, fontWeight: '800', color: colors.text },
   weekRow: {
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border,
@@ -172,12 +172,12 @@ const createStyles = (colors: any) => StyleSheet.create({
     }),
   },
   cardIcon: {
-    width: 52, height: 52, borderRadius: 13,
+    width: 52, height: 52, borderRadius: 14,
     alignItems: 'center', justifyContent: 'center',
   },
   cardBody: { flex: 1 },
   cardTitle: { fontSize: 16, fontWeight: '800', color: colors.text },
-  cardMeta: { fontSize: 12, color: colors.textMuted, marginTop: 3 },
+  cardMeta: { fontSize: 12, color: colors.textMuted, marginTop: 4 },
   cardActions: { alignItems: 'center' },
   shareBtn: { alignItems: 'center', gap: 2, paddingHorizontal: 8 },
   shareBtnText: { fontSize: 11, fontWeight: '700', color: colors.primary, letterSpacing: 0.3 },

@@ -84,7 +84,7 @@ function ScoreBar({ label, value, colors, tones }: { label: string; value: numbe
             value={value}
             decimals={1}
             duration={900}
-            style={{ fontFamily: fonts.display, fontSize: 15.5, letterSpacing: -0.3, color: tone }}
+            style={{ fontFamily: fonts.display, fontSize: 16, letterSpacing: -0.3, color: tone }}
           />
         </View>
       }
@@ -318,7 +318,7 @@ export default function DayDetailScreen() {
 
 const createStyles = (colors: any) => StyleSheet.create({
   screen: { flex: 1 },
-  statusPill: { paddingHorizontal: 9, paddingVertical: 3.5, borderRadius: 999 },
+  statusPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
   // 10px: below the >=11px Unbounded floor (spec §2.4) — mono, like the other meta.
   statusPillText: { fontFamily: fonts.monoSemibold, fontSize: 10, letterSpacing: 0.8, textTransform: 'uppercase' },
 
@@ -326,50 +326,50 @@ const createStyles = (colors: any) => StyleSheet.create({
   heroKickerRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 8, marginBottom: 12 },
   heroKicker: { fontFamily: fonts.mono, fontSize: 11, color: colors.inkMuted, letterSpacing: 1.6 },
   heroKickerChip: {
-    paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999,
+    paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999,
     backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
   },
-  heroKickerChipText: { fontFamily: fonts.mono, fontSize: 9.5, color: colors.inkText, letterSpacing: 1, textTransform: 'uppercase' },
+  heroKickerChipText: { fontFamily: fonts.mono, fontSize: 10, color: colors.inkText, letterSpacing: 1, textTransform: 'uppercase' },
   heroObjective: { fontFamily: fonts.display, fontSize: 20, color: colors.inkText, lineHeight: 27, paddingRight: 6 },
   targetRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 18 },
   targetChip: {
-    alignItems: 'center', paddingHorizontal: 14, paddingVertical: 9, borderRadius: 14,
+    alignItems: 'center', paddingHorizontal: 14, paddingVertical: 10, borderRadius: 14,
     backgroundColor: 'rgba(255,255,255,0.10)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.20)',
   },
   targetNum: { fontFamily: fonts.displayBlack, fontSize: 20, letterSpacing: -0.8, color: colors.inkText },
   targetLabel: {
-    fontFamily: fonts.mono, fontSize: 9.5, color: colors.inkMuted,
-    textTransform: 'uppercase', letterSpacing: 1.2, marginTop: 3,
+    fontFamily: fonts.mono, fontSize: 10, color: colors.inkMuted,
+    textTransform: 'uppercase', letterSpacing: 1.2, marginTop: 4,
   },
 
   card: { borderRadius: 22, padding: 16, marginBottom: 18 },
-  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 7, marginBottom: 14 },
+  cardHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 14 },
   cardTitle: { flex: 1, fontFamily: fonts.display, fontSize: 16, color: colors.text },
   // 20px: the documented floor for Unbounded-Black display roles (spec 2.4).
   overall: { fontFamily: fonts.displayBlack, fontSize: 20, letterSpacing: -0.6 },
   coachBox: { marginTop: 8, gap: 12 },
-  coachRow: { flexDirection: 'row', gap: 9, alignItems: 'flex-start' },
+  coachRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start' },
   coachEmoji: { fontSize: 16 },
   // Colour comes from COACH_LABEL_TONE per theme (see the const) — the token
   // `primaryDark` failed AA on the dark card.
-  coachLabel: { fontFamily: fonts.monoSemibold, fontSize: 9.5, letterSpacing: 1.2 },
-  coachText: { fontFamily: fonts.body, fontSize: 13.5, color: colors.text, lineHeight: 19.5, marginTop: 3 },
+  coachLabel: { fontFamily: fonts.monoSemibold, fontSize: 10, letterSpacing: 1.2 },
+  coachText: { fontFamily: fonts.body, fontSize: 14, color: colors.text, lineHeight: 19.5, marginTop: 4 },
   ackBtn: { marginTop: 16, borderRadius: 14 },
   ackBtnText: { color: '#fff', fontFamily: fonts.bodyBold, fontSize: 14 },
   ackPill: {
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5,
-    alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 11, paddingVertical: 6,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
+    alignSelf: 'flex-start', marginTop: 14, paddingHorizontal: 12, paddingVertical: 6,
     borderRadius: 999, backgroundColor: colors.greenBg,
   },
   // greenBg is a pale tint in light and a translucent wash in dark, so the
   // label rides on `text` (readable on both) with the tick carrying the green.
-  ackPillText: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: colors.text },
+  ackPillText: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.text },
 
   sectionHead: { flexDirection: 'row', alignItems: 'flex-end', gap: 10, marginBottom: 12 },
   // Ungraded day: the hero's overlap is off (no results card to ride it), so
   // the section head needs its own air under the ink block.
   topicsBlockAfterHero: { marginTop: 20 },
-  sectionCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textSecondary, letterSpacing: 0.6, paddingBottom: 3 },
+  sectionCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textSecondary, letterSpacing: 0.6, paddingBottom: 4 },
   emptyText: { fontFamily: fonts.body, fontSize: 13, color: colors.textSecondary },
 
   whyBox: { borderRadius: 20, padding: 16, marginTop: 18 },

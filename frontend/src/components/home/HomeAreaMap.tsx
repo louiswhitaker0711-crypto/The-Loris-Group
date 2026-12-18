@@ -142,10 +142,10 @@ const styles = (c: any) => StyleSheet.create({
   go: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, borderRadius: 12, backgroundColor: c.primary },
   goText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.onPrimary },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4, paddingTop: 2 },
-  dot: { width: 14, height: 14, borderRadius: 7 },
-  title: { fontFamily: fonts.bodyBold, fontSize: 15.5, color: c.text, flex: 1 },
+  dot: { width: 14, height: 14, borderRadius: 8 },
+  title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text, flex: 1 },
   mapBox: { height: 210, borderRadius: 12, overflow: 'hidden', backgroundColor: c.surface },
   overlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', padding: 12 },
   foot: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 4, paddingBottom: 2 },
-  muted: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, flex: 1 },
+  muted: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, flex: 1 },
 });

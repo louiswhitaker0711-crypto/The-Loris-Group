@@ -57,7 +57,7 @@ export default function TeamView({ weekEnding, office }: { weekEnding: string; o
   });
 
   if (q.isLoading) {
-    return <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 30 }} />;
+    return <LoadingSkeleton kind="page" color={colors.primary} style={{ marginTop: 32 }} />;
   }
 
   const teams: BellsTeam[] = q.data?.teams || [];
@@ -242,19 +242,19 @@ const createStyles = (colors: any) => StyleSheet.create({
     marginTop: 10,
   },
   teamHeader: { flexDirection: 'row', alignItems: 'center', marginBottom: 10, gap: 8 },
-  teamNameRow: { flexDirection: 'row', alignItems: 'center', gap: 7 },
+  teamNameRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   teamDot: { width: 8, height: 8, borderRadius: 4 },
   teamName: { flexShrink: 1, fontSize: 16, fontFamily: fonts.display, letterSpacing: -0.2 },
-  teamLead: { fontSize: 11, fontFamily: fonts.bodyMedium, color: colors.textMuted, marginTop: 3, lineHeight: 15 },
+  teamLead: { fontSize: 11, fontFamily: fonts.bodyMedium, color: colors.textMuted, marginTop: 4, lineHeight: 15 },
   sharePill: { borderRadius: 12, paddingHorizontal: 10, paddingVertical: 6, alignItems: 'center', minWidth: 66, borderWidth: 1 },
   // Unbounded-Black numeral — never stack fontWeight on a display face.
   sharePillValue: { fontSize: 20, fontFamily: fonts.displayBlack, letterSpacing: -0.8, fontVariant: ['tabular-nums'] as any },
   // Full-strength tint type (no opacity): the amber tint measures 4.51:1 on
   // its own pill, so fading it would drop the kicker under 4.5.
-  sharePillLabel: { fontSize: 8.5, fontFamily: fonts.mono, letterSpacing: 0.6, textTransform: 'uppercase', marginTop: 1 },
+  sharePillLabel: { fontSize: 9, fontFamily: fonts.mono, letterSpacing: 0.6, textTransform: 'uppercase', marginTop: 1 },
 
   goalRow: { marginBottom: 10 },
-  goalText: { fontSize: 10, fontFamily: fonts.monoSemibold, color: colors.textMuted, letterSpacing: 0.3, marginTop: 5, textAlign: 'right', fontVariant: ['tabular-nums'] as any },
+  goalText: { fontSize: 10, fontFamily: fonts.monoSemibold, color: colors.textMuted, letterSpacing: 0.3, marginTop: 6, textAlign: 'right', fontVariant: ['tabular-nums'] as any },
 
   metricsRow: { flexDirection: 'row', gap: 6, marginBottom: 8 },
   // Inset grooves on the card face (the same `surface` + hairline the rest of
@@ -270,12 +270,12 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderColor: colors.border,
   },
   metricLabel: { fontSize: 9, fontFamily: fonts.mono, color: colors.textMuted, letterSpacing: 0.8, textTransform: 'uppercase' },
-  metricValue: { fontSize: 15, fontFamily: fonts.displayMedium, color: colors.text, marginTop: 3, fontVariant: ['tabular-nums'] as any },
+  metricValue: { fontSize: 15, fontFamily: fonts.displayMedium, color: colors.text, marginTop: 4, fontVariant: ['tabular-nums'] as any },
   metricValueStrong: { fontFamily: fonts.display },
   secondaryRow: { flexDirection: 'row', gap: 6 },
   secondaryChip: {
     flex: 1,
-    paddingVertical: 7,
+    paddingVertical: 8,
     paddingHorizontal: 8,
     backgroundColor: colors.surface,
     borderRadius: 10,
@@ -284,7 +284,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   // 8.5/0.2 keeps the longest kicker ("Weekly Avg / Rep", 16 chars) on ONE
   // line in a third-of-a-card chip, so the three values stay on one baseline.
-  secondaryLabel: { fontSize: 8.5, fontFamily: fonts.mono, color: colors.textMuted, letterSpacing: 0.2, textTransform: 'uppercase' },
+  secondaryLabel: { fontSize: 9, fontFamily: fonts.mono, color: colors.textMuted, letterSpacing: 0.2, textTransform: 'uppercase' },
   secondaryValue: { fontSize: 13, fontFamily: fonts.display, color: colors.text, marginTop: 2, fontVariant: ['tabular-nums'] as any },
 });
 

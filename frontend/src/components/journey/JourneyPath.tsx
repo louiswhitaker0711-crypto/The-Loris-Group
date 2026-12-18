@@ -419,12 +419,12 @@ const styles = StyleSheet.create({
   // Unbounded-Black: never add fontWeight (faux-bold on web).
   nodeNum: { fontFamily: fonts.displayBlack, fontSize: 20, includeFontPadding: false },
   emoji: { fontSize: 24, includeFontPadding: false },
-  emojiDim: { fontSize: 23, opacity: 0.85, includeFontPadding: false },
+  emojiDim: { fontSize: 24, opacity: 0.85, includeFontPadding: false },
   // The unearned coin's metal, muted behind its glyph — muted enough to read
   // "not yet", bright enough that it never reads "disabled" (spec §3.17).
   ghostCoin: { opacity: 0.72 },
   sectionPill: {
-    paddingHorizontal: 11, paddingVertical: 4, borderRadius: 999,
+    paddingHorizontal: 12, paddingVertical: 4, borderRadius: 999,
     borderWidth: 1, borderColor: 'rgba(255,255,255,0.08)',
   },
   section: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.6, includeFontPadding: false },
@@ -433,13 +433,13 @@ const styles = StyleSheet.create({
   },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 6, flexWrap: 'wrap' },
   metaRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 4 },
-  title: { fontFamily: fonts.display, fontSize: 14.5, flexShrink: 1 },
-  subtitle: { fontFamily: fonts.body, fontSize: 11.5, lineHeight: 16, marginTop: 2 },
+  title: { fontFamily: fonts.display, fontSize: 15, flexShrink: 1 },
+  subtitle: { fontFamily: fonts.body, fontSize: 12, lineHeight: 16, marginTop: 2 },
   // lineHeight is pinned so ROW_H + META_EXTRA stays exact arithmetic.
   meta: { fontFamily: fonts.mono, fontSize: 10, lineHeight: META_LINE_H, marginTop: 4 },
   score: { fontFamily: fonts.monoSemibold, fontSize: 15 },
-  statusChip: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 4 },
-  statusChipText: { fontFamily: fonts.bodyBold, fontSize: 9.5 },
+  statusChip: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 4 },
+  statusChipText: { fontFamily: fonts.bodyBold, fontSize: 10 },
 });
 
 export default JourneyPath;

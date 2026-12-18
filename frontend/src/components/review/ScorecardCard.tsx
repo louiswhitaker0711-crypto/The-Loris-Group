@@ -5,6 +5,7 @@
  * Admins and Coaches only (the server decides: GET /scorecard).
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -64,7 +65,7 @@ export default function ScorecardCard({ week }: { week?: string }) {
     return (
       <View style={s.card}>
         <Text style={s.title}>Your best people</Text>
-        <Text style={s.hint}>Nobody has 6 field days in the last 4 weeks yet, so there's no one to score.</Text>
+        <HelpTip id="ScorecardCard-nobody-has-6-field-days" style={s.hint}>Nobody has 6 field days in the last 4 weeks yet, so there's no one to score.</HelpTip>
       </View>
     );
   }
@@ -121,18 +122,18 @@ export default function ScorecardCard({ week }: { week?: string }) {
 
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, gap: 10, marginBottom: 14 },
-  title: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  title: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   label: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.text },
   name: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
-  hint: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
+  hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, lineHeight: 17, color: c.textMuted },
   link: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   bold: { fontFamily: fonts.bodyBold, color: c.text },
   row: { flexDirection: 'row', alignItems: 'center', gap: 6 },
   tr: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: 1, borderTopColor: c.border },
   th: { borderTopWidth: 0 },
-  thText: { fontFamily: fonts.mono, fontSize: 10.5, color: c.textMuted },
+  thText: { fontFamily: fonts.mono, fontSize: 11, color: c.textMuted },
   td: { width: 46, textAlign: 'right', fontFamily: fonts.body, fontSize: 13, color: c.text },
   tdName: { flex: 1, width: undefined, textAlign: 'left' },
 });

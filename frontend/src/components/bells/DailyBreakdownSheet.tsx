@@ -6,6 +6,7 @@
  * directly into a WhatsApp group.
  */
 import React, { useMemo, useState, useEffect } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { showAlert } from '../../utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, ActivityIndicator, ScrollView, Platform, KeyboardAvoidingView, TextInput } from 'react-native';
 import { OriginModal as Modal } from '../ui/OriginModal';
@@ -316,9 +317,9 @@ function PromptEditor({ visible, onClose }: { visible: boolean; onClose: () => v
             <View style={styles.header}>
               <View style={{ flex: 1 }}>
                 <Text style={styles.title}>Edit Daily-Breakdown Prompt</Text>
-                <Text style={styles.subtitle}>
+                <HelpTip id="DailyBreakdownSheet-tell-the-ai-exactly-how" style={styles.subtitle}>
                   Tell the AI exactly how you want tomorrow's messages to sound.
-                </Text>
+                </HelpTip>
               </View>
               <TouchableOpacity onPress={close} style={styles.closeBtn}>
                 <Ionicons name="close" size={22} color={colors.textMuted} />
@@ -417,7 +418,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   closeBtn: { padding: 6, marginLeft: 8 },
 
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12, flexWrap: 'wrap' },
-  preset: { paddingHorizontal: 14, paddingVertical: 7, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  preset: { paddingHorizontal: 14, paddingVertical: 8, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   presetActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   presetText: { fontSize: 12, fontWeight: '800', color: colors.textSecondary },
   presetTextActive: { color: colors.onPrimary },
@@ -428,7 +429,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   genBtnText: { color: colors.onPrimary, fontSize: 14, fontWeight: '800', letterSpacing: 0.3 },
 
   metaBar: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginBottom: 10 },
-  metaPill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  metaPill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 14, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   metaText: { fontSize: 11, color: colors.textSecondary, fontWeight: '700' },
   metaBold: { color: colors.text, fontWeight: '900', fontVariant: ['tabular-nums'] as any },
 
@@ -436,7 +437,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   output: { backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, padding: 14 },
   outputText: { fontSize: 13, lineHeight: 21, color: colors.text, fontFamily: Platform.OS === 'ios' ? 'Menlo' : 'monospace' },
 
-  placeholder: { alignItems: 'center', padding: 30, gap: 8, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' as any },
+  placeholder: { alignItems: 'center', padding: 32, gap: 8, backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, borderStyle: 'dashed' as any },
   placeholderTitle: { fontSize: 13, fontWeight: '800', color: colors.text },
   placeholderSub: { fontSize: 11, color: colors.textMuted, textAlign: 'center', lineHeight: 16, fontWeight: '600' },
 

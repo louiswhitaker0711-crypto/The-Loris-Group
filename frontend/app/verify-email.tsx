@@ -1,4 +1,5 @@
 import { IS_GREEN_LOGO } from '../src/theme/look';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import React, { useState, useRef, useEffect, useMemo } from 'react';
 import { showAlert } from '../src/utils/showAlert';
 import { View, Text, StyleSheet, TextInput, TouchableOpacity, KeyboardAvoidingView, Platform, ActivityIndicator, Image,  } from 'react-native';
@@ -202,9 +203,9 @@ export default function VerifyEmailScreen() {
 
         <View style={styles.hintBox}>
           <Ionicons name="mail-outline" size={16} color={colors.textMuted} />
-          <Text style={styles.hintText}>
+          <HelpTip id="verify-email-the-code-expires-in-10" style={styles.hintText}>
             The code expires in 10 minutes. Check your spam folder if you don't see it.
-          </Text>
+          </HelpTip>
         </View>
 
         <TouchableOpacity onPress={handleChangeEmail} style={styles.backLink} testID="back-to-login">

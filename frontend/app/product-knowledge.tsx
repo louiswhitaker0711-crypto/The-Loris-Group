@@ -878,7 +878,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   // Mode line under the masthead — mono kicker on the page field.
   subheader: { paddingHorizontal: 18, paddingTop: 6, paddingBottom: 4 },
   subtitle: {
-    fontFamily: fonts.mono, fontSize: 10.5, color: colors.textMuted,
+    fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted,
     letterSpacing: 1.4, textTransform: 'uppercase',
   },
 
@@ -886,7 +886,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   // flex-start (NOT space-between): the hero cube is drawn at the block's right
   // edge, so a pushed-right StreakFlame lands on its front face.
   heroKickerRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-start', gap: 10 },
-  heroKicker: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.inkMuted, letterSpacing: 1.8 },
+  heroKicker: { fontFamily: fonts.mono, fontSize: 11, color: colors.inkMuted, letterSpacing: 1.8 },
   // The authored copy is two lines ('Your campaign\nplaybook'), but on web
   // GradientText draws a raw <span> (GradientText.web.tsx) so the \n collapses
   // to a space and the line box does the breaking. At 28px / -1.4 in the
@@ -901,12 +901,12 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Lesson cards
   lessonCardWrap: { borderRadius: 18 },
-  lessonCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 13 },
-  lessonTitle: { fontFamily: fonts.display, fontSize: 14.5, fontWeight: '800', color: colors.text },
+  lessonCard: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 14 },
+  lessonTitle: { fontFamily: fonts.display, fontSize: 15, fontWeight: '800', color: colors.text },
   lessonSub: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
-  lessonMetaRow: { flexDirection: 'row', gap: 6, marginTop: 7, flexWrap: 'wrap' },
+  lessonMetaRow: { flexDirection: 'row', gap: 6, marginTop: 8, flexWrap: 'wrap' },
   metaChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 8, paddingVertical: 3,
+    flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4,
     borderRadius: 999, backgroundColor: colors.surfaceAlt,
   },
   metaChipText: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, fontWeight: '600' },
@@ -919,7 +919,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)',
   },
   examTitle: { fontFamily: fonts.display, color: colors.inkText, fontSize: 16, fontWeight: '900' },
-  examSub: { color: colors.inkMuted, fontSize: 12, marginTop: 3, lineHeight: 17 },
+  examSub: { color: colors.inkMuted, fontSize: 12, marginTop: 4, lineHeight: 17 },
   examBtn: { alignSelf: 'stretch', borderRadius: 14 },
 
   // Reference library
@@ -935,15 +935,15 @@ const createStyles = (colors: any) => StyleSheet.create({
   outlineBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 12, borderWidth: 1, backgroundColor: colors.background },
   outlineBtnText: { color: colors.text, fontSize: 14, fontWeight: '700' },
 
-  sectionHead: { marginTop: 26, marginBottom: 12 },
+  sectionHead: { marginTop: 24, marginBottom: 12 },
 
   topicCard: { backgroundColor: colors.background, borderRadius: 14, borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 8 },
   topicHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   topicIcon: { width: 32, height: 32, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   topicTitle: { fontSize: 14, fontWeight: '800', color: colors.text },
-  topicSummary: { fontSize: 12, color: colors.textSecondary, marginTop: 3, lineHeight: 16 },
+  topicSummary: { fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 16 },
   groupHead: {
-    fontFamily: fonts.mono, fontSize: 10.5, fontWeight: '700', color: colors.primary,
+    fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.primary,
     letterSpacing: 1.2, marginTop: 14, marginBottom: 8,
   },
   topicBody: { borderTopWidth: 1, borderTopColor: colors.border, marginTop: 12, paddingTop: 12, gap: 12 },
@@ -952,7 +952,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   factsBox: { backgroundColor: colors.surfaceAlt, padding: 10, borderRadius: 10, gap: 6 },
   factsLabel: { fontSize: 10, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.5 },
   factRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  factDot: { width: 5, height: 5, borderRadius: 3, marginTop: 7 },
+  factDot: { width: 5, height: 5, borderRadius: 3, marginTop: 8 },
   factText: { flex: 1, fontSize: 12, color: colors.text, lineHeight: 18, fontWeight: '600' },
 
   // Lesson player
@@ -966,13 +966,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   infoTitle: { fontFamily: fonts.display, fontSize: 20, fontWeight: '900', color: colors.text, lineHeight: 26 },
   pointRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
   pointDot: { width: 8, height: 8, borderRadius: 4, marginTop: 6 },
-  pointText: { flex: 1, fontSize: 14.5, color: colors.text, lineHeight: 21, fontWeight: '500' },
+  pointText: { flex: 1, fontSize: 15, color: colors.text, lineHeight: 21, fontWeight: '500' },
   sayItBox: {
     marginTop: 16, padding: 12, borderRadius: 12,
     backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.primary + '33',
   },
   sayItLabel: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.primary, letterSpacing: 1.5 },
-  sayItText: { fontSize: 13.5, color: colors.text, fontStyle: 'italic', lineHeight: 19, marginTop: 5 },
+  sayItText: { fontSize: 14, color: colors.text, fontStyle: 'italic', lineHeight: 19, marginTop: 6 },
   quizKicker: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.primary, letterSpacing: 1.5, marginBottom: 8 },
   explainBox: {
     flexDirection: 'row', gap: 8, alignItems: 'flex-start',
@@ -990,9 +990,9 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Exam
   qNum: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 1.2, marginTop: 16 },
-  qText: { fontFamily: fonts.display, fontSize: 17, fontWeight: '800', color: colors.text, lineHeight: 24, marginTop: 6 },
+  qText: { fontFamily: fonts.display, fontSize: 18, fontWeight: '800', color: colors.text, lineHeight: 24, marginTop: 6 },
   choice: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 14, paddingHorizontal: 14, borderRadius: 14, borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.background },
-  radioOuter: { width: 22, height: 22, borderRadius: 11, borderWidth: 2, borderColor: colors.borderDark, alignItems: 'center', justifyContent: 'center' },
+  radioOuter: { width: 22, height: 22, borderRadius: 12, borderWidth: 2, borderColor: colors.borderDark, alignItems: 'center', justifyContent: 'center' },
   choiceText: { flex: 1, fontSize: 14, color: colors.text, fontWeight: '600', lineHeight: 19 },
   examNav: { flexDirection: 'row', gap: 10, paddingHorizontal: 16, paddingTop: 8, borderTopWidth: 1, borderTopColor: colors.border, backgroundColor: colors.surface },
   navBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 10, paddingHorizontal: 14, borderRadius: 12, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
@@ -1008,7 +1008,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   answerCard: { borderRadius: 14, borderWidth: 1, padding: 12, marginBottom: 8, gap: 6 },
   answerHeader: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  answerBadge: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  answerBadge: { width: 22, height: 22, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   answerNum: { fontSize: 11, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.5 },
   answerQ: { fontSize: 13, color: colors.text, fontWeight: '700', lineHeight: 19 },
   answerLine: { fontSize: 12, color: colors.text, lineHeight: 18 },

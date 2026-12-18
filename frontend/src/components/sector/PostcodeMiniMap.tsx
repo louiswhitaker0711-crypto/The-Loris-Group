@@ -138,6 +138,6 @@ export default function PostcodeMiniMap({ postcode, height = 140, marked = false
 
 const styles = (c: any) => StyleSheet.create({
   map: { borderRadius: 10, overflow: 'hidden', marginTop: 8, borderWidth: 1, borderColor: c.border },
-  none: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, marginTop: 6 },
-  key: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 5 },
+  none: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 6 },
+  key: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 6 },
 });

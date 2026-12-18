@@ -45,9 +45,9 @@ const styles = StyleSheet.create({
     flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between',
     backgroundColor: '#f59e0b', paddingHorizontal: 14, paddingVertical: 8,
   },
-  text: { flex: 1, fontSize: 12.5, fontWeight: '700', color: '#1a0e00', marginRight: 10 },
-  exitBtn: { backgroundColor: 'rgba(0,0,0,0.18)', paddingHorizontal: 12, paddingVertical: 5, borderRadius: 8 },
-  exitText: { fontSize: 12.5, fontWeight: '800', color: '#1a0e00' },
+  text: { flex: 1, fontSize: 13, fontWeight: '700', color: '#1a0e00', marginRight: 10 },
+  exitBtn: { backgroundColor: 'rgba(0,0,0,0.18)', paddingHorizontal: 12, paddingVertical: 6, borderRadius: 8 },
+  exitText: { fontSize: 13, fontWeight: '800', color: '#1a0e00' },
 });
 
 export default PreviewBanner;

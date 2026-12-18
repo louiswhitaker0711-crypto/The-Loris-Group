@@ -405,7 +405,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   rankBadge: { width: 28, height: 28, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   rankBadgeText: { color: '#fff', fontWeight: '900', fontSize: 13 },
   leaderName: { fontSize: 14, fontWeight: '800', color: colors.text },
-  leaderSub: { fontSize: 11.5, color: colors.textSecondary, marginTop: 2 },
+  leaderSub: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
   leaderPrimary: { fontSize: 15, fontWeight: '900', color: colors.text, fontVariant: ['tabular-nums'] as any },
 
   emptyText: { fontSize: 12, color: colors.textMuted, fontStyle: 'italic', padding: 12, textAlign: 'center' },

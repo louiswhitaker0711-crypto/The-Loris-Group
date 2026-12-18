@@ -3,6 +3,7 @@
 // most rested. Tap a district for its postcode sectors, streets and visits.
 // (backend routes/areas.py)
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -38,9 +39,9 @@ export default function AreasScreen() {
 
   return (
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]} keyboardShouldPersistTaps="handled">
-      <Text style={s.muted}>
+      <HelpTip id="areas-where-the-office-has-knocked" style={s.muted}>
         Where the office has knocked, from OwnerIQ's door logs. "Per 100 doors" compares areas fairly however much work they got.
-      </Text>
+      </HelpTip>
       <PillTabs fit items={RANGES} value={days} onChange={setDays} />
       <PillTabs fit items={[{ key: 'recent', label: 'Most recent' }, { key: 'best', label: 'Best' }, { key: 'rested', label: 'Most rested' }]}
         value={sort} onChange={(k) => setSort(k as Sort)} />
@@ -84,7 +85,7 @@ const styles = (c: any) => StyleSheet.create({
   head: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   code: { fontFamily: fonts.display, fontSize: 20, color: c.text, minWidth: 58 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
-  line: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  line: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   small: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, textAlign: 'center' },
   stat: { alignItems: 'center', minWidth: 52 },

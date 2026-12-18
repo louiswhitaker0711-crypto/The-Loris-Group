@@ -8,6 +8,7 @@
  * in as you, with the same permissions as the rest of the app.
  */
 import React, { useEffect, useMemo, useRef, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, TextInput, ScrollView, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams } from 'expo-router';
@@ -239,7 +240,7 @@ export default function AiScreen() {
             {!a ? (
               <View style={s.card}>
                 <Text style={s.h2}>Your analysis for today</Text>
-                <Text style={s.hint}>How yesterday and your week are going, where you are, where you want to be, the one thing to change, how to do it on the doors, and what it’ll do for you. One a day: best after your breakdown or before you plan tomorrow.</Text>
+                <HelpTip id="ai-how-yesterday-and-your-week" style={s.hint}>How yesterday and your week are going, where you are, where you want to be, the one thing to change, how to do it on the doors, and what it’ll do for you. One a day: best after your breakdown or before you plan tomorrow.</HelpTip>
                 <Pressable onPress={analyse} disabled={analysing || !left.analyse} style={[s.primary, (analysing || !left.analyse) && { opacity: 0.6 }]}
                   accessibilityRole="button" testID="ai-analyse">
                   {analysing ? <ActivityIndicator color={c.onPrimary} /> : <Text style={s.primaryText}>Analyse me</Text>}
@@ -418,7 +419,7 @@ export default function AiScreen() {
             {!msgs.length && (
               <View style={s.card}>
                 <Text style={s.h2}>Ask the AI</Text>
-                <Text style={s.hint}>It can see what you can see in the app: your numbers, trends, breakdowns and plans, the office’s numbers, and your team’s if you have one. Try “Why is my close rate down?” or “What should I work on tomorrow?”</Text>
+                <HelpTip id="ai-it-can-see-what-you" style={s.hint}>It can see what you can see in the app: your numbers, trends, breakdowns and plans, the office’s numbers, and your team’s if you have one. Try “Why is my close rate down?” or “What should I work on tomorrow?”</HelpTip>
               </View>
             )}
             {msgs.map((m, i) => (
@@ -509,20 +510,20 @@ const styles = (c: any) => StyleSheet.create({
   content: { padding: 16 },
   shell: { width: '100%', maxWidth: 640, alignSelf: 'center', gap: 12 },
   tabs: { flexDirection: 'row', backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 999, padding: 4 },
-  tab: { flex: 1, alignItems: 'center', paddingVertical: 9, borderRadius: 999 },
+  tab: { flex: 1, alignItems: 'center', paddingVertical: 10, borderRadius: 999 },
   tabOn: { backgroundColor: c.primary },
   tabText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.textMuted },
   tabTextOn: { color: c.onPrimary },
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, gap: 8 },
   hero: { backgroundColor: c.ink, borderRadius: 18, padding: 18 },
   heroText: { fontFamily: fonts.display, fontSize: 20, lineHeight: 27, color: c.inkText },
-  h2: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  h2: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   label: { fontFamily: fonts.mono, fontSize: 11, letterSpacing: 0.9, textTransform: 'uppercase', color: c.textMuted },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.text },
   bold: { fontFamily: fonts.bodySemibold },
   bullet: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.text },
   numHead: { flexDirection: 'row', alignItems: 'center', paddingTop: 4 },
-  numRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 5, borderTopWidth: 1, borderTopColor: c.border },
+  numRow: { flexDirection: 'row', alignItems: 'center', paddingVertical: 6, borderTopWidth: 1, borderTopColor: c.border },
   numCell: { width: 56, textAlign: 'right' },
   trendCell: { flex: 1, textAlign: 'right', minWidth: 0 },
   trendDay: { flex: 1.4, textAlign: 'left' },
@@ -535,19 +536,19 @@ const styles = (c: any) => StyleSheet.create({
   trackRow: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', marginTop: 6 },
   resultCard: { borderColor: c.primaryLight, backgroundColor: c.primary + '0d' },
   resultText: { fontFamily: fonts.display, fontSize: 18, lineHeight: 25, color: c.text },
-  gapTitle: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  gapTitle: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   tipRow: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', paddingVertical: 2 },
   tipNum: { width: 24, height: 24, borderRadius: 8, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center', marginTop: 1 },
   tipNumText: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.onPrimary },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textMuted },
-  small: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: c.textMuted },
+  small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   link: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   input: { fontFamily: fonts.body, fontSize: 15, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface, minHeight: 44 },
   primary: { backgroundColor: c.primary, borderRadius: 999, paddingVertical: 14, alignItems: 'center' },
   primaryText: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.onPrimary },
   usePill: { alignSelf: 'flex-start', backgroundColor: c.primary, borderRadius: 999, paddingHorizontal: 16, paddingVertical: 8, marginTop: 4, minWidth: 92, alignItems: 'center' },
   useText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  usedPill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: c.primaryLight, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 7, marginTop: 4 },
+  usedPill: { alignSelf: 'flex-start', flexDirection: 'row', alignItems: 'center', gap: 4, borderWidth: 1, borderColor: c.primaryLight, borderRadius: 999, paddingHorizontal: 12, paddingVertical: 8, marginTop: 4 },
   usedText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   bubble: { maxWidth: '88%', borderRadius: 16, paddingHorizontal: 14, paddingVertical: 10 },
   mine: { alignSelf: 'flex-end', backgroundColor: c.primary },

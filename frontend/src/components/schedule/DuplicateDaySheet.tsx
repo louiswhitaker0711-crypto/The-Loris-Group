@@ -142,7 +142,7 @@ const createDup = (colors: any) => StyleSheet.create({
   chipText: { fontSize: 12, fontWeight: '800', color: colors.text, letterSpacing: 0.3 },
   chipOnText: { color: colors.onPrimary },
   chipSrcText: { color: colors.textMuted },
-  chipBadge: { fontSize: 7.5, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6, marginTop: 2 },
+  chipBadge: { fontSize: 9, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6, marginTop: 2 },
   helpersRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
   helperBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 8, paddingHorizontal: 12, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   helperBtnText: { fontSize: 11, fontWeight: '700', color: colors.primary },

@@ -81,19 +81,19 @@ export function Kicker({ children, count, style }: { children: string; count?: n
 
 const s = StyleSheet.create({
   scroll: { flexGrow: 0, flexShrink: 1, alignSelf: 'flex-start', maxWidth: '100%' },
-  group: { flexDirection: 'row', gap: 4, padding: 3, borderRadius: 12, borderWidth: 1 },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 34, paddingHorizontal: 16, borderRadius: 9 },
+  group: { flexDirection: 'row', gap: 4, padding: 4, borderRadius: 12, borderWidth: 1 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, minHeight: 34, paddingHorizontal: 16, borderRadius: 10 },
   text: { fontFamily: fonts.bodySemibold, fontSize: 13 },
   scrollFit: { alignSelf: 'stretch' },
   groupFit: { flexGrow: 1, gap: 2 },
-  pillFit: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 7 },
-  textFit: { fontSize: 12.5 },
+  pillFit: { flexGrow: 1, justifyContent: 'center', paddingHorizontal: 8 },
+  textFit: { fontSize: 13 },
   kickerRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 12 },
   kickerBar: { width: 18, height: 3, borderRadius: 1.5 },  // cyan-blue accent
   kicker: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.8, textTransform: 'uppercase' },
-  kickerCount: { fontFamily: fonts.mono, fontSize: 11.5 },
+  kickerCount: { fontFamily: fonts.mono, fontSize: 12 },
 });
 
 const gl = StyleSheet.create({
-  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 9 },
+  tile: { position: 'absolute', left: 0, top: 3, bottom: 3, borderRadius: 10 },
 });

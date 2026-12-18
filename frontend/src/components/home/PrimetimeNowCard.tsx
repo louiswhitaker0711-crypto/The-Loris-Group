@@ -31,5 +31,5 @@ export default function PrimetimeNowCard() {
 
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 18, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10, marginBottom: 14 },
-  h: { fontFamily: fonts.bodyBold, fontSize: 17, color: c.text },
+  h: { fontFamily: fonts.bodyBold, fontSize: 18, color: c.text },
 });

@@ -71,11 +71,11 @@ const createStyles = (colors: any) => StyleSheet.create({
   kicker: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.primary, letterSpacing: 2 },
   objective: {
     fontFamily: fonts.display, fontSize: 18, fontWeight: '800',
-    color: colors.text, lineHeight: 24, marginTop: 7,
+    color: colors.text, lineHeight: 24, marginTop: 8,
   },
   metaRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 12 },
   metaChip: {
-    paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
+    paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999,
     backgroundColor: colors.background + 'B3', borderWidth: 1, borderColor: colors.border,
   },
   metaChipText: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.textSecondary },

@@ -77,7 +77,7 @@ const styles = StyleSheet.create({
     overflow: 'hidden',
   },
   title: {
-    fontSize: 17,
+    fontSize: 18,
     fontWeight: '700',
     textAlign: 'center',
     paddingHorizontal: 20,
@@ -100,7 +100,7 @@ const styles = StyleSheet.create({
     flexDirection: 'column',
   },
   btn: {
-    paddingVertical: 13,
+    paddingVertical: 14,
     alignItems: 'center',
     justifyContent: 'center',
   },

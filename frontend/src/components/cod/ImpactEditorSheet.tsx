@@ -135,13 +135,13 @@ const createStyles = (colors: any) => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 8, maxHeight: '92%' },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 12 },
-  modalTitle: { fontFamily: fonts.display, fontSize: 17, fontWeight: '900', color: colors.text, marginBottom: 12 },
-  fieldLabel: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.8, marginTop: 10, marginBottom: 5, textTransform: 'uppercase' },
+  modalTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 12 },
+  fieldLabel: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.8, marginTop: 10, marginBottom: 6, textTransform: 'uppercase' },
   stageRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  stageChip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  stageChip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 16, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   stageChipText: { fontFamily: fonts.bodySemibold, fontSize: 12, fontWeight: '700', color: colors.text },
   input: { fontFamily: fonts.body, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, backgroundColor: colors.surface, marginBottom: 4, textAlignVertical: 'top' },
-  primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 13, borderRadius: 12, marginTop: 10 },
+  primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 14, borderRadius: 12, marginTop: 10 },
   primaryBtnText: { fontFamily: fonts.bodyBold, color: colors.onPrimary, fontSize: 14, fontWeight: '800' },
 });
 

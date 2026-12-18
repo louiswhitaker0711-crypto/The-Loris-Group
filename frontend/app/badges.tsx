@@ -38,6 +38,6 @@ const styles = StyleSheet.create({
   card: { width: '100%', maxWidth: 480, borderRadius: 16, borderWidth: 1, padding: 20, gap: 10, alignItems: 'flex-start' },
   title: { fontFamily: fonts.display, fontSize: 20 },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 11, borderRadius: 12, marginTop: 6 },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 12, marginTop: 6 },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 15 },
 });

@@ -123,7 +123,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   targetRow: { flexDirection: 'row', alignItems: 'center', gap: 12 },
   label: { fontSize: 13, fontWeight: '800', color: colors.text },
-  helperRow: { fontSize: 11, marginTop: 3 },
+  helperRow: { fontSize: 11, marginTop: 4 },
   helper: { color: colors.textMuted, fontWeight: '600' },
   helperBold: { color: colors.text, fontWeight: '800', fontVariant: ['tabular-nums'] as any },
   hitBadge: { color: '#16a34a', fontWeight: '900', letterSpacing: 0.3 },

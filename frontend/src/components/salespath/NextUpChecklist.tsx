@@ -202,7 +202,7 @@ function toModel(r: SalesPathRequirement): RowModel {
 function ProgressStrip({ models }: { models: RowModel[] }) {
   const colors = useColors();
   return (
-    <View style={{ flexDirection: 'row', gap: 3, marginTop: 8, marginBottom: 4 }}>
+    <View style={{ flexDirection: 'row', gap: 4, marginTop: 8, marginBottom: 4 }}>
       {models.map((m) => (
         <View
           key={m.r.key}
@@ -349,14 +349,14 @@ const createStyles = (colors: any) => StyleSheet.create({
   sumText: { flex: 1, fontFamily: fonts.display, fontSize: 14, color: colors.text, letterSpacing: -0.2 },
   sumHint: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.textMuted },
 
-  row: { marginTop: 11 },
+  row: { marginTop: 12 },
   rowTop: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  tick: { borderRadius: 7 },
+  tick: { borderRadius: 8 },
   // An unticked Keycap is a blank tile: on the card's own tint it needs a rim
   // to read as an empty box waiting to be ticked rather than a gap — in dark
   // especially, where paper tone and the tinted card are nearly the same value.
   tickTodo: { borderWidth: 1, borderColor: colors.borderDark },
-  rowLabel: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 12.5, color: colors.text, lineHeight: 16 },
+  rowLabel: { flex: 1, fontFamily: fonts.bodyBold, fontSize: 13, color: colors.text, lineHeight: 16 },
   // Fixed column so every number on the card lines up down the right edge.
   valueCol: { minWidth: 62, alignItems: 'flex-end' },
   // Space Grotesk, not the mono face: "0 of 1" in JetBrains Mono set the word
@@ -369,30 +369,30 @@ const createStyles = (colors: any) => StyleSheet.create({
   valueSub: { fontFamily: fonts.body, fontSize: 9, color: colors.textMuted, marginTop: 1 },
 
   // Everything under the label hangs off the tick column (22 + 8 gap).
-  rowBody: { paddingLeft: 30, marginTop: 3 },
+  rowBody: { paddingLeft: 32, marginTop: 4 },
   subRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  rowAction: { fontFamily: fonts.bodyBold, fontSize: 11.5, color: colors.text, lineHeight: 15, marginBottom: 2 },
-  rowSub: { flex: 1, fontFamily: fonts.body, fontSize: 10.5, color: colors.textMuted, lineHeight: 14 },
+  rowAction: { fontFamily: fonts.bodyBold, fontSize: 12, color: colors.text, lineHeight: 15, marginBottom: 2 },
+  rowSub: { flex: 1, fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 14 },
   rowGap: { fontFamily: fonts.bodyBold, color: colors.primary },
   rowBar: { marginTop: 6, marginRight: 2 },
 
   sigChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start',
+    flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start',
     marginTop: 6, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999,
     backgroundColor: (colors.primary || lk('#1d4fa8')) + '1A',
     borderWidth: 1, borderColor: (colors.primary || lk('#1d4fa8')) + '33',
   },
   sigChipMet: { backgroundColor: colors.greenBg, borderColor: colors.sgreen + '44' },
-  sigText: { fontFamily: fonts.bodyBold, fontSize: 10.5, color: colors.primary },
+  sigText: { fontFamily: fonts.bodyBold, fontSize: 11, color: colors.primary },
 
   // Hairline + breathing room: without it the toggle sat flush against the
   // italic timing line below the card and read as already expanded.
   ruleToggle: {
-    flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 14, paddingTop: 10,
+    flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 14, paddingTop: 10,
     borderTopWidth: 1, borderTopColor: colors.border,
   },
   ruleToggleText: { fontFamily: fonts.bodySemibold, fontSize: 11, color: colors.primary },
-  ruleText: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 15.5, marginTop: 5 },
+  ruleText: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, lineHeight: 15.5, marginTop: 6 },
 });
 
 export default NextUpChecklist;

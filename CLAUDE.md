@@ -132,6 +132,7 @@ Import smoke test: `cd backend && python -c "import server"` with the same two v
 
 ## Frontend gotchas
 
+- **Help text and spacing (the Owner, 18 Dec 2026):** how-to text goes in `<HelpTip id=…>` (`src/components/ui/HelpTip.tsx`): in full the first time on a device, then a small "ⓘ How this works" line; never for warnings or numbers. Sizes stay on the scale: font sizes 9, 10, 11, 12, 13, 14, 15, 16, 18, 20, 22, 24 (bigger headings as they are), padding, margins and gaps in even numbers (4-point steps above 24), corner radii even (or 999 for pills).
 - It runs as an installed iPhone/Android web app. `KeyboardAvoidingView` does nothing on web; use `useKeyboardInset()` / `useWebViewportPin()` in `src/hooks/useKeyboardInset.ts` for sheets with text inputs.
 - **Never make a navigator scene or screen background transparent.** On web the new screen draws over the old one.
 - Verify navigation changes by tapping through the app, not only by loading URLs: a URL load has no previous screen underneath, so it hides stacking bugs.

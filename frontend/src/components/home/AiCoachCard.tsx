@@ -47,5 +47,5 @@ export default function AiCoachCard() {
 const styles = (c: any) => StyleSheet.create({
   bar: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.primary, borderRadius: 999, paddingHorizontal: 14, paddingVertical: 10, marginBottom: 12 },
   title: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.onPrimary },
-  sub: { flex: 1, minWidth: 0, fontFamily: fonts.body, fontSize: 12.5, color: c.onPrimary, opacity: 0.85 },
+  sub: { flex: 1, minWidth: 0, fontFamily: fonts.body, fontSize: 13, color: c.onPrimary, opacity: 0.85 },
 });

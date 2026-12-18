@@ -3,6 +3,7 @@
 // history, tick who was directly on their team so earlier weeks show it again.
 // (backend routes/team_history.py)
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -58,10 +59,10 @@ export default function PastTeamsCard() {
         <Ionicons name={shown ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
       </Pressable>
       {shown && (<>
-      <Text style={s.muted}>
+      <HelpTip id="PastTeamsCard-past-weeks-on-bells-show" style={s.muted}>
         Past weeks on Bells show teams as they were. Tick who was directly on someone's team when they left, so
         weeks before their exit show that team. Anyone sub-teamed under those people comes with them.
-      </Text>
+      </HelpTip>
       {exited.map((x) => (
         <View key={x.id} style={s.row}>
           <View style={s.rowHead}>
@@ -117,12 +118,12 @@ const styles = (c: any) => StyleSheet.create({
   rowHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   btnRow: { flexDirection: 'row', gap: 8, justifyContent: 'flex-end' },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

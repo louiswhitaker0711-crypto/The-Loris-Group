@@ -231,7 +231,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   summaryValue: { fontFamily: fonts.displayBlack, fontSize: 26, letterSpacing: -1, color: colors.primary },
   summaryAccent: { width: 24, height: 2, borderRadius: 1, marginTop: 6 },
   summaryLabel: {
-    fontFamily: fonts.mono, fontSize: 10.5, letterSpacing: 1.6,
+    fontFamily: fonts.mono, fontSize: 11, letterSpacing: 1.6,
     textTransform: 'uppercase', color: colors.textMuted, marginTop: 6,
   },
   summaryBar: { marginTop: 2 },
@@ -252,12 +252,12 @@ const createStyles = (colors: any) => StyleSheet.create({
   taughtToggleActive: {},
   itemInfo: { flex: 1 },
   itemTopic: { fontFamily: fonts.display, fontSize: 15, color: colors.text, marginBottom: 4 },
-  confBadge: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 6, alignSelf: 'flex-start' },
+  confBadge: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 6, alignSelf: 'flex-start' },
   confText: { fontFamily: fonts.bodySemibold, fontSize: 11 },
   gradeRow: { flexDirection: 'row', gap: 8, marginLeft: 32 },
   gradeButton: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center',
-    gap: 4, paddingVertical: 9, borderRadius: 10, borderWidth: 1, borderColor: colors.border,
+    gap: 4, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: colors.border,
     backgroundColor: colors.surface,
   },
   gradeButtonText: { fontFamily: fonts.bodyMedium, fontSize: 11, color: colors.textMuted },

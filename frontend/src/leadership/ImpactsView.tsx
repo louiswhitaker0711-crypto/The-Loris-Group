@@ -442,7 +442,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   stageSection: { paddingHorizontal: 12, marginTop: 12 },
   stageHeader: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 8 },
   stageHeaderText: { flex: 1, fontSize: 13, fontWeight: '900', color: colors.text, letterSpacing: 0.4, textTransform: 'uppercase' },
-  stageCount: { fontSize: 11, fontWeight: '800', color: colors.textMuted, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  stageCount: { fontSize: 11, fontWeight: '800', color: colors.textMuted, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
 
   card: { backgroundColor: colors.surface, borderRadius: 12, borderWidth: 1, borderColor: colors.border, padding: 12, marginBottom: 8 },
   cardHeader: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
@@ -450,7 +450,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   cardTitle: { fontSize: 15, fontWeight: '800', color: colors.text },
   cardSummary: { fontSize: 12, color: colors.textSecondary, marginTop: 4, lineHeight: 17 },
   metaRow: { flexDirection: 'row', alignItems: 'center', flexWrap: 'wrap', gap: 6, marginTop: 6 },
-  tag: { paddingHorizontal: 7, paddingVertical: 2, borderRadius: 6, borderWidth: 1 },
+  tag: { paddingHorizontal: 8, paddingVertical: 2, borderRadius: 6, borderWidth: 1 },
   tagText: { fontSize: 10, fontWeight: '800', textTransform: 'uppercase', letterSpacing: 0.4 },
   sourceText: { fontSize: 10, color: colors.textMuted, fontWeight: '600', flex: 1 },
 
@@ -460,7 +460,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   takeawaysWrap: { backgroundColor: colors.background, borderRadius: 8, padding: 10, gap: 6 },
   takeawaysLabel: { fontSize: 10, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.5, marginBottom: 2 },
   takeawayRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8 },
-  bullet: { width: 5, height: 5, borderRadius: 3, marginTop: 7 },
+  bullet: { width: 5, height: 5, borderRadius: 3, marginTop: 8 },
   takeawayText: { flex: 1, fontSize: 12, color: colors.text, lineHeight: 18, fontWeight: '600' },
 
   bodyWrap: { gap: 4 },
@@ -471,7 +471,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   adminBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: `${colors.primary}55`, backgroundColor: `${colors.primary}10` },
   adminBtnText: { fontSize: 12, fontWeight: '800' },
 
-  empty: { alignItems: 'center', padding: 50, gap: 10 },
+  empty: { alignItems: 'center', padding: 48, gap: 10 },
   emptyText: { color: colors.textMuted, fontSize: 13, textAlign: 'center', maxWidth: 280 },
 
   fab: { position: 'absolute', right: 16, bottom: 90, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 16, paddingVertical: 12, borderRadius: 24, shadowColor: '#000', shadowOpacity: 0.18, shadowRadius: 8, shadowOffset: { width: 0, height: 4 }, elevation: 6 },
@@ -481,7 +481,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 8, paddingBottom: 24, maxHeight: '92%' },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 12 },
-  modalTitle: { fontSize: 17, fontWeight: '900', color: colors.text, marginBottom: 12 },
+  modalTitle: { fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 12 },
   fieldLabel: { fontSize: 11, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.5, marginTop: 8, marginBottom: 4, textTransform: 'uppercase' },
   input: { borderWidth: 1, borderColor: colors.border, borderRadius: 8, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, backgroundColor: colors.surface, marginBottom: 4, textAlignVertical: 'top' },
   primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 10, marginTop: 8 },

@@ -87,7 +87,7 @@ const previewStyles = (c: any) => StyleSheet.create({
   scroll: { flexGrow: 0, maxHeight: 560, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   img: { width: 500, maxWidth: '100%' },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.background },
   btnPrimary: { backgroundColor: c.primary, borderColor: c.primary },
   btnText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
 });

@@ -1,6 +1,7 @@
 // Meeting recaps library: every published recap this person can read,
 // newest first. Tap one to open it (same screen as from the Schedule).
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator, TextInput } from 'react-native';
 import { useRouter } from 'expo-router';
@@ -50,9 +51,9 @@ export default function MeetingRecapsScreen() {
 
   return (
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]} keyboardShouldPersistTaps="handled">
-      <Text style={s.muted}>
+      <HelpTip id="meeting-recaps-notes-from-meetings-written-up" style={s.muted}>
         Notes from meetings, written up for anyone who missed one. Open a meeting on the Schedule to add notes.
-      </Text>
+      </HelpTip>
       <TextInput
         value={search}
         onChangeText={setSearch}
@@ -109,11 +110,11 @@ export default function MeetingRecapsScreen() {
 const styles = (c: any) => StyleSheet.create({
   page: { flex: 1, backgroundColor: c.page },
   scroll: { padding: 16, gap: 10, width: '100%', maxWidth: 720, alignSelf: 'center' },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
-  meta: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, marginTop: 2 },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
+  meta: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 2 },
   title: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 6 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },

@@ -436,7 +436,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   welcome: { paddingHorizontal: 12, paddingTop: 16, gap: 12, alignItems: 'center' },
   welcomeBadge: { width: 56, height: 56, borderRadius: 28, alignItems: 'center', justifyContent: 'center' },
-  welcomeTitle: { fontSize: 17, fontWeight: '900', color: colors.text, textAlign: 'center', marginTop: 4 },
+  welcomeTitle: { fontSize: 18, fontWeight: '900', color: colors.text, textAlign: 'center', marginTop: 4 },
   welcomeSub: { fontSize: 13, color: colors.textSecondary, textAlign: 'center', maxWidth: 320, lineHeight: 19 },
   suggestionList: { width: '100%', marginTop: 8, gap: 8 },
   suggestionRow: { flexDirection: 'row', alignItems: 'center', gap: 10, padding: 12, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
@@ -451,7 +451,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   citationsBox: { marginTop: 10, paddingTop: 10, borderTopWidth: 1, borderTopColor: colors.border, gap: 6 },
   citationsLabel: { fontSize: 9, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6 },
   citationsList: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  citationChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 12, borderWidth: 1, maxWidth: '100%' },
+  citationChip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 12, borderWidth: 1, maxWidth: '100%' },
   citationStage: { fontSize: 10, fontWeight: '900' },
   citationTitle: { fontSize: 11, fontWeight: '700', flexShrink: 1 },
 
@@ -463,7 +463,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   sendBtn: { width: 40, height: 40, borderRadius: 20, alignItems: 'center', justifyContent: 'center' },
 
   sectionLabel: { fontSize: 10, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6, paddingHorizontal: 16, paddingTop: 12, paddingBottom: 6, textTransform: 'uppercase' },
-  loadingBlock: { padding: 30, alignItems: 'center' },
+  loadingBlock: { padding: 32, alignItems: 'center' },
   convRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 12, paddingVertical: 12, borderRadius: 10, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface, marginBottom: 8 },
   convTitle: { fontSize: 13, fontWeight: '800', color: colors.text },
   convMeta: { fontSize: 11, color: colors.textMuted, fontWeight: '600', marginTop: 2 },

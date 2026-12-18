@@ -65,7 +65,7 @@ export function NotesBlocks({ blocks, accent }: Props) {
 }
 
 const createStyles = (colors: any) => StyleSheet.create({
-  headingRow: { flexDirection: 'row', alignItems: 'center', gap: 9, marginTop: 18, marginBottom: 10 },
+  headingRow: { flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 18, marginBottom: 10 },
   headingBar: { width: 3.5, alignSelf: 'stretch', borderRadius: 2 },
   headingText: {
     flex: 1,
@@ -79,21 +79,21 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   para: {
     fontFamily: fonts.body,
-    fontSize: 15.5,
+    fontSize: 16,
     lineHeight: 24, // ~1.55
     color: colors.text,
     marginBottom: 12,
   },
   listWrap: { gap: 8, marginBottom: 12, marginTop: 2 },
   listRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10 },
-  dot: { width: 6, height: 6, borderRadius: 3, marginTop: 8.5 },
+  dot: { width: 6, height: 6, borderRadius: 3, marginTop: 8 },
   num: {
     fontFamily: fonts.monoSemibold,
     fontSize: 13,
     fontWeight: '700',
     width: 18,
     textAlign: 'right',
-    marginTop: 2.5,
+    marginTop: 2,
   },
   listText: {
     flex: 1,

@@ -63,10 +63,10 @@ export default function ResetBoardCard() {
 
 const styles = (c: any) => StyleSheet.create({
   cta: { flexDirection: 'row', alignItems: 'center', gap: 12, padding: 16, borderRadius: 16, backgroundColor: c.primary },
-  icon: { width: 38, height: 38, borderRadius: 19, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
+  icon: { width: 38, height: 38, borderRadius: 20, backgroundColor: 'rgba(255,255,255,0.18)', alignItems: 'center', justifyContent: 'center' },
   ctaTitle: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.onPrimary },
   ctaSub: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.onPrimary, opacity: 0.9 },
-  card: { padding: 14, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, gap: 5 },
+  card: { padding: 14, borderRadius: 16, borderWidth: 1, borderColor: c.border, backgroundColor: c.background, gap: 6 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text, marginBottom: 2 },
   line: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.text },
   name: { fontFamily: fonts.bodyBold },

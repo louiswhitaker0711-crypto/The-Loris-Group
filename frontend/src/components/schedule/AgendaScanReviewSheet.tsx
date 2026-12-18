@@ -245,7 +245,7 @@ export default function AgendaScanReviewSheet({
           </TouchableOpacity>
         </View>
 
-        <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 30 }}>
+        <ScrollView contentContainerStyle={{ padding: 12, paddingBottom: 32 }}>
           {/* Optional thumbnail of the captured photo */}
           {imageUri ? (
             <View style={styles.thumbWrap}>
@@ -418,9 +418,9 @@ export default function AgendaScanReviewSheet({
 
 const createMapStyles = (colors: any) => StyleSheet.create({
   headerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 8 },
-  badgeUnmapped: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 3, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#fef3c7', alignSelf: 'flex-start', marginTop: 4 },
+  badgeUnmapped: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#fef3c7', alignSelf: 'flex-start', marginTop: 4 },
   badgeUnmappedText: { fontSize: 10, fontWeight: '700', color: '#92400e' },
-  badgeMapped: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 3, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#ccfbf1', alignSelf: 'flex-start', marginTop: 4 },
+  badgeMapped: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 4, paddingHorizontal: 6, borderRadius: 6, backgroundColor: '#ccfbf1', alignSelf: 'flex-start', marginTop: 4 },
   badgeMappedText: { fontSize: 10, fontWeight: '600', color: '#0f766e' },
   pickBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingVertical: 6, paddingHorizontal: 10, borderRadius: 8, borderWidth: 1, borderColor: lk('rgba(40, 100, 217,0.3)'), backgroundColor: lk('rgba(40, 100, 217,0.06)') },
   pickBtnText: { fontSize: 11, fontWeight: '700', color: colors.primary },
@@ -486,11 +486,11 @@ function ReviewRow({
 
 const createStyles2 = (colors: any) => StyleSheet.create({
   wrap: { flex: 1, backgroundColor: colors.background },
-  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 50, paddingBottom: 12, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border },
+  header: { flexDirection: 'row', alignItems: 'center', paddingHorizontal: 14, paddingTop: 48, paddingBottom: 12, backgroundColor: colors.surface, borderBottomWidth: 1, borderBottomColor: colors.border },
   headerTitle: { flex: 1, textAlign: 'center', fontSize: 16, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
   toolbar: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 8, backgroundColor: colors.surfaceAlt, borderBottomWidth: 1, borderBottomColor: colors.border },
   toolbarText: { fontSize: 12, color: colors.text, fontWeight: '700' },
-  toolBtn: { paddingHorizontal: 10, paddingVertical: 5, borderRadius: 7, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
+  toolBtn: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   toolBtnText: { fontSize: 11, fontWeight: '800', color: colors.text, letterSpacing: 0.3 },
 
   thumbWrap: { borderRadius: 12, overflow: 'hidden', marginBottom: 12, backgroundColor: '#000' },
@@ -504,9 +504,9 @@ const createStyles2 = (colors: any) => StyleSheet.create({
 
   reviewRow: { flexDirection: 'row', gap: 10, paddingHorizontal: 10, paddingVertical: 8, marginBottom: 4, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   reviewRowChecked: { backgroundColor: lk('rgba(40, 100, 217, 0.06)'), borderColor: colors.primary },
-  checkbox: { width: 22, height: 22, borderRadius: 5, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
+  checkbox: { width: 22, height: 22, borderRadius: 6, borderWidth: 2, borderColor: colors.border, alignItems: 'center', justifyContent: 'center', marginTop: 2 },
   checkboxOn: { backgroundColor: colors.primary, borderColor: colors.primary },
-  reviewLabel: { fontSize: 11, fontWeight: '800', color: colors.text, letterSpacing: 0.3, marginBottom: 3 },
+  reviewLabel: { fontSize: 11, fontWeight: '800', color: colors.text, letterSpacing: 0.3, marginBottom: 4 },
   compareRow: { marginBottom: 1 },
   compareCurrent: { fontSize: 12, color: colors.textMuted, lineHeight: 16 },
   compareScanned: { fontSize: 12, color: colors.text, lineHeight: 16, fontWeight: '600' },

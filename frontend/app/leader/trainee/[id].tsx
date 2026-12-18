@@ -507,7 +507,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   roleBadgeLeader: { backgroundColor: '#8A2BC21a' },
   roleBadgeText: { fontSize: 9, fontWeight: '900', letterSpacing: 0.5 },
   statBox: { alignItems: 'center', paddingHorizontal: 8 },
-  statValue: { fontSize: 17, fontWeight: '900', color: colors.primary },
+  statValue: { fontSize: 18, fontWeight: '900', color: colors.primary },
   statLabel: { fontSize: 10, color: colors.textMuted, fontWeight: '700', textTransform: 'uppercase', marginTop: 2 },
 
   stageTabs: {
@@ -515,13 +515,13 @@ const createStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.surface, padding: 4, borderRadius: 10,
     borderWidth: 1, borderColor: colors.border,
   },
-  stageTab: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 7 },
+  stageTab: { flex: 1, paddingVertical: 8, alignItems: 'center', borderRadius: 8 },
   stageTabActive: { backgroundColor: colors.primary },
   stageTabText: { fontSize: 13, fontWeight: '800', color: colors.textSecondary },
   stageTabTextActive: { color: colors.onPrimary },
 
   sectionTitle: { fontSize: 16, fontWeight: '900', color: colors.text },
-  sectionSubtitle: { fontSize: 11.5, color: colors.textSecondary, marginTop: 2, marginBottom: 4 },
+  sectionSubtitle: { fontSize: 12, color: colors.textSecondary, marginTop: 2, marginBottom: 4 },
   catHeader: {
     fontSize: 11, fontWeight: '900', color: colors.primary,
     letterSpacing: 0.5, textTransform: 'uppercase', marginTop: 14, marginBottom: 6, paddingHorizontal: 4,
@@ -540,7 +540,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   dayNum: { color: colors.textSecondary, fontWeight: '900', fontSize: 14 },
   modTitle: { fontSize: 14, fontWeight: '700', color: colors.text },
-  modSub: { fontSize: 11.5, color: colors.textSecondary, marginTop: 2 },
+  modSub: { fontSize: 12, color: colors.textSecondary, marginTop: 2 },
   scorePill: {
     backgroundColor: colors.background, paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8,
     borderWidth: 1, borderColor: colors.border,
@@ -548,18 +548,18 @@ const createStyles = (colors: any) => StyleSheet.create({
   scoreText: { fontSize: 13, fontWeight: '800', color: colors.text },
 
   dayScoreSection: { alignItems: 'flex-end', gap: 4 },
-  dayScore: { fontSize: 17, fontWeight: '900' },
+  dayScore: { fontSize: 18, fontWeight: '900' },
   miniStatus: { paddingHorizontal: 6, paddingVertical: 1, borderRadius: 4 },
   miniStatusText: { fontSize: 9, fontWeight: '800' },
   pendingText: { fontSize: 11, color: colors.textMuted, fontWeight: '600' },
 
-  sheetBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, padding: 13, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  sheetBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, marginHorizontal: 12, marginTop: 12, padding: 14, borderRadius: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
 
   sheetBtnText: { flex: 1, fontSize: 13, fontWeight: '700', color: colors.text },
 
   empty: { padding: 32, alignItems: 'center' },
   emptyText: { fontSize: 14, fontWeight: '700', color: colors.text, marginTop: 10 },
-  emptyHint: { fontSize: 11.5, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 16, maxWidth: 280 },
+  emptyHint: { fontSize: 12, color: colors.textMuted, textAlign: 'center', marginTop: 4, lineHeight: 16, maxWidth: 280 },
 
   adminHint: {
     marginTop: 18, padding: 12, borderRadius: 10,
@@ -567,5 +567,5 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderWidth: 1, borderColor: (colors.primary || lk('#1d4fa8')) + '33',
     flexDirection: 'row', alignItems: 'center', gap: 8,
   },
-  adminHintText: { fontSize: 11.5, color: colors.primary, fontWeight: '700', flex: 1, lineHeight: 16 },
+  adminHintText: { fontSize: 12, color: colors.primary, fontWeight: '700', flex: 1, lineHeight: 16 },
 });

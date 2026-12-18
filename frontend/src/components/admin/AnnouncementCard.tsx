@@ -3,6 +3,7 @@
 // in their Inbox, marked "Announcement". (backend POST /notifications/broadcast;
 // "Everyone" sends audience "office" so it never leaves this office.)
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../../theme/ThemeContext';
@@ -53,7 +54,7 @@ export default function AnnouncementCard() {
         <Ionicons name="megaphone-outline" size={18} color={c.primary} />
         <Text style={s.title}>Send announcement</Text>
       </View>
-      <Text style={s.muted}>A notification to the office. It also lands in their Inbox, marked Announcement.</Text>
+      <HelpTip id="AnnouncementCard-a-notification-to-the-office" style={s.muted}>A notification to the office. It also lands in their Inbox, marked Announcement.</HelpTip>
       <View style={s.chips}>
         {AUDIENCES.map((a) => {
           const on = a.id === audience;
@@ -83,11 +84,11 @@ const styles = (c: any) => StyleSheet.create({
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
-  chip: { paddingHorizontal: 12, paddingVertical: 7, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  chip: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 10, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },
   chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   input: { fontFamily: fonts.body, fontSize: 14, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 12, paddingHorizontal: 12, paddingVertical: 10, backgroundColor: c.surface },
   multi: { minHeight: 96, textAlignVertical: 'top' },
-  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
 });

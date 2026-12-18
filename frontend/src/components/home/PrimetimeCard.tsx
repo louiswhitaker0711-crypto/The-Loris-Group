@@ -241,29 +241,29 @@ const createStyles = (c: any) => StyleSheet.create({
   freeRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   freeName: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.text },
   assignBtn: { paddingHorizontal: 12, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.primary },
-  assignTxt: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.primary },
-  sessionBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 7, borderRadius: 10, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
-  sessionTxt: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: c.text },
-  freeInput: { flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 7, fontFamily: fonts.body, fontSize: 16, color: c.text, backgroundColor: c.background },
+  assignTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
+  sessionBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 8, borderRadius: 10, backgroundColor: c.background, borderWidth: 1, borderColor: c.border },
+  sessionTxt: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: c.text },
+  freeInput: { flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 16, color: c.text, backgroundColor: c.background },
   wrap: { marginBottom: 14 },
   card: { borderRadius: 16, padding: 14 },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, marginBottom: 12 },
   titleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flex: 1 },
   iconWell: { width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center', boxShadow: lks('0 4px 10px rgba(40,100,217,0.35)') },
-  title: { fontFamily: fonts.displayWide, fontSize: 12.5, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
-  dayTag: { fontFamily: fonts.mono, fontSize: 10.5, color: c.textMuted, marginLeft: 2 },
+  title: { fontFamily: fonts.displayWide, fontSize: 13, letterSpacing: 0.9, textTransform: 'uppercase', color: c.text },
+  dayTag: { fontFamily: fonts.mono, fontSize: 11, color: c.textMuted, marginLeft: 2 },
   collapseBtn: { padding: 2 },
   collapsedTxt: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
 
   // Inset panels on the white face use the secondary surface + a hairline so
   // they read as wells rather than white-on-white.
   emptyBox: { flexDirection: 'row', alignItems: 'center', gap: 8, backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 14, paddingVertical: 14, paddingHorizontal: 14 },
-  emptyTxt: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, flex: 1 },
+  emptyTxt: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, flex: 1 },
 
   nudge: {
     flexDirection: 'row', alignItems: 'center', gap: 10, marginTop: 10,
     backgroundColor: c.surface, borderWidth: 1, borderColor: c.border,
-    borderRadius: 14, paddingVertical: 11, paddingHorizontal: 12,
+    borderRadius: 14, paddingVertical: 12, paddingHorizontal: 12,
   },
   // 26px raised amber keycap — same footprint and radius as the card's own
   // gradient title well, so the two wells read as one family.

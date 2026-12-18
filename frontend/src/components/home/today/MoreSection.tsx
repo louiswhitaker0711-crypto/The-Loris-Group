@@ -24,5 +24,5 @@ export default function MoreSection({ children, startOpen = false }: { children:
 const styles = (c: any) => StyleSheet.create({
   toggle: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 14 },
   rule: { flex: 1, height: 1, backgroundColor: c.border },
-  text: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.textMuted },
+  text: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.textMuted },
 });

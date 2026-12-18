@@ -594,7 +594,7 @@ export default function AssessmentScreen() {
                             <View style={{ flex: 1 }}>
                               <Text style={styles.gradeItemTopic}>{item.topic}</Text>
                               {!!(item as any).cod_items?.length && (
-                                <Text style={{ fontSize: 11.5, color: colors.primary, marginTop: 2 }}>
+                                <Text style={{ fontSize: 12, color: colors.primary, marginTop: 2 }}>
                                   COD: {(item as any).cod_items.join(' · ')}
                                 </Text>
                               )}
@@ -764,16 +764,16 @@ const createStyles2 = (colors: any) => StyleSheet.create({
 
   // Yesterday's focus banner
   prevFocusCard: {
-    flexDirection: 'row', alignItems: 'flex-start', gap: 9,
-    marginBottom: 12, padding: 13, borderRadius: 12,
+    flexDirection: 'row', alignItems: 'flex-start', gap: 10,
+    marginBottom: 12, padding: 14, borderRadius: 12,
     backgroundColor: colors.primary + '10', borderWidth: 1, borderColor: colors.primary + '30',
   },
   prevFocusEmoji: { fontSize: 15 },
   prevFocusLabel: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.primary, letterSpacing: 1 },
-  prevFocusText: { fontSize: 13, color: colors.text, lineHeight: 18, marginTop: 3 },
+  prevFocusText: { fontSize: 13, color: colors.text, lineHeight: 18, marginTop: 4 },
   readChip: {
-    flexDirection: 'row', alignItems: 'center', gap: 3,
-    paddingHorizontal: 6, paddingVertical: 1.5, borderRadius: 999,
+    flexDirection: 'row', alignItems: 'center', gap: 4,
+    paddingHorizontal: 6, paddingVertical: 2, borderRadius: 999,
     backgroundColor: colors.greenBg,
   },
   readChipText: { fontSize: 9, fontWeight: '800', color: colors.green },
@@ -786,17 +786,17 @@ const createStyles2 = (colors: any) => StyleSheet.create({
   hero: { borderRadius: 20, padding: 16, overflow: 'hidden', borderWidth: 1, borderColor: colors.border },
   heroRow: { flexDirection: 'row', alignItems: 'center', gap: 14 },
   traineeName: { fontFamily: fonts.display, fontSize: 20, fontWeight: '900', color: colors.text },
-  dayLabel: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.primary, letterSpacing: 1, marginTop: 3, textTransform: 'uppercase' },
-  objective: { fontSize: 12.5, color: colors.textSecondary, lineHeight: 18, marginTop: 6 },
+  dayLabel: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.primary, letterSpacing: 1, marginTop: 4, textTransform: 'uppercase' },
+  objective: { fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginTop: 6 },
   weightInfo: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, marginTop: 6 },
-  statusPill: { paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999 },
-  statusPillText: { fontSize: 10.5, fontWeight: '800' },
+  statusPill: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999 },
+  statusPillText: { fontSize: 11, fontWeight: '800' },
   guideBtn: {
     flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 12,
-    paddingVertical: 9, paddingHorizontal: 12, borderRadius: 10,
+    paddingVertical: 10, paddingHorizontal: 12, borderRadius: 10,
     backgroundColor: colors.primary + '14', borderWidth: 1, borderColor: colors.primary + '33',
   },
-  guideBtnText: { flex: 1, fontSize: 12.5, fontWeight: '700', color: colors.primary },
+  guideBtnText: { flex: 1, fontSize: 13, fontWeight: '700', color: colors.primary },
 
   // Sections
   section: { marginBottom: 22 },
@@ -805,7 +805,7 @@ const createStyles2 = (colors: any) => StyleSheet.create({
   sectionScore: { fontFamily: fonts.mono, fontSize: 12, fontWeight: '700', color: colors.primary },
   quickRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
   quickChip: {
-    paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999,
+    paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999,
     borderWidth: 1, borderColor: colors.primary + '55', backgroundColor: colors.primary + '10',
   },
   quickChipText: { fontSize: 12, fontWeight: '700', color: colors.primary },
@@ -814,7 +814,7 @@ const createStyles2 = (colors: any) => StyleSheet.create({
   },
 
   // Coaching
-  textInputLabel: { fontSize: 13.5, fontWeight: '700', color: colors.text, marginBottom: 7 },
+  textInputLabel: { fontSize: 14, fontWeight: '700', color: colors.text, marginBottom: 8 },
   textArea: {
     backgroundColor: colors.surfaceAlt, borderRadius: 10, borderWidth: 1, borderColor: colors.border,
     paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, minHeight: 54,
@@ -848,15 +848,15 @@ const createStyles2 = (colors: any) => StyleSheet.create({
   },
   gradeCategoryHeader: {
     flexDirection: 'row', alignItems: 'center', gap: 8,
-    paddingHorizontal: 14, paddingVertical: 11, backgroundColor: colors.surfaceAlt,
+    paddingHorizontal: 14, paddingVertical: 12, backgroundColor: colors.surfaceAlt,
   },
   gradeCategoryTitle: { flex: 1, fontFamily: fonts.display, fontSize: 14, fontWeight: '800', color: colors.text },
   gradeCategoryCount: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.textSecondary },
   markAllBtn: {
-    paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999,
+    paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999,
     backgroundColor: colors.primary + '14', borderWidth: 1, borderColor: colors.primary + '44',
   },
-  markAllText: { fontSize: 10.5, fontWeight: '700', color: colors.primary },
+  markAllText: { fontSize: 11, fontWeight: '700', color: colors.primary },
   gradeItem: { paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border },
   gradeItemTopic: { fontSize: 14, fontWeight: '600', color: colors.text, flex: 1 },
   topicTapRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 8 },
@@ -864,13 +864,13 @@ const createStyles2 = (colors: any) => StyleSheet.create({
     backgroundColor: colors.surfaceAlt, padding: 10, borderRadius: 8, marginBottom: 10,
     borderLeftWidth: 3, borderLeftColor: colors.primary,
   },
-  topicExpandLabel: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.primary, letterSpacing: 1, marginBottom: 3 },
+  topicExpandLabel: { fontFamily: fonts.mono, fontSize: 9, fontWeight: '700', color: colors.primary, letterSpacing: 1, marginBottom: 4 },
   topicExpandText: { fontSize: 13, color: colors.text, lineHeight: 19 },
   gradeButtonRow: { flexDirection: 'row', gap: 6 },
   gradeButtonRowWrap: { flexWrap: 'wrap' },
   gradeBtn: {
     flex: 1, alignItems: 'center', justifyContent: 'center',
-    paddingVertical: 9, paddingHorizontal: 6, borderRadius: 9,
+    paddingVertical: 10, paddingHorizontal: 6, borderRadius: 10,
     borderWidth: 1.5, borderColor: colors.border, backgroundColor: colors.surface, minWidth: 70,
   },
   gradeBtnWide: { flex: 0, width: '48%' },

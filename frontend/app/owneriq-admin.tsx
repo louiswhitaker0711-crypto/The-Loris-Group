@@ -134,17 +134,17 @@ export default function OwnerIqAdminScreen() {
 
 const createStyles = (c: any) => StyleSheet.create({
   intro: { fontFamily: fonts.body, fontSize: 13, color: c.textSecondary, lineHeight: 19, marginBottom: 16 },
-  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: c.primary, borderRadius: 12, paddingVertical: 13 },
+  btn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, backgroundColor: c.primary, borderRadius: 12, paddingVertical: 14 },
   applyBtn: { marginTop: 16, backgroundColor: '#16a34a' },
   btnTxt: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.onPrimary },
 
   statusRow: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginTop: 20 },
-  pill: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 10, paddingVertical: 5, borderRadius: 999 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999 },
   pillTxt: { fontFamily: fonts.bodyBold, fontSize: 12 },
   count: { fontFamily: fonts.display, fontSize: 15, color: c.text },
-  hint: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted, marginTop: 8 },
+  hint: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 8 },
 
-  okBox: { alignItems: 'center', gap: 10, marginTop: 30 },
+  okBox: { alignItems: 'center', gap: 10, marginTop: 32 },
   okTxt: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
 
   row: { flexDirection: 'row', alignItems: 'center', backgroundColor: c.surface, borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, marginTop: 8 },

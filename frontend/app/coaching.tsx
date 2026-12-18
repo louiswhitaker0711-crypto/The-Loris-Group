@@ -460,7 +460,7 @@ export default function LeadershipHub() {
             {isAdmin && (
               <TouchableOpacity
                 onPress={() => { haptics.light(); setManage((m) => !m); }}
-                style={[styles.iconBtn, manage && { backgroundColor: `${colors.primary}18`, borderRadius: 9 }]}
+                style={[styles.iconBtn, manage && { backgroundColor: `${colors.primary}18`, borderRadius: 10 }]}
               >
                 <Ionicons name={manage ? 'pencil' : 'pencil-outline'} size={18} color={manage ? colors.primary : colors.textMuted} />
               </TouchableOpacity>
@@ -499,7 +499,7 @@ export default function LeadershipHub() {
           {[0, 1, 2, 3, 4, 5].map((i) => (
             <DepthCard key={i} index={i} sheen={false} style={styles.rowSkeleton}>
               <Skeleton width={36} height={36} borderRadius={11} />
-              <View style={{ flex: 1, gap: 7 }}>
+              <View style={{ flex: 1, gap: 8 }}>
                 <Skeleton width={'62%' as const} height={13} borderRadius={6} />
                 <Skeleton width={'86%' as const} height={10} borderRadius={5} />
               </View>
@@ -1191,7 +1191,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   iconBtn: { padding: 6 },
   skeletonWrap: { flex: 1, paddingHorizontal: 14, paddingTop: 14 },
   heroSkeleton: { borderRadius: 24, padding: 20, marginBottom: 16 },
-  rowSkeleton: { flexDirection: 'row', alignItems: 'center', gap: 11, borderRadius: 16, padding: 12, marginBottom: 9 },
+  rowSkeleton: { flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 16, padding: 12, marginBottom: 10 },
 
   // The Cycle | Library switcher (same pill family as the reader's
   // Learn | Notes toggle in app/cod/[id].tsx)
@@ -1204,24 +1204,24 @@ const createStyles = (colors: any) => StyleSheet.create({
   },
   libStripIcon: { width: 42, height: 42, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   libStripEyebrow: { fontFamily: fonts.mono, fontSize: 9, color: colors.inkMuted, letterSpacing: 1.6, fontWeight: '700' },
-  libStripTitle: { fontFamily: fonts.displayBlack, fontSize: 22, marginTop: 3, letterSpacing: -0.5 },
+  libStripTitle: { fontFamily: fonts.displayBlack, fontSize: 22, marginTop: 4, letterSpacing: -0.5 },
   libStripSub: { fontFamily: fonts.body, fontSize: 12, color: colors.inkMuted, marginTop: 2, lineHeight: 17 },
   libManageRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginBottom: 10 },
 
   // Hero — the printed ink block (text uses inkText/inkMuted)
   heroCard: { borderRadius: 16, padding: 16, marginBottom: 12, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
-  heroEyebrow: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.primary, letterSpacing: 1.6 },
+  heroEyebrow: { fontFamily: fonts.mono, fontSize: 11, color: colors.primary, letterSpacing: 1.6 },
   heroTitle: { fontFamily: fonts.display, fontSize: 22, lineHeight: 28, marginTop: 6, letterSpacing: -0.4, color: colors.text },
-  heroSub: { fontFamily: fonts.body, color: colors.textSecondary, fontSize: 13.5, lineHeight: 20, marginTop: 6, maxWidth: 680 },
+  heroSub: { fontFamily: fonts.body, color: colors.textSecondary, fontSize: 14, lineHeight: 20, marginTop: 6, maxWidth: 680 },
   heroProgressRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14 },
   heroProgressTrack: { flex: 1, height: 6, borderRadius: 3, backgroundColor: colors.surfaceAlt, overflow: 'hidden' },
   heroProgressFill: { height: 6, borderRadius: 3, backgroundColor: colors.primary },
-  heroProgressText: { fontFamily: fonts.mono, fontSize: 11.5, color: colors.textSecondary },
+  heroProgressText: { fontFamily: fonts.mono, fontSize: 12, color: colors.textSecondary },
 
   // Search + stage filter
   filterBar: { gap: 8, marginBottom: 4 },
   searchBox: {
-    flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 13, paddingVertical: 11,
+    flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 12,
     borderRadius: 14, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border,
     boxShadow: colors.depthShadow,
   },
@@ -1243,7 +1243,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Section headers
   sectionHeadRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 8, marginTop: 18, marginBottom: 0 },
-  usageLine: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, marginTop: 3 },
+  usageLine: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, marginTop: 4 },
   addPill: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}10` },
   addPillText: { fontFamily: fonts.bodyBold, fontSize: 12, fontWeight: '800', color: colors.primary },
 
@@ -1251,24 +1251,24 @@ const createStyles = (colors: any) => StyleSheet.create({
   stageSection: { marginTop: 4, marginBottom: 6 },
   stageHeader: { flexDirection: 'row', alignItems: 'center', gap: 10, marginBottom: 8, paddingHorizontal: 2 },
   stageNum: { fontFamily: fonts.monoSemibold, fontSize: 16, fontWeight: '700', letterSpacing: 0.5 },
-  stageHeaderText: { fontFamily: fonts.display, fontSize: 13.5, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
+  stageHeaderText: { fontFamily: fonts.display, fontSize: 14, fontWeight: '900', color: colors.text, letterSpacing: 0.3 },
   stageTagline: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginTop: 1 },
-  stageCount: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.textMuted, paddingHorizontal: 7, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
+  stageCount: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '700', color: colors.textMuted, paddingHorizontal: 8, paddingVertical: 2, borderRadius: 8, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border, overflow: 'hidden' },
 
   // Impact rows
-  impactRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, padding: 12, marginBottom: 9 },
-  impactRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 11 },
-  impactTitle: { fontFamily: fonts.bodyBold, fontSize: 14.5, fontWeight: '800', color: colors.text },
-  impactPreview: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, marginTop: 2.5, lineHeight: 16 },
-  impactMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 5, marginTop: 5, flexWrap: 'wrap' },
-  impactTag: { fontFamily: fonts.mono, fontSize: 9.5, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
-  impactMeta: { fontFamily: fonts.mono, fontSize: 9.5, color: colors.textMuted, fontWeight: '600' },
-  passedChip: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.greenBg },
-  passedChipText: { fontFamily: fonts.bodySemibold, fontSize: 9.5, fontWeight: '700', color: colors.green },
+  impactRow: { flexDirection: 'row', alignItems: 'center', borderRadius: 16, padding: 12, marginBottom: 10 },
+  impactRowMain: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 12 },
+  impactTitle: { fontFamily: fonts.bodyBold, fontSize: 15, fontWeight: '800', color: colors.text },
+  impactPreview: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, marginTop: 2, lineHeight: 16 },
+  impactMetaRow: { flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 6, flexWrap: 'wrap' },
+  impactTag: { fontFamily: fonts.mono, fontSize: 10, fontWeight: '700', textTransform: 'uppercase', letterSpacing: 0.5 },
+  impactMeta: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, fontWeight: '600' },
+  passedChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 2, borderRadius: 999, backgroundColor: colors.greenBg },
+  passedChipText: { fontFamily: fonts.bodySemibold, fontSize: 10, fontWeight: '700', color: colors.green },
   rowActions: { flexDirection: 'row', gap: 6, marginLeft: 8 },
   actionBtn: { padding: 6, borderRadius: 6, backgroundColor: colors.background },
 
-  iconBox: { width: 36, height: 36, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  iconBox: { width: 36, height: 36, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
 
   // Library
   crumbsRow: { alignItems: 'center', paddingVertical: 4, marginBottom: 6 },
@@ -1278,22 +1278,22 @@ const createStyles = (colors: any) => StyleSheet.create({
   folderCell: { width: '48.5%' as any, flexGrow: 1 },
   folderCard: { borderRadius: 18 },
   folderPress: { padding: 14, gap: 8 },
-  folderIcon: { width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center' },
+  folderIcon: { width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center' },
   folderName: { fontFamily: fonts.bodyBold, fontSize: 14, fontWeight: '800', color: colors.text },
-  folderCount: { fontFamily: fonts.mono, fontSize: 10.5, color: colors.textMuted, fontWeight: '600' },
+  folderCount: { fontFamily: fonts.mono, fontSize: 11, color: colors.textMuted, fontWeight: '600' },
   folderActions: { flexDirection: 'row', gap: 6, justifyContent: 'flex-end', marginTop: 6 },
 
-  resCard: { borderRadius: 18, padding: 13, marginBottom: 2 },
-  resTitle: { fontFamily: fonts.bodyBold, fontSize: 14.5, fontWeight: '800', color: colors.text },
+  resCard: { borderRadius: 18, padding: 14, marginBottom: 2 },
+  resTitle: { fontFamily: fonts.bodyBold, fontSize: 15, fontWeight: '800', color: colors.text },
   resDesc: { fontFamily: fonts.body, fontSize: 12, color: colors.textSecondary, marginTop: 2, lineHeight: 17 },
-  audienceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 7, alignItems: 'center' },
-  audienceChip: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 6, paddingVertical: 2, backgroundColor: colors.background, borderRadius: 6, borderWidth: 1, borderColor: colors.border },
+  audienceRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 4, marginTop: 8, alignItems: 'center' },
+  audienceChip: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 6, paddingVertical: 2, backgroundColor: colors.background, borderRadius: 6, borderWidth: 1, borderColor: colors.border },
   audienceChipText: { fontFamily: fonts.bodySemibold, fontSize: 10, fontWeight: '700', color: colors.textSecondary },
   metaText: { fontFamily: fonts.mono, fontSize: 10, color: colors.textMuted, fontWeight: '700' },
   resActions: { flexDirection: 'row', gap: 6, marginTop: 10, alignItems: 'center', flexWrap: 'wrap' },
-  primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 9, borderRadius: 10 },
+  primaryBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, backgroundColor: colors.primary, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10 },
   primaryBtnText: { fontFamily: fonts.bodyBold, color: colors.onPrimary, fontSize: 13, fontWeight: '800' },
-  secondaryBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 10, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}10` },
+  secondaryBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 10, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}10` },
   secondaryBtnText: { fontFamily: fonts.bodyBold, color: colors.primary, fontSize: 13, fontWeight: '800' },
   iconActionBtn: { padding: 8, borderRadius: 8, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
 
@@ -1301,12 +1301,12 @@ const createStyles = (colors: any) => StyleSheet.create({
   overlay: { flex: 1, backgroundColor: 'rgba(0,0,0,0.5)', justifyContent: 'flex-end' },
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 8 },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 12 },
-  modalTitle: { fontFamily: fonts.display, fontSize: 17, fontWeight: '900', color: colors.text, marginBottom: 12 },
+  modalTitle: { fontFamily: fonts.display, fontSize: 18, fontWeight: '900', color: colors.text, marginBottom: 12 },
   input: { fontFamily: fonts.body, borderWidth: 1, borderColor: colors.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontSize: 14, color: colors.text, marginBottom: 8, backgroundColor: colors.surface },
   fileBtn: { flexDirection: 'row', alignItems: 'center', gap: 8, padding: 14, borderRadius: 10, borderWidth: 1.5, borderColor: colors.primary, borderStyle: 'dashed', backgroundColor: `${colors.primary}08`, marginBottom: 8 },
   fileBtnText: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 13, fontWeight: '700', color: colors.primary },
   segRow: { flexDirection: 'row', gap: 6, marginBottom: 10 },
-  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 9, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  segBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 10, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   segBtnActive: { backgroundColor: colors.primary, borderColor: colors.primary },
   segText: { fontFamily: fonts.bodySemibold, fontSize: 12, fontWeight: '700', color: colors.textSecondary },
   segTextActive: { color: colors.onPrimary },

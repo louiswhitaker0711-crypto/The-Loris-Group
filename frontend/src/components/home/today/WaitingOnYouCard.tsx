@@ -68,5 +68,5 @@ const styles = (c: any) => StyleSheet.create({
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
   row: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
   chip: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
 });

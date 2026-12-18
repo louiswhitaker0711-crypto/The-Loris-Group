@@ -94,10 +94,10 @@ const createStyles = (c: any) => StyleSheet.create({
   },
   iconBubble: { width: 40, height: 40, borderRadius: 12, backgroundColor: c.primary, alignItems: 'center', justifyContent: 'center' },
   title: { fontFamily: fonts.display, fontSize: 15, color: c.text },
-  body: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted, marginTop: 3, lineHeight: 17 },
+  body: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4, lineHeight: 17 },
   actions: { flexDirection: 'row', justifyContent: 'flex-end', gap: 8, marginTop: 12 },
-  laterBtn: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 10 },
+  laterBtn: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10 },
   laterTxt: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textMuted },
-  enableBtn: { paddingHorizontal: 18, paddingVertical: 9, borderRadius: 10, backgroundColor: c.primary },
+  enableBtn: { paddingHorizontal: 18, paddingVertical: 10, borderRadius: 10, backgroundColor: c.primary },
   enableTxt: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.onPrimary },
 });

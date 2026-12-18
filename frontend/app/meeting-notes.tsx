@@ -4,6 +4,7 @@
  *  for (and everyone above them) reads the recap here and in Coaching →
  *  Meeting recaps. */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator, Switch } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { Ionicons } from '@expo/vector-icons';
@@ -258,10 +259,10 @@ export default function MeetingNotesScreen() {
             )}
             <Text style={s.muted}>Everyone who can read the recap can open the PDF too.</Text>
             <Text style={s.label}>COD topics</Text>
-            <Text style={s.muted}>Tap a stage to see its topics, and tick the ones this meeting covered. The recap shows on those topics in the COD.</Text>
+            <HelpTip id="meeting-notes-tap-a-stage-to-see" style={s.muted}>Tap a stage to see its topics, and tick the ones this meeting covered. The recap shows on those topics in the COD.</HelpTip>
             <CodTopicPicker selected={topicIds} onChange={setTopicIds} />
             <Text style={[s.label, { marginTop: 6 }]}>Your notes</Text>
-            <Text style={s.muted}>Type or paste them, or read them from a photo of handwritten notes. Optional if you've added a PDF. Only Coaches and the Owner see these.</Text>
+            <HelpTip id="meeting-notes-type-or-paste-them-or" style={s.muted}>Type or paste them, or read them from a photo of handwritten notes. Optional if you've added a PDF. Only Coaches and the Owner see these.</HelpTip>
             <TextInput
               value={notes}
               onChangeText={setNotes}
@@ -285,7 +286,7 @@ export default function MeetingNotesScreen() {
 
           <View style={s.card}>
             <Text style={s.h}>2. The recap</Text>
-            <Text style={s.muted}>A one-page recap for anyone who missed it. Check it and change anything you like before you publish.</Text>
+            <HelpTip id="meeting-notes-a-one-page-recap-for-anyone" style={s.muted}>A one-page recap for anyone who missed it. Check it and change anything you like before you publish.</HelpTip>
             <TextInput
               value={recap}
               onChangeText={setRecap}
@@ -305,7 +306,7 @@ export default function MeetingNotesScreen() {
 
           <View style={s.card}>
             <Text style={s.h}>3. Publish</Text>
-            <Text style={s.muted}>Published recaps show on this meeting in the Schedule and in Coaching → Meeting recaps, for the people this meeting is for and everyone above them.</Text>
+            <HelpTip id="meeting-notes-published-recaps-show-on-this" style={s.muted}>Published recaps show on this meeting in the Schedule and in Coaching → Meeting recaps, for the people this meeting is for and everyone above them.</HelpTip>
             <View style={[s.row, { justifyContent: 'space-between' }]}>
               <Text style={s.label}>Send them a notification</Text>
               <Switch value={notify} onValueChange={setNotify} accessibilityLabel="Send a notification when published" />
@@ -338,8 +339,8 @@ const styles = (c: any) => StyleSheet.create({
   scroll: { padding: 16, gap: 12, width: '100%', maxWidth: 720, alignSelf: 'center' },
   head: { gap: 4 },
   title: { fontFamily: fonts.display, fontSize: 22, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
-  pill: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 3, borderRadius: 999, marginTop: 4 },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
+  pill: { alignSelf: 'flex-start', paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, marginTop: 4 },
   pillText: { fontFamily: fonts.bodySemibold, fontSize: 12 },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 16, gap: 10 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
@@ -347,10 +348,10 @@ const styles = (c: any) => StyleSheet.create({
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 12, padding: 12, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
   preview: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 11, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 12, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
   ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border, alignSelf: 'flex-start' },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary, flexShrink: 1 },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary, flexShrink: 1 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
-  chipText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.text },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
 });

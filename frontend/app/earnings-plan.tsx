@@ -7,6 +7,7 @@
  * (GET/PUT /earnings-plan; the maths matches backend/core/earnings_plan.py)
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
 import { View, Text, TextInput, ScrollView, StyleSheet, Pressable, ActivityIndicator } from 'react-native';
 import { useLocalSearchParams, router } from 'expo-router';
@@ -107,7 +108,7 @@ export default function EarningsPlanScreen() {
     <ScrollView style={s.page} contentContainerStyle={[s.content, { paddingBottom: 32 + tabClear + kb }]} keyboardShouldPersistTaps="handled">
       <View style={s.shell}>
         <Text style={s.h1}>{readOnly ? `${q.data?.name || ''}’s earnings plan` : 'Plan your earnings'}</Text>
-        <Text style={s.hint}>Add what you need to cover and what you want on top, by the week or the month. We’ll work out how many sign-ups a week you need.</Text>
+        <HelpTip id="earnings-plan-add-what-you-need-to" style={s.hint}>Add what you need to cover and what you want on top, by the week or the month. We’ll work out how many sign-ups a week you need.</HelpTip>
 
         <View style={s.result}>
           <View style={{ flex: 1 }}>
@@ -143,13 +144,13 @@ const styles = (c: any) => StyleSheet.create({
   content: { padding: 16 },
   shell: { width: '100%', maxWidth: 600, alignSelf: 'center', gap: 12 },
   h1: { fontFamily: fonts.display, fontSize: 28, color: c.text },
-  h2: { fontFamily: fonts.display, fontSize: 19, color: c.text },
+  h2: { fontFamily: fonts.display, fontSize: 20, color: c.text },
   hint: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.textMuted },
-  small: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: c.textMuted },
+  small: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   card: { backgroundColor: c.background, borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 16, gap: 10 },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8 },
-  input: { fontFamily: fonts.body, fontSize: 15, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 9, backgroundColor: c.surface, minWidth: 0 },
-  per: { borderWidth: 1, borderColor: c.primaryLight, borderRadius: 999, paddingHorizontal: 9, paddingVertical: 6 },
+  input: { fontFamily: fonts.body, fontSize: 15, color: c.text, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 10, backgroundColor: c.surface, minWidth: 0 },
+  per: { borderWidth: 1, borderColor: c.primaryLight, borderRadius: 999, paddingHorizontal: 10, paddingVertical: 6 },
   perText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: c.primary },
   add: { flexDirection: 'row', alignItems: 'center', gap: 4, alignSelf: 'flex-start', paddingVertical: 4 },
   addText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
@@ -158,6 +159,6 @@ const styles = (c: any) => StyleSheet.create({
   resBig: { fontFamily: fonts.display, fontSize: 40, lineHeight: 46, color: c.inkText },
   resSub: { fontFamily: fonts.body, fontSize: 13, color: c.inkMuted },
   resDivider: { width: 1, backgroundColor: 'rgba(255,255,255,0.15)' },
-  save: { backgroundColor: c.primary, borderRadius: 999, paddingVertical: 15, alignItems: 'center' },
+  save: { backgroundColor: c.primary, borderRadius: 999, paddingVertical: 16, alignItems: 'center' },
   saveText: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.onPrimary },
 });

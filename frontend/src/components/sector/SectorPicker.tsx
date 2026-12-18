@@ -77,9 +77,9 @@ const styles = (c: any) => StyleSheet.create({
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 8, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 7 },
-  name: { flex: 1, fontFamily: fonts.body, fontSize: 14.5, color: c.text },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8 },
+  name: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: c.text },
   tag: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary, alignSelf: 'flex-start' },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
 });

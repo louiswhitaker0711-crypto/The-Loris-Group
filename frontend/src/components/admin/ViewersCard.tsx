@@ -2,6 +2,7 @@
 // who can log in and see everything you see in the office, but can't change
 // anything. (backend routes/viewers.py)
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, TextInput, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
@@ -48,10 +49,10 @@ export default function ViewersCard() {
         <Ionicons name={shown ? 'chevron-up' : 'chevron-down'} size={18} color={c.textMuted} />
       </Pressable>
       {shown && (<>
-      <Text style={s.muted}>
+      <HelpTip id="ViewersCard-someone-who-sees-everything-you" style={s.muted}>
         Someone who sees everything you see in the office (your own coach, say) but can't change anything. They log
         in with the email and password you set here; tell them the password yourself.
-      </Text>
+      </HelpTip>
       {viewers.map((v) => (
         <View key={v.id} style={s.row}>
           <View style={{ flex: 1 }}>
@@ -99,8 +100,8 @@ const styles = (c: any) => StyleSheet.create({
   name: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, height: 42, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
   btnRow: { flexDirection: 'row', gap: 8, justifyContent: 'flex-end' },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

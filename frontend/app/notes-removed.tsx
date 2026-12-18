@@ -104,7 +104,7 @@ const styles = (c: any) => StyleSheet.create({
   content: { padding: 16 },
   shell: { width: '100%', maxWidth: 720, alignSelf: 'center', gap: 12 },
   card: { borderWidth: 1, borderColor: c.border, borderRadius: 16, padding: 14, gap: 8, backgroundColor: c.surface },
-  kicker: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.textMuted },
+  kicker: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textMuted },
   title: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   body: { fontFamily: fonts.body, fontSize: 15, lineHeight: 22, color: c.text },
   small: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, lineHeight: 19 },

@@ -198,7 +198,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   ladderName: { fontFamily: fonts.display, fontSize: 15, color: colors.text },
   ladderDesc: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 2 },
   rhythmRow: { flexDirection: 'row', gap: 10, paddingVertical: 10 },
-  rhythmText: { flex: 1, fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: colors.text },
+  rhythmText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.text },
   pillarCard: { borderRadius: 18, padding: 14, paddingLeft: 18, marginBottom: 10 },
   pillarAccent: { position: 'absolute', left: 0, top: 14, bottom: 14, width: 4, borderTopRightRadius: 2, borderBottomRightRadius: 2 },
   pillarName: { fontFamily: fonts.display, fontSize: 15, color: colors.text },
@@ -206,7 +206,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   stageRow: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingVertical: 12 },
   stageTagWrap: { width: 104, alignItems: 'flex-start' },
   stageName: { fontFamily: fonts.display, fontSize: 15, color: colors.text },
-  stageSub: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18, color: colors.textMuted, marginTop: 1 },
+  stageSub: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: colors.textMuted, marginTop: 1 },
   footerCard: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', borderRadius: 18, padding: 16, marginTop: 22 },
   footerText: { flex: 1, fontFamily: fonts.body, fontSize: 13, lineHeight: 19.5, color: colors.inkText },
 });

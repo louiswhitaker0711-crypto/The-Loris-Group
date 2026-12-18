@@ -114,7 +114,7 @@ function IconWell({ children, tone = 'brand' }: { children: React.ReactNode; ton
       colors={stops}
       start={{ x: 0, y: 0 }}
       end={{ x: 1, y: 1 }}
-      style={{ width: ICON_WELL, height: ICON_WELL, borderRadius: ICON_WELL_RADIUS, padding: 1.5 }}
+      style={{ width: ICON_WELL, height: ICON_WELL, borderRadius: ICON_WELL_RADIUS, padding: 2 }}
     >
       <View style={{ flex: 1, borderRadius: ICON_WELL_RADIUS - 1.5, backgroundColor: fill, alignItems: 'center', justifyContent: 'center' }}>
         {children}
@@ -1122,8 +1122,8 @@ const createMyBadgesStyles = (colors: any, isDark: boolean) => StyleSheet.create
   // coin and a socket sit at exactly the same height.
   tileRim: {
     flex: 1,
-    borderRadius: 15.5,
-    padding: 1.5,
+    borderRadius: 16,
+    padding: 2,
     boxShadow: isDark ? '0 8px 18px -8px rgba(0,0,0,0.75)' : lks('0 7px 15px -7px rgba(12,35,64,0.45)'),
   },
   tile: { flex: 1, alignItems: 'center', justifyContent: 'center', paddingVertical: 10, borderRadius: 14, backgroundColor: colors.background },
@@ -1139,23 +1139,23 @@ const createMyBadgesStyles = (colors: any, isDark: boolean) => StyleSheet.create
   // steps down 2px — framed, it reads as big as the bare 26px locked emoji.
   emojiCoin: { fontSize: 24 },
   emojiLocked: { opacity: 0.45 },
-  tileTitle: { fontSize: 10.5, fontWeight: '700', color: colors.text, textAlign: 'center', maxWidth: '95%' },
+  tileTitle: { fontSize: 11, fontWeight: '700', color: colors.text, textAlign: 'center', maxWidth: '95%' },
   tileTitleLocked: { color: colors.textMuted },
   modalBackdrop: { flex: 1, backgroundColor: '#000a', alignItems: 'center', justifyContent: 'center', padding: 24 },
   modalCard: { width: '100%', maxWidth: 420, backgroundColor: colors.background, borderRadius: 18, padding: 18, borderWidth: 1, borderColor: colors.border },
   modalEmoji: { fontSize: 40, textAlign: 'center' },
   modalTitle: { fontSize: 18, fontWeight: '900', color: colors.text, textAlign: 'center', marginTop: 4 },
   modalHow: { fontSize: 13, lineHeight: 18, color: colors.textSecondary, textAlign: 'center', marginTop: 6 },
-  modalStatus: { fontSize: 12.5, fontWeight: '700', color: colors.text, textAlign: 'center', marginTop: 10 },
-  earnersLabel: { fontSize: 10.5, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6, marginTop: 14, marginBottom: 6 },
-  earnersEmpty: { fontSize: 12.5, color: colors.textMuted, fontStyle: 'italic', paddingVertical: 8 },
+  modalStatus: { fontSize: 13, fontWeight: '700', color: colors.text, textAlign: 'center', marginTop: 10 },
+  earnersLabel: { fontSize: 11, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.6, marginTop: 14, marginBottom: 6 },
+  earnersEmpty: { fontSize: 13, color: colors.textMuted, fontStyle: 'italic', paddingVertical: 8 },
   earnerRow: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingVertical: 6, borderTopWidth: 1, borderTopColor: colors.border },
-  earnerAvatar: { width: 26, height: 26, borderRadius: 13, backgroundColor: colors.primary + '22', alignItems: 'center', justifyContent: 'center' },
+  earnerAvatar: { width: 26, height: 26, borderRadius: 14, backgroundColor: colors.primary + '22', alignItems: 'center', justifyContent: 'center' },
   earnerAvatarText: { fontSize: 12, fontWeight: '800', color: colors.primary },
-  earnerName: { flex: 1, fontSize: 13.5, fontWeight: '600', color: colors.text },
-  earnerDate: { fontSize: 11.5, color: colors.textMuted },
-  modalClose: { marginTop: 14, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 9, borderRadius: 10, backgroundColor: colors.primary },
-  modalCloseText: { color: colors.onPrimary, fontSize: 13.5, fontWeight: '800' },
+  earnerName: { flex: 1, fontSize: 14, fontWeight: '600', color: colors.text },
+  earnerDate: { fontSize: 12, color: colors.textMuted },
+  modalClose: { marginTop: 14, alignSelf: 'center', paddingHorizontal: 22, paddingVertical: 10, borderRadius: 10, backgroundColor: colors.primary },
+  modalCloseText: { color: colors.onPrimary, fontSize: 14, fontWeight: '800' },
 });
 
 const createQuickAccessStyles = (colors: any) => StyleSheet.create({
@@ -1548,7 +1548,7 @@ const createTeamStyles = (colors: any) => StyleSheet.create({
   card: { borderRadius: 20, marginBottom: 16, padding: 16 },
   logoRow: { flexDirection: 'row', alignItems: 'center', gap: 12, marginTop: 14, paddingTop: 14, borderTopWidth: 1, borderTopColor: colors.border },
   logo: { width: 48, height: 48, borderRadius: 14 },
-  swatch: { width: 36, height: 36, borderRadius: 11, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
+  swatch: { width: 36, height: 36, borderRadius: 12, borderWidth: 1, borderColor: colors.border, alignItems: 'center', justifyContent: 'center' },
   logoEmpty: { backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
   headerRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 10, marginBottom: 12 },
   label: { fontSize: 15, fontWeight: '600', color: colors.text },
@@ -1577,7 +1577,7 @@ const createStyles3 = (colors: any) => StyleSheet.create({
   avatarImage: { width: AVATAR_SIZE, height: AVATAR_SIZE, borderRadius: AVATAR_SIZE / 2, backgroundColor: colors.surfaceAlt },
   avatarFallback: { width: AVATAR_SIZE, height: AVATAR_SIZE, borderRadius: AVATAR_SIZE / 2, alignItems: 'center', justifyContent: 'center', overflow: 'hidden' },
   // Upload button bottom-left, role coin bottom-right. Border stays colors.background (knockout ring).
-  cameraIcon: { position: 'absolute', bottom: 0, left: -2, width: 30, height: 30, borderRadius: 15, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.background },
+  cameraIcon: { position: 'absolute', bottom: 0, left: -2, width: 30, height: 30, borderRadius: 16, backgroundColor: colors.primary, alignItems: 'center', justifyContent: 'center', borderWidth: 2, borderColor: colors.background },
   roleCoin: { position: 'absolute', bottom: -3, right: -5 },
   // Unbounded-Black: never add fontWeight (faux-bold on web).
   name: { fontFamily: fonts.displayBlack, fontSize: 30, lineHeight: 36, letterSpacing: -0.8, color: colors.inkText, textAlign: 'center', flexShrink: 1 },
@@ -1646,7 +1646,7 @@ const createStyles3 = (colors: any) => StyleSheet.create({
   },
   editNameBtn: {
     paddingHorizontal: 18,
-    paddingVertical: 11,
+    paddingVertical: 12,
     borderRadius: 10,
     minWidth: 88,
     alignItems: 'center',
@@ -1673,13 +1673,13 @@ const createStyles3 = (colors: any) => StyleSheet.create({
   // DepthCard owns fill + shadow; no overflow:hidden so the shadow is never clipped.
   section: { borderRadius: 16, marginBottom: 16 },
   // 38px icon well per row → slightly tighter vertical padding keeps the row ~64px.
-  menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 13 },
+  menuItem: { flexDirection: 'row', alignItems: 'center', gap: 12, paddingHorizontal: 16, paddingVertical: 14 },
   menuItemText: { flex: 1, fontSize: 16, fontWeight: '500', color: colors.text },
   // Chips read on the card in both themes (primary/surfaceAlt/border are hex tokens).
-  betaBadge: { backgroundColor: colors.primary + '1F', borderWidth: 1, borderColor: colors.primary + '40', paddingHorizontal: 8, paddingVertical: 3, borderRadius: 8, marginRight: 6 },
+  betaBadge: { backgroundColor: colors.primary + '1F', borderWidth: 1, borderColor: colors.primary + '40', paddingHorizontal: 8, paddingVertical: 4, borderRadius: 8, marginRight: 6 },
   // Unbounded is confined to ≥11px uppercase (§2.4) — its wide forms smear below that.
   betaBadgeText: { fontFamily: fonts.displayWide, fontSize: 11, color: colors.primary, letterSpacing: 0.6, textTransform: 'uppercase' },
-  lockBadge: { flexDirection: 'row', alignItems: 'center', gap: 3, paddingHorizontal: 8, paddingVertical: 3, backgroundColor: colors.surfaceAlt, borderRadius: 999, borderWidth: 1, borderColor: colors.border },
+  lockBadge: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 4, backgroundColor: colors.surfaceAlt, borderRadius: 999, borderWidth: 1, borderColor: colors.border },
   lockBadgeText: { fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.3 },
   passwordForm: { padding: 16, paddingTop: 0, gap: 12 },
   passwordField: { flexDirection: 'row', alignItems: 'center', backgroundColor: colors.surfaceAlt, borderRadius: 10, borderWidth: 1, borderColor: colors.border },
@@ -1878,7 +1878,7 @@ const createAppearanceStyles = (colors: any) => StyleSheet.create({
   launchBtnQuiet: { backgroundColor: 'transparent', borderWidth: 1, borderColor: colors.border },
   launchText: { fontSize: 15, fontWeight: '800', color: '#11403d' },
   launchTextQuiet: { color: colors.textSecondary, fontWeight: '700' },
-  swatch: { width: 16, height: 16, borderRadius: 5 },
+  swatch: { width: 16, height: 16, borderRadius: 6 },
   statusHint: {
     marginTop: 10,
     fontSize: 11,

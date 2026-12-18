@@ -117,7 +117,7 @@ const createStyles = (dark: boolean) =>
       justifyContent: 'center',
       borderRadius: 20,
       paddingHorizontal: 18,
-      paddingVertical: 5,
+      paddingVertical: 6,
       marginBottom: 14,
     },
     badgeText: {

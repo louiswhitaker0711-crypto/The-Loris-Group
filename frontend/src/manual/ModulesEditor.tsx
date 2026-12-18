@@ -398,7 +398,7 @@ const createStyles = (colors: any) => StyleSheet.create({
     backgroundColor: colors.surface, padding: 4, borderRadius: 10,
     borderWidth: 1, borderColor: colors.border,
   },
-  tab: { flex: 1, paddingVertical: 9, borderRadius: 7, alignItems: 'center' },
+  tab: { flex: 1, paddingVertical: 10, borderRadius: 8, alignItems: 'center' },
   tabActive: { backgroundColor: colors.primary },
   tabText: { fontSize: 13, fontWeight: '800', color: colors.textSecondary },
   tabTextActive: { color: colors.onPrimary },
@@ -406,8 +406,8 @@ const createStyles = (colors: any) => StyleSheet.create({
     flexDirection: 'row', gap: 6, marginTop: 10,
   },
   scopeBtn: {
-    flex: 1, paddingVertical: 8, borderRadius: 7,
-    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 5,
+    flex: 1, paddingVertical: 8, borderRadius: 8,
+    flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
     backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border,
   },
   scopeBtnActive: { backgroundColor: colors.primary, borderColor: colors.primary },
@@ -415,8 +415,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   scopeBtnTextActive: { color: colors.onPrimary },
   globalToggle: {
     alignSelf: 'flex-start',
-    flexDirection: 'row', alignItems: 'center', gap: 5,
-    paddingHorizontal: 10, paddingVertical: 5,
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    paddingHorizontal: 10, paddingVertical: 6,
     borderRadius: 14, borderWidth: StyleSheet.hairlineWidth,
     borderColor: colors.border, backgroundColor: 'transparent',
   },
@@ -466,19 +466,19 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   actionRow: { flexDirection: 'row', gap: 8, marginTop: 14, alignItems: 'center' },
   editBtn: {
-    flexDirection: 'row', alignItems: 'center', gap: 5,
-    backgroundColor: colors.primary, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 7,
+    flexDirection: 'row', alignItems: 'center', gap: 6,
+    backgroundColor: colors.primary, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8,
   },
   editBtnText: { color: colors.onPrimary, fontSize: 12, fontWeight: '800' },
   deleteBtn: {
-    backgroundColor: (colors.red || '#ef4444') + '14', padding: 8, borderRadius: 7,
+    backgroundColor: (colors.red || '#ef4444') + '14', padding: 8, borderRadius: 8,
     borderWidth: 1, borderColor: (colors.red || '#ef4444') + '33',
   },
-  cancelBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 7, borderWidth: 1, borderColor: colors.border },
+  cancelBtn: { paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: colors.border },
   cancelBtnText: { color: colors.textSecondary, fontSize: 12, fontWeight: '700' },
   saveBtn: {
     flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6,
-    backgroundColor: colors.primary, paddingVertical: 9, borderRadius: 7,
+    backgroundColor: colors.primary, paddingVertical: 10, borderRadius: 8,
   },
   saveBtnText: { color: colors.onPrimary, fontSize: 13, fontWeight: '800' },
 

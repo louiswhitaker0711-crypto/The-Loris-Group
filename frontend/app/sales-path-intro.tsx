@@ -497,7 +497,7 @@ export default function SalesPathIntroScreen() {
 const createStyles = (colors: any) => StyleSheet.create({
   // EditorialHero owns the bleed/radii; we only pin the top padding (the
   // masthead already covers the safe area) and keep a little air on top.
-  hero: { paddingTop: 26 },
+  hero: { paddingTop: 24 },
   // Unbounded-SemiBold: never add fontWeight (faux-bold on web).
   kicker: { fontFamily: fonts.displayWide, fontSize: 11, letterSpacing: 1.6, color: 'rgba(255,255,255,0.85)', marginBottom: 10 },
   // Lede keeps to the left ~78% so the cube owns the right column beside it (no glyph/edge collisions).
@@ -506,8 +506,8 @@ const createStyles = (colors: any) => StyleSheet.create({
   principleRule: { width: 36, height: 3, borderRadius: 1.5, overflow: 'hidden', marginBottom: 12 },
   // Unbounded-Black: never add fontWeight.
   principleText: { fontFamily: fonts.displayBlack, fontSize: 20, lineHeight: 28, letterSpacing: -0.4, textAlign: 'center' },
-  sectionHead: { marginTop: 26, marginBottom: 8 },
-  sectionSub: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 20, color: colors.textSecondary, marginBottom: 12 },
+  sectionHead: { marginTop: 24, marginBottom: 8 },
+  sectionSub: { fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: colors.textSecondary, marginBottom: 12 },
   card: { borderRadius: 20, paddingHorizontal: 14 },
   // Ghosts fan 16px below the deck — leave them room.
   rampStack: { marginBottom: 20 },
@@ -530,14 +530,14 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderBottomLeftRadius: 1.5, borderBottomRightRadius: 1.5,
   },
   rampName: { fontFamily: fonts.display, fontSize: 15, color: colors.text },
-  rampDesc: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 18.5, color: colors.textSecondary, marginTop: 2 },
+  rampDesc: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18.5, color: colors.textSecondary, marginTop: 2 },
 
   levelDetail: { borderRadius: 20, padding: 16, marginTop: 8 },
   levelTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap' },
-  levelDetailTitle: { fontFamily: fonts.display, fontSize: 17, color: colors.text },
-  tapHint: { fontFamily: fonts.body, fontSize: 10.5, color: colors.textMuted, marginTop: 10, textAlign: 'center' },
-  levelWeeks: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, fontStyle: 'italic', marginTop: 3 },
-  levelTakes: { fontFamily: fonts.body, fontSize: 12.5, color: colors.text, marginTop: 6, lineHeight: 18 },
+  levelDetailTitle: { fontFamily: fonts.display, fontSize: 18, color: colors.text },
+  tapHint: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginTop: 10, textAlign: 'center' },
+  levelWeeks: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, fontStyle: 'italic', marginTop: 4 },
+  levelTakes: { fontFamily: fonts.body, fontSize: 13, color: colors.text, marginTop: 6, lineHeight: 18 },
   levelChecklist: { marginTop: 10, marginBottom: 2 },
   // `primary` (never primaryDark — 2.74:1 on the dark card face).
   levelTakesLead: { fontFamily: fonts.bodyBold, color: colors.primary },
@@ -555,21 +555,21 @@ const createStyles = (colors: any) => StyleSheet.create({
   tlsName: { fontFamily: fonts.displayWide, fontSize: 16, letterSpacing: 0.4 },
   tlsBandChip: {
     marginLeft: 'auto', borderWidth: 1, borderRadius: 999,
-    paddingHorizontal: 10, paddingVertical: 3,
+    paddingHorizontal: 10, paddingVertical: 4,
   },
   tlsBand: { fontFamily: fonts.bodyBold, fontSize: 12 },
   // One rhythm for all four tier cards: the bullet sits in its own fixed
   // column so a wrapped line hangs under the text, never under the glyph.
-  tlsBullet: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 5 },
-  tlsDot: { width: 14, fontFamily: fonts.body, fontSize: 12.5, lineHeight: 19, color: colors.text },
-  tlsLine: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, lineHeight: 19, color: colors.text },
+  tlsBullet: { flexDirection: 'row', alignItems: 'flex-start', marginTop: 6 },
+  tlsDot: { width: 14, fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: colors.text },
+  tlsLine: { flex: 1, fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: colors.text },
   levelDesc: { fontFamily: fonts.body, fontSize: 13, lineHeight: 19, color: colors.textSecondary, marginTop: 4 },
 
   measureRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 12, paddingVertical: 12 },
   // Gradient-rimmed icon well: a 1.5px brand rim around an inset face.
-  measureWell: { width: 32, height: 32, borderRadius: 11, padding: 1.5, marginTop: 1 },
+  measureWell: { width: 32, height: 32, borderRadius: 12, padding: 2, marginTop: 1 },
   measureWellInner: {
-    flex: 1, borderRadius: 9.5, alignItems: 'center', justifyContent: 'center',
+    flex: 1, borderRadius: 10, alignItems: 'center', justifyContent: 'center',
     backgroundColor: colors.surface,
   },
   measureText: { flex: 1, fontFamily: fonts.body, fontSize: 13, lineHeight: 19.5, color: colors.text },

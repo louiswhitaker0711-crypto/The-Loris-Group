@@ -217,21 +217,21 @@ const createStyles = (colors: any) => StyleSheet.create({
   memberName: { fontFamily: fonts.display, fontSize: 15, fontWeight: '800', color: colors.text },
   metaText: { fontFamily: fonts.body, fontSize: 11, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
 
-  statusChip: { paddingHorizontal: 8, paddingVertical: 3, borderRadius: 999, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
+  statusChip: { paddingHorizontal: 8, paddingVertical: 4, borderRadius: 999, backgroundColor: colors.surfaceAlt, borderWidth: 1, borderColor: colors.border },
   statusChipApproved: { backgroundColor: '#dcfce7', borderColor: '#bbf7d0' },
   statusChipDenied: { backgroundColor: '#fee2e2', borderColor: '#fecaca' },
-  statusChipText: { fontSize: 9.5, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.4, textTransform: 'uppercase' },
+  statusChipText: { fontSize: 10, fontWeight: '900', color: colors.textMuted, letterSpacing: 0.4, textTransform: 'uppercase' },
 
-  dayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 5, marginTop: 9 },
-  dayChip: { paddingHorizontal: 9, paddingVertical: 4, borderRadius: 8, backgroundColor: '#fee2e2', borderWidth: 1, borderColor: '#fecaca' },
+  dayRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 6, marginTop: 10 },
+  dayChip: { paddingHorizontal: 10, paddingVertical: 4, borderRadius: 8, backgroundColor: '#fee2e2', borderWidth: 1, borderColor: '#fecaca' },
   dayChipText: { fontFamily: fonts.mono, fontSize: 11, fontWeight: '800', color: '#dc2626' },
 
-  reasonBox: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: 10, marginTop: 9, borderWidth: 1, borderColor: colors.border },
-  reasonText: { flex: 1, fontFamily: fonts.body, fontSize: 12.5, color: colors.text, lineHeight: 18 },
+  reasonBox: { flexDirection: 'row', alignItems: 'flex-start', gap: 6, backgroundColor: colors.surfaceAlt, borderRadius: 10, padding: 10, marginTop: 10, borderWidth: 1, borderColor: colors.border },
+  reasonText: { flex: 1, fontFamily: fonts.body, fontSize: 13, color: colors.text, lineHeight: 18 },
 
   btnRow: { flexDirection: 'row', gap: 8, marginTop: 12 },
-  denyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 11, paddingHorizontal: 16, borderRadius: 11, borderWidth: 1, borderColor: '#fecaca', backgroundColor: '#fef2f2' },
-  denyBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, fontWeight: '800', color: '#dc2626' },
-  approveBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 11, borderRadius: 11, backgroundColor: '#16a34a' },
-  approveBtnText: { fontFamily: fonts.bodySemibold, fontSize: 12.5, fontWeight: '800', color: '#fff' },
+  denyBtn: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, paddingVertical: 12, paddingHorizontal: 16, borderRadius: 12, borderWidth: 1, borderColor: '#fecaca', backgroundColor: '#fef2f2' },
+  denyBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, fontWeight: '800', color: '#dc2626' },
+  approveBtn: { flex: 1, flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 12, backgroundColor: '#16a34a' },
+  approveBtnText: { fontFamily: fonts.bodySemibold, fontSize: 13, fontWeight: '800', color: '#fff' },
 });

@@ -9,6 +9,7 @@
  * Made on the server the first time it's asked for (backend/core/area_brief.py).
  */
 import React, { useEffect, useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { View, Text, StyleSheet, Pressable, TextInput, ActivityIndicator, Linking } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -93,7 +94,7 @@ function OneBrief({ sectorKey, labelled }: { sectorKey: string; labelled: boolea
         {making && <ActivityIndicator size="small" color={c.primary} />}
       </View>
       {making && !ready && <Text style={s.muted}>Researching {sectorKey}: who lives there and which milkmen are about. About a minute…</Text>}
-      {d.status === 'failed' && !ready && <Text style={s.muted}>The area brief couldn't be made just now. It'll try again within the hour.</Text>}
+      {d.status === 'failed' && !ready && <HelpTip id="AreaBrief-the-area-brief-couldn-t-be" style={s.muted}>The area brief couldn't be made just now. It'll try again within the hour.</HelpTip>}
       {d.status === 'cap' && !ready && <Text style={s.muted}>Today's new area briefs are used up. This one will be made tomorrow.</Text>}
       {ready && <Text style={s.summary}>{d.summary}</Text>}
 
@@ -103,7 +104,7 @@ function OneBrief({ sectorKey, labelled }: { sectorKey: string; labelled: boolea
           <Section s={s} title="Milkmen in the area" items={d.milkmen} />
           <Section s={s} title="On the doors" items={d.doors} />
           {!!d.sources?.length && (
-            <View style={{ gap: 3 }}>
+            <View style={{ gap: 4 }}>
               <Text style={s.k}>Sources</Text>
               {d.sources.slice(0, 6).map((src: any) => (
                 <Pressable key={src.url} onPress={() => Linking.openURL(src.url)} accessibilityRole="link">
@@ -158,7 +159,7 @@ function OneBrief({ sectorKey, labelled }: { sectorKey: string; labelled: boolea
 function Section({ s, title, items }: { s: any; title: string; items?: string[] }) {
   if (!items?.length) return null;
   return (
-    <View style={{ gap: 3 }}>
+    <View style={{ gap: 4 }}>
       <Text style={s.k}>{title}</Text>
       {items.map((t, i) => <Text key={i} style={s.item}>• {t}</Text>)}
     </View>
@@ -168,17 +169,17 @@ function Section({ s, title, items }: { s: any; title: string; items?: string[] 
 const styles = (c: any) => StyleSheet.create({
   box: { borderWidth: 1, borderColor: c.border, borderLeftWidth: 4, borderLeftColor: c.primary, borderRadius: 10, padding: 10, gap: 6, backgroundColor: c.surface },
   head: { flexDirection: 'row', alignItems: 'center', gap: 6 },
-  title: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: c.text, flex: 1 },
-  summary: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.text },
+  title: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.text, flex: 1 },
+  summary: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.text },
   k: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.6, color: c.primary, textTransform: 'uppercase' },
   item: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 12.5, lineHeight: 17, color: c.textMuted },
-  tiny: { fontFamily: fonts.body, fontSize: 11.5, color: c.textMuted },
-  link: { fontFamily: fonts.body, fontSize: 12.5, color: c.primary, textDecorationLine: 'underline' },
+  muted: { fontFamily: fonts.body, fontSize: 13, lineHeight: 17, color: c.textMuted },
+  tiny: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
+  link: { fontFamily: fonts.body, fontSize: 13, color: c.primary, textDecorationLine: 'underline' },
   linkStrong: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   foot: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center' },
   noteRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 10, paddingVertical: 8, fontFamily: fonts.body, fontSize: 14, color: c.text, backgroundColor: c.background },
-  btn: { paddingHorizontal: 14, paddingVertical: 9, borderRadius: 10, backgroundColor: c.primary },
-  btnText: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: c.onPrimary },
+  btn: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, backgroundColor: c.primary },
+  btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
 });

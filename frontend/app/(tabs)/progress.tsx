@@ -578,11 +578,11 @@ const createStyles = (colors: any) => StyleSheet.create({
     borderRadius: 18, padding: 12,
   },
   journeyPointerIcon: {
-    width: 40, height: 40, borderRadius: 13, alignItems: 'center', justifyContent: 'center',
+    width: 40, height: 40, borderRadius: 14, alignItems: 'center', justifyContent: 'center',
     boxShadow: lks('0 6px 14px -4px rgba(40,100,217,0.55)'),
   },
-  journeyPointerTitle: { fontFamily: fonts.display, fontSize: 14.5, color: colors.text, letterSpacing: -0.2 },
-  journeyPointerSub: { fontFamily: fonts.body, fontSize: 11.5, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
+  journeyPointerTitle: { fontFamily: fonts.display, fontSize: 15, color: colors.text, letterSpacing: -0.2 },
+  journeyPointerSub: { fontFamily: fonts.body, fontSize: 12, color: colors.textMuted, marginTop: 2, lineHeight: 15 },
 
   // Locked stage teasers (Stage 2 until graded, Stage 3 until promoted)
   daysCard: { borderRadius: 20, marginBottom: 16, marginHorizontal: 12 },
@@ -605,14 +605,14 @@ const createStyles = (colors: any) => StyleSheet.create({
   // Space Grotesk Bold tail of "10 of 16 signed off" — padded up to the numeral's baseline
   heroTitleTail: { fontFamily: fonts.display, fontSize: 20, color: colors.text, letterSpacing: -0.3, paddingBottom: 18, flexShrink: 1 },
   heroTitle: { fontFamily: fonts.displayBlack, fontSize: 24, letterSpacing: -0.6, lineHeight: 30 },
-  heroObjective: { fontFamily: fonts.body, fontSize: 12.5, color: colors.textSecondary, lineHeight: 18, marginTop: 4 },
+  heroObjective: { fontFamily: fonts.body, fontSize: 13, color: colors.textSecondary, lineHeight: 18, marginTop: 4 },
   heroBar: { marginTop: 12, marginBottom: 4 },
   heroLink: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 8 },
   heroLinkWell: {
     width: 26, height: 26, borderRadius: 8, alignItems: 'center', justifyContent: 'center',
     boxShadow: lks('0 4px 10px -3px rgba(40,100,217,0.55)'),
   },
-  heroLinkText: { fontFamily: fonts.bodyBold, color: colors.primary, fontSize: 12.5, flexShrink: 1 },
+  heroLinkText: { fontFamily: fonts.bodyBold, color: colors.primary, fontSize: 13, flexShrink: 1 },
 });
 
 /* __theme_static_fallback__ */

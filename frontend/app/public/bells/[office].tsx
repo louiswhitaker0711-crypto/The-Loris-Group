@@ -677,7 +677,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   todayBtnText: { fontSize: 12, color: colors.primary, fontWeight: '700' },
 
   actionRow: { flexDirection: 'row', gap: 8, marginBottom: 10 },
-  actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
+  actionBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 8, borderRadius: 8, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.surface },
   actionBtnPrimary: { backgroundColor: colors.primary, borderColor: colors.primary },
   actionBtnText: { fontSize: 12, fontWeight: '700', color: colors.text },
 
@@ -685,7 +685,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   totalsRowSecondary: { flexDirection: 'row', gap: 6, marginBottom: 10 },
   chip: { flex: 1, alignItems: 'center', padding: 10, borderRadius: 12, backgroundColor: colors.surface, borderWidth: 1, borderColor: colors.border },
   chipLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4 },
-  chipIconWrap: { width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  chipIconWrap: { width: 14, height: 14, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   chipLabel: { fontSize: 10, fontWeight: '700', color: colors.textMuted, letterSpacing: 0.5, textTransform: 'uppercase' },
   chipValue: { fontSize: 15, fontWeight: '800', color: colors.text, marginTop: 4, fontVariant: ['tabular-nums'] as any },
 
@@ -724,7 +724,7 @@ const createTvStyles = (colors: any) => StyleSheet.create({
   // Team header band (Excel-sheet style)
   teamHeader: {
     flexDirection: 'row', alignItems: 'center',
-    paddingHorizontal: 10, paddingVertical: 7,
+    paddingHorizontal: 10, paddingVertical: 8,
     borderLeftWidth: 4, borderTopWidth: 1, borderBottomWidth: 1,
     borderColor: 'rgba(0,0,0,0.06)',
   },
@@ -869,12 +869,12 @@ const createDayModalStyles = (colors: any) => StyleSheet.create({
   sheet: { backgroundColor: colors.background, borderTopLeftRadius: 20, borderTopRightRadius: 20, paddingHorizontal: 16, paddingTop: 8 },
   handle: { width: 40, height: 4, borderRadius: 2, backgroundColor: colors.border, alignSelf: 'center', marginBottom: 12 },
   header: { flexDirection: 'row', alignItems: 'center', marginBottom: 16, gap: 10 },
-  title: { fontSize: 19, fontWeight: '900', color: colors.text },
+  title: { fontSize: 20, fontWeight: '900', color: colors.text },
   subtitle: { fontSize: 12, color: colors.textMuted, marginTop: 2 },
   statGrid: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginBottom: 16 },
   tile: { width: '23%', backgroundColor: colors.surface, borderRadius: 12, padding: 10, borderWidth: 1, borderColor: colors.border, minHeight: 64 },
   tileLabelRow: { flexDirection: 'row', alignItems: 'center', gap: 4, marginBottom: 4 },
-  tileIconWrap: { width: 14, height: 14, borderRadius: 7, alignItems: 'center', justifyContent: 'center' },
+  tileIconWrap: { width: 14, height: 14, borderRadius: 8, alignItems: 'center', justifyContent: 'center' },
   tileLabel: { fontSize: 9, fontWeight: '800', letterSpacing: 0.4, textTransform: 'uppercase' },
   tileValue: { fontSize: 18, fontWeight: '900', fontVariant: ['tabular-nums'] as any },
   sectionTitle: { fontSize: 13, fontWeight: '800', color: colors.textSecondary, marginBottom: 8, letterSpacing: 0.4 },

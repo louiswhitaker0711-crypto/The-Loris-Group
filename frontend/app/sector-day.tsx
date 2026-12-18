@@ -157,7 +157,7 @@ export default function SectorDayScreen() {
           return (
             <View key={p.user_id} style={s.person}>
               <Text style={[s.name, p.user_id === me && { color: c.primary }]}>{first(p.user_name)}</Text>
-              <View style={{ flex: 1, gap: 3 }}>
+              <View style={{ flex: 1, gap: 4 }}>
                 <Text style={s.line}><Text style={s.tag}>Set-up </Text>{setupBits.length ? setupBits.join(' · ') : 'No set-up yet'}</Text>
                 {b ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>{bdBits.join(' · ')}</Text>
                   : sec.breakdown_posted_at || !isToday ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>Not done</Text> : null}
@@ -185,27 +185,27 @@ const styles = (c: any) => StyleSheet.create({
   center: { alignItems: 'center', justifyContent: 'center' },
   scroll: { padding: 16, gap: 12, width: '100%', maxWidth: 760, alignSelf: 'center' },
   code: { fontFamily: fonts.display, fontSize: 30, color: c.text },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   posted: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.green, marginTop: 2 },
-  asked: { fontFamily: fonts.bodySemibold, fontSize: 12.5, color: c.green, marginTop: 2 },
-  askBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', paddingVertical: 4, marginTop: 2 },
+  asked: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.green, marginTop: 2 },
+  askBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 4, marginTop: 2 },
   askText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
-  pcBtn: { flexDirection: 'row', alignItems: 'center', gap: 5, alignSelf: 'flex-start', paddingVertical: 6, marginTop: 4 },
+  pcBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6, marginTop: 4 },
   pcBtnText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
   pcRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 8, marginTop: 8 },
-  pcInput: { flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 9, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.background },
+  pcInput: { flex: 1, borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.background },
   pcSave: { paddingHorizontal: 14, paddingVertical: 10, borderRadius: 10, backgroundColor: c.primary },
   pcSaveText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
   pcCancel: { paddingHorizontal: 6, paddingVertical: 10 },
   actions: { flexDirection: 'row', gap: 8 },
   action: { flex: 1, alignItems: 'center', gap: 4, paddingVertical: 12, borderRadius: 14, borderWidth: 1.5, borderColor: c.primary, backgroundColor: c.background },
-  actionText: { fontFamily: fonts.bodyBold, fontSize: 13.5, color: c.primary },
+  actionText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.primary },
   del: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 6, paddingVertical: 12, borderRadius: 14, borderWidth: 1, borderColor: c.red, alignSelf: 'stretch' },
   delText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.red },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 8 },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   person: { flexDirection: 'row', gap: 10, alignItems: 'flex-start', flexWrap: 'wrap', paddingTop: 6, borderTopWidth: 1, borderTopColor: c.border },
-  name: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.text, width: 80 },
+  name: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text, width: 80 },
   line: { fontFamily: fonts.body, fontSize: 13, lineHeight: 18, color: c.textMuted },
   tag: { fontFamily: fonts.bodySemibold, color: c.text },
 });

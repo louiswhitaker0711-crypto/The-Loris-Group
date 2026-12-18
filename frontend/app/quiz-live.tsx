@@ -334,7 +334,7 @@ const styles = (c: any, wide: boolean) => StyleSheet.create({
   boardFirst: { backgroundColor: brand.lime, borderColor: brand.lime },
   boardRank: { fontFamily: fonts.displayBlack, fontSize: 18, color: c.inkText, width: 22 },
   boardName: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 16, color: c.inkText },
-  boardPts: { fontFamily: fonts.displayBlack, fontSize: 17, color: c.inkText },
+  boardPts: { fontFamily: fonts.displayBlack, fontSize: 18, color: c.inkText },
   waitBox: { backgroundColor: c.ink, borderRadius: 22, padding: 24, marginTop: 20, alignItems: 'center' },
   result: { borderRadius: 18, padding: 18, marginTop: 18 },
   resultGood: { backgroundColor: c.sgreen },

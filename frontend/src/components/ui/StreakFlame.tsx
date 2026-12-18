@@ -92,7 +92,7 @@ export function StreakFlame({ compact = false }: { compact?: boolean }) {
 
 const styles = StyleSheet.create({
   chip: {
-    flexDirection: 'row', alignItems: 'center', gap: 5,
+    flexDirection: 'row', alignItems: 'center', gap: 6,
     paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1.2,
   },
   count: { fontFamily: fonts.monoSemibold, fontWeight: '800' },

@@ -199,7 +199,7 @@ const createStyles = (colors: any) => StyleSheet.create({
   header: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, paddingVertical: 12, borderBottomWidth: 1, borderBottomColor: colors.border, backgroundColor: colors.surface },
   headerIcon: { width: 36, height: 36, borderRadius: 12, backgroundColor: `${colors.primary}1A`, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: colors.primary },
   headerBtn: { padding: 6 },
-  title: { fontSize: 17, fontWeight: '900', color: colors.text },
+  title: { fontSize: 18, fontWeight: '900', color: colors.text },
   subtitle: { fontSize: 11, color: colors.textMuted, marginTop: 2 },
 
   loadingBox: { alignItems: 'center', padding: 40, gap: 12 },
@@ -213,12 +213,12 @@ const createStyles = (colors: any) => StyleSheet.create({
   quadrantCard: { backgroundColor: colors.surface, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: colors.border, borderLeftWidth: 4, gap: 8 },
   quadrantHeader: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   quadrantTitle: { fontSize: 14, fontWeight: '900', color: colors.text },
-  applyBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 5, borderRadius: 8, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}1A` },
+  applyBtn: { flexDirection: 'row', alignItems: 'center', gap: 4, paddingHorizontal: 8, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: colors.primary, backgroundColor: `${colors.primary}1A` },
   applyBtnText: { fontSize: 11, fontWeight: '800', color: colors.primary },
 
   tipsBox: { backgroundColor: colors.surface, borderRadius: 12, padding: 12, borderWidth: 1, borderColor: colors.border, gap: 8 },
   tipRow: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingVertical: 8, paddingHorizontal: 6, borderRadius: 8, backgroundColor: colors.background, borderWidth: 1, borderColor: colors.border },
-  tipBullet: { width: 22, height: 22, borderRadius: 11, alignItems: 'center', justifyContent: 'center' },
+  tipBullet: { width: 22, height: 22, borderRadius: 12, alignItems: 'center', justifyContent: 'center' },
   tipBulletText: { color: '#fff', fontWeight: '900', fontSize: 11 },
   tipText: { flex: 1, fontSize: 13, color: colors.text, lineHeight: 18 },
 

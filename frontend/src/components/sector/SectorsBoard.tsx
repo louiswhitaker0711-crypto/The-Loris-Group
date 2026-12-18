@@ -2,6 +2,7 @@
 // set-up and breakdown, goal against hit, and the WhatsApp text for each
 // sector. Shown in the Performance Hub and at /sectors. (GET /sector/board)
 import React, { useMemo, useState } from 'react';
+import { HelpTip } from '../ui/HelpTip';
 import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, ScrollView, Pressable, ActivityIndicator } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -97,7 +98,7 @@ export function SectorsBoard({ bottomPad = 24 }: { bottomPad?: number }) {
       {q.isLoading ? <LoadingSkeleton kind="page" color={c.primary} style={{ marginTop: 24 }} /> : sectors.length === 0 ? (
         <View style={s.card}>
           <Text style={s.h}>No sectors yet</Text>
-          <Text style={s.muted}>When a sector leader ticks who's in their sector, it shows here with everyone's set-up and breakdown.</Text>
+          <HelpTip id="SectorsBoard-when-a-sector-leader-ticks" style={s.muted}>When a sector leader ticks who's in their sector, it shows here with everyone's set-up and breakdown.</HelpTip>
         </View>
       ) : (
         <>
@@ -174,24 +175,24 @@ const styles = (c: any) => StyleSheet.create({
   page: { flex: 1, backgroundColor: c.page },
   scroll: { padding: 16, gap: 12, width: '100%', maxWidth: 720, alignSelf: 'center' },
   dateRow: { flexDirection: 'row', alignItems: 'center', gap: 10, justifyContent: 'center' },
-  dateText: { fontFamily: fonts.bodySemibold, fontSize: 14.5, color: c.text },
+  dateText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
   iconBtn: { width: 36, height: 36, borderRadius: 18, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center', backgroundColor: c.surface },
   totals: { alignItems: 'center', gap: 2 },
   totalBig: { fontFamily: fonts.display, fontSize: 34, color: c.text },
   totalSmall: { fontFamily: fonts.display, fontSize: 20, color: c.textMuted },
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 8 },
   secHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', gap: 8 },
-  h: { fontFamily: fonts.bodyBold, fontSize: 15.5, color: c.text, flexShrink: 1 },
+  h: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text, flexShrink: 1 },
   pill: { fontFamily: fonts.bodyBold, fontSize: 13, color: c.text, backgroundColor: c.surface, paddingHorizontal: 10, paddingVertical: 4, borderRadius: 999, overflow: 'hidden' },
-  person: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8, gap: 3 },
-  name: { fontFamily: fonts.bodySemibold, fontSize: 14.5, color: c.text },
-  line: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.text },
+  person: { borderTopWidth: 1, borderTopColor: c.border, paddingTop: 8, gap: 4 },
+  name: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
+  line: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.text },
   tag: { fontFamily: fonts.bodySemibold, color: c.textMuted },
-  muted: { fontFamily: fonts.body, fontSize: 13.5, lineHeight: 19, color: c.textMuted },
-  mutedSm: { fontFamily: fonts.body, fontSize: 12.5, color: c.textMuted },
+  muted: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.textMuted },
+  mutedSm: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   row: { flexDirection: 'row', alignItems: 'center', gap: 8, flexWrap: 'wrap', marginTop: 4 },
-  btn: { flexDirection: 'row', alignItems: 'center', gap: 7, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
+  btn: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 14, paddingVertical: 10, borderRadius: 12, backgroundColor: c.primary },
   btnText: { fontFamily: fonts.bodyBold, fontSize: 14, color: c.onPrimary },
-  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 9, borderRadius: 12, borderWidth: 1, borderColor: c.border },
-  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 13.5, color: c.primary },
+  ghost: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 12, paddingVertical: 10, borderRadius: 12, borderWidth: 1, borderColor: c.border },
+  ghostText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });
