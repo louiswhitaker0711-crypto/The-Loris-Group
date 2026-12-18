@@ -64,7 +64,7 @@ export default function MeetingRecapsScreen() {
         <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8 }}>
           {[null, ...stages].map((st) => (
             <Pressable key={String(st)} onPress={() => setStage(st)} style={[s.chip, stage === st && s.chipOn]}
-              accessibilityRole="button" accessibilityState={{ selected: stage === st }}>
+              accessibilityRole="button" accessibilityState={{ selected: stage === st }} aria-selected={stage === st}>
               <Text style={[s.chipText, stage === st && { color: c.onPrimary }]}>{st == null ? 'All' : `COD ${codStageLabel(st)}`}</Text>
             </Pressable>
           ))}

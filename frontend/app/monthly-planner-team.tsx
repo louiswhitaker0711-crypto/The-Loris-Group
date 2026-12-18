@@ -123,7 +123,7 @@ export default function TeamPlannersScreen() {
 
         {/* Weekly | Monthly switcher */}
         <View style={s.modeRow}>
-          <TouchableOpacity accessibilityState={{ selected: !!(mode === 'weekly') }}
+          <TouchableOpacity accessibilityState={{ selected: !!(mode === 'weekly') }} aria-selected={!!(mode === 'weekly')}
             style={[s.modeBtn, mode === 'weekly' && s.modeBtnActive]}
             onPress={() => setMode('weekly')}
             testID="team-planners-weekly"
@@ -131,7 +131,7 @@ export default function TeamPlannersScreen() {
             <Ionicons name="calendar-number-outline" size={13} color={mode === 'weekly' ? colors.onPrimary : colors.textMuted} />
             <Text style={[s.modeText, mode === 'weekly' && s.modeTextActive]}>Weekly</Text>
           </TouchableOpacity>
-          <TouchableOpacity accessibilityState={{ selected: !!(mode === 'monthly') }}
+          <TouchableOpacity accessibilityState={{ selected: !!(mode === 'monthly') }} aria-selected={!!(mode === 'monthly')}
             style={[s.modeBtn, mode === 'monthly' && s.modeBtnActive]}
             onPress={() => setMode('monthly')}
             testID="team-planners-monthly"

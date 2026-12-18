@@ -8,23 +8,16 @@
  *
  *  1. the highlight glides from the old option to the new one (a coloured
  *     tile slid underneath, even across a wrapped second row);
- *  2. the rest of the screen cross-fades from the old view to the new one
- *     (the browser's View Transitions, where the phone has them: iOS 18+),
- *     while the row of options itself stays crisp.
+ *  (A screen cross-fade with View Transitions was tried and taken out: while
+ *  a transition runs the browser swallows the tap, so the option never
+ *  changed. Buttons need `aria-selected` as well as accessibilityState, as
+ *  react-native-web only turns aria-selected into the page's attribute.)
  *
- * PillTabs / SlidingSegments draw their own gliding tile; here they only get
- * the cross-fade.
+ * PillTabs / SlidingSegments draw their own gliding tile.
  */
 const SPRING = 'cubic-bezier(.25,1.2,.4,1)';
 const GLIDE_MS = 300;
 const WAIT_MS = 700;
-const GROUP_NAME = 'hub-options';
-
-const CSS = `
-::view-transition-old(root),::view-transition-new(root){animation-duration:.22s;animation-timing-function:ease-out}
-::view-transition-old(${GROUP_NAME}){display:none}
-::view-transition-new(${GROUP_NAME}){animation:none}
-`;
 
 type Pending = {
   el: HTMLElement;
@@ -62,13 +55,6 @@ function glide(p: Pending) {
 
 export function installGlideSelect() {
   if (typeof document === 'undefined') return;
-  try {
-    const style = document.createElement('style');
-    style.setAttribute('data-hub', 'glide-select');
-    style.textContent = CSS;
-    document.head.appendChild(style);
-  } catch { return; }
-
   document.addEventListener('pointerdown', (e) => {
     const t = e.target as HTMLElement | null;
     const el = t && typeof t.closest === 'function' ? (t.closest('[aria-selected]') as HTMLElement | null) : null;
@@ -99,22 +85,6 @@ export function installGlideSelect() {
       requestAnimationFrame(tick);
     });
 
-    const vt = (document as any).startViewTransition as undefined | ((cb: () => Promise<void>) => any);
-    if (typeof vt === 'function') {
-      // The options row keeps its own live look; the rest of the screen cross-fades.
-      parent.style.setProperty('view-transition-name', GROUP_NAME);
-      try {
-        const tr = vt.call(document, async () => {
-          const ok = await chosen();
-          if (ok && pending) glide(pending);
-        });
-        const tidy = () => parent.style.removeProperty('view-transition-name');
-        tr?.finished?.then(tidy, tidy);
-      } catch {
-        parent.style.removeProperty('view-transition-name');
-      }
-    } else {
-      chosen().then((ok) => { if (ok && pending) glide(pending); });
-    }
+    chosen().then((ok) => { if (ok && pending) glide(pending); });
   }, true);
 }

@@ -148,7 +148,7 @@ export default function SectorScreen() {
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 + kb }]} keyboardShouldPersistTaps="handled">
       <View style={s.tabs}>
         {(['setup', 'breakdown'] as Mode[]).map((m) => (
-          <Pressable key={m} onPress={() => setMode(m)} style={[s.tab, mode === m && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: mode === m }}>
+          <Pressable key={m} onPress={() => setMode(m)} style={[s.tab, mode === m && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: mode === m }} aria-selected={mode === m}>
             <Text style={[s.tabText, mode === m && { color: c.onPrimary }]}>{m === 'setup' ? 'Set-up' : 'Breakdown'}</Text>
           </Pressable>
         ))}
@@ -425,7 +425,7 @@ function Chips({ items, value, onPick, s, c, highlight }: { items: string[]; val
         const on = value === o;
         const hi = highlight && o === highlight;
         return (
-          <Pressable key={o} onPress={() => onPick(on ? '' : o)} style={[s.chip, hi && s.chipHi, on && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: on }}>
+          <Pressable key={o} onPress={() => onPick(on ? '' : o)} style={[s.chip, hi && s.chipHi, on && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on}>
             <Text style={[s.chipText, on && { color: c.onPrimary }]}>{hi ? `↺ ${o}` : o}</Text>
           </Pressable>
         );
@@ -604,7 +604,7 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
             <View style={s.chips}>
               {ratios.map((r) => (
                 <Pressable key={r.key} onPress={() => { setMetric(r.key); if (!ratio) setRatio(ratioFmt(r.loa)); }}
-                  style={[s.chip, metric === r.key && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: metric === r.key }} testID={`setup-ratio-${r.key}`}>
+                  style={[s.chip, metric === r.key && s.chipOn]} accessibilityRole="button" accessibilityState={{ selected: metric === r.key }} aria-selected={metric === r.key} testID={`setup-ratio-${r.key}`}>
                   <Text style={[s.chipText, metric === r.key && { color: c.onPrimary }]}>{r.label}</Text>
                 </Pressable>
               ))}

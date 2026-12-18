@@ -172,7 +172,7 @@ export default function WeeklySnapshotScreen() {
         {isSuperAdmin && (officesQ.data || []).length > 0 && (
           <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.officeRow} contentContainerStyle={{ gap: 8, paddingHorizontal: 4 }}>
             {(officesQ.data || []).map((o: any) => (
-              <TouchableOpacity accessibilityState={{ selected: !!(officeId === o.id) }}
+              <TouchableOpacity accessibilityState={{ selected: !!(officeId === o.id) }} aria-selected={!!(officeId === o.id)}
                 key={o.id}
                 style={[styles.officeChip, officeId === o.id && styles.officeChipActive]}
                 onPress={() => setOfficeId(o.id)}

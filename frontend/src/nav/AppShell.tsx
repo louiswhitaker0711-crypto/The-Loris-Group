@@ -360,7 +360,7 @@ function NavRow({ item, rail, active, onPress, badge = 0 }: { item: TabItem; rai
       style={[rail ? s.railItem : s.row, hover && { backgroundColor: C.hover }, active && s.rowActive]}
       accessibilityRole="button"
       accessibilityLabel={item.longLabel}
-      accessibilityState={{ selected: active }}
+      accessibilityState={{ selected: active }} aria-selected={active}
       testID={`nav-${item.id}`}
     >
       {active && <View style={[s.activeBar, rail && { left: -6 }]} />}
@@ -449,7 +449,7 @@ function TabChip({ t, active, pinned, phone, page, text, onPress, onClose, onLay
       onLayout={(e) => onLayout(e.nativeEvent.layout.x, e.nativeEvent.layout.width)}
       style={[s.tab, phone && s.tabPhone, active ? { backgroundColor: page } : hover && { backgroundColor: C.hover }]}
       accessibilityRole="tab"
-      accessibilityState={{ selected: active }}
+      accessibilityState={{ selected: active }} aria-selected={active}
       accessibilityLabel={t.label}
       testID={`tab-${t.key}`}
     >

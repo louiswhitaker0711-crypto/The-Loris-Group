@@ -173,7 +173,7 @@ export default function PitchScreen() {
       <View style={s.modes}>
         {MODES.map((m) => (
           <Pressable key={m.id} onPress={() => { setMode(m.id); setEditing(false); if (!(practice ? (m.id === 'pitch' ? ['read', 'say', 'learn', 'check'] : ['read', 'learn']) : ['read']).includes(tab)) setTab('read'); }}
-            style={[s.mode, mode === m.id && s.modeOn]} accessibilityRole="tab" accessibilityState={{ selected: mode === m.id }} testID={`pitch-mode-${m.id}`}>
+            style={[s.mode, mode === m.id && s.modeOn]} accessibilityRole="tab" accessibilityState={{ selected: mode === m.id }} aria-selected={mode === m.id} testID={`pitch-mode-${m.id}`}>
             <Ionicons name={m.id === 'pitch' ? 'mic-outline' : m.id === 'signup' ? 'cart-outline' : 'refresh-outline'} size={18} color={mode === m.id ? c.onPrimary : c.primary} />
             <Text style={[s.modeT, mode === m.id && { color: c.onPrimary }]}>{m.t}</Text>
           </Pressable>
@@ -181,7 +181,7 @@ export default function PitchScreen() {
       </View>
       {tabsHere.length > 1 && <View style={s.tabs}>
         {tabsHere.map((t) => (
-          <Pressable key={t} onPress={() => setTab(t)} style={[s.tab, tab === t && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: tab === t }}>
+          <Pressable key={t} onPress={() => setTab(t)} style={[s.tab, tab === t && s.tabOn]} accessibilityRole="tab" accessibilityState={{ selected: tab === t }} aria-selected={tab === t}>
             {locked(t) && <Ionicons name="lock-closed" size={11} color={tab === t ? c.onPrimary : c.textMuted} />}
             <Text style={[s.tabT, tab === t && { color: c.onPrimary }]}>{t === 'read' ? 'Read' : t === 'say' ? 'Say it' : t === 'learn' ? 'Learn' : 'Check'}</Text>
           </Pressable>

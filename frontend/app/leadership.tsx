@@ -392,7 +392,7 @@ export default function LeadershipScreen() {
                 onPress={() => setStage(Number(it.key) as 1 | 2 | 3 | 4 | 5)}
                 style={[styles.stagePill, on && styles.stagePillOn]}
                 accessibilityRole="tab"
-                accessibilityState={{ selected: on }}
+                accessibilityState={{ selected: on }} aria-selected={on}
                 accessibilityLabel={`${it.label}${it.locked ? ', locked' : ''}`}
               >
                 {it.locked ? <Ionicons name="lock-closed" size={11} color={on ? colors.onPrimary : colors.textMuted} /> : null}

@@ -1002,7 +1002,7 @@ export default function WeeklyPlanView({ week: pinnedWeek, embedded = false }: {
 
             {/* Day chips — filter + at-a-glance progress per day */}
             <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.dayChipsRow}>
-              <PressableScale accessibilityState={{ selected: !!(dayFilter === 'all') }}
+              <PressableScale accessibilityState={{ selected: !!(dayFilter === 'all') }} aria-selected={!!(dayFilter === 'all')}
                 style={[styles.dayChip, dayFilter === 'all' && styles.dayChipSelected]}
                 onPress={() => setDayFilter('all')}
               >

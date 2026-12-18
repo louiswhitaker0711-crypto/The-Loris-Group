@@ -133,7 +133,7 @@ export default function RollcallImportScreen() {
             return (
               <Pressable key={r.key} onPress={() => { setRange(r.key); setPlan(null); }}
                 style={[styles.chip, { borderColor: on ? colors.primary : colors.border, backgroundColor: on ? colors.primary : 'transparent' }]}
-                accessibilityRole="button" accessibilityState={{ selected: on }}>
+                accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on}>
                 <Text style={[styles.chipText, { color: on ? colors.onPrimary : colors.text }]}>{r.label}</Text>
               </Pressable>
             );

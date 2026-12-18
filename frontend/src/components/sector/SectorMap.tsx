@@ -589,7 +589,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
   const swatches = (
     <View style={s.colours}>
       {HOP_COLOURS.map((h) => (
-        <Pressable key={h.key} onPress={() => setColour(h.key)} accessibilityLabel={h.label} accessibilityState={{ selected: colour === h.key }}
+        <Pressable key={h.key} onPress={() => setColour(h.key)} accessibilityLabel={h.label} accessibilityState={{ selected: colour === h.key }} aria-selected={colour === h.key}
           style={[s.swatchBtn, { backgroundColor: h.hex }, colour === h.key && s.swatchOn]} />
       ))}
     </View>
@@ -629,7 +629,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
           <View style={s.seg}>
             {(([['move', 'Move map'], ['plan', 'Plan areas'], ['done', 'Mark done']] as [Kind, string][])
               .concat(data?.can_route ? [['route', 'Draw route']] : [])).map(([k, label]) => (
-              <Pressable key={k} onPress={() => pick(k)} style={[s.segBtn, kind === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: kind === k }}>
+              <Pressable key={k} onPress={() => pick(k)} style={[s.segBtn, kind === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: kind === k }} aria-selected={kind === k}>
                 <Text style={[s.segText, kind === k && { color: c.onPrimary }]}>{label}</Text>
               </Pressable>
             ))}
@@ -644,7 +644,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
               ? [['move', 'Move map'], ['plan', 'Plan areas'], ['done', 'Mark done'], ['request', 'Request more streets']]
               : [['move', 'Move map'], ['done', 'Mark done'], ['request', 'Request more streets']]) as [Kind, string][])
               .concat(data?.can_route ? [['route', 'Draw route']] : []).map(([k, label]) => (
-              <Pressable key={k} onPress={() => pick(k)} style={[s.segBtn, kind === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: kind === k }} testID={`map-kind-${k}`}>
+              <Pressable key={k} onPress={() => pick(k)} style={[s.segBtn, kind === k && s.segOn]} accessibilityRole="button" accessibilityState={{ selected: kind === k }} aria-selected={kind === k} testID={`map-kind-${k}`}>
                 <Text style={[s.segText, kind === k && { color: c.onPrimary }]}>{label}</Text>
               </Pressable>
             ))}
@@ -657,7 +657,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
           <View style={s.seg}>
             {([['draw', 'Draw'], ['start', 'Start flag'], ['finish', 'Finish flag']] as [RouteTool, string][]).map(([k, label]) => (
               <Pressable key={k} onPress={() => setRouteTool(k)} style={[s.segBtn, routeTool === k && s.segOn]} accessibilityRole="button"
-                accessibilityState={{ selected: routeTool === k }} testID={`route-tool-${k}`}>
+                accessibilityState={{ selected: routeTool === k }} aria-selected={routeTool === k} testID={`route-tool-${k}`}>
                 <Text style={[s.segText, routeTool === k && { color: c.onPrimary }]}>{label}</Text>
               </Pressable>
             ))}

@@ -516,7 +516,7 @@ export default function AdminScreen() {
                     key={t.key}
                     onPress={() => setTab(t.key as 'users' | 'offices')}
                     accessibilityRole="tab"
-                    accessibilityState={{ selected: tab === t.key }}
+                    accessibilityState={{ selected: tab === t.key }} aria-selected={tab === t.key}
                     style={[styles.pill, tab === t.key && styles.pillOn]}
                   >
                     <Text style={[styles.pillText, tab === t.key && styles.pillTextOn]}>{t.label}</Text>
@@ -533,7 +533,7 @@ export default function AdminScreen() {
                       key={o.key}
                       onPress={() => setSelectedOffice(o.key === ALL_OFFICES_KEY ? undefined : o.key)}
                       accessibilityRole="button"
-                      accessibilityState={{ selected: on }}
+                      accessibilityState={{ selected: on }} aria-selected={on}
                       style={[styles.chip, on && styles.chipOn]}
                     >
                       <Text style={[styles.chipText, on && styles.chipTextOn]}>{o.label}</Text>
@@ -610,7 +610,7 @@ export default function AdminScreen() {
                   const on = roleFilter === f.key;
                   return (
                     <TouchableOpacity key={f.key} style={[styles.chip, on && styles.chipOn]} onPress={() => setRoleFilter(f.key)}
-                      accessibilityRole="button" accessibilityState={{ selected: on }}>
+                      accessibilityRole="button" accessibilityState={{ selected: on }} aria-selected={on}>
                       <Text style={[styles.chipText, on && styles.chipTextOn]}>{f.label}</Text>
                       <Text style={[styles.chipCount, on && styles.chipTextOn]}>{f.count}</Text>
                     </TouchableOpacity>
@@ -1046,14 +1046,14 @@ export default function AdminScreen() {
               {/* Role picker */}
               <Text style={styles.modalLabel}>Role</Text>
               <View style={styles.roleRow}>
-                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'trainee') }}
+                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'trainee') }} aria-selected={!!(newRole === 'trainee')}
                   style={[styles.roleChip, newRole === 'trainee' && styles.roleChipActive]}
                   onPress={() => setNewRole('trainee')}
                 >
                   <Ionicons name="school-outline" size={14} color={newRole === 'trainee' ? colors.onPrimary : colors.textMuted} />
                   <Text style={[styles.roleChipText, newRole === 'trainee' && { color: colors.onPrimary }]}>BA</Text>
                 </TouchableOpacity>
-                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'leader') }}
+                <TouchableOpacity accessibilityState={{ selected: !!(newRole === 'leader') }} aria-selected={!!(newRole === 'leader')}
                   style={[styles.roleChip, newRole === 'leader' && styles.roleChipActive]}
                   onPress={() => setNewRole('leader')}
                 >
