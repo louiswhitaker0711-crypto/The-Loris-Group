@@ -36,21 +36,19 @@ import { AnimatedNumber } from '../../src/components/ui/AnimatedNumber';
 import { Skeleton } from '../../src/components/ui/Skeleton';
 import FieldAveragesCard from '../../src/components/home/FieldAveragesCard';
 import FieldIqWeekCard from '../../src/components/home/FieldIqWeekCard';
-import LiveOpsCard from '../../src/components/home/LiveOpsCard';
 import SectorSetupsCard from '../../src/components/home/SectorSetupsCard';
 import HomeAreaMap from '../../src/components/home/HomeAreaMap';
 import MyDayCard from '../../src/components/home/today/MyDayCard';
 import { inFieldHours, inBreakdownHours, inMorningPlanning, inMorningMeeting, fieldStarted, ukNow, homeSlot, type HomeSlot } from '../../src/utils/fieldTime';
 import { addDays, todayISO } from '../../src/utils/calendarDates';
 import MyWeekCard from '../../src/components/home/today/MyWeekCard';
-import WaitingOnYouCard from '../../src/components/home/today/WaitingOnYouCard';
+import NeedsYouCard from '../../src/components/home/today/NeedsYouCard';
 import NewStartTodayHero from '../../src/components/home/today/NewStartTodayHero';
 import LearnTodayCard from '../../src/components/home/today/LearnTodayCard';
 import CodCalendarCard from '../../src/components/cod/CodCalendarCard';
 import MoreSection from '../../src/components/home/today/MoreSection';
 import SuggestionsCard from '../../src/components/home/today/SuggestionsCard';
 import MeetingsTodayCard from '../../src/components/home/today/MeetingsTodayCard';
-import QualityNewCard from '../../src/components/home/QualityNewCard';
 import EarningsPlanCard from '../../src/components/home/EarningsPlanCard';
 import AiCoachCard from '../../src/components/home/AiCoachCard';
 import { dayTargetChips } from '../../src/utils/dayTargets';
@@ -64,8 +62,6 @@ import NewStartsButton from '../../src/components/home/NewStartsButton';
 import PitchCard from '../../src/components/home/PitchCard';
 import MeetupCard from '../../src/components/home/MeetupCard';
 import PrimetimeNowCard from '../../src/components/home/PrimetimeNowCard';
-import { FollowUpsDueCard } from '../../src/components/planner/FollowUps';
-import CodWeekCard from '../../src/components/cod/CodWeekCard';
 import SectorPromptCard from '../../src/components/home/SectorPromptCard';
 import ResetBoardCard from '../../src/components/home/ResetBoardCard';
 import OwnerIQBanner from '../../src/components/home/OwnerIQBanner';
@@ -1092,35 +1088,7 @@ export default function HomeScreen() {
     </>
   );
   // Admin: the Weekly review, big, at the top from Saturday 21:00 to Monday.
-  const pReviewCard = isAdmin && isReviewWindow ? (
-    <DepthCard style={styles.card}>
-      <TouchableOpacity onPress={() => router.push('/weekly-review' as any)} activeOpacity={0.75} testID="home-weekly-review">
-        <View style={styles.cardHeaderRow}>
-          <Text style={styles.cardTitle}>Weekly review</Text>
-          <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-        </View>
-        <Text style={styles.planRosterMeta}>
-          Last week for the office and everyone in it, who needs a retrain, quality, Owner's profit, and this week's goals, plans and who's in.
-        </Text>
-      </TouchableOpacity>
-    </DepthCard>
-  ) : null;
   // BA: "My week" — on Sundays, and any day until it's submitted.
-  const pBaWeek = isTrainee && baWeekQ.data && (isPlanningSunday || !baWeekQ.data.submitted_at) ? (
-    <DepthCard style={styles.card}>
-      <TouchableOpacity style={styles.cardHeaderRow} onPress={() => router.push('/ba-week' as any)} activeOpacity={0.7} testID="home-ba-week">
-        <Text style={styles.cardTitle}>My week · WE {(() => {
-          const [y, m, dd] = String(baWeekQ.data.week_ending || '').split('-').map(Number);
-          return y ? new Date(y, m - 1, dd).toLocaleDateString(APP_LOCALE, { month: 'short', day: 'numeric' }) : '';
-        })()}</Text>
-        <View style={styles.collapseHeaderRight}>
-          <Text style={styles.planRosterMeta}>{baWeekQ.data.submitted_at ? 'Submitted' : 'Plan your week'}</Text>
-          <Ionicons name={baWeekQ.data.submitted_at ? 'checkmark-circle' : 'chevron-forward'} size={18}
-            color={baWeekQ.data.submitted_at ? colors.green : colors.textMuted} />
-        </View>
-      </TouchableOpacity>
-    </DepthCard>
-  ) : null;
   const pWeeklyPlans = (
     <>
       {/* ── Admin: weekly-plan completion — who's submitted, tap to read ── */}
@@ -1481,6 +1449,9 @@ export default function HomeScreen() {
   // set-ups. Out of the field it's planning: the day, Primetime, coaching.
   // In the field (the Owner's order, 22 Oct 2026): who you're coaching, then
   // your sector map, your day and week, every sector's set-ups, then the rest.
+  // Streamlined (the Owner, 18 Dec 2026): in the field just coaching today,
+  // your map and your day; every sector's set-ups fold into More, Live ops
+  // is off Home (it has its own screen).
   const coachField = (
     <>
       <CoachingTodayCard />
@@ -1488,8 +1459,6 @@ export default function HomeScreen() {
       {pSectorPrompt}
       <HomeAreaMap />
       <MyDayCard />
-      <SectorSetupsCard />
-      <LiveOpsCard />
     </>
   );
   const coachPlanning = (
@@ -1549,11 +1518,11 @@ export default function HomeScreen() {
       <HomeAreaMap />
       <MyDayCard />
       <SectorSetupsCard />
-      <LiveOpsCard />
     </>
   );
   const moreCoach = (
     <>
+      {fieldLayout && <SectorSetupsCard />}
       {inField && coachPlanning}
       <FieldIqWeekCard />
       {(isAdmin || isLeader) && <FieldAveragesCard />}
@@ -1609,7 +1578,6 @@ export default function HomeScreen() {
       {inField && baPlanning}
       {pJourney}
       {pSalesPath}
-      <LiveOpsCard />
       <FieldIqWeekCard />
     </>
   );
@@ -1628,19 +1596,18 @@ export default function HomeScreen() {
       <PitchCard place="top" />
       {/* 11:00–11:45: today's Primetime plan, published to everyone (the Owner, 2 Nov 2026). */}
       <PrimetimeNowCard />
-      {/* Follow-ups set in the planner: today's, and any not ticked yet (the Owner, 2 Nov 2026). */}
-      {!(user as any)?.is_viewer && <FollowUpsDueCard />}
+      {/* Needs you (the Owner, 18 Dec 2026): follow-ups, days to grade, quality,
+          the weekly review, plan your week, COD checks and this week's COD focus
+          in one list, 3 at a time, instead of a card each. */}
+      <NeedsYouCard toGrade={!isTrainee ? leaderTodayQ.data?.counts?.awaiting || 0 : 0}
+        reviewWindow={!!(isAdmin && isReviewWindow)}
+        baWeek={isTrainee && baWeekQ.data && (isPlanningSunday || !baWeekQ.data.submitted_at) ? { submitted: !!baWeekQ.data.submitted_at } : null}
+        showCod={(codStage === 2 || codStage === 3) && !(isTrainee && nextPending)} />
       {/* Stage 2-3: this week's COD focus and what to do on it, or a prompt to pick one (the Owner, 27 Oct 2026). */}
-      {(codStage === 2 || codStage === 3) && !(isTrainee && nextPending) && !(user as any)?.is_viewer && <CodWeekCard />}
       {/* Breakeven: kept up to date in the Monthly Goal Planner (opens from Profile).
           Home only asks a new start from field day 2 (Day 4) until it's done. */}
       {isTrainee && !!nextPending && nextPending.day_number >= 4 && <EarningsPlanCard onlyMissing />}
-      {/* The week's quality, for a week after the report is added. */}
-      <QualityNewCard />
-      {pReviewCard}
       {isAdmin && isPlanningSunday && pWeeklyPlans}
-      {pBaWeek}
-      {!isTrainee && <WaitingOnYouCard toGrade={leaderTodayQ.data?.counts?.awaiting || 0} />}
     </>
   );
   // Everyone has their pitch at the bottom of Home (the Owner, 26 Oct 2026).
