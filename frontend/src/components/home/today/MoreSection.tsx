@@ -12,7 +12,7 @@ export default function MoreSection({ children, startOpen = false }: { children:
     <View>
       <Pressable onPress={() => setOpen((o) => !o)} style={s.toggle} accessibilityRole="button" accessibilityState={{ expanded: open }} testID="home-more">
         <View style={s.rule} />
-        <Text style={s.text}>{open ? 'Less' : 'More'}</Text>
+        <Text style={s.text}>{open ? 'Less' : 'More today'}</Text>
         <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={15} color={c.textMuted} />
         <View style={s.rule} />
       </Pressable>

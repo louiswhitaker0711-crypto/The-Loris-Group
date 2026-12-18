@@ -1,0 +1,124 @@
+/**
+ * "Needs you" (the Owner, 18 Dec 2026): Home's small to-dos in one list
+ * instead of a card each. Up to three rows show; the rest open with
+ * "See all". A row with nothing to do isn't there, and with nothing at all
+ * the card is gone.
+ *
+ * Rows (in this order): days to grade, follow-ups due (opens the list to
+ * tick in place), plan your week (BA), quality report to import (Admin),
+ * this week's quality is in, the weekly review (Admin), COD checks asked
+ * for, this week's COD focus (Stage 2–3). The queries are the same ones the
+ * old cards used, so nothing is fetched twice.
+ */
+import React, { useMemo, useState } from 'react';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useQuery } from '@tanstack/react-query';
+import { router } from 'expo-router';
+import { useColors, fonts } from '../../../theme/ThemeContext';
+import { apiService } from '../../../api/client';
+import { useAuth } from '../../../auth/AuthContext';
+import { planDayNow } from '../../../utils/fieldTime';
+import { FollowUpsDueCard } from '../../planner/FollowUps';
+
+const QUALITY_NEW_MS = 7 * 24 * 60 * 60 * 1000;
+
+function qualityDue(latest?: string | null): boolean {
+  const { weekEnding } = planDayNow();
+  const d = new Date(`${weekEnding}T12:00:00Z`);
+  d.setUTCDate(d.getUTCDate() - 14);
+  return !latest || latest < d.toISOString().slice(0, 10);
+}
+
+type Row = { key: string; icon: keyof typeof Ionicons.glyphMap; title: string; sub?: string; urgent?: boolean;
+  go?: string; expand?: React.ReactNode };
+
+export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek = null, showCod = false }: {
+  toGrade?: number; reviewWindow?: boolean; baWeek?: { submitted: boolean } | null; showCod?: boolean;
+}) {
+  const c = useColors();
+  const s = useMemo(() => styles(c), [c]);
+  const { user } = useAuth();
+  const isAdmin = user?.role === 'admin';
+  const isViewer = !!(user as any)?.is_viewer;
+  const isBA = user?.role === 'trainee';
+  const [all, setAll] = useState(false);
+  const [open, setOpen] = useState<string | null>(null);
+
+  const follow = useQuery({ queryKey: ['followups', 'due'], queryFn: () => apiService.followUps({ due: true }).then((r) => r.data),
+    refetchInterval: 5 * 60_000, enabled: !isViewer });
+  const checks = useQuery({ queryKey: ['cod-checks'], queryFn: () => apiService.getPendingChecks().then((r) => r.data.checks),
+    retry: false, enabled: !isBA && !isViewer });
+  const quality = useQuery({ queryKey: ['quality', 'week', '', ''], queryFn: () => apiService.getQuality({ view: 'week' }).then((r) => r.data),
+    retry: false, staleTime: 10 * 60 * 1000 });
+  const latestQ = useQuery({ queryKey: ['quality-weeks-latest'],
+    queryFn: () => apiService.getQuality({ view: 'week' }).then((r) => (r.data?.weeks?.[0]?.week_ending as string) || null),
+    enabled: isAdmin, staleTime: 30 * 60 * 1000, retry: false });
+  const cod = useQuery({ queryKey: ['cod-focus-me', ''], queryFn: () => apiService.getCodFocusMe().then((r) => r.data),
+    retry: false, enabled: showCod && !isViewer });
+
+  const rows: Row[] = [];
+  if (toGrade > 0) rows.push({ key: 'grade', icon: 'school-outline', urgent: true,
+    title: `${toGrade} day${toGrade === 1 ? '' : 's'} to grade`, go: '/orientation-grading' });
+  const fu = follow.data?.followups || [];
+  if (fu.length) rows.push({ key: 'follow', icon: 'alarm-outline', urgent: true,
+    title: `${fu.length} follow-up${fu.length === 1 ? '' : 's'} due`, expand: <FollowUpsDueCard /> });
+  if (baWeek && !baWeek.submitted) rows.push({ key: 'week', icon: 'calendar-outline', urgent: true, title: 'Plan your week', go: '/ba-week' });
+  if (isAdmin && latestQ.isSuccess && qualityDue(latestQ.data)) rows.push({ key: 'qdue', icon: 'cloud-upload-outline',
+    title: 'Quality report to import', go: '/quality' });
+  const added = (quality.data as any)?.imported_at ? Date.parse(String((quality.data as any).imported_at)) : NaN;
+  if (quality.data?.week_ending && Date.now() - added < QUALITY_NEW_MS) rows.push({ key: 'qnew', icon: 'shield-checkmark-outline',
+    title: "This week's quality is in", go: '/quality' });
+  if (isAdmin && reviewWindow) rows.push({ key: 'review', icon: 'stats-chart-outline', title: 'Weekly review is ready', go: '/weekly-review' });
+  const nChecks = (checks.data || []).length;
+  if (nChecks) rows.push({ key: 'checks', icon: 'checkmark-done-outline', title: `${nChecks} COD check${nChecks === 1 ? '' : 's'} asked for`, go: '/cod-checks' });
+  if (showCod && cod.data) {
+    const focus = cod.data.focus as { module_id: string; topic: string } | null;
+    rows.push(focus
+      ? { key: 'cod', icon: 'flag-outline', title: `COD this week: ${focus.topic}`, sub: (cod.data.next as any)?.text || undefined, go: `/module/${focus.module_id}` }
+      : { key: 'cod', icon: 'flag-outline', urgent: true, title: 'Pick your COD focus for the week', go: isBA ? '/ba-week' : '/(tabs)/progress' });
+  }
+  if (!rows.length) return null;
+  const shown = all ? rows : rows.slice(0, 3);
+
+  return (
+    <View style={s.wrap} testID="home-needs-you">
+      <Text style={s.head}>Needs you</Text>
+      <View style={s.card}>
+        {shown.map((r, i) => (
+          <View key={r.key} style={i > 0 ? s.divider : undefined}>
+            <Pressable onPress={() => (r.expand ? setOpen(open === r.key ? null : r.key) : r.go && router.push(r.go as never))}
+              style={s.row} accessibilityRole="button" testID={`needs-${r.key}`}>
+              <View style={[s.dot, { backgroundColor: r.urgent ? c.accent : c.border }]} />
+              <Ionicons name={r.icon} size={18} color={c.primary} />
+              <View style={{ flex: 1, minWidth: 0 }}>
+                <Text style={s.title} numberOfLines={1}>{r.title}</Text>
+                {!!r.sub && <Text style={s.sub} numberOfLines={1}>{r.sub}</Text>}
+              </View>
+              <Ionicons name={r.expand ? (open === r.key ? 'chevron-up' : 'chevron-down') : 'chevron-forward'} size={16} color={c.textMuted} />
+            </Pressable>
+            {r.expand && open === r.key && <View style={{ paddingHorizontal: 8 }}>{r.expand}</View>}
+          </View>
+        ))}
+      </View>
+      {rows.length > 3 && (
+        <Pressable onPress={() => setAll(!all)} style={s.more} accessibilityRole="button" testID="needs-see-all">
+          <Text style={s.moreText}>{all ? 'Show less' : `See all ${rows.length}`}</Text>
+        </Pressable>
+      )}
+    </View>
+  );
+}
+
+const styles = (c: any) => StyleSheet.create({
+  wrap: { marginBottom: 12, gap: 6 },
+  head: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.textMuted, paddingHorizontal: 2 },
+  card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, overflow: 'hidden' },
+  divider: { borderTopWidth: 1, borderTopColor: c.border },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 10, paddingHorizontal: 14, minHeight: 52, paddingVertical: 10 },
+  dot: { width: 8, height: 8, borderRadius: 4 },
+  title: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
+  sub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  more: { alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: 2 },
+  moreText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
+});
