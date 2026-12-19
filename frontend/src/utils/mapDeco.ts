@@ -11,9 +11,13 @@ export type DecoItem =
   | { type: 'flag'; at: number[]; which: 'start' | 'finish' };
 
 export const HALF_OFFSET_PX = 7;
-// Clear arrows you can follow at a glance (the Owner, 19 Dec 2026; was 45px, small chevrons).
-const ARROW_EVERY_PX = 90;
-const ARROW_SIZE = 18;
+// Route arrows (the Owner, 19 Dec 2026: the white discs were too much):
+// slim white chevrons sat inside the route line itself, like a sat-nav, spaced
+// out so they show the way without cluttering the map. Too-short pieces
+// (round a tight corner) get none, so arrows never pile up on a bend.
+const ARROW_EVERY_PX = 110;
+const ARROW_SIZE = 12;
+const ROUTE_WEIGHT = 7;
 
 type Pt = { x: number; y: number };
 
@@ -92,11 +96,12 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   return untangle(out);
 }
 
-// A filled arrowhead on a white disc, pointing the way the route goes.
-const chevron = (color: string, deg: number) =>
-  `<svg width="${ARROW_SIZE}" height="${ARROW_SIZE}" viewBox="-9 -9 18 18" style="transform:rotate(${deg}deg);display:block">`
-  + `<circle r="8" fill="#fff" stroke="${color}" stroke-width="1.5"/>`
-  + `<path d="M-3 -4.5 L4.5 0 L-3 4.5 Z" fill="${color}"/></svg>`;
+// A slim white chevron drawn on top of the route line, pointing the way it goes.
+const chevron = (deg: number) =>
+  `<svg width="${ARROW_SIZE}" height="${ARROW_SIZE}" viewBox="-6 -6 12 12" style="transform:rotate(${deg}deg);display:block;overflow:visible">`
+  // A faint dark edge keeps it readable on the light hop colours (yellow, lime).
+  + `<path d="M-1.6 -2.8 L1.8 0 L-1.6 2.8" fill="none" stroke="rgba(0,0,0,0.35)" stroke-width="3.6" stroke-linecap="round" stroke-linejoin="round"/>`
+  + `<path d="M-1.6 -2.8 L1.8 0 L-1.6 2.8" fill="none" stroke="#fff" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
 
 const FLAG_START = `<svg width="30" height="34" viewBox="0 0 30 34" style="display:block">`
   + `<line x1="6" y1="31" x2="6" y2="4" stroke="#2C2C2A" stroke-width="2"/>`
@@ -123,9 +128,10 @@ function draw(L: any, m: any, layer: any, items: DecoItem[]) {
     const px: Pt[] = it.latlngs.map((p) => m.latLngToLayerPoint(p));
     const pts = offsetPts(px, it.offsetPx || 0);
     const lls = pts.map((p) => m.layerPointToLatLng(p));
-    L.polyline(lls, { color: it.color, weight: it.weight, opacity: it.opacity, dashArray: it.dash, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(layer);
+    L.polyline(lls, { color: it.color, weight: it.arrows ? Math.max(it.weight, ROUTE_WEIGHT) : it.weight, opacity: it.arrows ? 1 : it.opacity, dashArray: it.dash, lineCap: 'round', lineJoin: 'round', interactive: false }).addTo(layer);
     if (!it.arrows) continue;
-    // Arrows along the line, every so often, pointing the way it was drawn.
+    // Arrows along the line, every so often, pointing the way it was drawn;
+    // only on straight-ish pieces long enough to read.
     let next = ARROW_EVERY_PX / 2;
     let run = 0;
     for (let i = 0; i < pts.length - 1; i++) {
@@ -133,13 +139,19 @@ function draw(L: any, m: any, layer: any, items: DecoItem[]) {
       const seg = Math.hypot(b.x - a.x, b.y - a.y);
       while (seg > 0 && next <= run + seg) {
         const t = (next - run) / seg;
-        const at = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
-        const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-        L.marker(m.layerPointToLatLng(at), {
-          interactive: false, keyboard: false,
-          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [ARROW_SIZE, ARROW_SIZE], iconAnchor: [ARROW_SIZE / 2, ARROW_SIZE / 2] }),
-        }).addTo(layer);
-        next += ARROW_EVERY_PX;
+        if (seg >= ARROW_SIZE * 2 && t * seg >= ARROW_SIZE * 0.8 && (1 - t) * seg >= ARROW_SIZE * 0.8) {
+          const at = { x: a.x + (b.x - a.x) * t, y: a.y + (b.y - a.y) * t };
+          const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+          L.marker(m.layerPointToLatLng(at), {
+            interactive: false, keyboard: false,
+            icon: L.divIcon({ className: '', html: chevron(deg), iconSize: [ARROW_SIZE, ARROW_SIZE], iconAnchor: [ARROW_SIZE / 2, ARROW_SIZE / 2] }),
+          }).addTo(layer);
+          next += ARROW_EVERY_PX;
+        } else {
+          // Too close to a corner: try a little further along instead.
+          next = Math.min(run + seg, next + ARROW_SIZE);
+          if (next >= run + seg) break;
+        }
       }
       run += seg;
     }
