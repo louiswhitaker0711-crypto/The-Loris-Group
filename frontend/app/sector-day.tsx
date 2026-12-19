@@ -192,8 +192,9 @@ const styles = (c: any) => StyleSheet.create({
   code: { fontFamily: fonts.display, fontSize: 30, color: c.text },
   muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   posted: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.green, marginTop: 2 },
-  asked: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.green, marginTop: 2 },
-  askBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 4, marginTop: 2 },
+  asked: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.green, marginTop: 2, flexBasis: '100%', paddingLeft: 90 },
+  // Its own line under the person, so their set-up text keeps the width.
+  askBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 4, marginTop: 2, flexBasis: '100%', paddingLeft: 90 },
   askText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.primary },
   pcBtn: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingVertical: 6, marginTop: 4 },
   pcBtnText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
