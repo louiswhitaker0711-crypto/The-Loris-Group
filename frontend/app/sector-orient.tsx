@@ -12,7 +12,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, fonts } from '../src/theme/ThemeContext';
 import { apiService } from '../src/api/client';
 import { todayISO } from '../src/utils/calendarDates';
-import { loadLeaflet, OSM_TILES, OSM_ATTRIBUTION } from '../src/utils/leaflet';
+import { loadLeaflet, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION } from '../src/utils/leaflet';
 import { hopHex, hopLabel } from '../src/utils/hopColours';
 import { setDeco, decoFor, isDeco } from '../src/utils/mapDeco';
 
@@ -110,7 +110,7 @@ export default function SectorOrientScreen() {
         m.fitBounds(L.latLngBounds(pts), { paddingTopLeft: [padX, padY], paddingBottomRight: [padX, padY], maxZoom: 17 });
       };
       fit();
-      L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
+      L.tileLayer(OSM_TILES, { ...OSM_TILE_OPTS, attribution: OSM_ATTRIBUTION }).addTo(m);
       leaflet.current = L;
       content.current = L.layerGroup().addTo(m);
       map.current = m;

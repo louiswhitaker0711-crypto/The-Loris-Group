@@ -11,7 +11,9 @@ export type DecoItem =
   | { type: 'flag'; at: number[]; which: 'start' | 'finish' };
 
 export const HALF_OFFSET_PX = 7;
-const ARROW_EVERY_PX = 45;   // more, smaller arrows (the Owner, 11 Dec 2026)
+// Clear arrows you can follow at a glance (the Owner, 19 Dec 2026; was 45px, small chevrons).
+const ARROW_EVERY_PX = 90;
+const ARROW_SIZE = 18;
 
 type Pt = { x: number; y: number };
 
@@ -90,10 +92,11 @@ function offsetPts(pts: Pt[], px: number): Pt[] {
   return untangle(out);
 }
 
+// A filled arrowhead on a white disc, pointing the way the route goes.
 const chevron = (color: string, deg: number) =>
-  `<svg width="12" height="12" viewBox="-6 -6 12 12" style="transform:rotate(${deg}deg);display:block">`
-  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="#fff" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"/>`
-  + `<path d="M-1.5 -3 L1.5 0 L-1.5 3" fill="none" stroke="${color}" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/></svg>`;
+  `<svg width="${ARROW_SIZE}" height="${ARROW_SIZE}" viewBox="-9 -9 18 18" style="transform:rotate(${deg}deg);display:block">`
+  + `<circle r="8" fill="#fff" stroke="${color}" stroke-width="1.5"/>`
+  + `<path d="M-3 -4.5 L4.5 0 L-3 4.5 Z" fill="${color}"/></svg>`;
 
 const FLAG_START = `<svg width="30" height="34" viewBox="0 0 30 34" style="display:block">`
   + `<line x1="6" y1="31" x2="6" y2="4" stroke="#2C2C2A" stroke-width="2"/>`
@@ -134,7 +137,7 @@ function draw(L: any, m: any, layer: any, items: DecoItem[]) {
         const deg = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
         L.marker(m.layerPointToLatLng(at), {
           interactive: false, keyboard: false,
-          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [12, 12], iconAnchor: [6, 6] }),
+          icon: L.divIcon({ className: '', html: chevron(it.color, deg), iconSize: [ARROW_SIZE, ARROW_SIZE], iconAnchor: [ARROW_SIZE / 2, ARROW_SIZE / 2] }),
         }).addTo(layer);
         next += ARROW_EVERY_PX;
       }

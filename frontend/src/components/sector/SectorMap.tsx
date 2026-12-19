@@ -32,7 +32,7 @@ import { apiService } from '../../api/client';
 import { toast } from '../../utils/toast';
 import { showAlert } from '../../utils/showAlert';
 import { APP_LOCALE } from '../../utils/appTime';
-import { loadLeaflet, placePostcode, OSM_TILES, OSM_ATTRIBUTION, esc } from '../../utils/leaflet';
+import { loadLeaflet, placePostcode, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION, esc } from '../../utils/leaflet';
 import { HOP_COLOURS, hopHex, hopLabel } from '../../utils/hopColours';
 import { setDeco, decoFor, isDeco } from '../../utils/mapDeco';
 
@@ -257,7 +257,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
       if (dead || !el || map.current) return;
       // A generous renderer padding: lines just off screen don't vanish while zooming.
       const m = L.map(el, { scrollWheelZoom: true, renderer: L.svg({ padding: 1 }) }).setView([53.8, -1.55], 9);
-      L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
+      L.tileLayer(OSM_TILES, { ...OSM_TILE_OPTS, attribution: OSM_ATTRIBUTION }).addTo(m);
       shapeLayer.current = L.layerGroup().addTo(m);
       marksLayer.current = L.layerGroup().addTo(m);
       liveLayer.current = L.layerGroup().addTo(m);
@@ -333,6 +333,9 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
         if (pts.length >= 2) {
           lastStroke.current = Date.now();
           const mine = live;
+          // Faded while it's being snapped onto the streets, so the jump to
+          // the road reads as it settling rather than a flicker.
+          try { mine?.setStyle({ opacity: 0.3 }); } catch { /* fine */ }
           // The drawn line comes off once the saved one has been drawn (no blink).
           saveStroke(pts.map((q) => [q[0], q[1]])).then((id) => { if (mine) liveDone.current.push({ layer: mine, id, at: Date.now() }); setLiveTick((t) => t + 1); });
         }

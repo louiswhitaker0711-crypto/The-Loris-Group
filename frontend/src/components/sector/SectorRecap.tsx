@@ -8,7 +8,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { apiService } from '../../api/client';
-import { loadLeaflet, OSM_TILES, OSM_ATTRIBUTION } from '../../utils/leaflet';
+import { loadLeaflet, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION } from '../../utils/leaflet';
 import { hopHex, hopLabel } from '../../utils/hopColours';
 
 const first = (n: string) => (n || '').trim().split(' ')[0] || 'Someone';
@@ -25,7 +25,7 @@ function WorkedMap({ lines, height = 300 }: { lines: number[][][]; height?: numb
       if (dead || !el) return;
       if (map.current) { map.current.remove(); map.current = null; }
       const m = L.map(el, { scrollWheelZoom: false }).setView([53.7, -1.5], 10);
-      L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
+      L.tileLayer(OSM_TILES, { ...OSM_TILE_OPTS, attribution: OSM_ATTRIBUTION }).addTo(m);
       for (const line of lines) L.polyline(line, { color: '#000', weight: 4, opacity: 0.85, interactive: false }).addTo(m);
       const pts = lines.flat();
       if (pts.length) m.fitBounds(L.latLngBounds(pts), { padding: [16, 16], maxZoom: 17 });
