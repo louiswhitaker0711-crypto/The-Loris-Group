@@ -24,7 +24,7 @@ Admin gets every new start on those days: the Owner runs the Academy.
 """
 from __future__ import annotations
 
-from datetime import datetime
+from datetime import datetime, timezone
 from typing import Optional
 
 from fastapi import APIRouter, HTTPException, Request
@@ -215,7 +215,7 @@ async def _new_starts_today(user: dict) -> dict:
             continue
         a = await db.daily_assessments.find_one(
             {"new_hire_id": h["id"], "day_number": day},
-            {"_id": 0, "id": 1, "completed": 1, "assessment_date": 1})
+            {"_id": 0, "id": 1, "completed": 1, "assessment_date": 1, "field_checkin": 1})
         # Graded before today's field started: that day is over (e.g. their
         # Day 8 was signed off yesterday), so it isn't today's coaching.
         if a and a.get("completed") and graded_before_today(a.get("assessment_date")):
@@ -257,6 +257,8 @@ async def _new_starts_today(user: dict) -> dict:
             "can_grade": await can_access_hire(user, h["id"]),
             "checklist": items,
             "behind": behind,
+            # The sector-break check-in (the Owner, 19 Dec 2026): how they're doing, the last stretch's focus.
+            "checkin": (a or {}).get("field_checkin"),
         })
     out.sort(key=lambda p: (p["day_number"], p["name"].lower()))
     return {"date": iso, "people": out}
@@ -288,3 +290,37 @@ async def tick_taught(request: Request):
     gs = await calculate_checklist_grade(item["assessment_id"])
     await db.daily_assessments.update_one({"id": item["assessment_id"]}, {"$set": {"checklist_grade_score": gs}})
     return {"id": item["id"], "taught": taught}
+
+
+CHECKIN_HOW = ("struggling", "getting_there", "nailing_it")
+
+
+@router.put("/coaching/today/checkin")
+async def field_checkin(request: Request):
+    """At sector break, two taps on the hop: how the new start is doing on the
+    topic they're on, and what the last stretch focuses on (the Owner,
+    19 Dec 2026). Kept on the day's assessment, shown when the day is graded."""
+    user = await get_current_user(request)
+    if (user.get("role") or "").lower() not in ("leader", "admin", "trainee"):
+        raise HTTPException(status_code=403, detail="For Coaches")
+    body = await request.json()
+    how = str(body.get("how") or "")
+    if how not in CHECKIN_HOW:
+        raise HTTPException(status_code=400, detail="Pick how they're doing")
+    focus = str(body.get("focus") or "").strip()[:80]
+    hire = await db.new_hires.find_one({"id": str(body.get("hire_id") or "")}, {"_id": 0})
+    if not hire or hire.get("office_id") != user.get("office_id"):
+        raise HTTPException(status_code=404, detail="Not found")
+    ok = await can_access_hire(user, hire["id"])
+    if not ok:
+        ok = hire.get("trainee_user_id") in people_with(await _my_sector(user, _today()), str(user["id"]))
+    if not ok:
+        raise HTTPException(status_code=403, detail="Only for someone you're coaching today")
+    day = int(hire.get("current_day") or 1)
+    a = await db.daily_assessments.find_one({"new_hire_id": hire["id"], "day_number": day}, {"_id": 0, "id": 1})
+    if not a:
+        raise HTTPException(status_code=404, detail="Their day isn't set up yet")
+    doc = {"how": how, "focus": focus, "by_id": str(user["id"]), "by_name": user.get("name") or "",
+           "at": datetime.now(timezone.utc).isoformat()}
+    await db.daily_assessments.update_one({"id": a["id"]}, {"$set": {"field_checkin": doc}})
+    return doc
