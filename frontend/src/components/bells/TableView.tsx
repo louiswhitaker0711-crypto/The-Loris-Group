@@ -569,8 +569,10 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
     if (nextDay.memberships != null) {
       nextDay.memberships = Math.min(nextDay.memberships, (nextDay.over30 || 0) + (nextDay.under30 || 0)) || null;
     }
-    // Typing numbers on an untouched day means they worked it.
-    if ((nextDay.over30 || nextDay.under30) && (cellStatus === 'off' || !cellStatus)) {
+    // Typing numbers on an untouched day means they worked it. A typed 0
+    // counts too (the Owner, 19 Dec 2026): a 0 is a day in with no sign-ups,
+    // not a blank day.
+    if ((nextDay.over30 != null || nextDay.under30 != null) && (cellStatus === 'off' || !cellStatus)) {
       nextDay.status = 'in';
     }
     const days = (entry.days && entry.days.length === 7 ? [...entry.days] : Array.from({ length: 7 }, () => ({ over30: null, under30: null, memberships: null, status: 'off' })));
