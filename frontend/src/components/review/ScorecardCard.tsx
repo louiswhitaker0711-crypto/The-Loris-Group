@@ -84,6 +84,7 @@ export default function ScorecardCard({ week }: { week?: string }) {
     <View style={s.card} testID="weekly-review-scorecard">
       <Text style={s.title}>Your best people</Text>
       <Text style={s.small}>Last 4 weeks, against what good looks like. Only you and Coaches see this.</Text>
+      <HelpTip id="scorecard-use" style={s.small}>Use it when you pick who leads a sector or whose bunny hop a new start goes on. Tap Everyone for each person's numbers.</HelpTip>
       {writing ? <ActivityIndicator color={c.primary} style={{ alignSelf: 'flex-start' }} />
         : d.summary ? <Text style={s.body}>{d.summary}</Text> : null}
       <List title="Ready to lead a sector" icon="flag-outline" items={card.ready_to_lead_a_sector} />

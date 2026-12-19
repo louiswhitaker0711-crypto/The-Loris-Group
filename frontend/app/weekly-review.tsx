@@ -27,6 +27,7 @@ import { usePullToRefresh } from '../src/components/ui/PullRefresh';
 import { BrandLoader } from '../src/components/ui/BrandLoader';
 import OfficeToggle from '../src/components/ui/OfficeToggle';
 import ScorecardCard from '../src/components/review/ScorecardCard';
+import UsageCard from '../src/components/review/UsageCard';
 import { useActiveOffice } from '../src/office/ActiveOfficeContext';
 import { useAuth } from '../src/auth/AuthContext';
 import { apiService, OfficeReviewLeader, OfficeReviewPerson, OfficeWeeklyReview } from '../src/api/client';
@@ -464,6 +465,9 @@ export default function WeeklyReviewScreen() {
               </View>
             </View>
             </ScrollReveal>
+
+            {/* Coaching tools used last week (the Owner, 19 Dec 2026). */}
+            <UsageCard week={d.review_week_ending} />
 
             {/* ── 6 · Needs chasing ─────────────────────────────────────── */}
             <SectionHead n={8} icon="alert-circle" title="Needs chasing" sub="Before we leave the room" colors={colors} s={s} />

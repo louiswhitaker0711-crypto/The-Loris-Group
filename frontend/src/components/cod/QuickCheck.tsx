@@ -19,6 +19,7 @@ import { haptics } from '../../utils/haptics';
 import { toast } from '../../utils/toast';
 import { ConfettiCelebration, ConfettiCelebrationHandle } from '../ui/ConfettiCelebration';
 import type { ImpactQuiz, ImpactQuizResult } from './types';
+import { HelpTip } from '../ui/HelpTip';
 
 type Props = {
   impactId: string;
@@ -83,6 +84,7 @@ export function QuickCheck({ impactId, quiz, accent, onPassed, onDone, onReadNot
       <Text style={[styles.kicker, { color: accent }]}>QUICK CHECK</Text>
       <Text style={styles.title}>Prove you own it</Text>
       <Text style={styles.sub}>Three questions from this note — get 2 of 3 to pass it off.</Text>
+      <HelpTip id="quickcheck-why" style={styles.sub}>Passing ticks this note off for you. Open a note and leave it, and its questions wait for you in Needs you on Home.</HelpTip>
 
       {quiz.questions.map((q, qi) => {
         const graded = rowFor(q.id);

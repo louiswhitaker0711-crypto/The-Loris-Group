@@ -17,6 +17,7 @@ import { lk } from '../src/theme/look';
  * No ribbons, coins, glows or gradients. Copy, queries, handlers and
  * navigation are unchanged.
  */
+import { HelpTip } from '../src/components/ui/HelpTip';
 import React, { useMemo, useState, useCallback, useEffect } from 'react';
 import {
   View, Text, StyleSheet, ScrollView, TouchableOpacity,
@@ -380,6 +381,7 @@ export default function LeadershipScreen() {
           );
         })()}
 
+        <HelpTip id="leadership-cod-how" style={{ fontSize: 12, color: colors.textMuted, marginHorizontal: 16, marginBottom: 8 }}>Your own COD as a Coach. Open an item, read it, answer its quick questions to tick Know, then show it in the field for Do and Deliver. Your next one is at the top.</HelpTip>
         {/* Stage toggle: a row of compact pills, in COD order. It scrolls
             sideways on a narrow phone, so every label stays whole. */}
         <ScrollView horizontal showsHorizontalScrollIndicator={false} style={styles.stageRail} contentContainerStyle={styles.stagePills} testID="leadership-stage-tabs">

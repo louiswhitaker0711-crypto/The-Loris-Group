@@ -13,6 +13,7 @@ import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, ScrollView, ActivityIndicator, TouchableOpacity, TextInput, KeyboardAvoidingView, Platform,  } from 'react-native';
 import { useLocalSearchParams, useRouter, Stack } from 'expo-router';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
+import { queryClient } from '../../src/api/queryClient';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useColors, useTheme, fonts, GRADIENT } from '../../src/theme/ThemeContext';
@@ -730,6 +731,7 @@ function ModuleQuiz({ moduleId, myProgress, colors, onRecorded }: {
     try {
       const r = await apiService.submitModuleQuiz(moduleId, { quiz_id: quiz.quiz_id, answers: next });
       setResult(r.data); setPhase('result'); onRecorded();
+      queryClient.invalidateQueries({ queryKey: ['engagement-me'] });
     } catch (e: any) {
       showAlert('Could not submit', e?.response?.data?.detail || 'Try again.');
       setPhase('active');
