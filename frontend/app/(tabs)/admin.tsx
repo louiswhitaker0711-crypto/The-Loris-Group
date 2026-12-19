@@ -1,5 +1,5 @@
 import { lks } from '../../src/theme/look';
-import React, { useState, useMemo } from 'react';
+import React, { useState, useMemo, useEffect } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { openBadgeMaker, usesExternalBadgeMaker } from '../../src/utils/openBadgeMaker';
 import { promptText } from '../../src/utils/promptText';
@@ -8,7 +8,7 @@ import { OriginModal as Modal } from '../../src/components/ui/OriginModal';
 import { useQuery, useMutation, useQueryClient } from '@tanstack/react-query';
 import { Ionicons } from '@expo/vector-icons';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { useRouter } from 'expo-router';
+import { useRouter, useLocalSearchParams } from 'expo-router';
 import { useIsLandscape } from '../../src/hooks/useIsLandscape';
 import { useTabBarClearance } from '../../src/customization/CustomTabBar';
 import { useKeyboardInset } from '../../src/hooks/useKeyboardInset';
@@ -65,6 +65,8 @@ export default function AdminScreen() {
   const [showAllAccounts, setShowAllAccounts] = useState(false);
   // Accounts are thin rows; one at a time opens to show and edit its details.
   const [openId, setOpenId] = useState<string | null>(null);
+  const personId = String((useLocalSearchParams<{ person?: string }>() as any).person || '') || null;
+  useEffect(() => { if (personId) setOpenId(personId); }, [personId]);
   const [listW, setListW] = useState(0);
   const wideList = listW >= 860;
   const [showAdd, setShowAdd] = useState(false);
@@ -394,6 +396,7 @@ export default function AdminScreen() {
   const filteredUsers = React.useMemo(() => {
     if (!users) return [];
     let list = users as any[];
+    if (personId) return list.filter((u) => u.id === personId);
     if (roleFilter !== 'all') {
       list = list.filter(u => u.role === roleFilter);
     }
@@ -402,7 +405,7 @@ export default function AdminScreen() {
       list = list.filter(u => u.name?.toLowerCase().includes(q) || u.email?.toLowerCase().includes(q));
     }
     return list;
-  }, [users, roleFilter, search]);
+  }, [users, roleFilter, search, personId]);
 
   // Users | Offices — the ink rail with the sliding tile (spec §3.13).
   const tabItems = React.useMemo<SegmentItem[]>(() => (
@@ -547,6 +550,10 @@ export default function AdminScreen() {
 
         {tab === 'users' && (
           <>
+            {/* One person's account straight from Bells or their profile (the
+                Owner, 19 Dec 2026): ?person=<id> shows just their row, open,
+                with every edit Admin has, and none of the rest of Admin. */}
+            {!personId && (<>
             <View style={styles.kickerRow}>
               <View style={styles.kickerBar} />
               <Text style={styles.kicker}>Office tools</Text>
@@ -631,10 +638,11 @@ export default function AdminScreen() {
               </TouchableOpacity>
             </View>
             <Text style={styles.accountsHint}>Tap a name for that person's full breakdown and badge. Tap the row to edit their account.</Text>
+            </>)}
 
             {/* Not a long list straight away (the Owner, 30 Nov 2026): the
                 accounts show when you search, pick a role, or ask for them. */}
-            {!uL && !showAllAccounts && !search.trim() && roleFilter === 'all' ? (
+            {!uL && !personId && !showAllAccounts && !search.trim() && roleFilter === 'all' ? (
               <TouchableOpacity style={styles.showAllBtn} onPress={() => setShowAllAccounts(true)} accessibilityRole="button" testID="admin-show-accounts">
                 <Text style={styles.showAllText}>Show all {filteredUsers.length} accounts</Text>
                 <Ionicons name="chevron-down" size={16} color={colors.primary} />
