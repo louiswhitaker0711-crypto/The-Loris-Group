@@ -122,6 +122,21 @@ export default function Root({ children }: PropsWithChildren) {
                  and a star selector here would defeat that too (the Masthead
                  title). */
               [role="heading"] { overflow: visible !important; }
+
+              /* The opening screen: calm, centred, gone as soon as the app is ready. */
+              #hub-splash { position: fixed; inset: 0; z-index: 2147483000; background: #eef4fa;
+                display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px;
+                transition: opacity .3s cubic-bezier(.2,.8,.2,1); }
+              #hub-splash img { width: 112px; height: 112px; border-radius: 26px;
+                box-shadow: 0 10px 30px rgba(12,35,64,.16); animation: hubSplashIn .5s cubic-bezier(.2,.8,.2,1) both; }
+              #hub-splash .hub-splash-name { font: 800 15px/1 'Inter', -apple-system, sans-serif; letter-spacing: .22em; color: #0c2340; }
+              #hub-splash .hub-splash-tag { font: 500 13px/1 'Inter', -apple-system, sans-serif; color: #51657f; }
+              #hub-splash .hub-splash-bar { width: 96px; height: 3px; border-radius: 999px; background: rgba(12,35,64,.1); overflow: hidden; }
+              #hub-splash .hub-splash-bar span { display: block; width: 40%; height: 100%; border-radius: 999px;
+                background: linear-gradient(90deg, #22d0ec, #F4A7BF); animation: hubSplashBar 1.4s cubic-bezier(.4,0,.2,1) infinite; }
+              @keyframes hubSplashIn { from { opacity: 0; transform: translateY(6px) scale(.97); } }
+              @keyframes hubSplashBar { from { transform: translateX(-110%); } to { transform: translateX(260%); } }
+              @media (prefers-reduced-motion: reduce) { #hub-splash img, #hub-splash .hub-splash-bar span { animation: none; } }
             `),
           }}
         />
@@ -136,6 +151,18 @@ export default function Root({ children }: PropsWithChildren) {
         }}
       >
         {children}
+        {/* The opening screen (the Owner, 19 Dec 2026: it was a blank white
+            screen while the app loaded). Plain HTML, so it shows the moment
+            the page arrives, before any of the app's code has loaded; the app
+            fades it away once it's ready (HtmlSplashDismiss in app/_layout). */}
+        <div id="hub-splash" aria-label="The Loris Hub is opening" role="img">
+          <img src="/icons/icon-512.png" alt="" width="112" height="112" />
+          <div className="hub-splash-name">THE LORIS HUB</div>
+          <div className="hub-splash-bar"><span /></div>
+          <div className="hub-splash-tag">Tomorrow is a new day</div>
+        </div>
+        {/* Safety net: never cover the app for long if something goes wrong while loading. */}
+        <script dangerouslySetInnerHTML={{ __html: "setTimeout(function(){var e=document.getElementById('hub-splash');if(e){e.style.opacity='0';setTimeout(function(){e.remove()},350)}},15000);" }} />
       </body>
     </html>
   );

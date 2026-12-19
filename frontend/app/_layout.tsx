@@ -222,6 +222,7 @@ function RootNavigator() {
           and the animation:'none' hub routes show through. Must stay the
           first child so the Stack paints above it. */}
       <PageField />
+      <HtmlSplashDismiss />
       <AppShell enabled={showFloatingBar}>
       <NavThemeProvider value={navTheme}>
       <Stack
@@ -363,6 +364,21 @@ function ThemedStatusBar() {
   }, [colors.page]);
 
   return <StatusBar style={effective === 'dark' ? 'light' : 'dark'} />;
+}
+
+/** Fades away the plain-HTML opening screen (app/+html.tsx) once the app
+ *  itself is ready to show, so there's never a blank white screen. */
+function HtmlSplashDismiss() {
+  useEffect(() => {
+    if (typeof document === 'undefined') return;
+    const el = document.getElementById('hub-splash');
+    if (!el) return;
+    el.style.opacity = '0';
+    el.style.pointerEvents = 'none';
+    const t = setTimeout(() => el.remove(), 350);
+    return () => clearTimeout(t);
+  }, []);
+  return null;
 }
 
 export default function RootLayout() {
