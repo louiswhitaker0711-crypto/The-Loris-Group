@@ -39,12 +39,12 @@ export default function PressableScale({ style, scaleTo = 0.97, glow = true, chi
       {...rest}
       style={[style, animStyle]}
       onPressIn={(e) => {
-        scale.value = withSpring(scaleTo, { damping: 20, stiffness: 300 });
+        scale.value = withSpring(scaleTo, { damping: 35, stiffness: 300 });
         if (glow) glowOpacity.value = withTiming(0.1, { duration: 110 });
         rest.onPressIn?.(e);
       }}
       onPressOut={(e) => {
-        scale.value = withSpring(1, { damping: 20, stiffness: 300 });
+        scale.value = withSpring(1, { damping: 35, stiffness: 300 });
         if (glow) glowOpacity.value = withTiming(0, { duration: 420 });
         rest.onPressOut?.(e);
       }}

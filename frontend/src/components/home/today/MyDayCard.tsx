@@ -51,7 +51,13 @@ export default function MyDayCard() {
           {su.kpi ? ` · KPI ${su.kpi}` : ''}{su.focus ? ` · Focus: ${su.focus}` : ''}
         </Text>
       ) : (
-        <Pressable onPress={() => router.push('/my-sector' as never)}><Text style={s.muted}>No set-up yet today. Tap to do yours.</Text></Pressable>
+        // Empty spots that teach (the Owner, 19 Dec 2026): what goes here and the one thing to do.
+        <View style={{ gap: 8 }}>
+          <Text style={s.setup}><Text style={s.bold}>No set-up yet.</Text> Set today's goal and one KPI. It takes 30 seconds and your Coach sees it before the field.</Text>
+          <Pressable onPress={() => router.push('/my-sector' as never)} style={s.emptyBtn} accessibilityRole="button" testID="myday-setup">
+            <Text style={s.emptyBtnText}>Set up today</Text>
+          </Pressable>
+        </View>
       )}
       {d.has_live && <>
       <View style={s.liveRow}>
@@ -112,6 +118,8 @@ const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 14, gap: 10, marginBottom: 12 },
   head: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between' },
   title: { fontFamily: fonts.bodyBold, fontSize: 16, color: c.text },
+  emptyBtn: { alignSelf: 'flex-start', backgroundColor: c.primary, borderRadius: 12, paddingHorizontal: 16, paddingVertical: 10 },
+  emptyBtnText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.onPrimary },
   setup: { fontFamily: fonts.body, fontSize: 14, lineHeight: 19, color: c.text },
   bold: { fontFamily: fonts.bodyBold },
   muted: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },

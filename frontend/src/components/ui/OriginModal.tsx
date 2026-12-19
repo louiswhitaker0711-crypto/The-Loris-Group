@@ -22,9 +22,12 @@ export function OriginModal(props: ModalProps & { children?: React.ReactNode }) 
   return <GrowingModal {...props} />;
 }
 
-const OPEN_MS = 300;
-const CLOSE_MS = 170;
-const SPRING = 'cubic-bezier(.2,1.25,.35,1)'; // a little overshoot, like a spring
+// Calm (the Owner, 19 Dec 2026: high end, not aggressive, no jumps): the card
+// starts at 96% just below where it sits and eases in; no overshoot. Closing
+// is quicker than opening.
+const OPEN_MS = 200;
+const CLOSE_MS = 130;
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
 
 /** The pop-up's card: the first element inside that doesn't fill the screen. */
 function findCard(root: HTMLElement | null): HTMLElement | null {
@@ -64,14 +67,14 @@ function GrowingModal({ visible = true, children, animationType: _ignored, ...re
     const card = findCard(root);
     const ms = opening ? OPEN_MS : CLOSE_MS;
     const fade = [{ opacity: 0 }, { opacity: 1 }];
-    root.animate(opening ? fade : [...fade].reverse(), { duration: opening ? 200 : ms, easing: 'ease-out', fill: 'forwards' });
+    root.animate(opening ? fade : [...fade].reverse(), { duration: ms, easing: 'ease-out', fill: 'forwards' });
     if (card) {
       const r = card.getBoundingClientRect();
       const t = tap.current;
       const origin = t ? `${t.x - r.left}px ${t.y - r.top}px` : '50% 50%';
-      const from = { transform: `scale(${t ? 0.3 : 0.92})`, opacity: 0, transformOrigin: origin };
+      const from = { transform: 'translateY(6px) scale(0.96)', opacity: 0, transformOrigin: origin };
       const to = { transform: 'scale(1)', opacity: 1, transformOrigin: origin };
-      card.animate(opening ? [from, to] : [to, from], { duration: ms, easing: opening ? SPRING : 'ease-in', fill: 'forwards' });
+      card.animate(opening ? [from, to] : [to, from], { duration: ms, easing: opening ? EASE : 'ease-in', fill: 'forwards' });
     }
     if (done) setTimeout(done, ms);
   };

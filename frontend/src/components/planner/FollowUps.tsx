@@ -10,6 +10,8 @@ import React, { useMemo, useState } from 'react';
 import { LoadingSkeleton } from '../ui/LoadingSkeleton';
 import { View, Text, StyleSheet, Pressable, TextInput, ScrollView, ActivityIndicator } from 'react-native';
 import { OriginModal as Modal } from '../ui/OriginModal';
+import { showUndo } from '../../utils/undo';
+import { SwipeRow } from '../ui/SwipeRow';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
@@ -167,8 +169,8 @@ function Row({ f, s, c, onTick, onDelete, onOpen, showDay }: { f: FollowUp; s: a
     f.with_names.length ? `with ${f.with_names.map(first).join(', ')}` : '',
     f.source?.title ? `· ${f.source.title}` : '',
   ].filter(Boolean).join(' ');
-  return (
-    <View style={s.row}>
+  const row = (
+    <View style={[s.row, { paddingVertical: 4 }]}>
       <Pressable onPress={onTick} hitSlop={6} accessibilityRole="checkbox" accessibilityState={{ checked: f.done }}>
         <Ionicons name={f.done ? 'checkbox' : 'square-outline'} size={22} color={f.done ? c.primary : c.textMuted} />
       </Pressable>
@@ -183,20 +185,47 @@ function Row({ f, s, c, onTick, onDelete, onOpen, showDay }: { f: FollowUp; s: a
       )}
     </View>
   );
+  // Swipe left to tick (the Owner, 19 Dec 2026); ticked rows don't swipe.
+  return f.done ? row : <SwipeRow onSwipe={onTick} label="Done">{row}</SwipeRow>;
+}
+
+// Instant and undoable (the Owner, 19 Dec 2026): a tick or delete shows at
+// once, then saves; a quiet Undo bar replaces the "Delete?" pop-up.
+type FuData = FollowUp[] | { followups: FollowUp[]; [k: string]: any } | undefined;
+function patchAll(qc: ReturnType<typeof useQueryClient>, fn: (rows: FollowUp[]) => FollowUp[]) {
+  const snaps = qc.getQueriesData<FuData>({ queryKey: ['followups'] });
+  snaps.forEach(([key, data]) => {
+    if (!data) return;
+    qc.setQueryData(key, Array.isArray(data) ? fn(data) : { ...data, followups: fn(data.followups || []) });
+  });
+  return () => snaps.forEach(([key, data]) => qc.setQueryData(key, data));
 }
 
 function useActions() {
   const qc = useQueryClient();
   return {
     tick: async (f: FollowUp) => {
-      try { await apiService.tickFollowUp(f.id, !f.done); invalidate(qc); } catch { showAlert('Could not save', 'Try again.'); }
+      const to = !f.done;
+      const restore = patchAll(qc, (rows) => rows.map((r) => (r.id === f.id ? { ...r, done: to } : r)));
+      try {
+        await apiService.tickFollowUp(f.id, to);
+        if (to) showUndo('Ticked off', { undo: async () => {
+          patchAll(qc, (rows) => rows.map((r) => (r.id === f.id ? { ...r, done: false } : r)));
+          try { await apiService.tickFollowUp(f.id, false); } finally { invalidate(qc); }
+        } });
+        // Let the tick be seen before a "due" list drops the row.
+        setTimeout(() => invalidate(qc), 1200);
+      } catch { restore(); showAlert('Could not save', 'Try again.'); }
     },
-    remove: (f: FollowUp) => showAlert('Delete follow-up?', f.text, [
-      { text: 'Cancel', style: 'cancel' },
-      { text: 'Delete', style: 'destructive', onPress: async () => {
-        try { await apiService.deleteFollowUp(f.id); invalidate(qc); } catch { showAlert('Could not delete', 'Try again.'); }
-      } },
-    ]),
+    remove: (f: FollowUp) => {
+      const restore = patchAll(qc, (rows) => rows.filter((r) => r.id !== f.id));
+      showUndo('Follow-up deleted', {
+        undo: () => restore(),
+        commit: async () => {
+          try { await apiService.deleteFollowUp(f.id); invalidate(qc); } catch { restore(); showAlert('Could not delete', 'Try again.'); }
+        },
+      });
+    },
   };
 }
 

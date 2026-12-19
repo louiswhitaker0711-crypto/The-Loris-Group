@@ -69,7 +69,7 @@ export function CenterNoticeHost() {
     scale.setValue(0.88);
     opacity.setValue(0);
     Animated.parallel([
-      Animated.spring(scale, { toValue: 1, useNativeDriver: true, friction: 7, tension: 80 }),
+      Animated.timing(scale, { toValue: 1, duration: 220, easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: true }),
       Animated.timing(opacity, { toValue: 1, duration: 140, easing: Easing.out(Easing.quad), useNativeDriver: true }),
     ]).start();
     timer.current = setTimeout(() => dismiss(), notice.duration);

@@ -36,6 +36,7 @@
 import { useCallback, useEffect, useMemo, useRef } from 'react';
 import type { LayoutChangeEvent, ViewStyle } from 'react-native';
 import {
+  Easing,
   makeMutable,
   useAnimatedStyle,
   useDerivedValue,
@@ -87,6 +88,8 @@ const STRETCH_MS = 150;
  * it at ~5 % and settles in ~0.5 s even when frames are dropped.
  */
 const SLIDE_SPRING = { damping: 22, stiffness: 260, mass: 1 } as const;
+/** The Hub's everyday timing: 0.28s, eased out, never overshoots (the Owner, 19 Dec 2026). */
+const CALM_SLIDE = { duration: 280, easing: Easing.bezier(0.2, 0.8, 0.2, 1) } as const;
 /** Label colour ease on a change (timing, not spring, so colours never overshoot their stops). */
 const LABEL_EASE = { duration: MOTION.dur.base, easing: MOTION.easeOut } as const;
 /**
@@ -180,12 +183,11 @@ export function useLiquidIndicator(activeIndex: number, count: number): LiquidIn
         iw.value = slot.w;
         ready.value = 1;
       } else if (changed) {
-        ix.value = withSpring(slot.x, SLIDE_SPRING);
-        iw.value = withSpring(slot.w, SLIDE_SPRING);
-        stretch.value = withSequence(
-          withTiming(STRETCH_PEAK, { duration: STRETCH_MS }),
-          withSpring(1, MOTION.settle),
-        );
+        // Calm motion (the Owner, 19 Dec 2026: "no jumps"): one eased glide,
+        // no spring overshoot and no stretch.
+        ix.value = withTiming(slot.x, CALM_SLIDE);
+        iw.value = withTiming(slot.w, CALM_SLIDE);
+        stretch.value = 1;
       }
     }
     // If the slot isn't measured yet, onSlotLayout snaps there when it is.

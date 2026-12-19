@@ -1,5 +1,5 @@
 import { lk } from '../../theme/look';
-import React, { useEffect, useMemo, useState } from 'react';
+import React, { useEffect, useMemo, useState, useReducer } from 'react';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, Platform, Alert, TextInput, KeyboardAvoidingView, LayoutChangeEvent, useWindowDimensions, Image } from 'react-native';
 import { OriginModal as Modal } from '../ui/OriginModal';
@@ -526,6 +526,7 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
   // edit the sheet sets it directly, no approval step.
   const isAdminUser = true;
   const [cellEdit, setCellEdit] = useState<{ entry: Entry; dayIdx: number } | null>(null);
+  const [, bump] = useReducer((n: number) => n + 1, 0);
   const [cellO30, setCellO30] = useState('');
   const [cellU30, setCellU30] = useState('');
   // Of the day's sign-ups, how many took The Round (the membership).
@@ -574,7 +575,14 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
     }
     const days = (entry.days && entry.days.length === 7 ? [...entry.days] : Array.from({ length: 7 }, () => ({ over30: null, under30: null, memberships: null, status: 'off' })));
     days[dayIdx] = nextDay;
+    // Instant (the Owner, 19 Dec 2026): the sheet shows the change straight
+    // away and closes; it saves behind, and puts it back if the save fails.
+    const before = entry.days;
+    (entry as any).days = days;
+    setCellEdit(null);
+    bump();
     setCellSaving(true);
+    const putBack = () => { (entry as any).days = before; bump(); };
     try {
       const res = await apiService.upsertBell({
         week_ending: weekEnding,
@@ -587,13 +595,12 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
         days,
       });
       if ((res.data as any)?.absence_changes_blocked) {
+        putBack();
         toast.error('That day could not be changed. Try again.');
-      } else {
-        toast.success('Saved');
       }
-      setCellEdit(null);
       onRefresh?.();
     } catch (e: any) {
+      putBack();
       Alert.alert('Could not save', e?.response?.data?.detail || 'Try again');
     } finally {
       setCellSaving(false);

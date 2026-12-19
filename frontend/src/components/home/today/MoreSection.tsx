@@ -1,6 +1,7 @@
 // Everything on Home that isn't about today, folded away under "More".
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Collapse } from '../../ui/Collapse';
 import { Ionicons } from '@expo/vector-icons';
 import { useColors, fonts } from '../../../theme/ThemeContext';
 
@@ -13,10 +14,10 @@ export default function MoreSection({ children, startOpen = false }: { children:
       <Pressable onPress={() => setOpen((o) => !o)} style={s.toggle} accessibilityRole="button" accessibilityState={{ expanded: open }} testID="home-more">
         <View style={s.rule} />
         <Text style={s.text}>{open ? 'Less' : 'More today'}</Text>
-        <Ionicons name={open ? 'chevron-up' : 'chevron-down'} size={15} color={c.textMuted} />
+        <Ionicons name="chevron-down" size={15} color={c.textMuted} style={{ transform: [{ rotate: open ? '180deg' : '0deg' }], transitionProperty: 'transform', transitionDuration: '250ms' } as any} />
         <View style={s.rule} />
       </Pressable>
-      {open && <View>{children}</View>}
+      <Collapse open={open}>{children}</Collapse>
     </View>
   );
 }

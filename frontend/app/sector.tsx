@@ -5,7 +5,7 @@
 import React, { useEffect, useMemo, useState } from 'react';
 import { HelpTip } from '../src/components/ui/HelpTip';
 import { LoadingSkeleton } from '../src/components/ui/LoadingSkeleton';
-import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator } from 'react-native';
+import { View, Text, StyleSheet, ScrollView, TextInput, Pressable, ActivityIndicator, Platform } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery, useQueryClient } from '@tanstack/react-query';
 import { useLocalSearchParams, useRouter } from 'expo-router';
@@ -80,6 +80,18 @@ function ratioActual(r: RatioKpi, v: Record<string, number | null | undefined>) 
   const PLURAL: Record<string, string> = { 'sign-up': 'sign-ups', close: 'closes', pitch: 'pitches', 'spoken to': 'spoken to' };
   const word = top === 1 ? r.top_word : PLURAL[r.top_word] || `${r.top_word}s`;
   return { top, bottom, x, text: `${bottom} ${r.bottom_word}, ${top} ${word}${x != null ? ` = 1 in ${ratioFmt(x)}` : ''}` };
+}
+
+/** Errors that explain the fix, as you type (the Owner, 19 Dec 2026): the
+ *  first number that can't be right, said gently under the boxes. */
+function numbersHint(v: { doors: number | null; spoken: number | null; pitched: number | null; closed: number | null; hit: number | null; round: number | null }): string {
+  const { doors, spoken, pitched, closed, hit, round } = v;
+  if (doors != null && spoken != null && spoken > doors) return `Spoken to can't be more than doors (${doors}). Check the doors number.`;
+  if (spoken != null && pitched != null && pitched > spoken) return `Pitched can't be more than spoken to (${spoken}).`;
+  if (pitched != null && closed != null && closed > pitched) return `Closed can't be more than pitched (${pitched}).`;
+  if (closed != null && hit != null && hit > closed) return `Sign-ups (${hit}) can't be more than closes (${closed}). Was it more closes, or fewer sign-ups?`;
+  if (round != null && hit != null && round > hit) return `The Round (${round}) can't be more than sign-ups (${hit}).`;
+  return '';
 }
 
 /** Today's KPI from the set-up against what the numbers say, in the breakdown. */
@@ -678,9 +690,9 @@ function SetupCard({ p, date, opts, codOptions, sectorPeople, open, onToggle, on
                 placeholder="Not in the COD? Type it" placeholderTextColor={c.textMuted} style={s.input} maxLength={120} />
             </>
           )}
-          <Pressable onPress={save} disabled={busy} style={s.btn} accessibilityRole="button">
+          <Pressable onPress={save} disabled={busy} style={[s.btn, s.stickySave]} accessibilityRole="button">
             {busy ? <ActivityIndicator size="small" color={c.onPrimary} /> : <Ionicons name="checkmark" size={16} color={c.onPrimary} />}
-            <Text style={s.btnText}>Save</Text>
+            <Text style={s.btnText}>Save set-up</Text>
           </Pressable>
         </View>
       )}
@@ -922,6 +934,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
   const nowVals: Record<string, number | null> = { doors: num(vals.doors), spoken: num(vals.spoken), pitched: num(vals.pitched), closed: num(vals.closed), hit: signups };
   const ratioNow = ratioGap ? ratioActual(ratioGap, nowVals) : null;
   const knowIsNum = metrics.some((m) => m.key === know);
+  const numsHint = numbersHint({ ...nowVals, round: num(vals.round) } as any);
 
   const nums = p.breakdown ? [cur.doors, cur.spoken, cur.pitched, cur.closed].map((v) => (v == null ? '-' : v)).join('/') : '';
   const tiers = p.breakdown && (cur.silver != null || cur.gold != null) ? ` (🥈${cur.silver ?? 0} 🥇${cur.gold ?? 0} ⭕️${cur.round ?? 0})` : '';
@@ -999,6 +1012,12 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
               </View>
             ))}
           </View>
+          {!!numsHint && (
+            <View style={s.hintBox} accessibilityRole="alert" testID="bd-numbers-hint">
+              <Ionicons name="information-circle-outline" size={17} color={c.yellow} />
+              <Text style={s.hintText}>{numsHint}</Text>
+            </View>
+          )}
           <Text style={s.muted}>
             {split ? `Hit ${signups ?? 0} (Silver + Gold). ` : ''}Copy your numbers from Field IQ: Silver £5–£9.99, Gold £10+, and how many took The Round.
           </Text>
@@ -1084,9 +1103,9 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
           </View>
           {knowIsNum && <TextInput value={knowTarget} onChangeText={(v) => { setKnowTouched(true); setKnowTarget(v); }} keyboardType="number-pad" placeholder="Target" placeholderTextColor={c.textMuted} style={[s.input, s.small]} testID="bd-know-target" />}
           </>}
-          <Pressable onPress={save} disabled={busy} style={s.btn} accessibilityRole="button">
+          <Pressable onPress={save} disabled={busy} style={[s.btn, s.stickySave]} accessibilityRole="button">
             {busy ? <ActivityIndicator size="small" color={c.onPrimary} /> : <Ionicons name="checkmark" size={16} color={c.onPrimary} />}
-            <Text style={s.btnText}>Save</Text>
+            <Text style={s.btnText}>Save breakdown</Text>
           </Pressable>
         </View>
       )}
@@ -1119,6 +1138,10 @@ const styles = (c: any) => StyleSheet.create({
   gapTitle: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   numRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
   numBox: { gap: 4, width: 72 },
+  // One main button, same spot (the Owner, 19 Dec 2026): Save stays in reach at the bottom while you scroll the form.
+  stickySave: Platform.OS === 'web' ? ({ position: 'sticky', bottom: 12, zIndex: 5, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } } as any) : {},
+  hintBox: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: c.yellowBg, borderRadius: 10, padding: 10 },
+  hintText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.text },
   numInput: { textAlign: 'center', paddingHorizontal: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },

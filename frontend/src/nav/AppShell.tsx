@@ -21,18 +21,18 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
  * inset read useDeviceInsets().
  */
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
-import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Platform, useWindowDimensions } from 'react-native';
+import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Easing, Platform, useWindowDimensions } from 'react-native';
 import { MOTION_TRIAL, recentTap } from '../theme/motionTrial';
 import { pageScrollY } from '../theme/pageScroll';
+import { pageScroller, scrollMemory, setScrollPath } from '../utils/polish';
 import { Ionicons } from '@expo/vector-icons';
 import { LinearGradient } from 'expo-linear-gradient';
 import AsyncStorage from '@react-native-async-storage/async-storage';
 import { router, usePathname } from 'expo-router';
 import { SafeAreaInsetsContext, useSafeAreaInsets, type EdgeInsets } from 'react-native-safe-area-context';
-import { withSpring } from 'react-native-reanimated';
+import { withTiming, Easing as REasing } from 'react-native-reanimated';
 import { useColors, fonts } from '../theme/ThemeContext';
 import { APP_NAME } from '../theme/brand';
-import { MOTION } from '../theme/motion';
 import { pageMarkKick, pageTab } from '../theme/pageScroll';
 import { VertexMark } from '../components/ui/VertexMark';
 import { useAuth } from '../auth/AuthContext';
@@ -175,7 +175,7 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
   // with the bottom bar.
   useEffect(() => {
     const i = activeItem ? pinned.findIndex((p) => p.id === activeItem.id) : -1;
-    if (i >= 0) pageTab.value = withSpring(i, MOTION.snappy);
+    if (i >= 0) pageTab.value = withTiming(i, { duration: 280, easing: REasing.bezier(0.2, 0.8, 0.2, 1) });
   }, [activeItem, pinned]);
 
   const { tabs, activeKey, close } = useOpenTabs(enabled, user?.id, pathname);
@@ -195,19 +195,30 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
     if (back) h.pop(); else if (prevPath !== pathname) h.push(pathname);
     if (h.length > 30) h.shift();
     if (MOTION_TRIAL && prevPath !== pathname) pageScrollY.value = 0; // a new screen starts with its header full size
+    setScrollPath(pathname);
+    // Back keeps your place: if the screen came back at the top, put it where it was.
+    if (MOTION_TRIAL && back && screenRef.current) {
+      const saved = scrollMemory.get(pathname) || 0;
+      if (saved > 8) requestAnimationFrame(() => requestAnimationFrame(() => {
+        const sc = pageScroller(screenRef.current);
+        if (sc && sc.scrollTop < 4) sc.scrollTop = saved;
+      }));
+    }
     const el: HTMLElement | null = screenRef.current;
     if (!MOTION_TRIAL || !prevPath || prevPath === pathname || !el || typeof el.animate !== 'function') return;
     const tap = recentTap(900);
+    // Calm (the Owner, 19 Dec 2026): a short, eased fade and drift, no zoom,
+    // no overshoot, so moving between screens never jumps.
     if (back) {
-      el.animate([{ transform: 'translateX(-28px)', opacity: 0.4 }, { transform: 'none', opacity: 1 }],
-        { duration: 260, easing: 'cubic-bezier(.2,.9,.3,1)' });
+      el.animate([{ transform: 'translateX(-12px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
+        { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
     } else {
       const r = el.getBoundingClientRect();
       const origin = tap ? `${tap.x - r.left}px ${tap.y - r.top}px` : '50% 30%';
       el.animate([
-        { transform: 'scale(0.86)', opacity: 0, transformOrigin: origin },
-        { transform: 'scale(1)', opacity: 1, transformOrigin: origin },
-      ], { duration: 340, easing: 'cubic-bezier(.2,1.1,.35,1)' });
+        { transform: 'translateY(8px) scale(0.99)', opacity: 0, transformOrigin: origin },
+        { transform: 'none', opacity: 1, transformOrigin: origin },
+      ], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
   }, [pathname]);
   useEffect(() => {
@@ -428,7 +439,7 @@ function TabStrip({ tabs, activeKey, onClose, topInset, onMenu, unread, inboxAct
       >
         <Ionicons name={inboxActive ? 'notifications' : 'notifications-outline'} size={19} color={inboxActive || unread > 0 ? surface.barAccent : C.muted} />
         {unread > 0 ? (
-          <View style={s.bellBadge}><Text style={s.badgeText}>{badgeText(unread)}</Text></View>
+          <PopBadge count={unread} style={s.bellBadge}><Text style={s.badgeText}>{badgeText(unread)}</Text></PopBadge>
         ) : null}
       </Pressable>
     </View>
@@ -489,15 +500,14 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
   useEffect(() => {
     if (open) { setMounted(true); if (MOTION_TRIAL) tap.current = recentTap() ?? { x: 24, y: 24 }; }
     const native = Platform.OS !== 'web';
-    (MOTION_TRIAL && open
-      ? Animated.spring(anim, { toValue: 1, damping: 19, stiffness: 240, mass: 0.85, useNativeDriver: native })
-      : Animated.timing(anim, { toValue: open ? 1 : 0, duration: MOTION_TRIAL ? 160 : 220, useNativeDriver: native }))
+    Animated.timing(anim, { toValue: open ? 1 : 0, duration: MOTION_TRIAL ? (open ? 240 : 160) : 220,
+      easing: Easing.bezier(0.2, 0.8, 0.2, 1), useNativeDriver: native })
       .start(() => { if (!open) setMounted(false); });
   }, [open, anim]);
   const grow = MOTION_TRIAL ? {
-    opacity: anim.interpolate({ inputRange: [0, 0.4, 1], outputRange: [0, 1, 1], extrapolate: 'clamp' }),
-    transform: [{ scale: anim.interpolate({ inputRange: [0, 1], outputRange: [0.4, 1] }) }],
-    transformOrigin: `${tap.current?.x ?? 24}px ${tap.current?.y ?? 24}px`,
+    // Calm (the Owner, 19 Dec 2026): slides in a short way and fades; no grow, no bounce.
+    opacity: anim.interpolate({ inputRange: [0, 0.6, 1], outputRange: [0, 1, 1], extrapolate: 'clamp' }),
+    transform: [{ translateX: anim.interpolate({ inputRange: [0, 1], outputRange: [-32, 0] }) }],
   } as any : { transform: [{ translateX: anim.interpolate({ inputRange: [0, 1], outputRange: [-panelW, 0] }) }] };
   if (!mounted) return null;
   return (
@@ -556,3 +566,21 @@ const s = StyleSheet.create({
   backdrop: { backgroundColor: lk('rgba(6,14,24,0.55)') },
   drawer: { position: 'absolute', left: 0, top: 0, bottom: 0, boxShadow: '12px 0 40px rgba(0,0,0,0.45)' } as any,
 });
+
+/** Badge pop (the Owner, 19 Dec 2026): when the count goes up, one small
+ *  pop (to 118% and back in 0.26s, eased, no wobble), then it sits still. */
+function PopBadge({ count, style, children }: { count: number; style: any; children: React.ReactNode }) {
+  const scale = useRef(new Animated.Value(1)).current;
+  const last = useRef(count);
+  useEffect(() => {
+    const up = count > last.current;
+    last.current = count;
+    if (!MOTION_TRIAL || !up) return;
+    const ease = Easing.bezier(0.2, 0.8, 0.2, 1);
+    Animated.sequence([
+      Animated.timing(scale, { toValue: 1.18, duration: 110, easing: ease, useNativeDriver: Platform.OS !== 'web' }),
+      Animated.timing(scale, { toValue: 1, duration: 150, easing: ease, useNativeDriver: Platform.OS !== 'web' }),
+    ]).start();
+  }, [count, scale]);
+  return <Animated.View style={[style, { transform: [{ scale }] }]}>{children}</Animated.View>;
+}

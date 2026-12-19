@@ -90,14 +90,33 @@ function stagger(parent: Element, added: HTMLElement[]) {
     const r = el.getBoundingClientRect();
     if (r.height < 8 || r.top > vh || r.bottom < 0) continue;
     el.animate(
-      [{ opacity: 0, transform: 'translateY(14px)' }, { opacity: 1, transform: 'none' }],
-      { duration: 360, delay: i * STAGGER_MS, easing: 'cubic-bezier(.2,.9,.3,1)', fill: 'backwards' },
+      [{ opacity: 0, transform: 'translateY(8px)' }, { opacity: 1, transform: 'none' }],
+      { duration: 300, delay: i * STAGGER_MS, easing: 'cubic-bezier(.2,.8,.2,1)', fill: 'backwards' },
     );
     i += 1;
   }
 }
 
 // ── Header shrinks on scroll ─────────────────────────────────────────────────
+/** Back keeps your place (the Owner, 19 Dec 2026): each screen's last scroll
+ *  position, by route, for AppShell to put back if a screen comes back at the top. */
+export const scrollMemory = new Map<string, number>();
+let currentPath = '';
+export function setScrollPath(p: string) { currentPath = p; }
+
+/** The screen's own scroller inside `root`: the biggest visible vertical one. */
+export function pageScroller(root: HTMLElement | null): HTMLElement | null {
+  if (!root) return null;
+  let best: HTMLElement | null = null;
+  root.querySelectorAll<HTMLElement>('*').forEach((el) => {
+    if (el.scrollHeight <= el.clientHeight + 4 || el.clientHeight < window.innerHeight * 0.45 || !el.offsetParent) return;
+    const oy = getComputedStyle(el).overflowY;
+    if (oy !== 'auto' && oy !== 'scroll') return;
+    if (!best || el.clientHeight > best.clientHeight) best = el;
+  });
+  return best;
+}
+
 function onScroll(e: Event) {
   const t = e.target as HTMLElement | null;
   if (!t || t.nodeType !== 1) return;
@@ -105,6 +124,7 @@ function onScroll(e: Event) {
   if (t.clientHeight < window.innerHeight * 0.45 || t.scrollHeight <= t.clientHeight + 4) return;
   if (t.closest('[aria-modal="true"]')) return;
   pageScrollY.value = t.scrollTop;
+  if (currentPath) scrollMemory.set(currentPath, t.scrollTop);
 }
 
 export function installPolish() {
@@ -142,7 +162,18 @@ export function installPolish() {
         batches.set(p, list);
       });
     }
-    batches.forEach((added, parent) => { if (added.length >= 3) stagger(parent, added); });
+    batches.forEach((added, parent) => {
+      if (added.length >= 3) { stagger(parent, added); return; }
+      // A card that turns up on its own (data just loaded) fades in instead
+      // of popping in (the Owner, 19 Dec 2026: "no jumps").
+      const vw = window.innerWidth;
+      added.forEach((el) => {
+        if (typeof el.animate !== 'function') return;
+        const r = el.getBoundingClientRect();
+        if (r.height < 48 || r.width < vw * 0.6 || r.top > window.innerHeight || r.bottom < 0) return;
+        el.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 240, easing: 'ease-out' });
+      });
+    });
   });
   const start = () => obs.observe(document.body, { childList: true, subtree: true, characterData: true, characterDataOldValue: true });
   if (document.body) start(); else document.addEventListener('DOMContentLoaded', start);
