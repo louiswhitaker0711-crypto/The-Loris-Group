@@ -34,6 +34,7 @@ const ROUTE_TITLES: Record<string, [string, IconName]> = {
   areas: ['Area history', 'map-outline'],
   area: ['Area', 'location-outline'],
   'sector-map': ['Sector map', 'map-outline'],
+  'sector-orient': ['Your area', 'map-outline'],
   'my-sector': ['Sector', 'people-circle-outline'],
   'sector-day': ['Sector', 'people-circle-outline'],
   'sector-plan': ['Plan sectors', 'compass-outline'],
