@@ -1394,12 +1394,13 @@ export default function HomeScreen() {
   // Streamlined (the Owner, 18 Dec 2026): in the field just coaching today,
   // your map and your day; every sector's set-ups fold into More, Live ops
   // is off Home (it has its own screen).
+  // The map above the coaching card (the Owner, 19 Dec 2026).
   const coachField = (
     <>
+      <HomeAreaMap />
       <CoachingTodayCard />
       <ResetBoardCard />
       {pSectorPrompt}
-      <HomeAreaMap />
       <MyDayCard />
     </>
   );
@@ -1454,10 +1455,10 @@ export default function HomeScreen() {
   const todayCoach = inMorning && !inField ? coachMorning : inMeeting && !inField ? coachMeeting
     : fieldLayout ? <>{coachField}{!inField && coachPlanning}</> : inBreakdown ? coachBreakdown : (
     <>
+      <HomeAreaMap />
       <CoachingTodayCard />
       {pSectorPrompt}
       {coachPlanning}
-      <HomeAreaMap />
       <MyDayCard />
       <SectorSetupsCard />
     </>

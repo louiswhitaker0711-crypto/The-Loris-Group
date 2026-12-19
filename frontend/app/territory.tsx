@@ -20,7 +20,7 @@ import { useAuth } from '../src/auth/AuthContext';
 import { toast } from '../src/utils/toast';
 import { showAlert } from '../src/utils/showAlert';
 import { APP_LOCALE } from '../src/utils/appTime';
-import { loadLeaflet, OSM_TILES, OSM_ATTRIBUTION, esc } from '../src/utils/leaflet';
+import { loadLeaflet, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION, esc } from '../src/utils/leaflet';
 
 // Acwyre's own map colours, so the layers look the way they do in their file.
 const LAYERS = [
@@ -226,7 +226,7 @@ function BigMap({ s, c }: { s: any; c: any }) {
       const el = box.current as unknown as HTMLElement | null;
       if (dead || !el || map.current) return;
       const m = L.map(el, { scrollWheelZoom: true, preferCanvas: true }).setView([53.7, -1.6], 8);
-      L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
+      L.tileLayer(OSM_TILES, { ...OSM_TILE_OPTS, attribution: OSM_ATTRIBUTION }).addTo(m);
       for (const l of LAYERS) groups.current[l.key] = L.layerGroup();
       map.current = m;
       setTimeout(() => m.invalidateSize(), 200);

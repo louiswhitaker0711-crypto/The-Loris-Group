@@ -13,7 +13,7 @@ import { View, Text, Platform, StyleSheet } from 'react-native';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { apiService } from '../../api/client';
 import { APP_LOCALE } from '../../utils/appTime';
-import { loadLeaflet, placePostcode, OSM_TILES } from '../../utils/leaflet';
+import { loadLeaflet, placePostcode, OSM_TILES, OSM_TILE_OPTS } from '../../utils/leaflet';
 
 type Spot = { lat: number; lng: number; zoom: number };
 
@@ -56,7 +56,7 @@ export default function PostcodeMiniMap({ postcode, height = 140, marked = false
         map.current = marked
           ? L.map(el, { zoomControl: true, attributionControl: false, scrollWheelZoom: false, dragging: true, doubleClickZoom: true, tap: true })
           : L.map(el, { zoomControl: false, attributionControl: false, scrollWheelZoom: false, dragging: false, doubleClickZoom: false });
-        L.tileLayer(OSM_TILES, { maxZoom: 19 }).addTo(map.current);
+        L.tileLayer(OSM_TILES, OSM_TILE_OPTS).addTo(map.current);
         if (marked) {
           layers.current = { shape: L.layerGroup().addTo(map.current), worked: L.layerGroup().addTo(map.current) };
           // Worked streets for whatever's in view, refreshed as the map moves.

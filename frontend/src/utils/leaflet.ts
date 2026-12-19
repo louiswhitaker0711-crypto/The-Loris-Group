@@ -14,6 +14,10 @@ export function loadLeaflet(): Promise<any> {
     css.rel = 'stylesheet';
     css.href = '/vendor/leaflet/leaflet.css';
     css.onload = one;
+    // A map-coloured background behind tiles still loading, not white.
+    const bg = document.createElement('style');
+    bg.textContent = '.leaflet-container{background:#e8e6e1}.leaflet-tile-container img{background:#e8e6e1}';
+    document.head.appendChild(bg);
     css.onerror = one;            // works without its styles, just less tidy
     document.head.appendChild(css);
     const js = document.createElement('script');
@@ -26,6 +30,9 @@ export function loadLeaflet(): Promise<any> {
 }
 
 export const OSM_TILES = 'https://tile.openstreetmap.org/{z}/{x}/{y}.png';
+/** Tile options for every map: keep the tiles round the edge, so zooming and
+ *  panning don't flash white squares while new ones load (the Owner, 19 Dec 2026). */
+export const OSM_TILE_OPTS = { maxZoom: 19, keepBuffer: 6, updateWhenZooming: false, updateWhenIdle: false };
 export const OSM_ATTRIBUTION = '© <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors';
 
 /** Where a postcode is (postcodes.io, open data): full postcode, else district. */

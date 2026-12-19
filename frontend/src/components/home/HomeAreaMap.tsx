@@ -11,7 +11,7 @@ import { router } from 'expo-router';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { apiService } from '../../api/client';
 import { todayISO } from '../../utils/calendarDates';
-import { loadLeaflet, OSM_TILES, OSM_ATTRIBUTION } from '../../utils/leaflet';
+import { loadLeaflet, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION } from '../../utils/leaflet';
 import { hopHex, hopLabel } from '../../utils/hopColours';
 import { setDeco, decoFor, isDeco } from '../../utils/mapDeco';
 
@@ -59,7 +59,7 @@ export default function HomeAreaMap() {
       const b0 = bounds();
       if (!b0) return;
       m.fitBounds(b0, { padding: [18, 18], maxZoom: 17 });
-      L.tileLayer(OSM_TILES, { maxZoom: 19, attribution: OSM_ATTRIBUTION }).addTo(m);
+      L.tileLayer(OSM_TILES, { ...OSM_TILE_OPTS, attribution: OSM_ATTRIBUTION }).addTo(m);
       if (outline) outline.addTo(m);
       const order = (mk: any) => (mk.other ? -1 : mk.status === 'plan' ? 0 : mk.status === 'requested' ? 1 : mk.status === 'draft' ? 2 : 3);
       const styleOf: Record<string, any> = {};
