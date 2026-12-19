@@ -1581,7 +1581,7 @@ async def trigger_weekly_bulletin_push(request: Request):
             str(u["_id"]),
             title="📊 Weekly bulletins ready",
             body="Tap to share last week's Sign-ups + Team bulletins to WhatsApp.",
-            data={"type": "weekly_bulletins", "url": "/weekly-share"},
+            data={"type": "weekly_bulletins", "url": "/bulletin"},
         )
         sent += 1
 

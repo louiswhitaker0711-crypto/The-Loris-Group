@@ -26,7 +26,6 @@ import { useActiveOffice } from '../../src/office/ActiveOfficeContext';
 import OfficeToggle from '../../src/components/ui/OfficeToggle';
 import TeamMapView, { type TeamMapNode } from '../../src/components/spider/TeamMapView';
 import PerformanceHub from '../../src/components/hub/PerformanceHub';
-import FieldInsights from '../../src/components/insights/FieldInsights';
 // The Bells board (weekly sign-ups), shown here as the third section. It is
 // the same screen as /bells.
 import BellsBoard from '../bells';
@@ -239,12 +238,6 @@ export default function HiresScreen() {
   }, [hires]);
 
   // Segment items for the sliding view toggle (labels/testIDs unchanged).
-  // The Timeline is built from OwnerIQ's door logs: hidden while it's off.
-  const { data: oiqSwitch } = useQuery({
-    queryKey: ['owneriq-switch'], queryFn: () => apiService.getOwnerIQSwitch().then((r) => r.data), staleTime: 10 * 60 * 1000, retry: false,
-  });
-  const oiqOn = !!oiqSwitch?.on;
-  useEffect(() => { if (!oiqOn && viewMode === 'timeline') setViewMode('bells'); }, [oiqOn, viewMode]);
   const viewSegments = useMemo<PillTab[]>(() => {
     // Was the Performance Hub: now just Bells, with the spider beside it.
     // Performance and Sectors came off (a name on Bells opens their page;
@@ -252,10 +245,9 @@ export default function HiresScreen() {
     const items: PillTab[] = [
       { key: 'bells', label: 'Bells', testID: 'hires-view-bells' },
       { key: 'spider', label: 'Spider', testID: 'hires-view-spider' },
-      ...(oiqOn ? [{ key: 'timeline', label: 'Timeline', testID: 'hires-view-timeline' }] : []),
     ];
     return items;
-  }, [oiqOn]);
+  }, []);
 
   // Orientation mass-grader nudge — today's Day-1/Day-2 cohort still ungraded.
   // Backup entry point for the 6 PM push; hides silently on empty/error.
@@ -721,14 +713,6 @@ export default function HiresScreen() {
           // a Coach opens the COD screen of someone they coach.
           onOpenPerson={(id) => router.push((isAdmin || user?.coach_plus ? `/person/${id}` : `/leader/trainee/${id}`) as never)}
           onBadges={isAdmin || (user?.role === 'leader' && user?.coach_plus) ? (usesExternalBadgeMaker ? openBadgeMaker : () => router.push('/badges' as never)) : undefined}
-        />
-      ) : viewMode === 'timeline' ? (
-        /* ==================== TIMELINE (sign-ups hour by hour, patterns) ==================== */
-        <FieldInsights
-          bottomPad={tabBarClearance + 24}
-          // Same rule as the hub: Admins and Coach+ open the person's page, a
-          // Coach opens the COD screen of someone they coach.
-          onOpenPerson={(id) => router.push((isAdmin || user?.coach_plus ? `/person/${id}` : `/leader/trainee/${id}`) as never)}
         />
       ) : viewMode === 'bells' ? (
         /* ==================== BELLS (weekly sign-ups board) ==================== */

@@ -429,9 +429,6 @@ export default function MyProgressScreen() {
                 {salesPathQ.data?.content?.long_game_body ||
                   "Nobody is good at this in week one — that's why you get a 30-day ramp-up. Stay consistent and you'll be earning steady money. Keep training after that and it goes a lot higher. One bad day or week means nothing. Keep going."}
               </Text>
-              <Text style={styles.longGameLink} onPress={() => router.push('/sales-path-intro' as never)}>
-                How the Sales Path works →
-              </Text>
               <Text style={styles.longGameLink} onPress={() => router.replace('/(tabs)/progress' as never)}>
                 See your Sales Proficiency ladder on the COD tab →
               </Text>

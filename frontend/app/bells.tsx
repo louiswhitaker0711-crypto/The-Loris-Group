@@ -106,30 +106,6 @@ function BellsScreen() {
   // whole screen follows the toggle.
   const { officeId } = useActiveOffice();
   // Every week so far as one Excel file (a tab per week). Admins only.
-  const [exporting, setExporting] = useState(false);
-  const exportExcel = async () => {
-    if (Platform.OS !== 'web' || typeof document === 'undefined') {
-      toast.info('Export from the app in a browser or the installed web app.');
-      return;
-    }
-    setExporting(true);
-    try {
-      const r = await apiService.exportBells(officeId || undefined);
-      const url = URL.createObjectURL(r.data as Blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = `bells-${new Date().toISOString().slice(0, 10)}.xlsx`;
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      setTimeout(() => URL.revokeObjectURL(url), 10_000);
-      toast.success('Bells exported');
-    } catch (e: any) {
-      toast.error('Could not export Bells. Try again.');
-    } finally {
-      setExporting(false);
-    }
-  };
   const { scrollY, onScroll } = useParallaxScroll();
 
   const list = useQuery({

@@ -333,11 +333,6 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
       </ScrollView>
 
       <View style={[s.foot, rail && { alignItems: 'center', paddingHorizontal: 6 }]}>
-        <NavRow
-          item={{ id: '__customise', label: 'Customise', longLabel: 'Choose and order your sidebar', icon: 'options-outline', kind: 'route', target: '/customize-tabs', visibleFor: [], defaultVisibleByRole: {} }}
-          rail={rail}
-          active={false}
-        />
         <Pressable
           onPress={() => go(hrefOf(PROFILE_ITEM))}
           style={(st: any) => [s.me, rail && s.meRail, activeId === 'profile' && { backgroundColor: C.activeBg }, st.hovered && { backgroundColor: C.hover }]}

@@ -864,7 +864,7 @@ async def sector_leader_nudges(slot: str, iso: str) -> int:
                  "hit": (live.get(m) or {}).get("hit") or 0} for m in sec.get("member_ids") or [] if m in names]
         title, body = sector_nudge_text(sec.get("goal"), rows, slot)
         try:
-            await send_push_to_user(sec["leader_id"], title, body, {"type": "field_nudge", "url": "/sectors"})
+            await send_push_to_user(sec["leader_id"], title, body, {"type": "field_nudge", "url": "/my-sector"})
             sent += 1
         except Exception as ex:
             logger.warning("sector nudge failed for %s: %s", sec.get("leader_id"), ex)

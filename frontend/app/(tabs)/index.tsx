@@ -35,7 +35,6 @@ import { usePullToRefresh } from '../../src/components/ui/PullRefresh';
 import { AnimatedNumber } from '../../src/components/ui/AnimatedNumber';
 import { Skeleton } from '../../src/components/ui/Skeleton';
 import FieldAveragesCard from '../../src/components/home/FieldAveragesCard';
-import FieldIqWeekCard from '../../src/components/home/FieldIqWeekCard';
 import SectorSetupsCard from '../../src/components/home/SectorSetupsCard';
 import HomeAreaMap from '../../src/components/home/HomeAreaMap';
 import MyDayCard from '../../src/components/home/today/MyDayCard';
@@ -64,7 +63,6 @@ import MeetupCard from '../../src/components/home/MeetupCard';
 import PrimetimeNowCard from '../../src/components/home/PrimetimeNowCard';
 import SectorPromptCard from '../../src/components/home/SectorPromptCard';
 import ResetBoardCard from '../../src/components/home/ResetBoardCard';
-import OwnerIQBanner from '../../src/components/home/OwnerIQBanner';
 import { Stagger } from '../../src/components/ui/Reveal';
 import { StreakFlame } from '../../src/components/ui/StreakFlame';
 import { useParallaxScroll } from '../../src/components/ui/Parallax';
@@ -578,29 +576,8 @@ export default function HomeScreen() {
   // Home, piece by piece: today first, the rest under "More".
   const pSectorPrompt = (
     <>
-      {/* Owner only: OwnerIQ needs reconnecting. */}
-      <OwnerIQBanner />
       {/* ── Sector set-up / breakdown prompt during field time ── */}
       <SectorPromptCard />
-
-    </>
-  );
-  const pStartHere = (
-    <>
-      {/* ── Trainee: Start Here banner ── */}
-      {isTrainee && (
-        <GlowButton breathe onPress={() => router.push('/onboarding')} style={styles.startHereCard} testID="home-start-here">
-          <View style={{ flex: 1 }}>
-            <Text style={styles.startHereTitle}>Start Here</Text>
-            <Text style={styles.startHereSub}>
-              Your first weeks, how pay works, who to contact — all in one place.
-            </Text>
-          </View>
-          <View style={styles.startHereArrow}>
-            <Ionicons name="arrow-forward" size={18} color="#fff" />
-          </View>
-        </GlowButton>
-      )}
 
     </>
   );
@@ -777,15 +754,6 @@ export default function HomeScreen() {
                     : 'Top of the ladder. Keep setting the standard.'}
               </Text>
             )}
-            <TouchableOpacity
-              onPress={() => router.push('/sales-path-intro' as any)}
-              hitSlop={{ top: 6, bottom: 6 }}
-              style={{ marginTop: 8 }}
-            >
-              <Text style={{ fontSize: 13, fontWeight: '700', color: colors.primary }}>
-                New here? How the path works →
-              </Text>
-            </TouchableOpacity>
           </DepthCard>
           </PressableScale>
         );
@@ -982,32 +950,6 @@ export default function HomeScreen() {
           </GlowButton>
         );
       })()}
-
-    </>
-  );
-  const pBulletins = (
-    <>
-      {/* ── Leader: ready-to-go countrywide weekly bulletins ── */}
-      {isLeader && (
-        <GlowButton
-          tone="green"
-          sheen={false}
-          style={styles.plannerHero}
-          onPress={() => router.push('/weekly-share')}
-          testID="home-countrywide-bulletins"
-        >
-          <View style={styles.plannerHeroIcon}>
-            <Ionicons name="trophy" size={22} color="#fff" />
-          </View>
-          <View style={{ flex: 1 }}>
-            <Text style={styles.plannerHeroTitle}>Countrywide bulletins</Text>
-            <Text style={styles.plannerHeroSub}>
-              Last week’s sign-ups and top 5 Teams — ready to view or share
-            </Text>
-          </View>
-          <Ionicons name="chevron-forward" size={18} color="rgba(255,255,255,0.85)" />
-        </GlowButton>
-      )}
 
     </>
   );
@@ -1524,14 +1466,12 @@ export default function HomeScreen() {
     <>
       {fieldLayout && <SectorSetupsCard />}
       {inField && coachPlanning}
-      <FieldIqWeekCard />
       {(isAdmin || isLeader) && <FieldAveragesCard />}
       {pSalesPath}
       {pChecklist}
       {pPulse}
       {!(isAdmin && isPlanningSunday) && pWeeklyPlans}
       {pBreakdown}
-      {pBulletins}
     </>
   );
   const baField = (
@@ -1547,7 +1487,6 @@ export default function HomeScreen() {
   const baPlanning = (
     <>
       {nextPending && <NewStartTodayHero day={nextPending.day_number} target={todayTarget} coach={coachName} />}
-      {pStartHere}
       <CodCalendarCard compact />
       <LearnTodayCard stage={codStage || 1} />
       {pPlanner}
@@ -1578,7 +1517,6 @@ export default function HomeScreen() {
       {inField && baPlanning}
       {pJourney}
       {pSalesPath}
-      <FieldIqWeekCard />
     </>
   );
   const todayBlock = isTrainee ? todayBA : todayCoach;
@@ -1769,16 +1707,6 @@ export default function HomeScreen() {
         </>
       )}
 
-      {/* ── Non-trainee: onboarding hub shortcut ── */}
-      {!isTrainee && (
-        <TouchableOpacity style={styles.footerLink} onPress={() => router.push('/onboarding')} testID="home-onboarding-link">
-          <Ionicons name="sparkles-outline" size={15} color={colors.primary} />
-          <Text style={styles.footerLinkText}>
-            {isAdmin ? 'Preview & edit the new-starter onboarding hub' : 'See the new-starter onboarding hub'}
-          </Text>
-          <Ionicons name="chevron-forward" size={14} color={colors.primary} />
-        </TouchableOpacity>
-      )}
       </View>
     </ScrollView>
     </View>

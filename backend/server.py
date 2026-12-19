@@ -971,7 +971,7 @@ async def _startup_work():
                         str(u["_id"]),
                         title="📣 Bulletins are ready",
                         body="Tap to generate & share last week's bulletins",
-                        data={"type": "weekly_bulletins", "url": "/share-bulletins"},
+                        data={"type": "weekly_bulletins", "url": "/bulletin"},
                     )
                     sent += 1
                 logger.info(f"weekly_bulletin_push: notified {sent} admin(s)")

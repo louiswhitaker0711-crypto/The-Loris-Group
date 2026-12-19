@@ -363,8 +363,7 @@ export default function TraineeProgressScreen() {
             devSteps={devSteps}
             salesSteps={salesStepsFrom(salesPathQ.data.path, salesPathQ.data.meta)}
             devNext={devNext}
-            salesNext={salesNextFrom(salesPathQ.data.path, salesPathQ.data.meta,
-              () => router.push('/sales-path-intro' as any))}
+            salesNext={salesNextFrom(salesPathQ.data.path, salesPathQ.data.meta)}
             scrollY={scrollY}
             // Full-bleed ink block (spec §1): 16 cancels the ScrollView's
             // content padding so the block runs edge to edge. The leadership

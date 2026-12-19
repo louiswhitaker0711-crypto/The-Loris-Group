@@ -272,16 +272,6 @@ export function SalesPathPanel({ path, meta, viewerIsCoach, viewerIsAdmin, targe
         {content?.arc_line || 'Getting good takes a few weeks. Getting great takes months — and pays a lot more.'}
       </Text>
       <Text style={styles.arcLevel}>{arcFor(level)}</Text>
-      <TouchableOpacity
-        onPress={() => router.push('/sales-path-intro' as never)}
-        style={styles.introLink}
-        hitSlop={{ top: 6, bottom: 6 }}
-      >
-        <LinearGradient colors={GRADIENT} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={styles.introLinkWell}>
-          <Ionicons name="information-circle-outline" size={13} color="#fff" />
-        </LinearGradient>
-        <Text style={styles.introLinkText}>How the Sales Path works</Text>
-      </TouchableOpacity>
 
       {/* Current form — plain numbers, no analytics-speak. */}
       <View style={styles.formGrid}>

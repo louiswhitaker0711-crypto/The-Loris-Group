@@ -183,7 +183,7 @@ function RootNavigator() {
           // Monday 9am — honour the push's target (the one-tap
           // generate-and-share screen); /weekly-share stays reachable for
           // pushes sent before the retarget.
-          router.push((String(data?.url || '') || '/share-bulletins') as never);
+          router.push((String(data?.url || '') || '/') as never);
         } else if (type === 'grading_reminder') {
           // Bell-triggered assessment nag — Home hosts the grading queue
           router.push('/(tabs)');
@@ -267,7 +267,6 @@ function RootNavigator() {
       <Stack.Screen name="login" options={{ headerShown: false }} />
       <Stack.Screen name="verify-email" options={{ headerShown: false }} />
       <Stack.Screen name="change-password" options={{ headerShown: false, animation: 'none' }} />
-      <Stack.Screen name="onboarding" options={{ headerShown: true, title: 'Start Here', headerBackTitle: 'Back' }} />
       <Stack.Screen name="badges" options={{ headerShown: true, title: 'Badges', headerLeft: () => null, headerBackVisible: false, animation: 'none' }} />
       <Stack.Screen name="module/[id]" options={{ headerShown: true, title: 'Module', headerBackTitle: 'Back' }} />
       <Stack.Screen name="leadership" options={{ headerShown: true, title: 'My Progress', headerLeft: () => null, headerBackVisible: false, animation: 'none' }} />
@@ -275,9 +274,6 @@ function RootNavigator() {
       <Stack.Screen name="bells" options={{ headerShown: true, title: 'Bells', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="field-kpis" options={{ headerShown: true, title: 'Field KPIs', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="assessments" options={{ headerShown: true, title: 'My Progress', headerLeft: () => null, headerBackVisible: false, animation: 'none' }} />
-      <Stack.Screen name="report" options={{ headerShown: true, title: 'AI Report', headerBackTitle: 'Back' }} />
-      <Stack.Screen name="owneriq-admin" options={{ headerShown: true, title: 'OwnerIQ Sync', headerBackTitle: 'Back' }} />
-      <Stack.Screen name="live-ops" options={{ headerShown: true, title: 'Live Operations', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="my-sector" options={{ headerShown: true, title: 'Sector', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-day" options={{ headerShown: true, title: 'Sector', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-map" options={{ headerShown: true, title: 'Sector map', ...MASTHEAD_COMPACT }} />
@@ -285,31 +281,21 @@ function RootNavigator() {
       <Stack.Screen name="bas" options={{ headerShown: true, title: 'BAs', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-recap" options={{ headerShown: true, title: 'Sector recap', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="academy/[day]" options={{ headerShown: true, title: 'BA Academy', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="owneriq-connect" options={{ headerShown: true, title: 'OwnerIQ', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="owneriq-import" options={{ headerShown: true, title: 'Add from OwnerIQ', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="rollcall-import" options={{ headerShown: true, title: 'Import roll call', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="territory" options={{ headerShown: true, title: 'Territory', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="quality" options={{ headerShown: true, title: 'Quality', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="live-sector" options={{ headerShown: true, title: 'Sector', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="person/[id]" options={{ headerShown: true, title: 'Person', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="live-ba" options={{ headerShown: true, title: 'BA', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="monthly-planner" options={{ headerShown: true, title: 'Monthly Planner', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="monthly-planner-team" options={{ headerShown: true, title: 'Team Planner', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="weekly-planner" options={{ headerShown: true, title: 'Weekly Planner', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="ba-week" options={{ headerShown: true, title: 'My Week', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="absence-approvals" options={{ headerShown: true, title: 'Absence Approvals', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="weekly-review" options={{ headerShown: true, title: 'Weekly Review', headerBackTitle: 'Back' }} />
       <Stack.Screen name="coaching" options={{ headerShown: false, animation: 'none' }} />
       <Stack.Screen name="product-knowledge" options={{ headerShown: false, animation: 'none' }} />
-      <Stack.Screen name="customize-tabs" options={{ headerShown: false }} />
       <Stack.Screen name="notifications" options={{ headerShown: false }} />
-      <Stack.Screen name="weekly-share" options={{ headerShown: false }} />
-      <Stack.Screen name="share-bulletins" options={{ headerShown: false }} />
       <Stack.Screen name="new-hire/[id]" options={{ title: 'New Starter Details', presentation: 'card' }} />
       <Stack.Screen name="assessment/[id]" options={{ title: 'Daily Assessment', presentation: 'card' }} />
       <Stack.Screen name="day/[id]" options={{ headerShown: false, presentation: 'card' }} />
       <Stack.Screen name="cod/[id]" options={{ headerShown: false, presentation: 'card' }} />
-      <Stack.Screen name="checklist/[id]" options={{ title: 'Skill Grading', presentation: 'card' }} />
       <Stack.Screen name="orientation-grading" options={{ headerShown: false }} />
       <Stack.Screen name="add-hire" options={{ title: 'Add New Starter', presentation: 'modal' }} />
       <Stack.Screen name="public/bells/[office]" options={{ headerShown: false }} />
