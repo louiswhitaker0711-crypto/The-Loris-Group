@@ -1696,6 +1696,13 @@ export const apiService = {
   coachingImpactQuizSubmit: (impactId: string, data: { quiz_id: string; answers: Record<string, number> }) =>
     api.post(`/coaching/impacts/${impactId}/quiz/submit`, data),
   coachingImpactQuizState: () => api.get('/coaching/impacts/quiz-state'),
+  // Getting the useful tools used (the Owner, 19 Dec 2026).
+  impactOpened: (impactId: string) => api.post(`/coaching/impacts/${impactId}/opened`),
+  engagementMe: () => api.get<{ week_ending: string; cod_seen_week: number; cod_seen: { date: string; by_name: string; module_id: string }[];
+    quizzes: { kind: 'focus' | 'impact'; id: string; title: string; href: string }[] }>('/engagement/me'),
+  engagementUsage: (week?: string) => api.get<{ week_ending: string; totals: Record<string, number>;
+    people: { id: string; name: string; role: string; cod_picked: number; cod_seen: number; cod_marked: number; quizzes: number; impacts_read: number; rungs: number }[];
+    nobody: string[] }>('/engagement/usage', { params: week ? { week } : {} }),
 
   // Leadership Hub — AI Coaching Assistant
   coachingAssistantAsk: (data: { message: string; conversation_id?: string }) =>

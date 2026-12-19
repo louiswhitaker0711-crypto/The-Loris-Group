@@ -37,6 +37,7 @@ import { Impact, ImpactQuiz, CATEGORY_LABEL, LOCAL_PASSED_KEY, stageMeta } from 
 import { parseNotes, chunkForLearn, readMinutes } from '../../src/components/cod/parseNotes';
 import { NotesBlocks } from '../../src/components/cod/NotesBlocks';
 import { QuickCheck } from '../../src/components/cod/QuickCheck';
+import { queryClient } from '../../src/api/queryClient';
 
 const MODE_KEY = 'cg1.cod.readerMode';
 
@@ -100,7 +101,10 @@ export default function CodReaderScreen() {
     apiService.coachingImpactQuiz(impact.id)
       .then(({ data }) => {
         if (!alive) return;
-        setQuiz(data?.quiz_id && Array.isArray(data?.questions) && data.questions.length ? data : null);
+        const ok = !!(data?.quiz_id && Array.isArray(data?.questions) && data.questions.length);
+        setQuiz(ok ? data : null);
+        // Opened with questions to answer: they wait in Needs you until passed.
+        if (ok) apiService.impactOpened(impact.id).then(() => queryClient.invalidateQueries({ queryKey: ['engagement-me'] })).catch(() => {});
       })
       .catch(() => { if (alive) setQuiz(null); });
     return () => { alive = false; };
@@ -130,6 +134,7 @@ export default function CodReaderScreen() {
       })
       .catch(() => {});
     recordLearningActivity().catch(() => {});
+    setTimeout(() => queryClient.invalidateQueries({ queryKey: ['engagement-me'] }), 800);
   }, [impactId]);
 
   // ── Parse once ───────────────────────────────────────────────────────────

@@ -7,7 +7,9 @@
  * Rows (in this order): days to grade, follow-ups due (opens the list to
  * tick in place), plan your week (BA), quality report to import (Admin),
  * this week's quality is in, the weekly review (Admin), COD checks asked
- * for, this week's COD focus (Stage 2–3). The queries are the same ones the
+ * for, this week's COD focus (Stage 2–3), then quick questions waiting
+ * (an impact you opened, or your COD focus, not passed yet; the Owner,
+ * 19 Dec 2026). The queries are the same ones the
  * old cards used, so nothing is fetched twice.
  */
 import React, { useMemo, useState } from 'react';
@@ -57,6 +59,8 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
     enabled: isAdmin, staleTime: 30 * 60 * 1000, retry: false });
   const cod = useQuery({ queryKey: ['cod-focus-me', ''], queryFn: () => apiService.getCodFocusMe().then((r) => r.data),
     retry: false, enabled: showCod && !isViewer });
+  const eng = useQuery({ queryKey: ['engagement-me'], queryFn: () => apiService.engagementMe().then((r) => r.data),
+    retry: false, enabled: !isViewer, staleTime: 2 * 60_000 });
 
   const rows: Row[] = [];
   if (toGrade > 0) rows.push({ key: 'grade', icon: 'school-outline', urgent: true,
@@ -79,6 +83,14 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
       ? { key: 'cod', icon: 'flag-outline', title: `COD this week: ${focus.topic}`, sub: (cod.data.next as any)?.text || undefined, go: `/module/${focus.module_id}` }
       : { key: 'cod', icon: 'flag-outline', urgent: true, title: 'Pick your COD focus for the week', go: isBA ? '/ba-week' : '/(tabs)/progress' });
   }
+  // Quick questions waiting: the COD focus one rides on its row above.
+  const quizzes = eng.data?.quizzes || [];
+  const focusQuiz = quizzes.find((q) => q.kind === 'focus');
+  const codRow = rows.find((r) => r.key === 'cod');
+  if (focusQuiz && codRow && codRow.go === focusQuiz.href) codRow.sub = '3 quick questions waiting';
+  else if (focusQuiz) rows.push({ key: 'quiz-focus', icon: 'help-circle-outline', title: `3 quick questions: ${focusQuiz.title}`, go: focusQuiz.href });
+  quizzes.filter((q) => q.kind === 'impact').forEach((q) => rows.push({ key: `quiz-${q.id}`, icon: 'help-circle-outline',
+    title: `3 quick questions: ${q.title}`, sub: 'From the impact you read', go: q.href }));
   if (!rows.length) return null;
   const shown = all ? rows : rows.slice(0, 3);
 

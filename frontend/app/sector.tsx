@@ -776,29 +776,58 @@ function Cod2Know({ p, onSaved, s, c }: any) {
   );
 }
 
-/** At the breakdown: was today's COD item seen in the field? */
+/** At the breakdown: was today's COD item seen in the field? Asked as a
+ *  straight question with Yes / Not today (the Owner, 19 Dec 2026), so it
+ *  gets answered rather than skipped. Not today is only remembered on this
+ *  phone; Yes records it and counts on their COD. */
 function CodObserved({ p, date, canMark, onSaved, s, c }: any) {
   const [busy, setBusy] = useState(false);
+  const skipKey = `loris.codSkip.${p.user_id}.${date}`;
+  const [skipped, setSkipped] = useState(() => { try { return typeof localStorage !== 'undefined' && localStorage.getItem(skipKey) === '1'; } catch { return false; } });
   const pick: CodItem | null = p.cod?.pick || null;
   if (!pick) return null;
   const seen = p.cod?.observed;
-  const toggle = async () => {
+  const first = String(p.user_name || '').split(' ')[0] || 'them';
+  const mark = async (done: boolean) => {
     setBusy(true);
-    try { await apiService.markCodObserved(p.user_id, date, !seen); onSaved(); }
+    try { await apiService.markCodObserved(p.user_id, date, done); onSaved(); }
     catch (e) { showAlert('Could not save', errText(e, 'Try again.')); }
     finally { setBusy(false); }
   };
+  const notToday = (v: boolean) => {
+    setSkipped(v);
+    try { if (v) localStorage.setItem(skipKey, '1'); else localStorage.removeItem(skipKey); } catch { /* private mode */ }
+  };
+  const answered = !!seen || skipped;
   return (
-    <View style={[s.hint, { alignItems: 'flex-start' }]}>
-      <Ionicons name={seen ? 'checkmark-circle' : 'school-outline'} size={16} color={seen ? c.green : c.primary} />
-      <View style={{ flex: 1, gap: 4 }}>
-        <Text style={[s.ghostText, { color: c.text }]}>Today's COD: {pick.topic}</Text>
-        <Text style={s.muted}>{seen ? `Seen in the field by ${seen.by_name} · ${shortDate(seen.date)}` : canMark ? 'Did you see them do it?' : 'The sector leader or a Coach marks this.'}</Text>
+    <View style={[s.hint, { alignItems: 'flex-start', borderWidth: answered ? 0 : 1, borderColor: c.primary }]} testID="bd-cod-question">
+      <Ionicons name={seen ? 'checkmark-circle' : 'school-outline'} size={18} color={seen ? c.green : c.primary} />
+      <View style={{ flex: 1, gap: 6 }}>
+        <Text style={[s.ghostText, { color: c.text }]}>
+          {seen ? `${first} was seen doing their COD: ${pick.topic}` : skipped ? `COD not seen today: ${pick.topic}` : `Did you see ${first} do their COD today? ${pick.topic}`}
+        </Text>
+        {seen ? <Text style={s.muted}>Marked by {seen.by_name} · {shortDate(seen.date)}</Text>
+          : !canMark ? <Text style={s.muted}>The sector leader or a Coach answers this.</Text> : null}
+        {!seen && canMark && !skipped && (
+          <HelpTip id="bd-cod-question-why" style={s.muted}>Yes counts on their COD screen ("seen doing it"), so they know the work showed on the doors. Only say yes if you actually saw it.</HelpTip>
+        )}
         {canMark && (
-          <Pressable onPress={toggle} disabled={busy} style={[s.chip, seen ? null : s.chipOn, { alignSelf: 'flex-start' }]} accessibilityRole="button" testID="bd-cod-observed">
-            {busy ? <ActivityIndicator size="small" color={seen ? c.primary : c.onPrimary} />
-              : <Text style={[s.chipText, !seen && { color: c.onPrimary }]}>{seen ? 'Undo' : 'Seen doing it'}</Text>}
-          </Pressable>
+          <View style={{ flexDirection: 'row', gap: 8 }}>
+            {seen || skipped ? (
+              <Pressable onPress={() => (seen ? mark(false) : notToday(false))} disabled={busy} style={s.chip} accessibilityRole="button" testID="bd-cod-undo">
+                {busy ? <ActivityIndicator size="small" color={c.primary} /> : <Text style={s.chipText}>Change</Text>}
+              </Pressable>
+            ) : (
+              <>
+                <Pressable onPress={() => mark(true)} disabled={busy} style={[s.chip, s.chipOn]} accessibilityRole="button" testID="bd-cod-observed">
+                  {busy ? <ActivityIndicator size="small" color={c.onPrimary} /> : <Text style={[s.chipText, { color: c.onPrimary }]}>Yes, saw it</Text>}
+                </Pressable>
+                <Pressable onPress={() => notToday(true)} disabled={busy} style={s.chip} accessibilityRole="button" testID="bd-cod-not-today">
+                  <Text style={s.chipText}>Not today</Text>
+                </Pressable>
+              </>
+            )}
+          </View>
         )}
       </View>
     </View>
@@ -968,6 +997,7 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
       {open && (
         <View style={{ gap: 10 }}>
           <CodFocusBanner p={p} s={s} c={c} />
+          <CodObserved p={p} date={date} canMark={canMarkCod} onSaved={onSaved} s={s} c={c} />
           <KpiCheck setup={p.setup} ratios={ratios} metrics={metrics} v={nowVals} s={s} c={c} />
           {!!p.cod_prompt && !!p.week_focus && (
             <>
@@ -976,7 +1006,6 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
                 placeholderTextColor={c.textMuted} style={s.input} maxLength={160} testID="bd-cod-note" />
             </>
           )}
-          <CodObserved p={p} date={date} canMark={canMarkCod} onSaved={onSaved} s={s} c={c} />
           <Cod2Know p={p} onSaved={onSaved} s={s} c={c} />
           <HelpTip id="sector-ask-each-question-and-type" style={s.muted}>Ask each question and type their answer, so they do the talking. Vague answer? Ask "Like what?" until it's specific.</HelpTip>
           {!!p.shadow && (

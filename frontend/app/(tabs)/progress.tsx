@@ -40,6 +40,7 @@ import { TwoLadders, salesNextFrom, salesStepsFrom, LadderStep } from '../../src
 import LeadershipScreen from '../leadership';
 import WeeklyCodFocus from '../../src/components/cod/WeeklyCodFocus';
 import CodCalendarCard from '../../src/components/cod/CodCalendarCard';
+import CodSeenLine from '../../src/components/cod/CodSeenLine';
 
 // ── Stage hero ───────────────────────────────────────────────────────────────
 // The "Ink & Cube" stage header (spec §4 COD): a paper EditorialHero with a
@@ -308,6 +309,7 @@ export default function TraineeProgressScreen() {
     >
       {/* This week's COD focus, picked by their Coach. */}
       <WeeklyCodFocus />
+      <CodSeenLine />
       <View style={{ paddingHorizontal: 12 }}><CodCalendarCard /></View>
       {/* The Cycle (was half of Coaching): the impacts by stage, in COD now. */}
       <TouchableOpacity
