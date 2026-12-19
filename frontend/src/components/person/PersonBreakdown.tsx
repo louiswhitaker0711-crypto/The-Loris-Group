@@ -169,6 +169,15 @@ export function PersonBreakdown({ id }: { id: string }) {
             </View>
           </View>
           <View style={[s.actions, wide && { marginTop: 0, justifyContent: 'flex-end' }]}>
+            {/* Edit everything Admin can, from here (the Owner, 19 Dec 2026): opens
+                just this person's account, as in Admin. */}
+            {(user?.role === 'admin' || !!(user as any)?.is_super_admin) && !(user as any)?.is_viewer && (
+              <Pressable onPress={() => router.push({ pathname: '/(tabs)/admin', params: { person: String(p.id) } } as never)}
+                style={s.btn} accessibilityRole="button" testID="person-edit-account">
+                <Ionicons name="create-outline" size={16} color={P.onLime} />
+                <Text style={s.btnText}>Edit account</Text>
+              </Pressable>
+            )}
             {canBadge && (usesExternalBadgeMaker ? (
             <Pressable onPress={openBadgeMaker} style={s.btn} accessibilityRole="button" testID="person-badge-btn">
               <Ionicons name="open-outline" size={16} color={P.onLime} />
