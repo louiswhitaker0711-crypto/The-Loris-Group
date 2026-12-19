@@ -277,6 +277,8 @@ function RootNavigator() {
       <Stack.Screen name="my-sector" options={{ headerShown: true, title: 'Sector', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-day" options={{ headerShown: true, title: 'Sector', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-map" options={{ headerShown: true, title: 'Sector map', ...MASTHEAD_COMPACT }} />
+      {/* The page draws its own back arrow and "Your area" title. */}
+      <Stack.Screen name="sector-orient" options={{ headerShown: false, title: 'Your area' }} />
       <Stack.Screen name="sector-plan" options={{ headerShown: true, title: 'Plan sectors', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-recap" options={{ headerShown: true, title: 'Sector recap', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="academy/[day]" options={{ headerShown: true, title: 'BA Academy', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
