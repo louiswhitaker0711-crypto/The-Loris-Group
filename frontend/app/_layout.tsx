@@ -38,6 +38,7 @@ import { CenterNoticeHost } from '../src/utils/centerNotice';
 import { BrandedSplash } from '../src/components/BrandedSplash';
 import WebAlertModal from '../src/components/ui/WebAlertModal';
 import { RankUp } from '../src/components/ui/RankUp';
+import { UndoBar } from '../src/utils/undo';
 import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
 
@@ -381,6 +382,7 @@ export default function RootLayout() {
               <TabPrefsProvider>
                 <RootNavigator />
                 <Toaster />
+                <UndoBar />
                 <CenterNoticeHost />
                 <WebAlertModal />
                 <RankUp />

@@ -20,6 +20,7 @@ import { apiService } from '../../../api/client';
 import { useAuth } from '../../../auth/AuthContext';
 import { planDayNow } from '../../../utils/fieldTime';
 import { FollowUpsDueCard } from '../../planner/FollowUps';
+import { Collapse } from '../../ui/Collapse';
 
 const QUALITY_NEW_MS = 7 * 24 * 60 * 60 * 1000;
 
@@ -97,7 +98,7 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
               </View>
               <Ionicons name={r.expand ? (open === r.key ? 'chevron-up' : 'chevron-down') : 'chevron-forward'} size={16} color={c.textMuted} />
             </Pressable>
-            {r.expand && open === r.key && <View style={{ paddingHorizontal: 8 }}>{r.expand}</View>}
+            {!!r.expand && <Collapse open={open === r.key}><View style={{ paddingHorizontal: 8 }}>{r.expand}</View></Collapse>}
           </View>
         ))}
       </View>

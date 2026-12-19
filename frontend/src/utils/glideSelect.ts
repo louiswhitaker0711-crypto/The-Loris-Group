@@ -15,8 +15,8 @@
  *
  * PillTabs / SlidingSegments draw their own gliding tile.
  */
-const SPRING = 'cubic-bezier(.25,1.2,.4,1)';
-const GLIDE_MS = 300;
+const SPRING = 'cubic-bezier(.2,.8,.2,1)'; // eased, no overshoot (the Owner, 19 Dec 2026)
+const GLIDE_MS = 280;
 const WAIT_MS = 700;
 
 type Pending = {

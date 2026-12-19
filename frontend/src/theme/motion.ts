@@ -18,9 +18,12 @@ import { AppState, Platform } from 'react-native';
 import { Easing, cancelAnimation, type SharedValue } from 'react-native-reanimated';
 
 export const MOTION = {
-  spring: { damping: 14, stiffness: 120 },   // entrances
-  snappy: { damping: 16, stiffness: 180 },   // liquid indicator slide
-  settle: { damping: 12 },                   // stretch settle / count-up pop
+  // Calm, never overshooting (the Owner, 19 Dec 2026: "no jumps", high end,
+  // not aggressive): every spring is critically damped. Celebrations keep
+  // their own bouncier springs.
+  spring: { damping: 22, stiffness: 120 },   // entrances
+  snappy: { damping: 27, stiffness: 180 },   // liquid indicator slide
+  settle: { damping: 20 },                   // stretch settle / count-up pop
   easeOut: Easing.out(Easing.cubic),
   sine: Easing.inOut(Easing.sin),
   dur: { fast: 140, base: 360, enter: 420, charge: 900, count: 700, ring: 1100 },

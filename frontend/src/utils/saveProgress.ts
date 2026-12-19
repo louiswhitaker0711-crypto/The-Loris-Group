@@ -29,7 +29,7 @@ const CSS = `
 [${ATTR}="done"]::after{content:'✓';background:#16a34a}
 [${ATTR}="fail"]::after{content:'!';background:#dc2626}
 @keyframes hubSaveFill{from{width:0}to{width:88%}}
-@keyframes hubSaveTick{0%{opacity:0;transform:scale(.7)}16%{opacity:1;transform:scale(1.04)}26%{transform:scale(1)}78%{opacity:1}100%{opacity:0}}
+@keyframes hubSaveTick{0%{opacity:0;transform:scale(.94)}18%{opacity:1;transform:scale(1)}78%{opacity:1}100%{opacity:0}}
 `;
 
 function buttonFrom(target: EventTarget | null): HTMLElement | null {
