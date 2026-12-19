@@ -278,7 +278,6 @@ function RootNavigator() {
       <Stack.Screen name="sector-day" options={{ headerShown: true, title: 'Sector', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-map" options={{ headerShown: true, title: 'Sector map', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-plan" options={{ headerShown: true, title: 'Plan sectors', ...MASTHEAD_COMPACT }} />
-      <Stack.Screen name="bas" options={{ headerShown: true, title: 'BAs', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="sector-recap" options={{ headerShown: true, title: 'Sector recap', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="academy/[day]" options={{ headerShown: true, title: 'BA Academy', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="territory" options={{ headerShown: true, title: 'Territory', headerLeft: () => null, headerBackVisible: false, animation: 'none', ...MASTHEAD_COMPACT }} />
@@ -297,7 +296,6 @@ function RootNavigator() {
       <Stack.Screen name="day/[id]" options={{ headerShown: false, presentation: 'card' }} />
       <Stack.Screen name="cod/[id]" options={{ headerShown: false, presentation: 'card' }} />
       <Stack.Screen name="orientation-grading" options={{ headerShown: false }} />
-      <Stack.Screen name="add-hire" options={{ title: 'Add New Starter', presentation: 'modal' }} />
       <Stack.Screen name="public/bells/[office]" options={{ headerShown: false }} />
       <Stack.Screen name="public/join" options={{ headerShown: false }} />
       <Stack.Screen name="public/signup" options={{ headerShown: false }} />
