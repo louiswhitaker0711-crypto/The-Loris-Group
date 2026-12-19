@@ -69,7 +69,6 @@ const ROUTE_TITLES: Record<string, [string, IconName]> = {
   notifications: ['Inbox', 'mail-outline'],
   bulletin: ['Bulletin', 'megaphone-outline'],
   'new-hire': ['New Starter', 'person-add-outline'],
-  'add-hire': ['Add New Starter', 'person-add-outline'],
   day: ['Day', 'today-outline'],
   cod: ['COD', 'trending-up-outline'],
   'cod-vetting': ['COD Vetting', 'checkmark-done-outline'],
