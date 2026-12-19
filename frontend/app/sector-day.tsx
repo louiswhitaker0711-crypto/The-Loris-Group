@@ -95,6 +95,12 @@ export default function SectorDayScreen() {
   const mine = sec.leader_id === me || people.some((p) => p.user_id === me);
   const leads = sec.leader_id === me;
   const isToday = date === todayISO();
+  // Set-ups for everyone in the sector: its leader, any Coach in it, or an
+  // Admin (the Owner, 19 Dec 2026). A BA does their own set-up and anyone's breakdown.
+  const role = (user?.role || '').toLowerCase();
+  const setsOthers = mine && (leads || role === 'leader' || role === 'admin');
+  const openSector = (m: 'setup' | 'breakdown', who?: string) =>
+    router.push(`/sector?date=${date}&mode=${m}${who ? `&open=${who}` : ''}` as never);
   const label = new Date(date + 'T12:00:00').toLocaleDateString(APP_LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
 
 
@@ -128,8 +134,22 @@ export default function SectorDayScreen() {
 
       {(mine || isAdmin) && <SectorMap date={date} leaderId={!mine && isAdmin ? sec.leader_id : undefined} height={380} />}
 
+      {mine && (
+        <View style={s.actions}>
+          <Pressable onPress={() => openSector('setup')} style={s.action} accessibilityRole="button" testID="sector-day-setups">
+            <Ionicons name="create-outline" size={18} color={c.primary} />
+            <Text style={s.actionText}>{setsOthers ? 'Everyone’s set-ups' : 'My set-up'}</Text>
+          </Pressable>
+          <Pressable onPress={() => openSector('breakdown')} style={s.action} accessibilityRole="button" testID="sector-day-breakdowns">
+            <Ionicons name="stats-chart-outline" size={18} color={c.primary} />
+            <Text style={s.actionText}>Breakdowns</Text>
+          </Pressable>
+        </View>
+      )}
+
       <View style={s.card}>
         <Text style={s.h}>Set-ups and breakdowns</Text>
+        {setsOthers ? <Text style={s.muted}>Tap someone to do or change their set-up.</Text> : null}
         {people.map((p) => {
           const su = p.setup;
           const b = p.breakdown;
@@ -141,11 +161,12 @@ export default function SectorDayScreen() {
           return (
             <View key={p.user_id} style={s.person}>
               <Text style={[s.name, p.user_id === me && { color: c.primary }]}>{first(p.user_name)}</Text>
-              <View style={{ flex: 1, gap: 4 }}>
+              <Pressable disabled={!(setsOthers || p.user_id === me)} onPress={() => openSector('setup', p.user_id)}
+                style={{ flex: 1, gap: 4 }} accessibilityRole="button" testID={`sector-day-setup-${p.user_id}`}>
                 <Text style={s.line}><Text style={s.tag}>Set-up </Text>{setupBits.length ? setupBits.join(' · ') : 'No set-up yet'}</Text>
                 {b ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>{bdBits.join(' · ')}</Text>
                   : sec.breakdown_posted_at || !isToday ? <Text style={s.line}><Text style={s.tag}>Breakdown </Text>Not done</Text> : null}
-              </View>
+              </Pressable>
               {leads && isToday && !sec.map_saved_at && p.user_id !== me && (
                 (sec.mark_requests || []).includes(p.user_id)
                   ? <Text style={s.asked}>🗺️ Asked to mark off</Text>

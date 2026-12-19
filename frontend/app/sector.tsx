@@ -132,12 +132,13 @@ export default function SectorScreen() {
   const s = useMemo(() => styles(c), [c]);
   const insets = useSafeAreaInsets();
   const kb = useKeyboardInset();
-  const params = useLocalSearchParams<{ mode?: string; start?: string; date?: string; who?: string }>();
+  const params = useLocalSearchParams<{ mode?: string; start?: string; date?: string; who?: string; open?: string }>();
   const [mode, setMode] = useState<Mode>(params.mode === 'breakdown' ? 'breakdown' : 'setup');
   const today = todayISO();
   // Opened from a sector on the Sector tab: that day.
   const [date, setDate] = useState(params.date && /^\d{4}-\d{2}-\d{2}$/.test(params.date) ? params.date : today);
-  const [open, setOpen] = useState<string | null>(null);
+  // Opened on one person from the sector page (tap their name).
+  const [open, setOpen] = useState<string | null>(params.open || null);
   // An Admin can open anyone's set-up or breakdown on its own (the Owner, 12 Nov 2026).
   const [who, setWho] = useState<string | null>(params.who || null);
   const q = useQuery({ queryKey: ['sector-day', date, who], queryFn: () => apiService.getSectorDay(date, who).then((r) => r.data) });
