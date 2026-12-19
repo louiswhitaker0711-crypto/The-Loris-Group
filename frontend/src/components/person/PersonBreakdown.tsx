@@ -30,7 +30,6 @@ import { APP_LOCALE, APP_TZ, formatMoney } from '../../utils/appTime';
 import { DAY_SHORT, dowOf, rangeLabel } from '../../utils/calendarDates';
 import { PersonBadgeFlow } from '../badges/BadgeStudio';
 import { openBadgeMaker, usesExternalBadgeMaker } from '../../utils/openBadgeMaker';
-import FieldInsights from '../insights/FieldInsights';
 import DateField from '../ui/DateField';
 
 const P = {
@@ -425,12 +424,6 @@ export function PersonBreakdown({ id }: { id: string }) {
           ) : (
             <Text style={s.empty}>No door numbers {range === 'week' ? 'this week' : `in the last ${Math.round(d.loa.recent_days / 7)} weeks`} yet.</Text>
           )}
-        </View>
-
-        {/* ── Timeline: their sign-ups hour by hour, and their patterns ── */}
-        <View style={s.card} testID="person-timeline">
-          <Section icon="time-outline" text="Timeline" />
-          <FieldInsights userId={String(p.id)} embedded />
         </View>
 
         {/* ── Recent weeks ─────────────────────────────────────────────── */}

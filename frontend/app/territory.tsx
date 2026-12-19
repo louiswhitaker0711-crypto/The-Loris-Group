@@ -205,7 +205,6 @@ function TodayCard({ s, c }: { s: any; c: any }) {
       ))}
       <View style={s.links}>
         {link('rocket-outline', 'Set up my sector', '/sector?start=1', 'terr-setup')}
-        {link('grid-outline', 'Sectors board', '/sectors', 'terr-board')}
         {link('analytics-outline', 'Area history', '/areas', 'terr-areas')}
       </View>
     </View>

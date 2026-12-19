@@ -164,7 +164,7 @@ _TYPE_URL = {
     "badge_earned": "/(tabs)/profile",
     "promotion": "/(tabs)/progress",
     "grading_reminder": "/(tabs)",
-    "weekly_bulletins": "/share-bulletins",
+    "weekly_bulletins": "/bulletin",
     "absence_request": "/bells",
     "absence_decision": "/(tabs)/schedule",
 }

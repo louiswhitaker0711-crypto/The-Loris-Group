@@ -97,11 +97,6 @@ export default function SectorDayScreen() {
   const isToday = date === todayISO();
   const label = new Date(date + 'T12:00:00').toLocaleDateString(APP_LOCALE, { weekday: 'long', day: 'numeric', month: 'long' });
 
-  const actions = [
-    { icon: 'people-circle-outline', title: 'Set-up', to: `/sector?date=${date}`, show: mine },
-    { icon: 'clipboard-outline', title: 'Breakdown', to: `/sector?date=${date}&mode=breakdown`, show: mine },
-    { icon: 'refresh-circle-outline', title: '6pm reset', to: '/field-reset', show: mine && isToday },
-  ].filter((a) => a.show);
 
   return (
     <ScrollView style={s.page} contentContainerStyle={[s.scroll, { paddingBottom: insets.bottom + 40 }]}>
@@ -132,17 +127,6 @@ export default function SectorDayScreen() {
       </View>
 
       {(mine || isAdmin) && <SectorMap date={date} leaderId={!mine && isAdmin ? sec.leader_id : undefined} height={380} />}
-
-      {actions.length > 0 && (
-        <View style={s.actions}>
-          {actions.map((a) => (
-            <Pressable key={a.title} onPress={() => router.push(a.to as never)} style={s.action} accessibilityRole="button" testID={`sector-day-${a.title}`}>
-              <Ionicons name={a.icon as any} size={20} color={c.primary} />
-              <Text style={s.actionText}>{a.title}</Text>
-            </Pressable>
-          ))}
-        </View>
-      )}
 
       <View style={s.card}>
         <Text style={s.h}>Set-ups and breakdowns</Text>

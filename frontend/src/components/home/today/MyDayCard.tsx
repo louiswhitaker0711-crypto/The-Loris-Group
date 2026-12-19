@@ -99,12 +99,6 @@ export default function MyDayCard() {
       )}
 
       <View style={s.row}>
-        {d.has_live && (
-          <Pressable onPress={() => router.push('/live-ops' as never)} style={s.btn} accessibilityRole="button" testID="my-day-live">
-            <Ionicons name="radio-outline" size={15} color={c.onPrimary} />
-            <Text style={s.btnText}>Where I'm at now</Text>
-          </Pressable>
-        )}
         <Pressable onPress={() => router.push('/field-kpis' as never)} style={s.ghost} accessibilityRole="button">
           <Ionicons name="speedometer-outline" size={15} color={c.primary} />
           <Text style={s.ghostText}>My numbers</Text>

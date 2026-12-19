@@ -108,12 +108,6 @@ export const TAB_REGISTRY: TabItem[] = [
     defaultVisibleByRole: { trainee: true, leader: true, admin: true },
   },
   {
-    id: 'live-ops', label: 'Live Operations', short: 'Live Ops', longLabel: 'Live Operations — sectors in the field, door by door',
-    icon: 'radio-outline', kind: 'route', target: '/live-ops',
-    visibleFor: ['trainee', 'leader', 'admin'], needsOwnerIQ: true,
-    defaultVisibleByRole: { trainee: true, leader: true, admin: true },
-  },
-  {
     id: 'notifications', label: 'Inbox', longLabel: 'Inbox — Notification History',
     icon: 'mail-outline', kind: 'route', target: '/notifications',
     visibleFor: ['trainee', 'leader', 'admin'],

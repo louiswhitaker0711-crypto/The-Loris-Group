@@ -195,7 +195,7 @@ async def relay_stall_tick() -> int:
             str(owner["_id"]), "⚠️ Tonight's OwnerIQ pull hasn't run",
             "Open the owner-iq.ai tab on your laptop (sign in if it asks). It pulls today's data "
             "as soon as it's open, before midnight.",
-            {"type": "broadcast", "url": "/owneriq-connect"})
+            {"type": "broadcast", "url": "/(tabs)/admin"})
     except Exception as ex:
         logger.warning("relay stall push failed: %s", ex)
     try:
@@ -500,7 +500,7 @@ async def alert_tick() -> int:
         from core.push import send_push_to_user
         await send_push_to_user(str(owner["_id"]), "🔌 OwnerIQ needs reconnecting",
                                 "Open Admin → OwnerIQ and paste a fresh session token.",
-                                {"type": "broadcast", "url": "/owneriq-connect"})
+                                {"type": "broadcast", "url": "/(tabs)/admin"})
     except Exception as ex:
         logger.warning("owneriq alert push failed: %s", ex)
     try:

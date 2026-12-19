@@ -133,8 +133,6 @@ export default function ProfileScreen() {
   const router = useRouter();
   const { user, setUser, realUser, isPreviewing, startPreview, logout } = useAuth();
   const isAdmin = user?.role === 'admin';
-  const oiqOn = !!useQuery({ queryKey: ['owneriq-switch'], queryFn: () => apiService.getOwnerIQSwitch().then((r) => r.data),
-    staleTime: 10 * 60 * 1000, retry: false }).data?.on;
   const queryClient = useQueryClient();
   const { officeId } = useActiveOffice();
   const [showPreviewPicker, setShowPreviewPicker] = useState(false);
@@ -531,39 +529,6 @@ export default function ProfileScreen() {
         {/* Web/PWA push-notification toggle (renders only on web where it applies). */}
         <WebPushToggle />
 
-        {/* Admin-only tools that have no Quick Access tab. */}
-        {isAdmin && (
-          <ScrollReveal scrollY={scrollY}>
-          <DepthCard style={styles.section}>
-            {isAdmin && (
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => router.navigate('/report')}
-                testID="ai-reports-btn"
-              >
-                <IconWell><Ionicons name="sparkles-outline" size={20} color={colors.primary} /></IconWell>
-                <Text style={styles.menuItemText}>AI Reports</Text>
-                <View style={styles.betaBadge}>
-                  <Text style={styles.betaBadgeText}>BETA</Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-              </TouchableOpacity>
-            )}
-            {isAdmin && !!user?.is_super_admin && oiqOn && (
-              <TouchableOpacity
-                style={styles.menuItem}
-                onPress={() => router.navigate('/owneriq-admin' as any)}
-                testID="owneriq-sync-btn"
-              >
-                <IconWell><Ionicons name="git-merge-outline" size={20} color={colors.primary} /></IconWell>
-                <Text style={styles.menuItemText}>OwnerIQ Sync</Text>
-                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-              </TouchableOpacity>
-            )}
-          </DepthCard>
-          </ScrollReveal>
-        )}
-
         {/* Team Planners (Admins & Leaders) — view your reports' monthly plans.
             The personal Monthly Goal Planner lives in Quick Access (MGP). */}
         {(isAdmin || user?.role === 'leader') && (
@@ -589,28 +554,6 @@ export default function ProfileScreen() {
         {(isAdmin || user?.role === 'leader' || !!user?.has_team) && (
           <ScrollReveal scrollY={scrollY}>
             <TeamNameSection />
-          </ScrollReveal>
-        )}
-
-        {/* Admin-only tools with no Quick Access tab (Bulletins, Letter Maker).
-            The Training Manual editor is the Manual tab in Quick Access. */}
-        {isAdmin && (
-          <ScrollReveal scrollY={scrollY}>
-          <DepthCard style={styles.section}>
-            <TouchableOpacity
-              style={styles.menuItem}
-              onPress={() => router.navigate('/weekly-share')}
-              testID="admin-bulletins-btn"
-            >
-              <IconWell><Ionicons name="newspaper-outline" size={20} color={colors.primary} /></IconWell>
-              <Text style={styles.menuItemText}>Bulletins</Text>
-              <View style={styles.lockBadge}>
-                <Ionicons name="key" size={10} color={colors.textMuted} />
-                <Text style={styles.lockBadgeText}>Admin</Text>
-              </View>
-              <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-            </TouchableOpacity>
-          </DepthCard>
           </ScrollReveal>
         )}
 
@@ -713,23 +656,6 @@ export default function ProfileScreen() {
         {/* Appearance — System / Light / Dark */}
         <ScrollReveal scrollY={scrollY}>
           <AppearanceSection isAdmin={isAdmin} officeId={user?.office_id} />
-        </ScrollReveal>
-
-        {/* Customise Tab Bar — pick which items appear on the bottom bar
-            (max 7 + Profile). Hidden items show up in Quick Access at the
-            top of this Profile screen. */}
-        <ScrollReveal scrollY={scrollY}>
-        <DepthCard style={styles.section}>
-          <TouchableOpacity
-            style={styles.menuItem}
-            onPress={() => router.navigate('/customize-tabs')}
-            testID="customize-tabs-btn"
-          >
-            <IconWell><Ionicons name="apps-outline" size={20} color={colors.primary} /></IconWell>
-            <Text style={styles.menuItemText}>Customise Sidebar</Text>
-            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-          </TouchableOpacity>
-        </DepthCard>
         </ScrollReveal>
 
         {/* Logout */}

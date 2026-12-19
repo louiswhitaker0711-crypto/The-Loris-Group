@@ -49,7 +49,6 @@ import { fonts, brand, GRADIENT, GRADIENT_TEXT, GRADIENT_XP } from '../src/theme
 import { toast } from '../src/utils/toast';
 import { haptics } from '../src/utils/haptics';
 import { openPdfWeb, reservePdfTab } from '../src/utils/openPdfWeb';
-import CoachingAssistantSheet from '../src/leadership/CoachingAssistantSheet';
 import { FAB } from '../src/components/ui/FAB';
 import { useTabBarClearance } from '../src/customization/CustomTabBar';
 import PressableScale from '../src/components/ui/PressableScale';
@@ -119,7 +118,6 @@ export default function LeadershipHub() {
 
   const [loading, setLoading] = useState(true);
   const [refreshing, setRefreshing] = useState(false);
-  const [assistantOpen, setAssistantOpen] = useState(false);
   const [manage, setManage] = useState(false);
 
   // Library
@@ -698,23 +696,6 @@ export default function LeadershipHub() {
             </DepthCard>
             </Reveal>
 
-            {/* Meeting recaps: published notes from meetings people missed. */}
-            <Pressable
-              onPress={() => router.push('/meeting-recaps' as any)}
-              style={styles.heroCard}
-              accessibilityRole="button"
-              testID="open-meeting-recaps"
-            >
-              <View style={{ flexDirection: 'row', alignItems: 'center', gap: 12 }}>
-                <Ionicons name="document-text-outline" size={20} color={colors.text} />
-                <View style={{ flex: 1 }}>
-                  <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 15, color: colors.text }}>Meeting recaps</Text>
-                  <Text style={styles.libStripSub}>One-page notes from meetings, for anyone who missed one</Text>
-                </View>
-                <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
-              </View>
-            </Pressable>
-
             {/* Admin manage row — storage usage + add actions */}
             {isAdmin && manage && (
               <View style={styles.libManageRow}>
@@ -872,18 +853,6 @@ export default function LeadershipHub() {
             )}
         </ScrollView>
       )}
-
-      {/* Floating Ask AI button — primary CTA */}
-      <FAB
-        icon="sparkles"
-        onPress={() => setAssistantOpen(true)}
-        testID="leadership-hub-ask-ai-fab"
-      />
-
-      <CoachingAssistantSheet
-        visible={assistantOpen}
-        onClose={() => setAssistantOpen(false)}
-      />
 
       {/* Folder modal (create or edit) */}
       <FolderModal

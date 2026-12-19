@@ -130,7 +130,7 @@ async def submit_absence_request(me: dict, target: dict, week_ending: str,
         doc["office_id"],
         "Absence request ⏳",
         body,
-        {"type": "absence_request", "url": "/absence-approvals"},
+        {"type": "absence_request", "url": "/bells"},
         exclude_id=me["id"],
     )
     return _scrub(doc)

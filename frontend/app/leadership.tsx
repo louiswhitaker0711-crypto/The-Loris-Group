@@ -373,8 +373,7 @@ export default function LeadershipScreen() {
                   : modules.length > 0
                     ? { title: `${STAGE_META[stage].toggle} complete 🎉`, sub: 'Pick your next stage on the toggle below.' }
                     : undefined}
-                salesNext={salesNextFrom(salesMeQ.data.path, salesMeQ.data.meta,
-                  () => router.push('/sales-path-intro'))}
+                salesNext={salesNextFrom(salesMeQ.data.path, salesMeQ.data.meta)}
                 scrollY={scrollY}
               />
             </View>

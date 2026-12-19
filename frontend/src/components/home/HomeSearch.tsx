@@ -22,8 +22,6 @@ const EXTRA: Array<{ label: string; words?: string; icon: any; href: string; rol
   { label: 'Plan sectors', words: 'sectors postcodes', icon: 'compass-outline', href: '/sector-plan', roles: ['leader', 'admin'] },
   { label: 'Coaching', words: 'primetime cod focus', icon: 'school-outline', href: '/coaching', roles: ['leader', 'admin'] },
   { label: 'COD checks', words: 'sign off cod', icon: 'checkmark-done-outline', href: '/cod-checks', roles: ['leader', 'admin'] },
-  { label: 'Paste from WhatsApp', words: 'bells paste report', icon: 'clipboard-outline', href: '/bells-paste', roles: ['leader', 'admin'] },
-  { label: 'Bulletins', words: 'share top 5', icon: 'megaphone-outline', href: '/share-bulletins', roles: ['leader', 'admin'] },
 ];
 
 export default function HomeSearch() {
