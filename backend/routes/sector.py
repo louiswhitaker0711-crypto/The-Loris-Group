@@ -1680,9 +1680,32 @@ async def save_hops(request: Request, date: Optional[str] = None, leader: Option
     return {"hops": hops}
 
 
+def changed_hop_colours(marks: list[dict], shared_at: Optional[str], last_sig: Optional[dict]) -> tuple[dict, set]:
+    """Which bunny hops' areas have changed since the map was last sent
+    (the Owner, 19 Dec 2026: a re-send only goes to the hops whose colour got
+    something drawn, moved or rubbed out). Returns (signature now, changed
+    colours). A colour's signature is the set of its planned area and route
+    lines; without an earlier signature, anything drawn after the last send
+    counts as changed."""
+    import hashlib
+    by: dict[str, list[str]] = {}
+    for m in marks:
+        colour = (m.get("colour") or "").lower()
+        if colour:
+            by.setdefault(colour, []).append(str(m.get("id")))
+    sig = {c: hashlib.sha1(",".join(sorted(ids)).encode()).hexdigest()[:16] for c, ids in by.items()}
+    if last_sig is not None:
+        changed = {c for c in set(sig) | set(last_sig) if sig.get(c) != last_sig.get(c)}
+    else:
+        changed = {(m.get("colour") or "").lower() for m in marks
+                   if m.get("colour") and str(m.get("created_at") or "") > str(shared_at or "")}
+    return sig, changed
+
+
 @router.post("/sector/map/share")
 async def share_sector_map(request: Request, date: Optional[str] = None):
-    """Send the sector map to everyone the leader added to the sector."""
+    """Send each hop their map. The first send goes to everyone in the sector;
+    after that, only to the hops whose area has changed since the last send."""
     from core.push import send_push_to_user
     from core.territory import postcode_to_sector
     user = await get_current_user(request)
@@ -1692,21 +1715,33 @@ async def share_sector_map(request: Request, date: Optional[str] = None):
         raise HTTPException(status_code=400, detail="Pick who's in your sector first")
     code = " + ".join(c for c in (postcode_to_sector(p) for p in postcode_parts(sec.get("postcode") or "")) if c)
     from routes.coverage import my_hop_colour
+    marks = await db.coverage_marks.find(
+        {"office_id": sec.get("office_id") or user.get("office_id"), "date": iso,
+         "sector_leader_id": sec["leader_id"], "status": {"$in": ["plan", "route"]}},
+        {"_id": 0, "id": 1, "colour": 1, "created_at": 1}).to_list(2000)
+    resend = bool(sec.get("map_shared_at"))
+    sig, changed = changed_hop_colours(marks, sec.get("map_shared_at"), sec.get("map_shared_sig"))
     # Once it's sent the map is set: it opens in "move" for everyone and
     # BAs only draw by pressing a button (Mark done / Request more streets).
     await db.sectors.update_one({"leader_id": sec["leader_id"], "date": iso},
-                                {"$set": {"map_shared_at": datetime.now(timezone.utc).isoformat()}})
+                                {"$set": {"map_shared_at": datetime.now(timezone.utc).isoformat(),
+                                          "map_shared_sig": sig}})
     sent = 0
     for uid in sec.get("member_ids") or []:
         if uid == str(user["id"]):
             continue
         colour = my_hop_colour(sec, uid)
+        if resend and (not colour or colour.lower() not in changed):
+            continue
         area = f"Your area: {colour.capitalize()}" if colour else "Your sector map"
+        if resend:
+            title, body = f"🗺️ Your {colour} area's been updated{f' · {code}' if code else ''}", "Open the map to see the new streets."
+        else:
+            title = f"🗺️ {area}{f' · {code}' if code else ''}"
+            body = (f"Work the {colour} area. " if colour else "") + "Draw over the streets as you finish them."
         try:
-            await send_push_to_user(uid, f"🗺️ {area}{f' · {code}' if code else ''}",
-                                    (f"Work the {colour} area. " if colour else "") + "Draw over the streets as you finish them.",
-                                    {"type": "sector_setup", "url": f"/sector-map?date={iso}"})
+            await send_push_to_user(uid, title, body, {"type": "sector_setup", "url": f"/sector-map?date={iso}"})
             sent += 1
         except Exception as ex:
             logger.warning("sector map push failed for %s: %s", uid, ex)
-    return {"sent": sent}
+    return {"sent": sent, "resend": resend, "changed": sorted(changed)}

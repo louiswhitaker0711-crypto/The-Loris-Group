@@ -558,7 +558,10 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
     setBusy('share');
     try {
       const r = await apiService.shareSectorMap(date);
-      toast.success(r.data?.sent ? `Sent to ${r.data.sent}` : 'Nobody else is in the sector yet');
+      // After the first send, only the hops whose area changed get it (the Owner, 19 Dec 2026).
+      toast.success(r.data?.resend
+        ? (r.data?.sent ? `Sent the update to ${r.data.sent}: only the hops you drew more for` : 'No hop’s area has changed since you last sent it')
+        : (r.data?.sent ? `Sent to ${r.data.sent}` : 'Nobody else is in the sector yet'));
       // Sent: the map's set, so one finger moves it from now on.
       setKind('move');
       load();
