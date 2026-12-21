@@ -55,6 +55,7 @@ from database import db
 router = APIRouter()
 
 KEEP_DAYS = 84
+MAX_MARKS = 10000
 HOP_COLOURS = ["red", "blue", "green", "purple", "orange"]
 MAX_LINES = 60
 MAX_POINTS = 400
@@ -102,7 +103,9 @@ async def coverage_in_view(request: Request, south: float, west: float, north: f
     q = {"office_id": user.get("office_id"), "date": {"$gte": since}, "status": {"$nin": ["plan", "requested", "route"]},
          # boxes that overlap the view
          "bbox.s": {"$lte": north}, "bbox.n": {"$gte": south}, "bbox.w": {"$lte": east}, "bbox.e": {"$gte": west}}
-    rows = await db.coverage_marks.find(q, {"_id": 0}).sort("date", -1).to_list(500)
+    # No small cap: a busy office has thousands of done marks in the window,
+    # and a cap of 500 silently dropped the oldest black lines (the Owner, 21 Dec 2026).
+    rows = await db.coverage_marks.find(q, {"_id": 0}).sort("date", -1).to_list(MAX_MARKS)
     today = _today()
     for r in rows:
         r["days_ago"] = (today - Date.fromisoformat(r["date"])).days

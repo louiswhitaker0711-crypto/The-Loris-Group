@@ -1542,7 +1542,9 @@ async def sector_map(request: Request, date: Optional[str] = None, leader: Optio
         ors.append({"date": iso, "sector_leader_id": {"$nin": [sec["leader_id"], None]}, "status": {"$in": ["plan", "draft"]},
                     "district": {"$in": [district_of(p) for p in postcode_parts(sec["postcode"])]}})
     q["$or"] = ors
-    marks = await db.coverage_marks.find(q, {"_id": 0, "office_id": 0}).sort("date", -1).to_list(800)
+    # No small cap: the oldest black lines used to drop off past 800 (the Owner, 21 Dec 2026).
+    from routes.coverage import MAX_MARKS
+    marks = await db.coverage_marks.find(q, {"_id": 0, "office_id": 0}).sort("date", -1).to_list(MAX_MARKS)
     today = Date.fromisoformat(today_iso())
     other_ids = {m["sector_leader_id"] for m in marks if m.get("sector_leader_id") and m["sector_leader_id"] != sec["leader_id"]
                  and m.get("status") in ("plan", "draft")}
