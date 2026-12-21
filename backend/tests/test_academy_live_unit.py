@@ -123,3 +123,65 @@ def test_a_whole_quiz_saves_answers_into_the_workbook(monkeypatch):
             await al.start_live(Req({"day": 1, "quiz_id": "q1", "n": 2}))
 
     asyncio.run(run())
+
+
+def test_a_morning_meeting_quiz_is_for_everyone_and_skips_workbooks(monkeypatch):
+    """Day 3 = a morning meeting quiz (the Owner, 21 Dec 2026): anyone in the
+    office plays, the push goes to the whole office, nothing is saved into an
+    Academy workbook."""
+    import asyncio
+    import sys as _sys
+    import types
+    from mongomock_motor import AsyncMongoMockClient
+    import routes.academy_live as al
+
+    db = AsyncMongoMockClient()["quiz_live_meeting_test"]
+    monkeypatch.setattr(al, "db", db)
+    host = {"id": "h1", "role": "admin", "name": "Example Owner", "office_id": "o1"}
+    bob = {"id": "u2", "role": "leader", "name": "Bob Example", "office_id": "o1"}
+    who = {"user": host}
+    pushed = []
+
+    async def fake_user(_req):
+        return who["user"]
+    monkeypatch.setattr(al, "get_current_user", fake_user)
+
+    async def fake_push(uid, *_a, **_k):
+        pushed.append(uid)
+    fake = types.ModuleType("core.push")
+    fake.send_push_to_user = fake_push
+    monkeypatch.setitem(_sys.modules, "core.push", fake)
+
+    class Req:
+        def __init__(self, body=None):
+            self._b = body or {}
+
+        async def json(self):
+            return self._b
+
+    async def run():
+        from bson import ObjectId
+        h_id, b_id, gone_id = ObjectId(), ObjectId(), ObjectId()
+        host["id"], bob["id"] = str(h_id), str(b_id)
+        await db.users.insert_many([
+            {"_id": h_id, "office_id": "o1", "name": "Example Owner"},
+            {"_id": b_id, "office_id": "o1", "name": "Bob Example"},
+            {"_id": gone_id, "office_id": "o1", "name": "Gone Example", "is_active": False},
+            {"_id": ObjectId(), "office_id": "o2", "name": "Other Office"},
+        ])
+        s = await al.start_live(Req({"day": 3, "quiz_id": "xmas26", "n": 40}))
+        assert pushed == [str(b_id)]
+        sid = s["id"]
+        who["user"] = bob
+        await al.join_live(sid, Req())
+        who["user"] = host
+        await al.open_question(sid, Req({"q": 0, "correct": 1, "seconds": 15}))
+        who["user"] = bob
+        v = await al.answer(sid, Req({"q": 0, "a": 1}))
+        assert v["my_answer"]["right"]
+        who["user"] = host
+        done = await al.end_live(sid, Req())
+        assert done["status"] == "done" and done["board"][0]["name"] == "Bob"
+        assert await db.academy_workbooks.count_documents({}) == 0
+
+    asyncio.run(run())

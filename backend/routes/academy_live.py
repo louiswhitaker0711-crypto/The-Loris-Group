@@ -22,7 +22,8 @@ Two things for the BA Academy (Days 1-2), both per office:
    The quiz content lives in the app (frontend/src/academy/), so the Owner's
    screen tells the server each question's right answer as it opens it.
 
-    POST /api/academy/live                {day, quiz_id, n}      Admin: start (ends any open one)
+    POST /api/academy/live                {day, quiz_id, n}      Admin: start (ends any open one);
+                                          day 3 = a morning meeting quiz for the whole office
     GET  /api/academy/live                the office's quiz today, as you see it
     POST /api/academy/live/{id}/join      join (new starts, or anyone)
     POST /api/academy/live/{id}/question  {q, correct, seconds}  Admin: open question q
@@ -52,6 +53,9 @@ MAX_SHORT = 200
 MAX_STORIES = 12
 MAX_STORY = 600
 DEFAULT_SECONDS = 15
+# Morning meeting quizzes (the Owner, 21 Dec 2026) run through Quiz time as
+# "day 3": the whole office plays, nothing goes into the Academy workbooks.
+MEETING_DAY = 3
 MAX_SECONDS = 60
 _KEY = re.compile(r"^[A-Za-z0-9_-]{1,40}$")
 _TIME = re.compile(r"^\d{1,2}[:.]\d{2}$")
@@ -250,7 +254,7 @@ async def start_live(request: Request):
         n = int(body.get("n"))
     except (TypeError, ValueError):
         n = 0
-    if day not in (1, 2) or not _KEY.match(quiz_id or "-") or not 1 <= n <= 40:
+    if day not in (1, 2, MEETING_DAY) or not _KEY.match(quiz_id or "-") or not 1 <= n <= 40:
         raise HTTPException(status_code=400, detail="Pick a quiz")
     office = user.get("office_id")
     now = _now().isoformat()
@@ -261,14 +265,22 @@ async def start_live(request: Request):
          "host_id": str(user["id"]), "host_name": _first(user.get("name") or ""),
          "players": {}, "created_at": now}
     await db.quiz_sessions.insert_one(dict(s))
-    # Everyone on an Academy day gets a nudge to open it.
+    # A nudge to open it: everyone in the office for a morning meeting quiz,
+    # otherwise everyone on an Academy day.
     try:
         from core.push import send_push_to_user
-        hires = await db.new_hires.find(
-            {"active": True, "office_id": office, "current_day": {"$lte": 2},
-             "trainee_user_id": {"$nin": [None, ""]}}, {"_id": 0, "trainee_user_id": 1}).to_list(60)
-        for h in hires:
-            await send_push_to_user(str(h["trainee_user_id"]), "Quiz time!",
+        if day == MEETING_DAY:
+            ids = [str(u["_id"]) async for u in db.users.find(
+                {"office_id": office, "is_active": {"$ne": False}, "deleted": {"$ne": True},
+                 "is_viewer": {"$ne": True}}, {"_id": 1})
+                   if str(u["_id"]) != str(user["id"])]
+        else:
+            hires = await db.new_hires.find(
+                {"active": True, "office_id": office, "current_day": {"$lte": 2},
+                 "trainee_user_id": {"$nin": [None, ""]}}, {"_id": 0, "trainee_user_id": 1}).to_list(60)
+            ids = [str(h["trainee_user_id"]) for h in hires]
+        for uid in ids:
+            await send_push_to_user(uid, "Quiz time!",
                                     "Open the app to join the quiz.", {"type": "quiz_live", "url": "/quiz-live"})
     except Exception:
         pass
@@ -369,8 +381,9 @@ async def end_live(sid: str, request: Request):
     now = _now().isoformat()
     await db.quiz_sessions.update_one({"id": sid}, {"$set": {"status": "done", "ended_at": now}})
     # Each person's answers go into their own workbook for that quiz, so it
-    # counts as done there (answers they'd already given are kept).
-    for uid, p in (s.get("players") or {}).items():
+    # counts as done there (answers they'd already given are kept). A morning
+    # meeting quiz has no workbook.
+    for uid, p in ((s.get("players") or {}).items() if s.get("day") != MEETING_DAY else []):
         answers = {str(k): int(v.get("a")) for k, v in (p.get("answers") or {}).items()
                    if isinstance(v, dict) and isinstance(v.get("a"), int)}
         if not answers:

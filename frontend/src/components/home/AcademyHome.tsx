@@ -71,7 +71,7 @@ export function QuizLiveBanner() {
   const live = data?.session;
   if (!live || live.status === 'done') return null;
   return (
-    <Pressable onPress={() => router.push('/quiz-live' as never)} style={s.quiz} accessibilityRole="button" testID="home-quiz-live">
+    <Pressable onPress={() => router.push('/quiz-live' as never)} style={[s.quiz, { marginTop: 12 }]} accessibilityRole="button" testID="home-quiz-live">
       <View style={s.quizIcon}><Ionicons name="flash" size={22} color={brand.deep} /></View>
       <View style={{ flex: 1 }}>
         <Text style={s.quizTitle}>Quiz time!</Text>

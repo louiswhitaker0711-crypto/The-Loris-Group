@@ -24,10 +24,11 @@ import { toast } from '../src/utils/toast';
 import { useAuth } from '../src/auth/AuthContext';
 import { DAY1_QUIZZES, type Quiz } from '../src/academy/day1';
 import { DAY2_QUIZZES } from '../src/academy/day2';
+import { MEETING_QUIZZES, MEETING_DAY } from '../src/academy/meetingQuizzes';
 
 type Row = { user_id: string; name: string; points: number; right: number; rank: number };
 type Live = {
-  id: string; day: 1 | 2; quiz_id: string; n: number; status: 'lobby' | 'question' | 'reveal' | 'done';
+  id: string; day: 1 | 2 | 3; quiz_id: string; n: number; status: 'lobby' | 'question' | 'reveal' | 'done';
   q: number | null; seconds: number; remaining: number | null; host: boolean; host_name: string; joined: boolean;
   players: number; answered: number; counts: number[] | null; correct: number | null;
   my_answer: { a: number; right: boolean; points: number } | null; me: Row | null; board: Row[];
@@ -43,7 +44,7 @@ const SWATCH = [
 const SECONDS = 15;
 
 const quizOf = (day?: number, id?: string): Quiz | undefined =>
-  (day === 2 ? DAY2_QUIZZES : DAY1_QUIZZES).find((q) => q.id === id);
+  (day === MEETING_DAY ? MEETING_QUIZZES : day === 2 ? DAY2_QUIZZES : DAY1_QUIZZES).find((q) => q.id === id);
 const errText = (e: any, fallback: string) => (typeof e?.response?.data?.detail === 'string' ? e.response.data.detail : fallback);
 const ord = (n: number) => `${n}${n % 100 >= 11 && n % 100 <= 13 ? 'th' : ['th', 'st', 'nd', 'rd'][n % 10] || 'th'}`;
 
@@ -108,10 +109,10 @@ export default function QuizLiveScreen() {
   const picker = (
     <View>
       <Text style={s.title}>Quiz time</Text>
-      <Text style={s.lead}>Pick a quiz. It opens on every new start’s phone, and they get a notification to join.</Text>
-      {[{ day: 1, quizzes: DAY1_QUIZZES }, { day: 2, quizzes: DAY2_QUIZZES }].map((g) => (
+      <Text style={s.lead}>Pick a quiz. A morning meeting quiz opens on everyone’s phone; an Academy quiz on every new start’s. They get a notification to join.</Text>
+      {[{ day: MEETING_DAY, label: 'Morning meeting', quizzes: MEETING_QUIZZES }, { day: 1, label: 'BA Academy Day 1', quizzes: DAY1_QUIZZES }, { day: 2, label: 'BA Academy Day 2', quizzes: DAY2_QUIZZES }].map((g) => (
         <View key={g.day} style={{ marginTop: 18 }}>
-          <Text style={s.kicker}>BA Academy Day {g.day}</Text>
+          <Text style={s.kicker}>{g.label}</Text>
           {g.quizzes.map((qz) => (
             <Pressable key={qz.id} style={s.pick} accessibilityRole="button" testID={`quiz-start-${g.day}-${qz.id}`}
               onPress={() => call(() => api.post('/academy/live', { day: g.day, quiz_id: qz.id, n: qz.qs.length }), 'Couldn’t start the quiz')}>
@@ -184,14 +185,14 @@ export default function QuizLiveScreen() {
           <View>
             <Text style={s.title}>Quiz finished</Text>
             {live!.me ? <Text style={s.big}>You came {ord(live!.me.rank)} with {live!.me.points.toLocaleString('en-GB')} points</Text> : null}
-            <Text style={s.lead}>Your answers are saved in your workbook.</Text>
+            {live!.day !== MEETING_DAY ? <Text style={s.lead}>Your answers are saved in your workbook.</Text> : null}
             <View style={{ marginTop: 16 }}>{board(live!.board)}</View>
           </View>
         ) : null}
         {finished && isAdmin && live!.q != null ? (
           <View style={{ marginBottom: 24 }}>
             <Text style={s.title}>Final scores</Text>
-            <Text style={s.lead}>Everyone’s answers are saved in their workbooks.</Text>
+            {live!.day !== MEETING_DAY ? <Text style={s.lead}>Everyone’s answers are saved in their workbooks.</Text> : null}
             <View style={{ marginTop: 16 }}>{board(live!.board, 10)}</View>
           </View>
         ) : null}
@@ -251,7 +252,7 @@ export default function QuizLiveScreen() {
       </View>
     );
   } else {
-    // A new start's phone.
+    // A player's phone (a new start, or anyone in a morning meeting quiz).
     body = (
       <View>
         {header}

@@ -20,6 +20,9 @@
  *   DIAGRAM: cycle: Plan > Do > Review > Improve
  *   DIAGRAM: pyramid: Why > Vision > Concentration > Today's number   (top first)
  *   DIAGRAM: quadrant: High effort | Low effort ; Top-left | Top-right | Bottom-left | Bottom-right
+ *   QUIZ: xmas26                           a Quiz time button: an Admin starts that
+ *                                          morning meeting quiz live on everyone's
+ *                                          phone; anyone else joins it (the Owner, 21 Dec 2026)
  *
  * Text without any "##" is shown as a single card, so older boxes still open.
  */
@@ -30,11 +33,17 @@ import { Ionicons } from '@expo/vector-icons';
 import Svg, { Path, Circle, Text as SvgText } from 'react-native-svg';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { useDeviceInsets } from '../../nav/AppShell';
+import { router } from 'expo-router';
+import { api } from '../../api/client';
+import { toast } from '../../utils/toast';
+import { useAuth } from '../../auth/AuthContext';
+import { MEETING_QUIZZES, MEETING_DAY } from '../../academy/meetingQuizzes';
 
 type Line =
   | { kind: 'text' | 'bullet' | 'say' | 'ask' | 'steer'; text: string }
   | { kind: 'video'; title: string; url: string }
   | { kind: 'timer'; seconds: number }
+  | { kind: 'quiz'; id: string }
   | { kind: 'diagram'; type: string; spec: string };
 type Card = { title: string; time: string; lines: Line[] };
 export type RunDoc = { title: string; subtitle: string; cards: Card[] };
@@ -65,6 +74,7 @@ export function parseRunSheet(raw: string, fallbackTitle = ''): RunDoc {
       push({ kind: 'video', title: t || 'Play the video', url: url || `https://www.youtube.com/results?search_query=${encodeURIComponent(t || '')}` });
       continue;
     }
+    if ((m = line.match(/^quiz:\s*([A-Za-z0-9_-]+)/i))) { push({ kind: 'quiz', id: m[1] }); continue; }
     if ((m = line.match(/^timer:\s*(\d+)/i))) { push({ kind: 'timer', seconds: Math.min(3600, parseInt(m[1], 10)) }); continue; }
     if ((m = line.match(/^diagram:\s*([a-z]+)\s*:\s*(.*)$/i))) { push({ kind: 'diagram', type: m[1].toLowerCase(), spec: m[2] }); continue; }
     if ((m = line.match(/^say:\s*(.*)$/i))) { push({ kind: 'say', text: strip(m[1]) }); continue; }
@@ -201,7 +211,38 @@ function Timer({ seconds, c }: { seconds: number; c: any }) {
   );
 }
 
-function LineView({ l, c }: { l: Line; c: any }) {
+function QuizButton({ id, c, onClose }: { id: string; c: any; onClose: () => void }) {
+  const { user } = useAuth();
+  const isAdmin = (user as any)?.role === 'admin' && !(user as any)?.is_viewer;
+  const quiz = MEETING_QUIZZES.find((q) => q.id === id);
+  const [busy, setBusy] = useState(false);
+  if (!quiz) return <Text style={{ color: c.textMuted }}>Quiz “{id}” isn’t in the app.</Text>;
+  const go = async () => {
+    if (busy) return;
+    setBusy(true);
+    try {
+      if (isAdmin) await api.post('/academy/live', { day: MEETING_DAY, quiz_id: quiz.id, n: quiz.qs.length });
+      onClose();
+      router.push('/quiz-live' as never);
+    } catch (e: any) {
+      toast.error(typeof e?.response?.data?.detail === 'string' ? e.response.data.detail : 'Couldn’t start the quiz');
+    } finally { setBusy(false); }
+  };
+  return (
+    <Pressable onPress={go} accessibilityRole="button" testID={`run-quiz-${id}`}
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 16, backgroundColor: c.primary, opacity: busy ? 0.6 : 1 }}>
+      <Ionicons name="flash" size={28} color={c.onPrimary} />
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 20, color: c.onPrimary }}>Quiz time</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 14, color: c.onPrimary }}>
+          {isAdmin ? `Start “${quiz.title}” on everyone’s phone · ${quiz.qs.length} questions` : 'Tap to join the quiz'}
+        </Text>
+      </View>
+    </Pressable>
+  );
+}
+
+function LineView({ l, c, onClose }: { l: Line; c: any; onClose: () => void }) {
   const body = { fontFamily: fonts.body, fontSize: 18, lineHeight: 26, color: c.text };
   switch (l.kind) {
     case 'bullet':
@@ -234,6 +275,8 @@ function LineView({ l, c }: { l: Line; c: any }) {
       return <Timer seconds={l.seconds} c={c} />;
     case 'diagram':
       return <Diagram type={l.type} spec={l.spec} c={c} />;
+    case 'quiz':
+      return <QuizButton id={l.id} c={c} onClose={onClose} />;
     default:
       return <Text style={body}>{l.text}</Text>;
   }
@@ -290,7 +333,7 @@ export default function RunSheet({ visible, text, title, onClose }: { visible: b
                   {!!cd.time && <Text style={{ fontFamily: fonts.mono, fontSize: 13, color: c.textMuted }}>{cd.time.toUpperCase()}</Text>}
                 </View>
               )}
-              {cd.lines.map((l, j) => <LineView key={j} l={l} c={c} />)}
+              {cd.lines.map((l, j) => <LineView key={j} l={l} c={c} onClose={onClose} />)}
             </ScrollView>
           ))}
         </ScrollView>

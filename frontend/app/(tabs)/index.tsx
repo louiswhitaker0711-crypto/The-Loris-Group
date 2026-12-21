@@ -1670,7 +1670,8 @@ export default function HomeScreen() {
           Everyone, new starts on their Academy days too (the Owner, 24 Nov 2026); not
           read-only accounts; hidden until the AI key is added. ── */}
       {/* Quiz time, right at the top while it's on (the Owner, 30 Nov 2026). */}
-      {academyHome && <View style={{ marginTop: 12 }}><QuizLiveBanner /></View>}
+      {/* Everyone sees it now, for morning meeting quizzes too (the Owner, 21 Dec 2026). */}
+      <QuizLiveBanner />
 
       {!(user as any)?.is_viewer && <AiCoachCard />}
 
