@@ -56,8 +56,8 @@ export const MEETING_QUIZZES: Quiz[] = [
       { p: 'The Loris Group · What’s the team motto?', o: ['Never give up', 'Tomorrow is a new day', 'One more door', 'Work hard, play hard'], a: 1, w: 'Tomorrow is a new day.' },
       { p: 'The Loris Group · How many people should you speak to in a day?', o: ['25', '50', '70', '120'], a: 2, w: '120 doors, 70 spoken to, 25 pitched, 15 closed, 4+ sign-ups.' },
       { p: 'The Loris Group · What’s Louis’s best ever week?', o: ['149', '199', '249', '299'], a: 2, w: '249 sign-ups in a week.' },
-      { p: 'The Loris Group · What do you earn for one Gold with The Round?', o: ['£20', '£24', '£28', '£32'], a: 2, w: '£20 for the Gold plus £8 for The Round.' },
-      { p: 'The Loris Group · When do this week’s sign-ups get paid?', o: ['Christmas Eve', '30 December', '6 January', '31 January'], a: 2, w: '6 January for the sign-up fees, The Round a week later. Your first payday of 2027 is being earned today.' },
+      { p: 'The Loris Group · What’s the full client acquisition fee (full CAF) for a Gold with The Round?', o: ['£28', '£35', '£49', '£60'], a: 2, w: '£49: £28 to the BA and £21 to the office.' },
+      { p: 'The Loris Group · How are we being paid over Christmas?', o: ['Normal rate', 'Full CAF from your 5th sale of the day', 'Full CAF from your 4th sale of the day', 'Full CAF from your 3rd sale of the day'], a: 3, w: 'Full CAF, £49 instead of £28, on your 3rd sale of the day and every one after it.' },
     ],
   },
 ];
