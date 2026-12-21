@@ -65,6 +65,15 @@ export default function QuizLiveScreen() {
     refetchInterval: 1500,
   });
   const live = q.data?.session || null;
+  // An Admin can play on a second device (the Owner, 21 Dec 2026): "Play on
+  // this device" turns this screen into a player's, remembered on the device.
+  const [asPlayer, setAsPlayer] = useState<boolean>(() => {
+    try { return typeof localStorage !== 'undefined' && localStorage.getItem('loris.quizPlayer') === '1'; } catch { return false; }
+  });
+  const playHere = (v: boolean) => {
+    setAsPlayer(v);
+    try { localStorage.setItem('loris.quizPlayer', v ? '1' : '0'); } catch { /* ignore */ }
+  };
   const set = (v: Live) => qc.setQueryData(['quiz-live'], { session: v });
   const call = async (fn: () => Promise<any>, fallback: string) => {
     if (busy) return;
@@ -83,15 +92,15 @@ export default function QuizLiveScreen() {
 
   // Join as soon as a new start opens it.
   useEffect(() => {
-    if (live && !live.host && !live.joined && live.status !== 'done') {
+    if (live && (!live.host || asPlayer) && !live.joined && live.status !== 'done') {
       api.post(`/academy/live/${live.id}/join`).then((r) => set(r.data)).catch(() => {});
     }
-  }, [live?.id, live?.joined, live?.host, live?.status]);
+  }, [live?.id, live?.joined, live?.host, live?.status, asPlayer]);
 
   // The host's screen shows the answer when the time's up or everyone's answered.
   const revealed = useRef<string>('');
   useEffect(() => {
-    if (!live?.host || live.status !== 'question') return;
+    if (!live?.host || asPlayer || live.status !== 'question') return;
     const key = `${live.id}:${live.q}`;
     const allIn = live.players > 0 && live.answered >= live.players;
     if ((left === 0 || allIn) && revealed.current !== key) {
@@ -103,7 +112,7 @@ export default function QuizLiveScreen() {
   if (q.isLoading) return <View style={s.center}><LoadingSkeleton kind="page" color={brand.lime} /></View>;
   const quiz = quizOf(live?.day, live?.quiz_id);
   const question = live && quiz && live.q != null ? quiz.qs[live.q] : undefined;
-  const isHost = !!live?.host;
+  const isHost = !!live?.host && !asPlayer;
 
   // ── Host: pick a quiz (nothing running) ──
   const picker = (
@@ -212,6 +221,9 @@ export default function QuizLiveScreen() {
             <Pressable style={s.cta} onPress={() => call(() => api.post(`/academy/live/${live.id}/question`, { q: 0, correct: quiz!.qs[0].a, seconds: SECONDS }), 'Couldn’t open it')} testID="quiz-first">
               <Text style={s.ctaText}>First question</Text>
             </Pressable>
+            <Pressable style={[s.ghost, { marginTop: 12, alignSelf: 'flex-start' }]} onPress={() => playHere(true)} testID="quiz-play-here">
+              <Text style={s.ghostText}>Play on this device (keep hosting on your laptop)</Text>
+            </Pressable>
             {/* Started the wrong one? End it (nothing has been asked, so nothing is saved) and pick again. */}
             <Pressable style={[s.ghost, { marginTop: 12, alignSelf: 'flex-start' }]} onPress={() => call(() => api.post(`/academy/live/${live.id}/end`), 'Couldn’t change it')} testID="quiz-change">
               <Text style={s.ghostText}>Pick a different quiz</Text>
@@ -256,6 +268,11 @@ export default function QuizLiveScreen() {
     body = (
       <View>
         {header}
+        {live?.host && asPlayer ? (
+          <Pressable style={[s.ghost, { marginTop: 0, marginBottom: 12, alignSelf: 'flex-start' }]} onPress={() => playHere(false)} testID="quiz-host-here">
+            <Text style={s.ghostText}>Host on this device instead</Text>
+          </Pressable>
+        ) : null}
         {live.status === 'lobby' && (
           <View style={s.waitBox}>
             <Text style={s.title}>You’re in!</Text>
