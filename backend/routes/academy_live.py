@@ -215,7 +215,7 @@ def view(session: dict, user: dict) -> dict:
     if status == "question" and started:
         try:
             elapsed = (_now() - datetime.fromisoformat(started)).total_seconds()
-            remaining = max(0, round(int(session.get("seconds") or DEFAULT_SECONDS) - elapsed))
+            remaining = max(0, round(int(session.get("seconds") or DEFAULT_SECONDS) - elapsed, 1))
         except ValueError:
             remaining = None
     my_row = next((r for r in board if r["user_id"] == me), None)

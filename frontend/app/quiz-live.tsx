@@ -62,7 +62,13 @@ export default function QuizLiveScreen() {
   const q = useQuery({
     queryKey: ['quiz-live'],
     queryFn: async () => (await api.get('/academy/live')).data as { session: Live | null },
-    refetchInterval: 1500,
+    // Fast while a quiz is on, so phones keep up with the host's screen
+    // (the Owner, 22 Dec 2026: 1.5s felt laggy); slow when there's nothing on.
+    refetchInterval: (query: any) => {
+      const st = query?.state?.data?.session?.status;
+      return st && st !== 'done' ? 500 : 3000;
+    },
+    refetchIntervalInBackground: true,
   });
   const live = q.data?.session || null;
   // An Admin can play on a second device (the Owner, 21 Dec 2026): "Play on
