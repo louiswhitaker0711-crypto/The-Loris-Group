@@ -7,6 +7,7 @@
  *   toast.error('Could not connect');
  *   toast.info('3 reps applied');
  */
+import { glassColour } from './nativeFeel';
 import React from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -32,7 +33,7 @@ function ToastBody({ text1, text2, variant }: { text1?: string; text2?: string; 
       : variant === 'warning' ? colors.yellow
       : colors.primary;
   return (
-    <View style={[styles.container, { backgroundColor: colors.surface, borderLeftColor: accent }]}>
+    <View {...({ dataSet: { glass: '1' } } as any)} style={[styles.container, { backgroundColor: glassColour(colors.surface, 0.86), borderLeftColor: accent }]}>
       <Ionicons name={ICONS[variant]} size={22} color={accent} />
       <View style={{ flex: 1 }}>
         {text1 ? <Text style={[styles.title, { color: colors.text }]} numberOfLines={1}>{text1}</Text> : null}

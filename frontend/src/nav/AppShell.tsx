@@ -20,6 +20,8 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
  * through SafeAreaInsetsContext. Full-screen sheets that need the real notch
  * inset read useDeviceInsets().
  */
+import { useEdgeSwipeBack } from '../utils/edgeSwipe';
+import { glassColour } from '../utils/nativeFeel';
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
 import { View, Text, StyleSheet, Pressable, ScrollView, Animated, Easing, Platform, useWindowDimensions } from 'react-native';
 import { MOTION_TRIAL, recentTap } from '../theme/motionTrial';
@@ -210,6 +212,7 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
     // Calm (the Owner, 19 Dec 2026): a short, eased fade and drift, no zoom,
     // no overshoot, so moving between screens never jumps.
     if (back) {
+      el.style.opacity = ''; // after a swipe back (src/utils/edgeSwipe.ts)
       el.animate([{ transform: 'translateX(-12px)', opacity: 0 }, { transform: 'none', opacity: 1 }],
         { duration: 220, easing: 'cubic-bezier(.2,.8,.2,1)' });
     } else {
@@ -221,6 +224,17 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
       ], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
   }, [pathname]);
+  // Swipe back from the left edge on an installed iPhone (src/utils/edgeSwipe.ts).
+  const swipeState = useRef({ drawer, pathname });
+  swipeState.current = { drawer, pathname };
+  const canSwipeBack = useCallback(() => {
+    const { drawer: d, pathname: p } = swipeState.current;
+    return !d && p !== '/' && p !== '/(tabs)' && p !== '/index';
+  }, []);
+  const swipeBack = useCallback(() => {
+    if (router.canGoBack()) router.back(); else router.replace('/(tabs)' as never);
+  }, []);
+  useEdgeSwipeBack(screenRef, canSwipeBack, swipeBack, enabled && !wide);
   useEffect(() => {
     if (Platform.OS !== 'web' || typeof window === 'undefined' || !drawer) return;
     const onKey = (e: KeyboardEvent) => { if (e.key === 'Escape') setDrawer(false); };
@@ -289,7 +303,7 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
   const initials = (user?.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w: string) => w[0]?.toUpperCase()).join('');
 
   return (
-    <View style={[s.side, { backgroundColor: surface.bar }, inDrawer && { flex: 1 }, { width: rail ? RAIL_W : inDrawer ? '100%' : SIDE_W, paddingTop: topInset }]}>
+    <View {...(inDrawer ? GLASS : {})} style={[s.side, { backgroundColor: inDrawer ? glassColour(surface.bar, 0.84) : surface.bar }, inDrawer && { flex: 1 }, { width: rail ? RAIL_W : inDrawer ? '100%' : SIDE_W, paddingTop: topInset }]}>
       <LinearGradient pointerEvents="none" colors={[lk('rgba(34,208,236,0.10)'), lk('rgba(34,208,236,0)')]} style={s.sideGlow} />
 
       <View style={[s.brand, rail && s.brandRail]}>
@@ -507,7 +521,7 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
   if (!mounted) return null;
   return (
     <View style={StyleSheet.absoluteFill} pointerEvents={open ? 'auto' : 'none'}>
-      <Animated.View style={[StyleSheet.absoluteFill, s.backdrop, { opacity: anim }]}>
+      <Animated.View style={[StyleSheet.absoluteFill, s.backdrop, { opacity: anim }]} {...GLASS_SOFT}>
         <Pressable style={StyleSheet.absoluteFill} onPress={onClose} accessibilityLabel="Close menu" />
       </Animated.View>
       <Animated.View style={[s.drawer, { width: panelW }, grow]}>
@@ -516,6 +530,10 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
     </View>
   );
 }
+
+// Frosted glass (the Owner, 22 Dec 2026, src/utils/nativeFeel.ts).
+const GLASS: any = { dataSet: { glass: '1' } };
+const GLASS_SOFT: any = { dataSet: { glass: 'soft' } };
 
 const s = StyleSheet.create({
   side: { backgroundColor: C.side, borderRightWidth: 1, borderRightColor: C.sideEdge, overflow: 'visible', zIndex: 30 },

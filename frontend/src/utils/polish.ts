@@ -13,6 +13,12 @@
  *    it's held.
  *  - The big header shrinks as you scroll: the page's scroll position feeds
  *    the header (src/components/nav/Masthead.tsx) on every screen.
+ *  - Rolling numbers (the Owner, 22 Dec 2026): when a big number changes
+ *    (a sign-up saved, a Bells total), it rolls up (or down) into its new
+ *    value with a soft blur, like iOS, instead of just swapping.
+ *  - Symbol replace (the Owner, 22 Dec 2026): when an icon changes (a tick
+ *    filling in, a chevron flipping, the menu turning into a cross), the new
+ *    one blurs and scales in rather than snapping.
  */
 import { pageScrollY } from '../theme/pageScroll';
 
@@ -48,7 +54,39 @@ function render(template: string, values: number[], decimals: number[]): string 
   });
 }
 
+const EASE = 'cubic-bezier(.2,.8,.2,1)';
+
+/** Rolling numbers: the changed number rolls in from below (up) or above (down). */
+function roll(el: HTMLElement, up: boolean) {
+  if (typeof el.animate !== 'function') return;
+  const prev = el.style.display;
+  if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+  const a = el.animate([
+    { transform: `translateY(${up ? '0.5em' : '-0.5em'})`, opacity: 0, filter: 'blur(2px)' },
+    { transform: 'none', opacity: 1, filter: 'none' },
+  ], { duration: 300, easing: EASE });
+  a.onfinish = () => { el.style.display = prev; };
+}
+
+const ICON_FONT = /ionicons|material|fontawesome|feather/i;
+/** Symbol replace: an icon that changes blurs and scales in. */
+function iconSwap(node: Text, fromText: string | null): boolean {
+  const el = node.parentElement;
+  if (!el || fromText === null || fromText === node.data) return false;
+  if (!ICON_FONT.test(getComputedStyle(el).fontFamily || '')) return false;
+  if (typeof el.animate !== 'function') return true;
+  const prev = el.style.display;
+  if (getComputedStyle(el).display === 'inline') el.style.display = 'inline-block';
+  const a = el.animate([
+    { transform: 'scale(0.4)', opacity: 0, filter: 'blur(3px)' },
+    { transform: 'scale(1)', opacity: 1, filter: 'none' },
+  ], { duration: 260, easing: EASE });
+  a.onfinish = () => { el.style.display = prev; };
+  return true;
+}
+
 function countUp(node: Text, fromText: string | null) {
+  if (iconSwap(node, fromText)) return;
   const target = node.data;
   if (!NUMERIC.test(target)) return;
   const el = node.parentElement;
@@ -57,8 +95,17 @@ function countUp(node: Text, fromText: string | null) {
   if (size < 16) return;
   const to = nums(target);
   if (!to.length || to.some((v) => !Number.isFinite(v) || v > 1_000_000)) return;
-  const from = fromText && NUMERIC.test(fromText) ? nums(fromText) : to.map(() => 0);
+  const changed = !!fromText && NUMERIC.test(fromText);
+  const from = changed ? nums(fromText as string) : to.map(() => 0);
   if (from.length !== to.length || from.every((v, i) => v === to[i])) return;
+  // A number that changes rolls into place; one that first appears counts up.
+  if (changed) {
+    const running = tweening.get(node);
+    if (running) { cancelAnimationFrame(running); tweening.delete(node); }
+    const i = to.findIndex((v, k) => v !== from[k]);
+    roll(el, to[i] > from[i]);
+    return;
+  }
   const decimals = (target.match(NUM) || []).map((t) => (t.split('.')[1] || '').length);
   const prev = tweening.get(node);
   if (prev) cancelAnimationFrame(prev);
