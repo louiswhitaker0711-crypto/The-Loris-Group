@@ -44,6 +44,24 @@ function findCard(root: HTMLElement | null): HTMLElement | null {
   return null;
 }
 
+/** Frosted glass (the Owner, 22 Dec 2026): the dimmed backdrop behind a
+ *  pop-up also softly blurs the page behind it, like iOS. The backdrop is the
+ *  first screen-filling element with a see-through colour. */
+function frostBackdrop(root: HTMLElement) {
+  const vw = window.innerWidth;
+  const vh = window.innerHeight;
+  const queue: { el: HTMLElement; d: number }[] = [{ el: root, d: 0 }];
+  while (queue.length) {
+    const { el, d } = queue.shift()!;
+    const r = el.getBoundingClientRect();
+    if (r.width >= vw * 0.97 && r.height >= vh * 0.9) {
+      const m = /rgba\([^)]*,\s*([\d.]+)\)/.exec(getComputedStyle(el).backgroundColor || '');
+      if (m && Number(m[1]) > 0.05 && Number(m[1]) < 0.95) { el.setAttribute('data-glass', 'soft'); return; }
+    }
+    if (d < 5) (Array.from(el.children) as HTMLElement[]).forEach((c) => queue.push({ el: c, d: d + 1 }));
+  }
+}
+
 function GrowingModal({ visible = true, children, animationType: _ignored, ...rest }: ModalProps & { children?: React.ReactNode }) {
   const [shown, setShown] = useState(visible);
   const wrap = useRef<any>(null);
@@ -65,6 +83,7 @@ function GrowingModal({ visible = true, children, animationType: _ignored, ...re
     }
     root.style.opacity = '1';
     const card = findCard(root);
+    if (opening) frostBackdrop(root);
     const ms = opening ? OPEN_MS : CLOSE_MS;
     const fade = [{ opacity: 0 }, { opacity: 1 }];
     root.animate(opening ? fade : [...fade].reverse(), { duration: ms, easing: 'ease-out', fill: 'forwards' });

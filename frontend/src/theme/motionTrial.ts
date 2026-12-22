@@ -22,6 +22,7 @@
  */
 import { installGlideSelect } from '../utils/glideSelect';
 import { installPolish } from '../utils/polish';
+import { installNativeFeel } from '../utils/nativeFeel';
 
 export const MOTION_TRIAL_KEY = 'loris.motionTrial';
 
@@ -50,6 +51,9 @@ export function setMotionTrial(on: boolean) {
 
 /** Where the last tap landed (screen coordinates), for things that grow out of it. */
 export const lastTap = { x: 0, y: 0, at: 0 };
+
+// Haptics, tap targets and frosted glass are always on (not animations).
+installNativeFeel();
 
 if (MOTION_TRIAL && typeof document !== 'undefined') {
   try {

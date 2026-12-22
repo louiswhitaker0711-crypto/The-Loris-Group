@@ -9,6 +9,7 @@
  * for deletes, so nothing is really gone until then. `undo` puts things back.
  * A new action commits the one before it. Mount <UndoBar /> once at the root.
  */
+import { glassColour } from './nativeFeel';
 import React, { useEffect, useRef, useState } from 'react';
 import { Animated, Easing, Pressable, StyleSheet, Text, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
@@ -58,7 +59,7 @@ export function UndoBar() {
   return (
     <Animated.View pointerEvents={p ? 'box-none' : 'none'} style={[s.wrap, { bottom: 16 + insets.bottom,
       opacity: anim, transform: [{ translateY: anim.interpolate({ inputRange: [0, 1], outputRange: [12, 0] }) }] }]}>
-      <View style={[s.bar, { backgroundColor: c.text }]} accessibilityRole="alert" testID="undo-bar">
+      <View {...({ dataSet: { glass: '1' } } as any)} style={[s.bar, { backgroundColor: glassColour(c.text, 0.86) }]} accessibilityRole="alert" testID="undo-bar">
         <Text style={[s.text, { color: c.background }]} numberOfLines={1}>{shown.text}</Text>
         <Pressable onPress={() => { const q = current; clearTimeout(timer); current = null; emit(); q?.undo(); }} hitSlop={8}
           style={s.btn} accessibilityRole="button" testID="undo-button">
