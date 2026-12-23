@@ -42,7 +42,7 @@ import { UndoBar } from '../src/utils/undo';
 import { WinLayer } from '../src/utils/win';
 import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
-import { NEW_LOOK } from '../src/theme/newLook';
+import { NEW_LOOK, FONT_CHOICE } from '../src/theme/newLook';
 import { installFullLook } from '../src/theme/fullLook';
 
 installFullLook();
@@ -54,14 +54,48 @@ const FIG = {
   b: require('../assets/fonts/Figtree-Bold.ttf'),
   x: require('../assets/fonts/Figtree-ExtraBold.ttf'),
 };
-const FIGTREE_FONTS = {
-  'SpaceGrotesk': FIG.m, 'SpaceGrotesk-Medium': FIG.s, 'SpaceGrotesk-Bold': FIG.x,
-  'Inter': FIG.r, 'Inter-Medium': FIG.m, 'Inter-SemiBold': FIG.s, 'Inter-Bold': FIG.b,
-  'JetBrainsMono': FIG.s, 'JetBrainsMono-SemiBold': FIG.b,
-  'Unbounded-SemiBold': FIG.x, 'Unbounded-Black': FIG.x,
-  'PlusJakartaSans-Medium': FIG.m, 'PlusJakartaSans-SemiBold': FIG.s,
-  'PlusJakartaSans-Bold': FIG.x, 'PlusJakartaSans-ExtraBold': FIG.x,
+const TRY_FONTS: Record<string, { r: any; m: any; s: any; b: any; x: any }> = {
+  figtree: FIG,
+  dmsans: { r: require('../assets/fonts/try/DMSans-400.ttf'), m: require('../assets/fonts/try/DMSans-500.ttf'), s: require('../assets/fonts/try/DMSans-600.ttf'), b: require('../assets/fonts/try/DMSans-700.ttf'), x: require('../assets/fonts/try/DMSans-800.ttf') },
+  manrope: { r: require('../assets/fonts/try/Manrope-400.ttf'), m: require('../assets/fonts/try/Manrope-500.ttf'), s: require('../assets/fonts/try/Manrope-600.ttf'), b: require('../assets/fonts/try/Manrope-700.ttf'), x: require('../assets/fonts/try/Manrope-800.ttf') },
+  outfit: { r: require('../assets/fonts/try/Outfit-400.ttf'), m: require('../assets/fonts/try/Outfit-500.ttf'), s: require('../assets/fonts/try/Outfit-600.ttf'), b: require('../assets/fonts/try/Outfit-700.ttf'), x: require('../assets/fonts/try/Outfit-800.ttf') },
+  nunito: { r: require('../assets/fonts/try/NunitoSans-400.ttf'), m: require('../assets/fonts/try/NunitoSans-500.ttf'), s: require('../assets/fonts/try/NunitoSans-600.ttf'), b: require('../assets/fonts/try/NunitoSans-700.ttf'), x: require('../assets/fonts/try/NunitoSans-800.ttf') },
+  onest: { r: require('../assets/fonts/try/Onest-400.ttf'), m: require('../assets/fonts/try/Onest-500.ttf'), s: require('../assets/fonts/try/Onest-600.ttf'), b: require('../assets/fonts/try/Onest-700.ttf'), x: require('../assets/fonts/try/Onest-800.ttf') },
+  urbanist: { r: require('../assets/fonts/try/Urbanist-400.ttf'), m: require('../assets/fonts/try/Urbanist-500.ttf'), s: require('../assets/fonts/try/Urbanist-600.ttf'), b: require('../assets/fonts/try/Urbanist-700.ttf'), x: require('../assets/fonts/try/Urbanist-800.ttf') },
+  jakarta: { r: require('../assets/fonts/try/PlusJakartaSans-400.ttf'), m: require('../assets/fonts/try/PlusJakartaSans-500.ttf'), s: require('../assets/fonts/try/PlusJakartaSans-600.ttf'), b: require('../assets/fonts/try/PlusJakartaSans-700.ttf'), x: require('../assets/fonts/try/PlusJakartaSans-800.ttf') },
+  inter: { r: require('../assets/fonts/try/Inter-400.ttf'), m: require('../assets/fonts/try/Inter-500.ttf'), s: require('../assets/fonts/try/Inter-600.ttf'), b: require('../assets/fonts/try/Inter-700.ttf'), x: require('../assets/fonts/try/Inter-800.ttf') },
 };
+// The font trial (the Owner, 23 Dec 2026): Profile → Appearance → Font picks
+// which family stands in for every old name on this device ('original' keeps them).
+const pick = TRY_FONTS[FONT_CHOICE] || FIG;
+const FIGTREE_FONTS = {
+  'SpaceGrotesk': pick.m, 'SpaceGrotesk-Medium': pick.s, 'SpaceGrotesk-Bold': pick.x,
+  'Inter': pick.r, 'Inter-Medium': pick.m, 'Inter-SemiBold': pick.s, 'Inter-Bold': pick.b,
+  'JetBrainsMono': pick.s, 'JetBrainsMono-SemiBold': pick.b,
+  'Unbounded-SemiBold': pick.x, 'Unbounded-Black': pick.x,
+  'PlusJakartaSans-Medium': pick.m, 'PlusJakartaSans-SemiBold': pick.s,
+  'PlusJakartaSans-Bold': pick.x, 'PlusJakartaSans-ExtraBold': pick.x,
+};
+
+// The web build bakes the old @font-face rules into the page, so loading the
+// trial font under the same names through useFonts is skipped as "already
+// loaded". Instead, add our own @font-face rules after them: for the same
+// family the last rule wins.
+if (NEW_LOOK && FONT_CHOICE !== 'original' && typeof document !== 'undefined') {
+  try {
+    const css = Object.entries(FIGTREE_FONTS)
+      .map(([fam, mod]) => `@font-face{font-family:"${fam}";src:url("${Asset.fromModule(mod).uri}");font-display:swap}`)
+      .join('\n');
+    const tag = document.createElement('style');
+    tag.setAttribute('data-hub', 'trial-font');
+    tag.textContent = css;
+    const put = () => document.head.appendChild(tag);
+    put();
+    // Keep ours last if anything adds font rules after start-up.
+    window.addEventListener('load', put);
+    setTimeout(put, 1500);
+  } catch { /* the old fonts stay */ }
+}
 
 // Scenes that show the mount-once PageField through them. ONLY for the (tabs)
 // navigator and animation:'none' hub routes — there is no transition on those,
@@ -109,7 +143,7 @@ function RootNavigator() {
   // (assets/fonts) so no npm dep.
   // The full look trial (the Owner, 23 Dec 2026, NEW_LOOK): every family is
   // Figtree, one warm font, registered under the same names so no screen changes.
-  const [fontsLoaded] = useFonts(NEW_LOOK ? FIGTREE_FONTS : {
+  const [fontsLoaded] = useFonts({
     'SpaceGrotesk': require('../assets/fonts/SpaceGrotesk-Regular.ttf'),
     'SpaceGrotesk-Medium': require('../assets/fonts/SpaceGrotesk-Medium.ttf'),
     'SpaceGrotesk-Bold': require('../assets/fonts/SpaceGrotesk-Bold.ttf'),
