@@ -67,8 +67,19 @@ const TRY_FONTS: Record<string, { r: any; m: any; s: any; b: any; x: any }> = {
 };
 // The font trial (the Owner, 23 Dec 2026): Profile → Appearance → Font picks
 // which family stands in for every old name on this device ('original' keeps them).
+// D (the Owner's pick, 23 Dec 2026): Bricolage Grotesque for headings and
+// big numbers only; every text family (Inter) stays as it is.
+const BRICO = {
+  m: require('../assets/fonts/try/Bricolage-500.ttf'), s: require('../assets/fonts/try/Bricolage-600.ttf'),
+  b: require('../assets/fonts/try/Bricolage-700.ttf'), x: require('../assets/fonts/try/Bricolage-800.ttf'),
+};
+const HEADINGS_ONLY: Record<string, any> = {
+  'PlusJakartaSans-Medium': BRICO.m, 'PlusJakartaSans-SemiBold': BRICO.s,
+  'PlusJakartaSans-Bold': BRICO.x, 'PlusJakartaSans-ExtraBold': BRICO.x,
+  'Unbounded-SemiBold': BRICO.x, 'Unbounded-Black': BRICO.x,
+};
 const pick = TRY_FONTS[FONT_CHOICE] || FIG;
-const FIGTREE_FONTS = {
+const FIGTREE_FONTS: Record<string, any> = FONT_CHOICE === 'bricolage' ? HEADINGS_ONLY : {
   'SpaceGrotesk': pick.m, 'SpaceGrotesk-Medium': pick.s, 'SpaceGrotesk-Bold': pick.x,
   'Inter': pick.r, 'Inter-Medium': pick.m, 'Inter-SemiBold': pick.s, 'Inter-Bold': pick.b,
   'JetBrainsMono': pick.s, 'JetBrainsMono-SemiBold': pick.b,
