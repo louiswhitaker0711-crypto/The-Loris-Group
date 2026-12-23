@@ -1,8 +1,9 @@
 /**
- * iOS-style grouped lists (the Owner, 23 Dec 2026, new look): a small grey
- * caption over one white rounded group; rows with a coloured icon tile, a
- * title, an optional line under it or a value on the right, and a chevron;
- * thin dividers that start after the icon. No borders or shadows.
+ * Plain lists (the Owner, 23 Dec 2026, new look): a small grey caption, then
+ * rows straight on the page, no boxes: a thin navy line icon, a title, an
+ * optional line under it or a value on the right, and a chevron; hairlines
+ * between rows that start after the icon. (Tried with coloured icon tiles
+ * in white groups first; the Owner preferred it plain.)
  *
  *   <ListGroup title="Needs you">
  *     <ListRow icon="star" tint="#f5a524" title="Grade Sam's day" onPress={…} />
@@ -28,13 +29,15 @@ export function ListGroup({ title, children, testID, footer }: { title?: string;
   return (
     <View style={[{ marginBottom: 4 }, h < 2 && { height: 0, marginBottom: 0, overflow: 'hidden' }]} testID={testID}>
       {!!title && <Text style={[st.caption, { color: c.textMuted }]}>{title.toUpperCase()}</Text>}
-      <View style={[st.group, { backgroundColor: c.background }]}>
+      <View style={st.group}>
         <View style={{ marginBottom: -StyleSheet.hairlineWidth }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>{children}</View>
       </View>
       {!!footer && <Text style={[st.footer, { color: c.textMuted }]}>{footer}</Text>}
     </View>
   );
 }
+
+const outline = (n: string): any => ((Ionicons as any).glyphMap?.[`${n}-outline`] ? `${n}-outline` : n);
 
 export function ListRow({ icon, tint = TINTS.blue, title, sub, value, onPress, expand, testID, danger }: {
   icon: React.ComponentProps<typeof Ionicons>['name']; tint?: string; title: string; sub?: string; value?: string | number;
@@ -47,7 +50,7 @@ export function ListRow({ icon, tint = TINTS.blue, title, sub, value, onPress, e
     <View>
       <Pressable onPress={press} disabled={!press} style={({ pressed }) => [st.row, pressed && { backgroundColor: c.surface }]}
         accessibilityRole="button" testID={testID}>
-        <View style={[st.tile, { backgroundColor: tint }]}><Ionicons name={icon} size={17} color="#ffffff" /></View>
+        <View style={st.tile}><Ionicons name={outline(icon)} size={20} color={danger ? c.red : c.primary} /></View>
         <View style={[st.body, { borderBottomColor: c.border }]}>
           <View style={{ flex: 1, minWidth: 0 }}>
             <Text style={[st.title, { color: danger ? c.red : c.text }]} numberOfLines={1}>{title}</Text>
@@ -63,15 +66,15 @@ export function ListRow({ icon, tint = TINTS.blue, title, sub, value, onPress, e
 }
 
 const st = StyleSheet.create({
-  caption: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.6, paddingHorizontal: 16, paddingBottom: 6 },
-  group: { borderRadius: 14, overflow: 'hidden' },
-  footer: { fontFamily: fonts.body, fontSize: 12, paddingHorizontal: 16, paddingTop: 6 },
-  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 14 },
-  tile: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
-  body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingVertical: 10, paddingRight: 14,
+  caption: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.6, paddingBottom: 2 },
+  group: { overflow: 'hidden' },
+  footer: { fontFamily: fonts.body, fontSize: 12, paddingTop: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 2, borderRadius: 10 },
+  tile: { width: 28, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingVertical: 10, paddingRight: 4,
     borderBottomWidth: StyleSheet.hairlineWidth },
   title: { fontFamily: fonts.body, fontSize: 16 },
   sub: { fontFamily: fonts.body, fontSize: 13, marginTop: 1 },
   value: { fontFamily: fonts.body, fontSize: 15, maxWidth: 140 },
-  fold: { paddingHorizontal: 14, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth },
+  fold: { paddingLeft: 42, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth },
 });

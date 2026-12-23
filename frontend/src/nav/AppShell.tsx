@@ -225,6 +225,13 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
       ], { duration: 240, easing: 'cubic-bezier(.2,.8,.2,1)' });
     }
   }, [pathname]);
+  // The new look's Home has its own menu button in the sky (no bar there).
+  useEffect(() => {
+    if (Platform.OS !== 'web' || typeof window === 'undefined') return;
+    const open = () => setDrawer(true);
+    window.addEventListener('hub:menu', open);
+    return () => window.removeEventListener('hub:menu', open);
+  }, []);
   // Swipe back from the left edge on an installed iPhone (src/utils/edgeSwipe.ts).
   const swipeState = useRef({ drawer, pathname });
   swipeState.current = { drawer, pathname };
@@ -268,7 +275,7 @@ export function AppShell({ enabled, children }: { enabled: boolean; children: Re
       <View style={{ flex: 1, flexDirection: wide ? 'row' : 'column' }}>
         {show && wide && sidebar(expanded ? 'full' : 'rail')}
         <View style={{ flex: 1, minWidth: 0 }}>
-          {show && (
+          {show && !(NEW_LOOK && !wide && (pathname === '/' || pathname === '/index')) && (
             <TabStrip
               tabs={tabs}
               activeKey={activeKey}

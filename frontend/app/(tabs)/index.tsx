@@ -15,7 +15,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../../src/
  * role, so it stays fast on the small server.
  */
 import BestYearBanner from '../../src/components/home/BestYearBanner';
-import SunriseHero, { HeroSheetTop, WinRow } from '../../src/components/home/SunriseHero';
+import SunriseHero, { HeroSheetTop, WinRow, HeroTopRow, CompactBar, QuickRow } from '../../src/components/home/SunriseHero';
 import { ListGroup } from '../../src/components/ui/IOSList';
 import { NEW_LOOK } from '../../src/theme/newLook';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1569,10 +1569,11 @@ export default function HomeScreen() {
   const newHome = (
     <>
       <View style={{ marginHorizontal: -16 }}>
-        <SunriseHero wide={wide} />
+        <SunriseHero wide={wide} top={!wide ? <HeroTopRow unread={unreadQ.data?.count || 0} /> : undefined} />
       </View>
       <View style={[styles.newSheet, { backgroundColor: colors.page }]}>
         <View style={styles.newCol}>
+        <QuickRow items={quickActions} />
         <QuizLiveBanner />
         {!wide && <HeroSheetTop />}
         <ListGroup title="Today" testID="home-today">
@@ -1755,6 +1756,7 @@ export default function HomeScreen() {
 
       </View>
     </ScrollView>
+    {NEW_LOOK && !academyHome && !wide && <CompactBar scrollY={scrollY} unread={unreadQ.data?.count || 0} />}
     </View>
 
     <Modal visible={showGoalModal} transparent animationType="fade" onRequestClose={() => setShowGoalModal(false)}>
