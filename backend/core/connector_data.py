@@ -37,6 +37,7 @@ BLOCKED_AREAS = {
     "password_resets", "email_otps", "email_change_otps", "join_tokens", "room_codes", "visitor_codes",
     "connector_links", "connector_pending", "connector_changes", "server_keys", "web_push_subscriptions",
     "owneriq_session", "owneriq_meta", "owneriq_link_state", "sessions", "migrations", "content_migrations",
+    "best_year_sheets",   # personal, only ever the person's own (the Owner's end-of-year sheet, 23 Dec 2026)
 }
 
 # Field names that are never sent or written, wherever they sit.

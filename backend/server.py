@@ -66,6 +66,7 @@ from routes.leader_today import router as leader_today_router
 from routes.coaching_today import router as coaching_today_router
 from routes.academy import router as academy_router
 from routes.academy_live import router as academy_live_router
+from routes.best_year import router as best_year_router
 from routes.new_starts import router as new_starts_router
 from routes.earnings_plan import router as earnings_plan_router
 from routes.pitch import router as pitch_router
@@ -194,6 +195,7 @@ api_router.include_router(leader_today_router)
 api_router.include_router(coaching_today_router)
 api_router.include_router(academy_router)
 api_router.include_router(academy_live_router)
+api_router.include_router(best_year_router)
 api_router.include_router(new_starts_router)
 api_router.include_router(earnings_plan_router)
 api_router.include_router(pitch_router)
@@ -564,6 +566,7 @@ async def _startup_work():
     await db.academy_home.create_index("office_id")
     await db.quiz_sessions.create_index([("office_id", 1), ("date", 1), ("created_at", -1)])
     await db.quiz_sessions.create_index("id")
+    await db.best_year_sheets.create_index([("user_id", 1), ("year", 1)])
     # The Hub's AI (routes/ai_assistant.py): one analysis per person a day; the
     # Claude connector's personal links are looked up by their hash.
     await db.ai_analyses.create_index([("user_id", 1), ("date", 1)], unique=True)

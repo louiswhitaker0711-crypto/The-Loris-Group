@@ -14,6 +14,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../../src/
  * new-hires, schedule, trainee/my-progress) — max three light queries per
  * role, so it stays fast on the small server.
  */
+import BestYearBanner from '../../src/components/home/BestYearBanner';
 import SunriseHero, { HeroSheetTop } from '../../src/components/home/SunriseHero';
 import { NEW_LOOK } from '../../src/theme/newLook';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1576,6 +1577,7 @@ export default function HomeScreen() {
       </View>
       <View style={[styles.newSheet, { backgroundColor: colors.background }]}>
         <QuizLiveBanner />
+        <BestYearBanner />
         <HeroSheetTop />
         <CoachingTodayCard />
         <HomeAreaMap />
@@ -1701,6 +1703,7 @@ export default function HomeScreen() {
       {/* Quiz time, right at the top while it's on (the Owner, 30 Nov 2026). */}
       {/* Everyone sees it now, for morning meeting quizzes too (the Owner, 21 Dec 2026). */}
       <QuizLiveBanner />
+      <BestYearBanner />
 
       {!(user as any)?.is_viewer && <AiCoachCard />}
 

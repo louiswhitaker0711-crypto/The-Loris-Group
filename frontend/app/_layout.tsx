@@ -310,6 +310,7 @@ function RootNavigator() {
       <Stack.Screen name="visitors-admin" options={{ headerShown: true, title: 'Visitors', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="academy-home-admin" options={{ headerShown: true, title: 'New start Home', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="quiz-live" options={{ headerShown: true, title: 'Quiz time', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
+      <Stack.Screen name="best-year" options={{ headerShown: true, title: 'The Best Year', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="library" options={{ headerShown: true, title: 'Library', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="coaching-guide" options={{ headerShown: true, title: 'Today\u2019s guide', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />
       <Stack.Screen name="stage2/[day]" options={{ headerShown: true, title: 'Stage 2', headerBackTitle: 'Back', ...MASTHEAD_COMPACT }} />

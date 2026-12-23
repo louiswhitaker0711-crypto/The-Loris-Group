@@ -399,6 +399,7 @@ async def remove_new_start(user_id: str, request: Request):
         await db.daily_assessments.delete_many({"new_hire_id": {"$in": hire_ids}})
         await db.new_hires.delete_many({"id": {"$in": hire_ids}})
     await db.academy_workbooks.delete_many({"user_id": user_id})
+    await db.best_year_sheets.delete_many({"user_id": user_id})
     await db.join_tokens.delete_many({"user_id": user_id})
     await db.users.delete_one({"_id": oid})
     return {"ok": True, "name": u.get("name") or ""}

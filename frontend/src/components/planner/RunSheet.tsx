@@ -23,6 +23,8 @@
  *   QUIZ: xmas26                           a Quiz time button: an Admin starts that
  *                                          morning meeting quiz live on everyone's
  *                                          phone; anyone else joins it (the Owner, 21 Dec 2026)
+ *   SHEET: best-year                       a button that opens the end-of-year sheet
+ *                                          to fill in (the Owner, 23 Dec 2026)
  *
  * Text without any "##" is shown as a single card, so older boxes still open.
  */
@@ -44,6 +46,7 @@ type Line =
   | { kind: 'video'; title: string; url: string }
   | { kind: 'timer'; seconds: number }
   | { kind: 'quiz'; id: string }
+  | { kind: 'sheet' }
   | { kind: 'diagram'; type: string; spec: string };
 type Card = { title: string; time: string; lines: Line[] };
 export type RunDoc = { title: string; subtitle: string; cards: Card[] };
@@ -75,6 +78,7 @@ export function parseRunSheet(raw: string, fallbackTitle = ''): RunDoc {
       continue;
     }
     if ((m = line.match(/^quiz:\s*([A-Za-z0-9_-]+)/i))) { push({ kind: 'quiz', id: m[1] }); continue; }
+    if (/^sheet:\s*best-year\b/i.test(line)) { push({ kind: 'sheet' }); continue; }
     if ((m = line.match(/^timer:\s*(\d+)/i))) { push({ kind: 'timer', seconds: Math.min(3600, parseInt(m[1], 10)) }); continue; }
     if ((m = line.match(/^diagram:\s*([a-z]+)\s*:\s*(.*)$/i))) { push({ kind: 'diagram', type: m[1].toLowerCase(), spec: m[2] }); continue; }
     if ((m = line.match(/^say:\s*(.*)$/i))) { push({ kind: 'say', text: strip(m[1]) }); continue; }
@@ -242,6 +246,19 @@ function QuizButton({ id, c, onClose }: { id: string; c: any; onClose: () => voi
   );
 }
 
+function SheetButton({ c, onClose }: { c: any; onClose: () => void }) {
+  return (
+    <Pressable onPress={() => { onClose(); router.push('/best-year' as never); }} accessibilityRole="button" testID="run-sheet-best-year"
+      style={{ flexDirection: 'row', alignItems: 'center', gap: 12, borderRadius: 14, padding: 16, backgroundColor: c.primary }}>
+      <Ionicons name="star" size={28} color={c.onPrimary} />
+      <View style={{ flex: 1 }}>
+        <Text style={{ fontFamily: fonts.bodyBold, fontSize: 20, color: c.onPrimary }}>The Best Year</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 14, color: c.onPrimary }}>Open your sheet and fill it in</Text>
+      </View>
+    </Pressable>
+  );
+}
+
 function LineView({ l, c, onClose }: { l: Line; c: any; onClose: () => void }) {
   const body = { fontFamily: fonts.body, fontSize: 18, lineHeight: 26, color: c.text };
   switch (l.kind) {
@@ -277,6 +294,8 @@ function LineView({ l, c, onClose }: { l: Line; c: any; onClose: () => void }) {
       return <Diagram type={l.type} spec={l.spec} c={c} />;
     case 'quiz':
       return <QuizButton id={l.id} c={c} onClose={onClose} />;
+    case 'sheet':
+      return <SheetButton c={c} onClose={onClose} />;
     default:
       return <Text style={body}>{l.text}</Text>;
   }

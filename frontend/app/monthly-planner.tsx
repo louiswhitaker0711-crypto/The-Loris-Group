@@ -48,6 +48,7 @@ import { Breathe } from '../src/components/ui/Breathe';
 import { useTabBarClearance } from '../src/customization/CustomTabBar';
 import { usePullToRefresh } from '../src/components/ui/PullRefresh';
 import { APP_LOCALE, formatMoney } from '../src/utils/appTime';
+import { BestYearLink } from '../src/components/home/BestYearBanner';
 
 // ── Helpers ─────────────────────────────────────────────────────────────
 function thisMonthKey(): string {
@@ -296,6 +297,7 @@ export default function MonthlyPlannerScreen() {
         {/* Guard wrapper: while scrolling, taps land here (stopping the scroll)
             instead of focusing whatever input happens to be under the finger. */}
         <View {...contentProps}>
+        {!userId && (month === '2026-12' || month === '2027-01') && <BestYearLink sub="Out with the old, in with the new. Your end-of-year sheet." />}
         {/* The month, whose planner it is, and Print: one line. (The page's
             name is in the masthead.) */}
         <View style={s.header}>
