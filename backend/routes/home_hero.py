@@ -22,6 +22,7 @@ from fastapi import APIRouter, Request
 from auth import get_current_user
 from core.app_time import APP_TZ
 from core.brand import ORG_NAME
+from core.loa_targets import DAILY
 from core.weekly_review import WALL_GOAL, _sales
 from database import db
 
@@ -77,10 +78,17 @@ async def home_hero(request: Request):
     goal = mine.get("weekly_goal") or DEFAULT_GOAL
 
     nums = {"doors": 0, "pitched": 0, "closed": 0}
+    field_days = 0
     async for d in db.sector_days.find({"user_id": uid, "date": {"$gte": mon, "$lte": now.date().isoformat()}}, {"breakdown": 1}):
         b = d.get("breakdown") or {}
+        if int(b.get("doors") or 0) > 0:
+            field_days += 1
         for k in nums:
             nums[k] += int(b.get(k) or 0)
+    # Your average day this week (breakdown days only), next to the Law of
+    # Averages, so the numbers under the sunrise read as "a day".
+    per_day = {k: (round(v / field_days) if field_days else 0) for k, v in nums.items()}
+    per_day["sign_ups"] = round(_week_sales(mine) / field_days, 1) if field_days else 0
 
     people = await db.users.find(
         {"office_id": office, "deleted": {"$ne": True}, "is_visitor": {"$ne": True}, "is_demo": {"$ne": True}},
@@ -125,5 +133,6 @@ async def home_hero(request: Request):
 
     return {"win": win, "first_name": (user.get("name") or "").split(" ")[0], "week_ending": we,
             "week": {"sign_ups": _week_sales(mine), "goal": int(goal)},
-            "numbers": nums,
+            "numbers": nums, "field_days": field_days, "per_day": per_day,
+            "aims": {k: DAILY[k] for k in ("sign_ups", "doors", "pitched", "closed")},
             "office": {"sales": office_sales, "goal": WALL_GOAL, "teams": teams}}

@@ -48,6 +48,7 @@ def test_hero_week_numbers_and_first_gen_teams(monkeypatch):
         assert out["first_name"] == "Example"
         assert out["week"] == {"sign_ups": 5, "goal": 20}
         assert out["numbers"] == {"doors": 100, "pitched": 20, "closed": 10}
+        assert out["field_days"] == 1 and out["per_day"]["doors"] == 100 and out["per_day"]["sign_ups"] == 5
         assert out["office"]["sales"] == 10 and out["office"]["goal"] == 200
         teams = {t["name"]: t for t in out["office"]["teams"]}
         assert teams["Example Team"]["sales"] == 9 and teams["Example Team"]["colour"] == "#123456"

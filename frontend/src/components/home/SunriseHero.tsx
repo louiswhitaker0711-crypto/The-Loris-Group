@@ -28,6 +28,9 @@ import { apiService } from '../../api/client';
 import { APP_TZ } from '../../utils/appTime';
 
 type Hero = {
+  field_days?: number;
+  per_day?: { sign_ups: number; doors: number; pitched: number; closed: number };
+  aims?: { sign_ups: number; doors: number; pitched: number; closed: number };
   win?: { name: string; text: string; round: number } | null;
   first_name: string; week_ending: string;
   week: { sign_ups: number; goal: number };
@@ -197,9 +200,9 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
                   </View>
                 </Glass>
                 <Glass s={s}>
-                  <Text style={s.tileCap}>THIS WEEK</Text>
-                  <Text style={s.tileBig}>{d.numbers.doors}<Text style={s.tileOf}> doors</Text></Text>
-                  <Text style={s.tileSub}>{d.numbers.pitched} pitched · {d.numbers.closed} closed</Text>
+                  <Text style={s.tileCap}>YOUR AVERAGE DAY</Text>
+                  <Text style={s.tileBig}>{d.per_day?.doors ?? 0}<Text style={s.tileOf}> doors</Text></Text>
+                  <Text style={s.tileSub}>{d.per_day?.pitched ?? 0} pitched · {d.per_day?.closed ?? 0} closed · {d.per_day?.sign_ups ?? 0} sign-ups</Text>
                 </Glass>
                 {d.win ? (
                   <Glass s={s}>
@@ -220,6 +223,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
             <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
             <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
             {team ? <Text style={hs.powered}>Powered by {ORG_NAME}</Text> : null}
+            <LwChip />
             {todo ? <View style={{ marginTop: 10 }}>{todo}</View> : null}
           </View>
           {arc}
@@ -319,6 +323,12 @@ const hs = StyleSheet.create({
     alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontSize: 11, fontFamily: fonts.bodySemibold },
   mark: { position: 'absolute', right: -30, top: 40 },
+  lw: { alignSelf: 'flex-start', marginTop: 10, paddingHorizontal: 12, paddingVertical: 7, borderRadius: 999, gap: 5,
+    backgroundColor: 'rgba(255,255,255,0.14)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)' },
+  lwText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: 'rgba(255,255,255,0.9)' },
+  lwNum: { fontFamily: fonts.display, fontSize: 15, color: '#ffffff' },
+  lwDots: { flexDirection: 'row', height: 3, borderRadius: 2, overflow: 'hidden', gap: 2 },
+  lwDot: { height: 3, borderRadius: 2 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   brandTile: { width: 30, height: 30, borderRadius: 9, backgroundColor: '#ffffff', padding: 4 },
   brandName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 13, letterSpacing: 1.6, color: '#ffffff' },
@@ -354,35 +364,49 @@ export function HeroSheetTop() {
   const s = useMemo(() => styles(c), [c]);
   const d = useHomeHero().data;
   if (!d) return null;
-  // Plain numbers, like the lists (the Owner, 23 Dec 2026: no tags, no bar).
+  // Right under the sunrise: your average day this week against the Law of
+  // Averages (the Owner, 23 Dec 2026: averages, clearly "a day").
+  const pd = d.per_day || { sign_ups: 0, doors: 0, pitched: 0, closed: 0 };
+  const aim = d.aims || { sign_ups: 4, doors: 120, pitched: 25, closed: 15 };
+  const days = d.field_days || 0;
   const stats = [
-    { n: d.numbers.doors, label: 'Doors' },
-    { n: d.numbers.pitched, label: 'Pitched' },
-    { n: d.numbers.closed, label: 'Closed' },
+    { n: pd.sign_ups, aim: aim.sign_ups, label: 'Sign-ups' },
+    { n: pd.doors, aim: aim.doors, label: 'Doors' },
+    { n: pd.pitched, aim: aim.pitched, label: 'Pitched' },
+    { n: pd.closed, aim: aim.closed, label: 'Closed' },
   ];
-  const goal = d.office.goal || 200;
+  return (
+    <View testID="hero-averages">
+      <View style={s.avgHead}>
+        <Text style={s.head2}>YOUR AVERAGE DAY</Text>
+        <Text style={s.avgNote}>{days ? `${days} day${days === 1 ? '' : 's'} in this week` : 'No breakdowns yet this week'}</Text>
+      </View>
+      <View style={s.stats}>
+        {stats.map((x, i) => {
+          const hit = days > 0 && x.n >= x.aim;
+          return (
+            <View key={x.label} style={[s.stat, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: c.border, paddingLeft: 12 }]}>
+              <Text style={[s.statN, hit && { color: c.green }]}>{days ? x.n : '–'}</Text>
+              <Text style={s.statL}>{x.label}</Text>
+              <Text style={s.statAim}>{hit ? '✓ ' : ''}aim {x.aim}</Text>
+            </View>
+          );
+        })}
+      </View>
+    </View>
+  );
+}
+
+/** 200 LW on the sky, under the greeting: the office's week against 200. */
+export function LwChip() {
+  const d = useHomeHero().data;
+  if (!d) return null;
   const teams = d.office.teams.filter((t) => t.sales > 0);
   return (
-    <View style={{ gap: 18 }}>
-      <View>
-        <Text style={s.head2}>THIS WEEK</Text>
-        <View style={s.stats}>
-          {stats.map((x, i) => (
-            <View key={x.label} style={[s.stat, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: c.border, paddingLeft: 16 }]}>
-              <Text style={s.statN}>{x.n}</Text>
-              <Text style={s.statL}>{x.label}</Text>
-            </View>
-          ))}
-        </View>
-      </View>
-      <View testID="hero-200lw" style={s.lwBlock}>
-        <View style={{ flex: 1, minWidth: 0 }}>
-          <Text style={s.head2}>🐒 200 LW</Text>
-          <Text style={s.lwTeams}>
-            {teams.map((t, i) => `${i ? ' · ' : ''}${t.name} ${t.sales}`).join('')}
-          </Text>
-        </View>
-        <Text style={s.lwBig}>{d.office.sales}<Text style={s.lwOf}> / {goal}</Text></Text>
+    <View style={hs.lw} {...({ dataSet: { glass: '1' } } as any)} testID="hero-200lw">
+      <Text style={hs.lwText}>🐒 200 LW  <Text style={hs.lwNum}>{d.office.sales}</Text> / {d.office.goal || 200}</Text>
+      <View style={hs.lwDots}>
+        {teams.map((t) => <View key={t.id || 'office'} style={[hs.lwDot, { backgroundColor: t.colour === '#0c2340' ? '#ffffff' : t.colour, flex: t.sales }]} />)}
       </View>
     </View>
   );
@@ -408,9 +432,12 @@ const styles = (c: any) => StyleSheet.create({
   tileSub: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.85)' },
   tileTrack: { flexDirection: 'row', height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)', marginTop: 6 },
   head2: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.8, color: c.textMuted },
+  avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  avgNote: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
+  statAim: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 1 },
   stats: { flexDirection: 'row', marginTop: 8 },
   stat: { flex: 1 },
-  statN: { fontFamily: fonts.display, fontSize: 28, color: c.text },
+  statN: { fontFamily: fonts.display, fontSize: 26, color: c.text },
   statL: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
   lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },

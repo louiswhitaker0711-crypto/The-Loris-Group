@@ -1573,9 +1573,10 @@ export default function HomeScreen() {
       </View>
       <View style={[styles.newSheet, { backgroundColor: colors.page }]}>
         <View style={styles.newCol}>
-        <QuickRow items={quickActions} />
-        <QuizLiveBanner />
         {!wide && <HeroSheetTop />}
+        <QuickRow items={quickActions} />
+        <HomeAreaMap bare />
+        <QuizLiveBanner />
         <ListGroup title="Today" testID="home-today">
           <BestYearBanner asRow />
         </ListGroup>
@@ -1590,7 +1591,6 @@ export default function HomeScreen() {
           <ResetBoardCard asRow />
           <CoachingTodayCard asRow />
         </ListGroup>
-        <HomeAreaMap />
         {!wide && <WinRow />}
         <MoreSection>{moreBlock}</MoreSection>
         </View>
