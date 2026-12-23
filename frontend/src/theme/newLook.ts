@@ -11,9 +11,10 @@ export const NEW_LOOK: boolean = (() => {
 })();
 
 /** The font trial (the Owner, 23 Dec 2026): which font this device uses in the new look. */
-const FONT_KEY = 'loris.font';
+const FONT_KEY = 'loris.font2';
 export const FONT_OPTIONS: { key: string; label: string; note: string }[] = [
-  { key: 'figtree', label: 'Figtree', note: 'Warm and clear (now)' },
+  { key: 'bricolage', label: 'Bricolage headings + Inter', note: 'D: characterful headings and numbers (your pick)' },
+  { key: 'figtree', label: 'Figtree', note: 'Warm and clear' },
   { key: 'dmsans', label: 'DM Sans', note: 'Clean, slightly geometric' },
   { key: 'manrope', label: 'Manrope', note: 'Modern, a bit techy' },
   { key: 'outfit', label: 'Outfit', note: 'Round, friendly, bold headings' },
@@ -27,8 +28,8 @@ export const FONT_OPTIONS: { key: string; label: string; note: string }[] = [
 export const FONT_CHOICE: string = (() => {
   try {
     const v = typeof window !== 'undefined' ? window.localStorage.getItem(FONT_KEY) : null;
-    return v && FONT_OPTIONS.some((o) => o.key === v) ? v : 'figtree';
-  } catch { return 'figtree'; }
+    return v && FONT_OPTIONS.some((o) => o.key === v) ? v : 'bricolage';
+  } catch { return 'bricolage'; }
 })();
 export function setFontChoice(key: string) {
   try { window.localStorage.setItem(FONT_KEY, key); } catch { return; }
