@@ -48,7 +48,7 @@
  * (released ~450ms after blur, once the transition has finished) — otherwise a
  * three-deep stack plus eight visited tabs would run eleven cube loops.
  */
-import { NEW_LOOK } from '../../theme/newLook';
+import { NEW_LOOK, SKY_TOP, SKY_BOT } from '../../theme/newLook';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import {
@@ -369,15 +369,15 @@ export function Masthead(props: MastheadProps) {
   return (
     <View style={[styles.root, { paddingTop: topInset, backgroundColor: background }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }, flushLeft && { borderBottomLeftRadius: 0 }]}>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.bandClip, flushLeft && { borderBottomLeftRadius: 0 }]}>
-        <LinearGradient colors={[surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
-        <LinearGradient
+        <LinearGradient colors={NEW_LOOK && !surface.team ? [SKY_TOP, SKY_BOT] : [surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
+        {!NEW_LOOK && <LinearGradient
           colors={[surface.glow, surface.glowClear]}
           // New look: the glow rises from the bottom so the band's top edge is
           // the same navy as the bar above it (one band, no seam).
           start={{ x: 1, y: NEW_LOOK ? 1 : 0 }}
           end={{ x: 0.35, y: NEW_LOOK ? 0.1 : 1 }}
           style={StyleSheet.absoluteFill}
-        />
+        />}
       </View>
       <Animated.View style={[styles.row, rowAnim]}>
         {left}
@@ -395,7 +395,7 @@ export function Masthead(props: MastheadProps) {
         {r.rightNode ? <View style={styles.slot}>{r.rightNode}</View> : null}
         {/* New look on a laptop: the sidebar carries the logo and the bell sits
             top-right, so the band keeps that corner clear. */}
-        {!r.compact && !(NEW_LOOK && winW >= 900) ? (
+        {!r.compact && !(NEW_LOOK && (winW >= 900 || !surface.team?.logo)) ? (
           // Fixed-size slot so the title width is stable whether or not the cube is mounted.
           <Animated.View style={[styles.cubeSlot, surface.light && surface.team?.logo ? styles.cubeSlotWide : null, cubeAnim]}>
             {surface.team?.logo ? (

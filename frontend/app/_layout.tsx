@@ -41,6 +41,26 @@ import { RankUp } from '../src/components/ui/RankUp';
 import { UndoBar } from '../src/utils/undo';
 import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
+import { NEW_LOOK } from '../src/theme/newLook';
+import { installFullLook } from '../src/theme/fullLook';
+
+installFullLook();
+
+const FIG = {
+  r: require('../assets/fonts/Figtree-Regular.ttf'),
+  m: require('../assets/fonts/Figtree-Medium.ttf'),
+  s: require('../assets/fonts/Figtree-SemiBold.ttf'),
+  b: require('../assets/fonts/Figtree-Bold.ttf'),
+  x: require('../assets/fonts/Figtree-ExtraBold.ttf'),
+};
+const FIGTREE_FONTS = {
+  'SpaceGrotesk': FIG.m, 'SpaceGrotesk-Medium': FIG.s, 'SpaceGrotesk-Bold': FIG.x,
+  'Inter': FIG.r, 'Inter-Medium': FIG.m, 'Inter-SemiBold': FIG.s, 'Inter-Bold': FIG.b,
+  'JetBrainsMono': FIG.s, 'JetBrainsMono-SemiBold': FIG.b,
+  'Unbounded-SemiBold': FIG.x, 'Unbounded-Black': FIG.x,
+  'PlusJakartaSans-Medium': FIG.m, 'PlusJakartaSans-SemiBold': FIG.s,
+  'PlusJakartaSans-Bold': FIG.x, 'PlusJakartaSans-ExtraBold': FIG.x,
+};
 
 // Scenes that show the mount-once PageField through them. ONLY for the (tabs)
 // navigator and animation:'none' hub routes — there is no transition on those,
@@ -86,7 +106,9 @@ function RootNavigator() {
   // numerals — fonts.displayWide / fonts.displayBlack; reference by family
   // name only, never stack fontWeight on them). Bundled locally
   // (assets/fonts) so no npm dep.
-  const [fontsLoaded] = useFonts({
+  // The full look trial (the Owner, 23 Dec 2026, NEW_LOOK): every family is
+  // Figtree, one warm font, registered under the same names so no screen changes.
+  const [fontsLoaded] = useFonts(NEW_LOOK ? FIGTREE_FONTS : {
     'SpaceGrotesk': require('../assets/fonts/SpaceGrotesk-Regular.ttf'),
     'SpaceGrotesk-Medium': require('../assets/fonts/SpaceGrotesk-Medium.ttf'),
     'SpaceGrotesk-Bold': require('../assets/fonts/SpaceGrotesk-Bold.ttf'),

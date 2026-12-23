@@ -1,4 +1,5 @@
 import { lk, lks } from './look';
+import { NEW_LOOK } from './newLook';
 /**
  * Theme system — light/dark palettes + a context provider so screens can
  * react live to theme changes.
@@ -48,7 +49,7 @@ export const lightColors = {
 
   // Page field — the ONE owner of the page colour (painted by PageField,
   // mounted once in app/_layout.tsx). "Ink on paper."
-  page: lk('#f3f6fb'),              // soft tonal blue-grey field (Nov 2026 restyle)
+  page: NEW_LOOK ? '#ffffff' : lk('#f3f6fb'),              // full look trial: white page; soft tonal blue-grey field (Nov 2026 restyle)
   // background = CARD face, surface = secondary/inset panel + sheets + sticky
   // chrome (near-white so surface-filled cards still float on the field),
   // surfaceAlt = tracks / chips / tiles. All three MUST stay 6-digit hex —

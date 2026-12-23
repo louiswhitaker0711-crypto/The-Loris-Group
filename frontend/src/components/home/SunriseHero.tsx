@@ -9,7 +9,7 @@
  * 200 LW split by first-gen team; Home adds Coaching today and the map.
  * Data: GET /home/hero.
  */
-import React, { useMemo } from 'react';
+import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Platform, Pressable, Image } from 'react-native';
 import { VertexMark } from '../ui/VertexMark';
 import { APP_SHORT_NAME, ORG_NAME } from '../../theme/brand';
@@ -47,12 +47,38 @@ function sky(hour: number): { colours: [string, string, string, string]; part: s
   return { colours: ['#071428', '#15284e', '#5a3f78', '#d9789f'], part: 'evening' };
 }
 
+/** The full look's softer sky: two colours, still following the time of day. */
+function sky2(hour: number): [string, string] {
+  if (hour < 5 || hour >= 22) return ['#0c2340', '#2a3f6b'];
+  if (hour < 11) return ['#1d4f86', '#d993b8'];
+  if (hour < 17) return ['#2a6fb0', '#7cc4e4'];
+  if (hour < 20) return ['#27467e', '#e3a07f'];
+  return ['#15284e', '#8f5a8c'];
+}
+
+/** The sun climbs to where the week is, once, when Home opens. */
+function useClimb(target: number): number {
+  const [v, setV] = useState(0);
+  useEffect(() => {
+    if (typeof requestAnimationFrame === 'undefined') { setV(target); return; }
+    let raf = 0; const t0 = Date.now(); const from = 0; const dur = 1100;
+    const step = () => {
+      const t = Math.min(1, (Date.now() - t0) / dur);
+      const e = 1 - Math.pow(1 - t, 3);
+      setV(from + (target - from) * e);
+      if (t < 1) raf = requestAnimationFrame(step);
+    };
+    raf = requestAnimationFrame(step);
+    return () => cancelAnimationFrame(raf);
+  }, [target]);
+  return v;
+}
+
 function voice(left: number, done: number, goal: number): string {
   if (!goal) return 'Tomorrow is a new day.';
   if (left <= 0) return done > goal ? 'Past your goal. The sun is well up.' : 'Goal hit. The sun is up.';
   if (done === 0) return `${goal} to find this week. First one starts it.`;
-  if (done / goal >= 0.5) return `Over halfway up. ${left} more and the sun's out.`;
-  return `${left} more to your week. Keep climbing.`;
+  return `${left} more and you hit your week.`;
 }
 
 function mix(a: string, b: string, t: number): string {
@@ -62,8 +88,8 @@ function mix(a: string, b: string, t: number): string {
 }
 
 const W = 360;
-const H = 190;
-const R = 150;
+const H = 220;
+const R = 170;
 const CX = W / 2;
 const CY = H;
 
@@ -100,7 +126,7 @@ function Skyline() {
 }
 
 function Glass({ children, s }: { children: React.ReactNode; s: any }) {
-  return <View style={s.glass} {...({ dataSet: { glass: '1' } } as any)}>{children}</View>;
+  return <View style={s.glass}>{children}</View>;
 }
 
 export default function SunriseHero({ todo, wide = false, top }: { todo?: React.ReactNode; wide?: boolean; top?: React.ReactNode }) {
@@ -118,14 +144,17 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   // the sky of the time of day.
   const team = surface.team;
   const base = surface.light ? surface.bar : surface.deep;
-  const colours: [string, string, string, string] = team
-    ? [base, surface.light ? surface.bar : surface.mid, mix(surface.light ? surface.bar : surface.mid, surface.accent, 0.5), mix(surface.accent, '#ffffff', 0.2)]
-    : [base, sk.colours[1], sk.colours[2], sk.colours[3]];
+  const s2 = sky2(hour);
+  const colours: [string, string] = team
+    ? [base, mix(surface.light ? surface.bar : surface.mid, surface.accent, 0.45)]
+    : s2;
   const arcEnd = team ? '#ffffff' : '#ff8fb8';
-  const starAlpha = hour >= 20 || hour < 6 ? 0.9 : hour < 11 ? 0.45 : hour >= 17 ? 0.5 : 0.18;
+  const starAlpha = hour >= 21 || hour < 6 ? 0.8 : 0;
   const done = d?.week.sign_ups || 0;
   const goal = d?.week.goal || 0;
-  const frac = goal ? Math.min(1, done / goal) : 0;
+  const target = goal ? Math.min(1, done / goal) : 0;
+  const frac = useClimb(target);
+  const hit = goal > 0 && done >= goal;
   // The arc runs from the left (0) over the top to the right (goal hit).
   const a = Math.PI * (1 - frac);
   const sx = CX + R * Math.cos(a);
@@ -147,18 +176,18 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
             <Stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
           </RadialGradient>
         </Defs>
-        <Circle cx={sx} cy={sy} r={64} fill="url(#glow)" />
+        <Circle cx={sx} cy={sy} r={hit ? 92 : 64} fill="url(#glow)" />
         <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} stroke="rgba(255,255,255,0.28)" strokeWidth={5}
           fill="none" strokeDasharray="2 10" strokeLinecap="round" />
         {frac > 0 && (
           <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={6} fill="none" strokeLinecap="round" />
         )}
         <Circle cx={sx} cy={sy} r={26} fill="#ffffff" opacity={0.22} />
-        <Circle cx={sx} cy={sy} r={15} fill="#ffffff" />
+        <Circle cx={sx} cy={sy} r={hit ? 18 : 15} fill={hit ? '#fff3c4' : '#ffffff'} />
       </Svg>
       <View style={[s.count, wide && { bottom: 34 }]}>
-        <Text style={[s.big, wide && { fontSize: 64, lineHeight: 68 }]}>{done}<Text style={s.of}>{goal ? ` / ${goal}` : ''}</Text></Text>
-        <Text style={s.cap}>SIGN-UPS THIS WEEK</Text>
+        <Text style={[s.big, wide && { fontSize: 96, lineHeight: 100 }]}>{done}<Text style={s.of}>{goal ? ` / ${goal}` : ''}</Text></Text>
+        <Text style={s.cap}>Sign-ups this week</Text>
       </View>
     </View>
   );
@@ -167,7 +196,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   const lwGoal = lw?.goal || 200;
   return (
     <View style={[s.wrap, { paddingTop: 4, paddingBottom: wide ? 0 : 40 }, wide && { minHeight: 380, paddingHorizontal: 48 }]} testID="sunrise-hero">
-      <LinearGradient colors={colours} locations={[0, 0.4, 0.75, 1]} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={colours} style={StyleSheet.absoluteFill} />
       <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
         {STARS.map(([x, y, r], i) => (
           <Circle key={i} cx={x * 100} cy={y * 100} r={r * 0.18} fill="#ffffff" opacity={starAlpha * (0.5 + (i % 3) * 0.25)} />
@@ -176,7 +205,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
       {/* The mark, big and faded in the sky's corner: the TLG sunrise, or a
           team's cut-out logo in white. */}
       <View pointerEvents="none" style={[hs.mark, wide && { right: 40, top: 10 }]}>
-        {!team ? <VertexMark size={wide ? 260 : 190} gradient sunrise opacity={0.14} />
+        {!team ? null
           : team.logo && team.clear ? <Image source={{ uri: team.logo }} style={{ width: wide ? 240 : 170, height: wide ? 240 : 170, tintColor: '#ffffff', opacity: 0.12 }} resizeMode="contain" />
           : null}
       </View>
@@ -191,7 +220,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
             {d && (
               <View style={s.tiles}>
                 <Glass s={s}>
-                  <Text style={s.tileCap}>🐒 200 LW</Text>
+                  <Text style={s.tileCap}>200 LW</Text>
                   <Text style={s.tileBig}>{lw?.sales || 0}<Text style={s.tileOf}> / {lwGoal}</Text></Text>
                   <View style={s.tileTrack}>
                     {(lw?.teams || []).filter((t) => t.sales > 0).map((t) => (
@@ -200,13 +229,13 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
                   </View>
                 </Glass>
                 <Glass s={s}>
-                  <Text style={s.tileCap}>YOUR AVERAGE DAY</Text>
+                  <Text style={s.tileCap}>Your average day</Text>
                   <Text style={s.tileBig}>{d.per_day?.doors ?? 0}<Text style={s.tileOf}> doors</Text></Text>
                   <Text style={s.tileSub}>{d.per_day?.pitched ?? 0} pitched · {d.per_day?.closed ?? 0} closed · {d.per_day?.sign_ups ?? 0} sign-ups</Text>
                 </Glass>
                 {d.win ? (
                   <Glass s={s}>
-                    <Text style={s.tileCap}>🔥 BEST DAY</Text>
+                    <Text style={s.tileCap}>Best day</Text>
                     <Text style={s.tileBig} numberOfLines={1}>{d.win.name}</Text>
                     <Text style={s.tileSub} numberOfLines={1}>{d.win.text}</Text>
                   </Glass>
@@ -223,7 +252,6 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
             <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
             <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
             {team ? <Text style={hs.powered}>Powered by {ORG_NAME}</Text> : null}
-            <LwChip />
             {todo ? <View style={{ marginTop: 10 }}>{todo}</View> : null}
           </View>
           {arc}
@@ -245,7 +273,7 @@ export function HeroBrand({ compact = false }: { compact?: boolean }) {
       ) : !team ? (
         IS_BLOSSOM ? <VertexMark size={30} gradient tile /> : <VertexMark size={30} gradient />
       ) : null}
-      {!compact && <Text style={hs.brandName} numberOfLines={1}>{(team?.name || APP_SHORT_NAME).toUpperCase()}</Text>}
+      {!compact && <Text style={hs.brandName} numberOfLines={1}>{team?.name || ORG_NAME}</Text>}
     </View>
   );
 }
@@ -283,18 +311,19 @@ export function HeroTopRow({ unread }: { unread: number }) {
 export function CompactBar({ scrollY, unread }: { scrollY: { value: number }; unread: number }) {
   const insets = useDeviceInsets();
   const surface = useSurface();
+  const week = useHomeHero().data?.week;
   const style = useAnimatedStyle(() => {
     const t = Math.min(1, Math.max(0, (scrollY.value - 180) / 60));
     return { opacity: t, transform: [{ translateY: (1 - t) * -8 }] };
   });
   return (
     <Animated.View pointerEvents="box-none" style={[hs.compact, { paddingTop: insets.top, backgroundColor: glassColour(surface.deep, 0.82) }, style]}
-      {...({ dataSet: { glass: '1' } } as any)}>
+      {...({ dataSet: { glass: 'bar' } } as any)}>
       <View style={hs.compactRow}>
         <Pressable onPress={openMenu} style={hs.btn} accessibilityRole="button" accessibilityLabel="Open menu">
           <Ionicons name="menu" size={22} color="#ffffff" />
         </Pressable>
-        <Text style={hs.compactTitle}>Home</Text>
+        <Text style={hs.compactTitle}>{week ? `${week.sign_ups}${week.goal ? ` / ${week.goal}` : ''} this week` : 'Home'}</Text>
         <Bell unread={unread} />
       </View>
     </Animated.View>
@@ -331,7 +360,7 @@ const hs = StyleSheet.create({
   lwDot: { height: 3, borderRadius: 2 },
   brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
   brandTile: { width: 30, height: 30, borderRadius: 9, backgroundColor: '#ffffff', padding: 4 },
-  brandName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 13, letterSpacing: 1.6, color: '#ffffff' },
+  brandName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 16, color: '#ffffff' },
   powered: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.3, color: 'rgba(255,255,255,0.75)', marginTop: 6 },
   compact: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 40 },
   compactRow: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 6 },
@@ -349,11 +378,9 @@ export function WinRow() {
   const w = useHomeHero().data?.win;
   if (!w) return null;
   return (
-    <View style={{ borderRadius: 14, overflow: 'hidden' }} testID="hero-win">
-      <LinearGradient colors={['#fff4dc', '#fdeef4']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ paddingHorizontal: 16, paddingVertical: 14 }}>
-        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: c.text }}>🔥 <Text style={{ fontFamily: fonts.bodySemibold }}>{w.name}</Text>: {w.text}</Text>
-        <Text style={{ fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 2 }}>Best day this week so far</Text>
-      </LinearGradient>
+    <View testID="hero-win">
+      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 20, color: c.text, marginBottom: 6 }}>Best day this week</Text>
+      <Text style={{ fontFamily: fonts.body, fontSize: 17, color: c.text }}><Text style={{ fontFamily: fonts.bodySemibold }}>{w.name}</Text>, {w.text}</Text>
     </View>
   );
 }
@@ -378,14 +405,14 @@ export function HeroSheetTop() {
   return (
     <View testID="hero-averages">
       <View style={s.avgHead}>
-        <Text style={s.head2}>YOUR AVERAGE DAY</Text>
-        <Text style={s.avgNote}>{days ? `${days} day${days === 1 ? '' : 's'} in this week` : 'No breakdowns yet this week'}</Text>
+        <Text style={s.head2}>Your average day</Text>
+        <Text style={s.avgNote}>{days ? `${days} day${days === 1 ? '' : 's'} in` : 'No breakdowns yet'}</Text>
       </View>
       <View style={s.stats}>
         {stats.map((x, i) => {
           const hit = days > 0 && x.n >= x.aim;
           return (
-            <View key={x.label} style={[s.stat, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: c.border, paddingLeft: 12 }]}>
+            <View key={x.label} style={s.stat}>
               <Text style={[s.statN, hit && { color: c.green }]}>{days ? x.n : '–'}</Text>
               <Text style={s.statL}>{x.label}</Text>
               <Text style={s.statAim}>{hit ? '✓ ' : ''}aim {x.aim}</Text>
@@ -415,30 +442,29 @@ export function LwChip() {
 const styles = (c: any) => StyleSheet.create({
   wrap: { minHeight: 330, overflow: 'hidden', paddingHorizontal: 22 },
   head: { zIndex: 1 },
-  hello: { fontFamily: fonts.display, fontSize: 26, color: '#ffffff' },
-  line: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(255,255,255,0.82)', marginTop: 2 },
+  hello: { fontFamily: fonts.displayBlack, fontSize: 32, color: '#ffffff' },
+  line: { fontFamily: fonts.body, fontSize: 16, color: 'rgba(255,255,255,0.9)', marginTop: 2 },
   arcBox: { marginTop: 8, marginHorizontal: -22, height: H, alignItems: 'center' },
-  count: { position: 'absolute', bottom: 28, left: 0, right: 0, alignItems: 'center' },
-  big: { fontFamily: fonts.display, fontSize: 52, color: '#ffffff', lineHeight: Platform.OS === 'web' ? 56 : undefined },
-  of: { fontFamily: fonts.body, fontSize: 18, color: 'rgba(255,255,255,0.85)' },
-  cap: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 1, color: 'rgba(255,255,255,0.85)' },
+  count: { position: 'absolute', bottom: 20, left: 0, right: 0, alignItems: 'center' },
+  big: { fontFamily: fonts.displayBlack, fontSize: 76, color: '#ffffff', lineHeight: Platform.OS === 'web' ? 80 : undefined },
+  of: { fontFamily: fonts.bodySemibold, fontSize: 24, color: 'rgba(255,255,255,0.85)' },
+  cap: { fontFamily: fonts.bodySemibold, fontSize: 16, color: 'rgba(255,255,255,0.9)' },
   wideRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 32, width: '100%', maxWidth: 1100, alignSelf: 'center' },
   tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 18 },
-  glass: { minWidth: 150, flexGrow: 1, flexBasis: 150, maxWidth: 240, padding: 14, borderRadius: 18, gap: 4,
-    backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
-  tileCap: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.8, color: 'rgba(255,255,255,0.8)' },
-  tileBig: { fontFamily: fonts.display, fontSize: 24, color: '#ffffff' },
+  glass: { minWidth: 150, flexGrow: 1, flexBasis: 150, maxWidth: 240, paddingVertical: 4, gap: 2 },
+  tileCap: { fontFamily: fonts.bodySemibold, fontSize: 15, color: 'rgba(255,255,255,0.85)' },
+  tileBig: { fontFamily: fonts.display, fontSize: 30, color: '#ffffff' },
   tileOf: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(255,255,255,0.8)' },
   tileSub: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.85)' },
   tileTrack: { flexDirection: 'row', height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)', marginTop: 6 },
-  head2: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.8, color: c.textMuted },
+  head2: { fontFamily: fonts.displayBlack, fontSize: 20, color: c.text },
   avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
-  avgNote: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
-  statAim: { fontFamily: fonts.body, fontSize: 11, color: c.textMuted, marginTop: 1 },
-  stats: { flexDirection: 'row', marginTop: 8 },
+  avgNote: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
+  statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 1 },
+  stats: { flexDirection: 'row', marginTop: 10, gap: 10 },
   stat: { flex: 1 },
-  statN: { fontFamily: fonts.display, fontSize: 26, color: c.text },
-  statL: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  statN: { fontFamily: fonts.displayBlack, fontSize: 30, color: c.text },
+  statL: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
   lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
   lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },
   lwBig: { fontFamily: fonts.display, fontSize: 28, color: c.text },
@@ -452,3 +478,23 @@ const styles = (c: any) => StyleSheet.create({
   legend: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 14, rowGap: 4, marginTop: 6 },
   legendText: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
 });
+
+/** 200 LW in the sheet, plain (the full look): the office's week, the total
+ *  big, each first-gen team in words underneath. */
+export function LwSection() {
+  const c = useColors();
+  const d = useHomeHero().data;
+  if (!d) return null;
+  const teams = d.office.teams.filter((t) => t.sales > 0);
+  return (
+    <View testID="hero-200lw">
+      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 20, color: c.text, marginBottom: 4 }}>200 LW</Text>
+      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 44, color: c.text }}>{d.office.sales}<Text style={{ fontFamily: fonts.bodySemibold, fontSize: 18, color: c.textMuted }}> / {d.office.goal || 200} this week</Text></Text>
+      {teams.length > 0 && (
+        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: c.text, marginTop: 4 }}>
+          {teams.map((t, i) => <Text key={t.id || 'office'}>{i ? '   ' : ''}<Text style={{ fontFamily: fonts.bodyBold || fonts.bodySemibold }}>{t.sales}</Text>{'\u00a0' + t.name.replace(/ /g, '\u00a0')}</Text>)}
+        </Text>
+      )}
+    </View>
+  );
+}

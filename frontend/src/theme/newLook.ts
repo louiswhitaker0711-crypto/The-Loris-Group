@@ -17,3 +17,7 @@ export function setNewLook(on: boolean) {
   } catch { return; }
   try { window.location.reload(); } catch { /* native: next launch */ }
 }
+
+/** The full look's sky for every other screen's header (and the bar above it). */
+export const SKY_TOP = '#2a6fb0';
+export const SKY_BOT = '#5aa9d6';
