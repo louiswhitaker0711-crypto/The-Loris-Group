@@ -15,7 +15,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../../src/
  * role, so it stays fast on the small server.
  */
 import BestYearBanner from '../../src/components/home/BestYearBanner';
-import SunriseHero, { HeroSheetTop, WinRow, HeroTopRow, CompactBar, QuickRow } from '../../src/components/home/SunriseHero';
+import SunriseHero, { HeroSheetTop, WinRow, HeroTopRow, CompactBar, QuickRow, LwSection } from '../../src/components/home/SunriseHero';
 import { ListGroup } from '../../src/components/ui/IOSList';
 import { NEW_LOOK } from '../../src/theme/newLook';
 import React, { useEffect, useMemo, useState } from 'react';
@@ -1591,6 +1591,7 @@ export default function HomeScreen() {
           <ResetBoardCard asRow />
           <CoachingTodayCard asRow />
         </ListGroup>
+        {!wide && <LwSection />}
         {!wide && <WinRow />}
         <MoreSection>{moreBlock}</MoreSection>
         </View>

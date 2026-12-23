@@ -20,7 +20,7 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../theme/l
  * through SafeAreaInsetsContext. Full-screen sheets that need the real notch
  * inset read useDeviceInsets().
  */
-import { NEW_LOOK } from '../theme/newLook';
+import { NEW_LOOK, SKY_TOP } from '../theme/newLook';
 import { useEdgeSwipeBack } from '../utils/edgeSwipe';
 import { glassColour } from '../utils/nativeFeel';
 import React, { createContext, useCallback, useContext, useEffect, useLayoutEffect, useMemo, useRef, useState } from 'react';
@@ -311,7 +311,7 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
   const initials = (user?.name || '?').split(/\s+/).filter(Boolean).slice(0, 2).map((w: string) => w[0]?.toUpperCase()).join('');
 
   return (
-    <View {...(inDrawer ? GLASS : {})} style={[s.side, { backgroundColor: inDrawer ? glassColour(NEW_LOOK ? surface.deep : surface.bar, 0.84) : NEW_LOOK ? surface.deep : surface.bar }, inDrawer && { flex: 1 }, { width: rail ? RAIL_W : inDrawer ? '100%' : SIDE_W, paddingTop: topInset }]}>
+    <View {...(inDrawer && !NEW_LOOK ? GLASS : {})} style={[s.side, { backgroundColor: inDrawer ? (NEW_LOOK ? surface.deep : glassColour(surface.bar, 0.84)) : NEW_LOOK ? surface.deep : surface.bar }, inDrawer && { flex: 1 }, { width: rail ? RAIL_W : inDrawer ? '100%' : SIDE_W, paddingTop: topInset }]}>
       <LinearGradient pointerEvents="none" colors={[lk('rgba(34,208,236,0.10)'), lk('rgba(34,208,236,0)')]} style={s.sideGlow} />
 
       <View style={[s.brand, rail && s.brandRail]}>
@@ -328,6 +328,27 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
       </View>
 
       <ScrollView style={{ flex: 1 }} contentContainerStyle={{ paddingVertical: 6, paddingHorizontal: rail ? 6 : 10 }} showsVerticalScrollIndicator={false}>
+        {NEW_LOOK ? (() => {
+          // Full look trial (the Owner, 23 Dec 2026): six main links, the rest
+          // as small quiet links under a line.
+          const all = [...pinned, ...more];
+          const main = MAIN_IDS.map((id) => all.find((it) => it.id === id)).filter(Boolean) as TabItem[];
+          const rest = all.filter((it) => !MAIN_IDS.includes(it.id));
+          return (
+            <>
+              {main.map((it) => <NavRow key={it.id} item={it} rail={rail} active={it.id === activeId} badge={badgeFor(it)} />)}
+              {rest.length > 0 && <View style={s.railRule} />}
+              {rest.map((it) => rail
+                ? <NavRow key={it.id} item={it} rail active={it.id === activeId} badge={badgeFor(it)} />
+                : (
+                  <Pressable key={it.id} onPress={() => { if (it.id !== activeId) go(hrefOf(it)); }} style={s.quietRow} accessibilityRole="button" testID={`nav-${it.id}`}>
+                    <Text style={[s.quietText, it.id === activeId && { color: C.text }]} numberOfLines={1}>{it.label}</Text>
+                    {badgeFor(it) > 0 ? <View style={s.badge}><Text style={s.badgeText}>{badgeText(badgeFor(it))}</Text></View> : null}
+                  </Pressable>
+                ))}
+            </>
+          );
+        })() : (<>
         {!rail && <Text style={s.section}>Workspace</Text>}
         {pinned.map((it) => <NavRow key={it.id} item={it} rail={rail} active={it.id === activeId} badge={badgeFor(it)} />)}
 
@@ -352,6 +373,7 @@ function Sidebar({ mode, inDrawer, pinned, more, activeId, unread, onToggle, top
           )
         )}
         {(moreOpen || (!rail && moreHasActive)) && more.map((it) => <NavRow key={it.id} item={it} rail={rail} active={it.id === activeId} badge={badgeFor(it)} />)}
+        </>)}
       </ScrollView>
 
       <View style={[s.foot, rail && { alignItems: 'center', paddingHorizontal: 6 }]}>
@@ -391,7 +413,7 @@ function NavRow({ item, rail, active, onPress, badge = 0 }: { item: TabItem; rai
       accessibilityState={{ selected: active }} aria-selected={active}
       testID={`nav-${item.id}`}
     >
-      {active && <View style={[s.activeBar, rail && { left: -6 }]} />}
+      {active && !NEW_LOOK && <View style={[s.activeBar, rail && { left: -6 }]} />}
       <Ionicons name={active ? filledIcon(item.icon) : item.icon} size={rail ? 21 : 19} color={active ? C.lime : C.muted} />
       {rail ? (
         <Text style={[s.railLabel, active && { color: C.text }]} numberOfLines={1}>{item.short || item.label}</Text>
@@ -434,7 +456,7 @@ function TabStrip({ tabs, activeKey, onClose, topInset, onMenu, unread, inboxAct
     // so the two read as one band.
     // On a laptop there's no bar at all in the new look: the sidebar has the
     // menu, so only the bell is left, floating top-right over the page's header.
-    <View style={[s.strip, { backgroundColor: NEW_LOOK ? surface.deep : surface.bar, paddingTop: topInset, height: (phone ? (NEW_LOOK ? 52 : 46) : TAB_H) + topInset },
+    <View style={[s.strip, { backgroundColor: NEW_LOOK ? (surface.team ? surface.deep : SKY_TOP) : surface.bar, paddingTop: topInset, height: (phone ? (NEW_LOOK ? 52 : 46) : TAB_H) + topInset },
       NEW_LOOK && { borderBottomWidth: 0 },
       NEW_LOOK && !phone && { position: 'absolute', top: 0, right: 0, width: 56, backgroundColor: 'transparent', zIndex: 30 }]}>
       {onMenu && (
@@ -552,6 +574,8 @@ function Drawer({ open, onClose, children }: { open: boolean; onClose: () => voi
 
 // Frosted glass (the Owner, 22 Dec 2026, src/utils/nativeFeel.ts).
 const GLASS: any = { dataSet: { glass: '1' } };
+/** The full look's six main menu links (the Owner, 23 Dec 2026). */
+const MAIN_IDS = ['home', 'my-sector', 'hires', 'weekly-planner', 'progress', 'library'];
 const GLASS_SOFT: any = { dataSet: { glass: 'soft' } };
 
 const s = StyleSheet.create({
@@ -564,13 +588,15 @@ const s = StyleSheet.create({
   iconBtn: { width: 34, height: 34, borderRadius: 10, alignItems: 'center', justifyContent: 'center' },
   section: { fontFamily: fonts.mono, fontSize: 10, letterSpacing: 1.4, textTransform: 'uppercase', color: C.faint, marginTop: 10, marginBottom: 6, paddingHorizontal: 10 },
   moreHead: { flexDirection: 'row', alignItems: 'center', marginTop: 14, marginBottom: 2, paddingRight: 10, minHeight: 28 },
-  row: { flexDirection: 'row', alignItems: 'center', gap: 12, height: 42, paddingHorizontal: 12, borderRadius: 10, marginBottom: 2 },
+  row: { flexDirection: 'row', alignItems: 'center', gap: 12, height: NEW_LOOK ? 50 : 42, paddingHorizontal: 12, borderRadius: NEW_LOOK ? 16 : 10, marginBottom: 2 },
+  quietRow: { flexDirection: 'row', alignItems: 'center', height: 38, paddingHorizontal: 14 },
+  quietText: { flex: 1, fontFamily: fonts.body, fontSize: 15, color: '#b9cbe0' },
   rowActive: { backgroundColor: C.activeBg },
-  rowLabel: { flex: 1, fontFamily: fonts.body, fontSize: 14, color: '#cdd6de' },
+  rowLabel: { flex: 1, fontFamily: fonts.body, fontSize: NEW_LOOK ? 17 : 14, color: NEW_LOOK ? '#ffffff' : '#cdd6de' },
   activeBar: { position: 'absolute', left: -10, top: 9, bottom: 9, width: 3, borderRadius: 2, backgroundColor: C.lime, boxShadow: lks('0 0 10px rgba(34,208,236,0.8)') } as any,
   railItem: { alignItems: 'center', justifyContent: 'center', height: 56, borderRadius: 12, marginBottom: 4, gap: 4 },
   railLabel: { fontFamily: fonts.bodySemibold, fontSize: 10, color: C.muted, maxWidth: RAIL_W - 14 },
-  railRule: { height: 1, backgroundColor: C.sideEdge, marginVertical: 6, marginHorizontal: 8 },
+  railRule: { height: 1, backgroundColor: C.sideEdge, marginVertical: NEW_LOOK ? 14 : 6, marginHorizontal: 8 },
   tip: { position: 'absolute', left: RAIL_W - 4, top: 14, backgroundColor: lk('#163e7a'), paddingHorizontal: 10, paddingVertical: 6, borderRadius: 8, borderWidth: 1, borderColor: lk('rgba(34,208,236,0.25)'), zIndex: 99, boxShadow: '0 8px 20px rgba(0,0,0,0.35)' } as any,
   tipText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: C.text, whiteSpace: 'nowrap' } as any,
   foot: { borderTopWidth: 1, borderTopColor: C.sideEdge, padding: 10, gap: 4 },

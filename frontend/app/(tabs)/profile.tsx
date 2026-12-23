@@ -465,26 +465,20 @@ export default function ProfileScreen() {
         {NEW_LOOK ? (
           <>
             {/* New look (trial): navy band, one lifted card for you, then grouped lists. */}
-            <View style={[styles.nlCard, { backgroundColor: colors.background }]}>
+            <View style={styles.nlCard}>
               <TouchableOpacity onPress={showImageOptions} activeOpacity={0.8} accessibilityLabel="Change photo">
                 {user?.profile_image ? (
                   <Image source={{ uri: user.profile_image }} style={styles.nlAvatar} />
                 ) : (
                   <LinearGradient colors={['#22d0ec', '#ff8fb8']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.nlAvatar, { alignItems: 'center', justifyContent: 'center' }]}>
-                    <Text style={{ fontFamily: fonts.display, fontSize: 22, color: '#fff' }}>{(user?.name || '?').charAt(0).toUpperCase()}</Text>
+                    <Text style={{ fontFamily: fonts.displayBlack, fontSize: 34, color: '#fff' }}>{(user?.name || '?').charAt(0).toUpperCase()}</Text>
                   </LinearGradient>
                 )}
               </TouchableOpacity>
-              <TouchableOpacity style={{ flex: 1, minWidth: 0 }} onPress={() => { setEditNameValue(user?.name || ''); setShowEditName(true); }} accessibilityLabel="Edit your name">
-                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.text }} numberOfLines={1}>{user?.name || ''}</Text>
-                <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.textMuted }} numberOfLines={1}>{roleWord(user?.role)} · {APP_SHORT_NAME}</Text>
+              <TouchableOpacity style={{ alignItems: 'center' }} onPress={() => { setEditNameValue(user?.name || ''); setShowEditName(true); }} accessibilityLabel="Edit your name">
+                <Text style={{ fontFamily: fonts.displayBlack, fontSize: 28, color: colors.text }} numberOfLines={1}>{user?.name || ''}</Text>
+                <Text style={{ fontFamily: fonts.body, fontSize: 16, color: colors.textMuted }} numberOfLines={1}>{roleWord(user?.role)}{heroWeek ? ` · ${heroWeek.sign_ups} this week` : ''}</Text>
               </TouchableOpacity>
-              {heroWeek ? (
-                <View style={{ alignItems: 'flex-end' }}>
-                  <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.green }}>{heroWeek.sign_ups}</Text>
-                  <Text style={{ fontFamily: fonts.body, fontSize: 11, color: colors.textMuted }}>this week</Text>
-                </View>
-              ) : null}
             </View>
             <View style={{ gap: 20, marginBottom: 20 }}>
               {!(user as any)?.is_viewer && (
@@ -1566,9 +1560,8 @@ const createTeamStyles = (colors: any) => StyleSheet.create({
 const createStyles3 = (colors: any) => StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { padding: 16 },
-  nlCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 18, marginTop: 4, marginBottom: 22,
-    shadowColor: '#0c2340', shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
-  nlAvatar: { width: 56, height: 56, borderRadius: 28 },
+  nlCard: { alignItems: 'center', gap: 10, paddingVertical: 12, marginBottom: 18 },
+  nlAvatar: { width: 84, height: 84, borderRadius: 42 },
   // ── Ink hero ─────────────────────────────────────────────────────────
   // No card to ride the overlap (non-super-admins) → plain 16px gap instead.
   heroNoOverlap: { marginBottom: 16 },

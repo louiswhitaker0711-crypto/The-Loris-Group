@@ -28,7 +28,7 @@ export function ListGroup({ title, children, testID, footer }: { title?: string;
   const [h, setH] = useState(99);
   return (
     <View style={[{ marginBottom: 4 }, h < 2 && { height: 0, marginBottom: 0, overflow: 'hidden' }]} testID={testID}>
-      {!!title && <Text style={[st.caption, { color: c.textMuted }]}>{title.toUpperCase()}</Text>}
+      {!!title && <Text style={[st.caption, { color: c.text }]}>{title}</Text>}
       <View style={st.group}>
         <View style={{ marginBottom: -StyleSheet.hairlineWidth }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>{children}</View>
       </View>
@@ -66,14 +66,14 @@ export function ListRow({ icon, tint = TINTS.blue, title, sub, value, onPress, e
 }
 
 const st = StyleSheet.create({
-  caption: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.6, paddingBottom: 2 },
+  caption: { fontFamily: fonts.displayBlack, fontSize: 20, paddingBottom: 4 },
   group: { overflow: 'hidden' },
   footer: { fontFamily: fonts.body, fontSize: 12, paddingTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 2, borderRadius: 10 },
   tile: { width: 28, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingVertical: 10, paddingRight: 4,
     borderBottomWidth: StyleSheet.hairlineWidth },
-  title: { fontFamily: fonts.body, fontSize: 16 },
+  title: { fontFamily: fonts.bodySemibold, fontSize: 17 },
   sub: { fontFamily: fonts.body, fontSize: 13, marginTop: 1 },
   value: { fontFamily: fonts.body, fontSize: 15, maxWidth: 140 },
   fold: { paddingLeft: 42, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth },
