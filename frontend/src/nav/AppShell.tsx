@@ -425,8 +425,11 @@ function TabStrip({ tabs, activeKey, onClose, topInset, onMenu, unread, inboxAct
     // New look (trial): the bar is the same navy as the page's own header, with
     // no line under it and no title of its own (the page's big header names it),
     // so the two read as one band.
+    // On a laptop there's no bar at all in the new look: the sidebar has the
+    // menu, so only the bell is left, floating top-right over the page's header.
     <View style={[s.strip, { backgroundColor: NEW_LOOK ? surface.deep : surface.bar, paddingTop: topInset, height: (phone ? (NEW_LOOK ? 52 : 46) : TAB_H) + topInset },
-      NEW_LOOK && { borderBottomWidth: 0 }]}>
+      NEW_LOOK && { borderBottomWidth: 0 },
+      NEW_LOOK && !phone && { position: 'absolute', top: 0, right: 0, width: 56, backgroundColor: 'transparent', zIndex: 30 }]}>
       {onMenu && (
         <Pressable onPress={onMenu} style={s.menuBtn} accessibilityLabel="Open menu" testID="nav-menu">
           <Ionicons name="menu" size={22} color={C.text} />

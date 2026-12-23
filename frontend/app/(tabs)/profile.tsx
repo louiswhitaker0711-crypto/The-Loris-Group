@@ -461,7 +461,7 @@ export default function ProfileScreen() {
       ]}
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
-      <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarClearance + 20 }]} keyboardShouldPersistTaps="handled" onScroll={onScroll} scrollEventThrottle={16}>
+      <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarClearance + 20 }, NEW_LOOK && { width: '100%', maxWidth: 760, alignSelf: 'center' }]} keyboardShouldPersistTaps="handled" onScroll={onScroll} scrollEventThrottle={16}>
         {NEW_LOOK ? (
           <>
             {/* New look (trial): navy band, one lifted card for you, then grouped lists. */}
