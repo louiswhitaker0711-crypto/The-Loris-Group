@@ -3,7 +3,7 @@ import { APP_SHORT_NAME } from '../../src/theme/brand';
 import { ListGroup, ListRow, TINTS } from '../../src/components/ui/IOSList';
 import { useHomeHero } from '../../src/components/home/SunriseHero';
 import { MOTION_TRIAL, setMotionTrial } from '../../src/theme/motionTrial';
-import { NEW_LOOK, setNewLook } from '../../src/theme/newLook';
+import { NEW_LOOK, setNewLook, FONT_OPTIONS, FONT_CHOICE, setFontChoice } from '../../src/theme/newLook';
 import React, { useState, useMemo } from 'react';
 import { showAlert } from '../../src/utils/showAlert';
 import { View, Text, StyleSheet, TouchableOpacity, TextInput, ActivityIndicator, KeyboardAvoidingView, Platform, ScrollView, Image, Switch } from 'react-native';
@@ -1832,6 +1832,27 @@ function AppearanceSection({ isAdmin = false, officeId }: { isAdmin?: boolean; o
               );
             })}
           </View>
+          {NEW_LOOK && (
+            <>
+              <Text style={styles.schemeHead}>Font (trial, this device only)</Text>
+              <View style={{ gap: 6, marginBottom: 12 }} testID="font-picker">
+                {FONT_OPTIONS.map((f) => {
+                  const active = FONT_CHOICE === f.key;
+                  return (
+                    <TouchableOpacity key={f.key} onPress={() => { if (!active) setFontChoice(f.key); }}
+                      style={[styles.option, { flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 52 }, active && styles.optionActive]}
+                      accessibilityRole="button" accessibilityLabel={`Font ${f.label}`} testID={`font-${f.key}`}>
+                      <Ionicons name={active ? 'radio-button-on' : 'radio-button-off'} size={20} color={active ? colors.primary : colors.textMuted} />
+                      <View style={{ flex: 1 }}>
+                        <Text style={[styles.optionLabel, active && styles.optionLabelActive]}>{f.label}</Text>
+                        <Text style={styles.optionHint} numberOfLines={1}>{f.note}</Text>
+                      </View>
+                    </TouchableOpacity>
+                  );
+                })}
+              </View>
+            </>
+          )}
           <Text style={styles.schemeHead}>For everyone</Text>
           <Text style={styles.statusHint}>
             {officeLook !== 'loris'

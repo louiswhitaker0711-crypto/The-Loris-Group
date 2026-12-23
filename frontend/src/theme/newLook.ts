@@ -10,6 +10,31 @@ export const NEW_LOOK: boolean = (() => {
   try { return typeof window !== 'undefined' && window.localStorage.getItem(KEY) === '1'; } catch { return false; }
 })();
 
+/** The font trial (the Owner, 23 Dec 2026): which font this device uses in the new look. */
+const FONT_KEY = 'loris.font';
+export const FONT_OPTIONS: { key: string; label: string; note: string }[] = [
+  { key: 'figtree', label: 'Figtree', note: 'Warm and clear (now)' },
+  { key: 'dmsans', label: 'DM Sans', note: 'Clean, slightly geometric' },
+  { key: 'manrope', label: 'Manrope', note: 'Modern, a bit techy' },
+  { key: 'outfit', label: 'Outfit', note: 'Round, friendly, bold headings' },
+  { key: 'nunito', label: 'Nunito Sans', note: 'Soft and rounded' },
+  { key: 'onest', label: 'Onest', note: 'Neutral, very readable' },
+  { key: 'urbanist', label: 'Urbanist', note: 'Sleek and stylish' },
+  { key: 'jakarta', label: 'Plus Jakarta Sans', note: 'Sharp, like our old headings' },
+  { key: 'inter', label: 'Inter', note: 'The app\'s old body font, everywhere' },
+  { key: 'original', label: 'Original mix', note: 'Jakarta headings, Inter text' },
+];
+export const FONT_CHOICE: string = (() => {
+  try {
+    const v = typeof window !== 'undefined' ? window.localStorage.getItem(FONT_KEY) : null;
+    return v && FONT_OPTIONS.some((o) => o.key === v) ? v : 'figtree';
+  } catch { return 'figtree'; }
+})();
+export function setFontChoice(key: string) {
+  try { window.localStorage.setItem(FONT_KEY, key); } catch { return; }
+  try { window.location.reload(); } catch { /* native: next launch */ }
+}
+
 export function setNewLook(on: boolean) {
   try {
     if (on) window.localStorage.setItem(KEY, '1');
