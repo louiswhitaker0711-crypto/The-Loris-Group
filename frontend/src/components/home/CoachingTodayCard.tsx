@@ -10,6 +10,7 @@
  * anything Behind or Ahead. Same for every Coach, new or experienced.
  * Hidden when you're not with a new start. (GET /coaching/today)
  */
+import { ListRow, TINTS } from '../ui/IOSList';
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -101,13 +102,37 @@ export function dayStep(): number {
   return 1;
 }
 
-export default function CoachingTodayCard() {
+export default function CoachingTodayCard({ asRow = false }: { asRow?: boolean } = {}) {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
   const { data } = useCoachingToday();
   const people = data?.people || [];
   const cod2 = data?.cod2;
   if (!people.length && !cod2?.people?.length) return null;
+  if (asRow) {
+    // New look: one row per new start and one for the team's COD 2 in Home's
+    // "In the field" list; each folds open to the full card, without its box.
+    const flat = { ...s, card: { gap: 8, paddingTop: 4 } };
+    const cp = cod2?.people || [];
+    const behind = cp.reduce((n, x) => n + (x.behind?.length || 0), 0);
+    const todayN = cp.reduce((n, x) => n + (x.today?.length || 0), 0);
+    const cod2Sub = cp.length === 1
+      ? `${firstName(cp[0].name)} · ${cp[0].today?.length ? `${cp[0].today.length} today` : 'no new topic'}${cp[0].behind?.length ? ` · ${cp[0].behind.length} behind` : ''}`
+      : `${cp.length} people · ${todayN} today${behind ? ` · ${behind} behind` : ''}`;
+    return (
+      <>
+        {people.map((p) => (
+          <ListRow key={p.hire_id} icon="school" tint={TINTS.purple} title={`Coaching ${firstName(p.name)}`}
+            sub={`${p.day_label}${p.behind?.length ? ` · ${p.behind.length} behind` : ''}`} value={p.done ? 'Done' : undefined}
+            expand={<PersonCard p={p} s={flat} c={c} />} testID={`coach-row-${p.hire_id}`} />
+        ))}
+        {!!cp.length && (
+          <ListRow icon="flag" tint={TINTS.orange} title={cod2?.mode === 'hop' ? 'COD 2 on your hop' : 'Team COD 2 today'} sub={cod2Sub}
+            expand={<Cod2Card mode={cod2!.mode} people={cp} s={flat} c={c} />} testID="coach-row-cod2" />
+        )}
+      </>
+    );
+  }
   return (
     <>
       {people.map((p) => <PersonCard key={p.hire_id} p={p} s={s} c={c} />)}

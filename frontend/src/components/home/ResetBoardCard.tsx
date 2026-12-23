@@ -2,6 +2,7 @@
 // done yours it's a big button; after that, everyone in the office who's
 // done theirs and what they're going for, and who's still to do it.
 // (GET /field-reset/board)
+import { ListRow, TINTS } from '../ui/IOSList';
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,7 +13,7 @@ import { apiService } from '../../api/client';
 
 const first = (n: string) => (n || '').trim().split(' ')[0] || 'Someone';
 
-export default function ResetBoardCard() {
+export default function ResetBoardCard({ asRow = false }: { asRow?: boolean } = {}) {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
   const router = useRouter();
@@ -26,6 +27,12 @@ export default function ResetBoardCard() {
   const done: any[] = data.done || [];
   const todo: any[] = data.todo || [];
   const open = () => router.push('/field-reset' as never);
+  if (asRow) {
+    // New look: one row in Home's "In the field" list.
+    return <ListRow icon="refresh" tint={TINTS.pink} title={data.mine_done ? '6pm reset done' : 'Do your 6pm reset'}
+      sub={data.mine_done ? `${done.length} done · ${todo.length} still to do` : 'How many more, your number and your focus.'}
+      value={data.mine_done ? undefined : 'Now'} onPress={open} testID="home-reset-cta" />;
+  }
 
   return (
     <View style={{ gap: 8, marginBottom: 12 }}>

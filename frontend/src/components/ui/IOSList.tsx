@@ -1,0 +1,77 @@
+/**
+ * iOS-style grouped lists (the Owner, 23 Dec 2026, new look): a small grey
+ * caption over one white rounded group; rows with a coloured icon tile, a
+ * title, an optional line under it or a value on the right, and a chevron;
+ * thin dividers that start after the icon. No borders or shadows.
+ *
+ *   <ListGroup title="Needs you">
+ *     <ListRow icon="star" tint="#f5a524" title="Grade Sam's day" onPress={…} />
+ *   </ListGroup>
+ *
+ * A row can fold open (expand) to show more under it. Rows that render
+ * nothing are fine; a group with nothing in it hides itself.
+ */
+import React, { useState } from 'react';
+import { View, Text, StyleSheet, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { useColors, fonts } from '../../theme/ThemeContext';
+import Collapse from './Collapse';
+
+export const TINTS = {
+  amber: '#f5a524', green: '#2aa876', blue: '#1a6fa0', purple: '#7c5cd6', teal: '#0e9fb8',
+  orange: '#e46a3a', pink: '#d9578a', navy: '#0c2340', sky: '#3a7bd5', grey: '#8a9bb0',
+};
+
+export function ListGroup({ title, children, testID, footer }: { title?: string; children: React.ReactNode; testID?: string; footer?: string }) {
+  const c = useColors();
+  const [h, setH] = useState(99);
+  return (
+    <View style={[{ marginBottom: 4 }, h < 2 && { height: 0, marginBottom: 0, overflow: 'hidden' }]} testID={testID}>
+      {!!title && <Text style={[st.caption, { color: c.textMuted }]}>{title.toUpperCase()}</Text>}
+      <View style={[st.group, { backgroundColor: c.background }]}>
+        <View style={{ marginBottom: -StyleSheet.hairlineWidth }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>{children}</View>
+      </View>
+      {!!footer && <Text style={[st.footer, { color: c.textMuted }]}>{footer}</Text>}
+    </View>
+  );
+}
+
+export function ListRow({ icon, tint = TINTS.blue, title, sub, value, onPress, expand, testID, danger }: {
+  icon: React.ComponentProps<typeof Ionicons>['name']; tint?: string; title: string; sub?: string; value?: string | number;
+  onPress?: () => void; expand?: React.ReactNode; testID?: string; danger?: boolean;
+}) {
+  const c = useColors();
+  const [open, setOpen] = useState(false);
+  const press = expand ? () => setOpen(!open) : onPress;
+  return (
+    <View>
+      <Pressable onPress={press} disabled={!press} style={({ pressed }) => [st.row, pressed && { backgroundColor: c.surface }]}
+        accessibilityRole="button" testID={testID}>
+        <View style={[st.tile, { backgroundColor: tint }]}><Ionicons name={icon} size={17} color="#ffffff" /></View>
+        <View style={[st.body, { borderBottomColor: c.border }]}>
+          <View style={{ flex: 1, minWidth: 0 }}>
+            <Text style={[st.title, { color: danger ? c.red : c.text }]} numberOfLines={1}>{title}</Text>
+            {!!sub && <Text style={[st.sub, { color: c.textMuted }]} numberOfLines={2}>{sub}</Text>}
+          </View>
+          {value !== undefined && value !== null && value !== '' && <Text style={[st.value, { color: c.textMuted }]} numberOfLines={1}>{String(value)}</Text>}
+          {!!press && <Ionicons name={expand ? (open ? 'chevron-up' : 'chevron-down') : 'chevron-forward'} size={16} color={c.textMuted} />}
+        </View>
+      </Pressable>
+      {!!expand && <Collapse open={open}><View style={[st.fold, { borderBottomColor: c.border }]}>{expand}</View></Collapse>}
+    </View>
+  );
+}
+
+const st = StyleSheet.create({
+  caption: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.6, paddingHorizontal: 16, paddingBottom: 6 },
+  group: { borderRadius: 14, overflow: 'hidden' },
+  footer: { fontFamily: fonts.body, fontSize: 12, paddingHorizontal: 16, paddingTop: 6 },
+  row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 14 },
+  tile: { width: 30, height: 30, borderRadius: 8, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
+  body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingVertical: 10, paddingRight: 14,
+    borderBottomWidth: StyleSheet.hairlineWidth },
+  title: { fontFamily: fonts.body, fontSize: 16 },
+  sub: { fontFamily: fonts.body, fontSize: 13, marginTop: 1 },
+  value: { fontFamily: fonts.body, fontSize: 15, maxWidth: 140 },
+  fold: { paddingHorizontal: 14, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth },
+});

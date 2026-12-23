@@ -4,6 +4,7 @@
 // posted. A BA sees their set-up, and at the end of the day their breakdown.
 // In the morning the sector planner sees "Plan today's sectors".
 // Hidden outside those windows. (GET /sector/status)
+import { ListRow, TINTS } from '../ui/IOSList';
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import { Ionicons } from '@expo/vector-icons';
@@ -12,7 +13,7 @@ import { useRouter } from 'expo-router';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { apiService } from '../../api/client';
 
-export default function SectorPromptCard() {
+export default function SectorPromptCard({ asRow = false }: { asRow?: boolean } = {}) {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
   const router = useRouter();
@@ -63,6 +64,11 @@ export default function SectorPromptCard() {
     sub = 'What you’re proud of today and what you’ll change tomorrow.'; url = '/sector?mode=breakdown';
   }
 
+  if (url && asRow) {
+    // New look: one row in Home's "In the field" list.
+    return <ListRow icon={icon} tint={TINTS.blue} title={title} sub={sub} onPress={() => router.push(url as never)} testID="home-sector-prompt" />;
+  }
+  if (asRow) return null;
   if (url) {
     return (
       <Pressable onPress={() => router.push(url as never)} style={s.card} accessibilityRole="button" testID="home-sector-prompt">

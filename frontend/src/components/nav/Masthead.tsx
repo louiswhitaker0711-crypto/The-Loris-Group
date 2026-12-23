@@ -48,6 +48,7 @@
  * (released ~450ms after blur, once the transition has finished) — otherwise a
  * three-deep stack plus eight visited tabs would run eleven cube loops.
  */
+import { NEW_LOOK } from '../../theme/newLook';
 import React, { useCallback, useContext, useEffect, useMemo, useState } from 'react';
 import { router } from 'expo-router';
 import {
@@ -367,8 +368,10 @@ export function Masthead(props: MastheadProps) {
         <LinearGradient colors={[surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         <LinearGradient
           colors={[surface.glow, surface.glowClear]}
-          start={{ x: 1, y: 0 }}
-          end={{ x: 0.35, y: 1 }}
+          // New look: the glow rises from the bottom so the band's top edge is
+          // the same navy as the bar above it (one band, no seam).
+          start={{ x: 1, y: NEW_LOOK ? 1 : 0 }}
+          end={{ x: 0.35, y: NEW_LOOK ? 0.1 : 1 }}
           style={StyleSheet.absoluteFill}
         />
       </View>

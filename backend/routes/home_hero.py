@@ -10,6 +10,8 @@ GET /home/hero: what the sunrise hero and its white sheet show.
   first-gen teams (a team whose leader reports to an Admin, or to nobody),
   in each team's own colour; everyone else counts under the office's name.
   Visitors never count.
+- win: the best day so far this week (most sign-ups on one day, then most
+  Gold, then the latest day), e.g. "Example: 5 sign-ups yesterday · all Gold".
 """
 from __future__ import annotations
 
@@ -86,10 +88,19 @@ async def home_hero(request: Request):
     team_of, leaders = first_gen_teams(people)
     totals: dict[str, int] = {}
     office_sales = 0
+    names = {str(p["_id"]): (p.get("name") or "").split(" ")[0] for p in people}
+    today_i = now.weekday()
+    best: tuple = ()  # (day index, sales, gold, round, name)
     async for e in db.bells_entries.find({"office_id": office, "week_ending": we}, {"user_id": 1, "days": 1}):
         who = str(e.get("user_id") or "")
         if who not in team_of:
             continue  # visitors and anyone not in the office
+        for i, day in enumerate((e.get("days") or [])[:today_i + 1]):
+            n = _sales(day)
+            if n:
+                cand = (i, n, int((day or {}).get("over30") or 0), int((day or {}).get("memberships") or 0), names.get(who, ""))
+                if not best or (cand[1], cand[2], cand[0]) > (best[1], best[2], best[0]):
+                    best = cand
         s = _week_sales(e)
         office_sales += s
         totals[team_of[who]] = totals.get(team_of[who], 0) + s
@@ -103,7 +114,16 @@ async def home_hero(request: Request):
     if rest:
         teams.insert(0, {"id": "", "name": ORG_NAME, "colour": "#0c2340", "sales": rest})
 
-    return {"first_name": (user.get("name") or "").split(" ")[0], "week_ending": we,
+    win = None
+    if best:
+        i, n, gold, rnd, name = best
+        when = "today" if i == today_i else "yesterday" if i == today_i - 1 else \
+            ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"][i]
+        extra = " · all Gold" if gold == n else f" · {gold} Gold" if gold else ""
+        win = {"name": name, "text": f"{n} sign-up{'s' if n != 1 else ''} {'on ' if when not in ('today', 'yesterday') else ''}{when}{extra}",
+               "round": rnd}
+
+    return {"win": win, "first_name": (user.get("name") or "").split(" ")[0], "week_ending": we,
             "week": {"sign_ups": _week_sales(mine), "goal": int(goal)},
             "numbers": nums,
             "office": {"sales": office_sales, "goal": WALL_GOAL, "teams": teams}}

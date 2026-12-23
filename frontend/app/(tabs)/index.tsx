@@ -15,7 +15,8 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../../src/
  * role, so it stays fast on the small server.
  */
 import BestYearBanner from '../../src/components/home/BestYearBanner';
-import SunriseHero, { HeroSheetTop } from '../../src/components/home/SunriseHero';
+import SunriseHero, { HeroSheetTop, WinRow } from '../../src/components/home/SunriseHero';
+import { ListGroup } from '../../src/components/ui/IOSList';
 import { NEW_LOOK } from '../../src/theme/newLook';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, Image, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
@@ -1568,21 +1569,25 @@ export default function HomeScreen() {
   const newHome = (
     <>
       <View style={{ marginHorizontal: -16 }}>
-        <SunriseHero todo={!(user as any)?.is_viewer ? (
-          <NeedsYouCard asPill toGrade={!isTrainee ? leaderTodayQ.data?.counts?.awaiting || 0 : 0}
-            reviewWindow={!!(isAdmin && isReviewWindow)}
-            baWeek={isTrainee && baWeekQ.data && (isPlanningSunday || !baWeekQ.data.submitted_at) ? { submitted: !!baWeekQ.data.submitted_at } : null}
-            showCod={(codStage === 2 || codStage === 3) && !(isTrainee && nextPending)} />
-        ) : null} />
+        <SunriseHero />
       </View>
-      <View style={[styles.newSheet, { backgroundColor: colors.background }]}>
+      <View style={[styles.newSheet, { backgroundColor: colors.page }]}>
         <QuizLiveBanner />
         <BestYearBanner />
         <HeroSheetTop />
-        <CoachingTodayCard />
+        {!(user as any)?.is_viewer && (
+          <NeedsYouCard asList toGrade={!isTrainee ? leaderTodayQ.data?.counts?.awaiting || 0 : 0}
+            reviewWindow={!!(isAdmin && isReviewWindow)}
+            baWeek={isTrainee && baWeekQ.data && (isPlanningSunday || !baWeekQ.data.submitted_at) ? { submitted: !!baWeekQ.data.submitted_at } : null}
+            showCod={(codStage === 2 || codStage === 3) && !(isTrainee && nextPending)} />
+        )}
+        <ListGroup title="In the field" testID="home-in-field">
+          <SectorPromptCard asRow />
+          <ResetBoardCard asRow />
+          <CoachingTodayCard asRow />
+        </ListGroup>
         <HomeAreaMap />
-        {pSectorPrompt}
-        <ResetBoardCard />
+        <WinRow />
         <MoreSection>{moreBlock}</MoreSection>
       </View>
     </>
