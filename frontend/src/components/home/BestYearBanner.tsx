@@ -8,6 +8,7 @@ import { useColors, fonts } from '../../theme/ThemeContext';
 import { useAuth } from '../../auth/AuthContext';
 import { APP_TZ } from '../../utils/appTime';
 import { BEST_YEAR_DAY } from '../../content/bestYear';
+import { ListRow, TINTS } from '../ui/IOSList';
 
 export function BestYearLink({ sub }: { sub: string }) {
   const c = useColors();
@@ -24,10 +25,12 @@ export function BestYearLink({ sub }: { sub: string }) {
   );
 }
 
-export default function BestYearBanner() {
+export default function BestYearBanner({ asRow = false }: { asRow?: boolean } = {}) {
   const { user } = useAuth();
   const u = user as any;
   const today = new Intl.DateTimeFormat('en-CA', { timeZone: APP_TZ }).format(new Date());
   if (!u || u.is_viewer || u.role === 'trainee' || today !== BEST_YEAR_DAY) return null;
+  // New look: one row in Home's "Today" list instead of a big box.
+  if (asRow) return <ListRow icon="star" tint={TINTS.amber} title="The Best Year" sub="Today’s leaders’ meeting. Fill yours in." onPress={() => router.push('/best-year' as never)} testID="open-best-year" />;
   return <BestYearLink sub="Today’s leaders’ meeting. Tap to fill yours in." />;
 }
