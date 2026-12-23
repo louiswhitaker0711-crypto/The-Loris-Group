@@ -10,7 +10,12 @@
  * Data: GET /home/hero.
  */
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, Platform } from 'react-native';
+import { View, Text, StyleSheet, Platform, Pressable } from 'react-native';
+import { Ionicons } from '@expo/vector-icons';
+import { router } from 'expo-router';
+import Animated, { useAnimatedStyle } from 'react-native-reanimated';
+import { useDeviceInsets } from '../../nav/AppShell';
+import { glassColour } from '../../utils/nativeFeel';
 import Svg, { Path, Circle, Defs, LinearGradient as SvgGradient, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useQuery } from '@tanstack/react-query';
@@ -86,7 +91,7 @@ function Glass({ children, s }: { children: React.ReactNode; s: any }) {
   return <View style={s.glass} {...({ dataSet: { glass: '1' } } as any)}>{children}</View>;
 }
 
-export default function SunriseHero({ todo, wide = false }: { todo?: React.ReactNode; wide?: boolean }) {
+export default function SunriseHero({ todo, wide = false, top }: { todo?: React.ReactNode; wide?: boolean; top?: React.ReactNode }) {
   const c = useColors();
   const surface = useSurface();
   const s = useMemo(() => styles(c), [c]);
@@ -141,7 +146,7 @@ export default function SunriseHero({ todo, wide = false }: { todo?: React.React
   const lw = d?.office;
   const lwGoal = lw?.goal || 200;
   return (
-    <View style={[s.wrap, { paddingTop: 4 }, wide && { minHeight: 380, paddingHorizontal: 48 }]} testID="sunrise-hero">
+    <View style={[s.wrap, { paddingTop: 4, paddingBottom: wide ? 0 : 40 }, wide && { minHeight: 380, paddingHorizontal: 48 }]} testID="sunrise-hero">
       <LinearGradient colors={colours} locations={[0, 0.4, 0.75, 1]} style={StyleSheet.absoluteFill} />
       <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
         {STARS.map(([x, y, r], i) => (
@@ -185,6 +190,7 @@ export default function SunriseHero({ todo, wide = false }: { todo?: React.React
         </View>
       ) : (
         <>
+          {top}
           <View style={s.head}>
             <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
             <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
@@ -196,6 +202,87 @@ export default function SunriseHero({ todo, wide = false }: { todo?: React.React
     </View>
   );
 }
+
+function openMenu() {
+  try { window.dispatchEvent(new Event('hub:menu')); } catch { /* native */ }
+}
+
+function Bell({ unread }: { unread: number }) {
+  return (
+    <Pressable onPress={() => router.push('/notifications' as never)} style={hs.btn} accessibilityRole="button"
+      accessibilityLabel={unread > 0 ? `Inbox, ${unread} unread` : 'Inbox'} testID="hero-bell">
+      <Ionicons name="notifications-outline" size={22} color="#ffffff" />
+      {unread > 0 && <View style={hs.badge}><Text style={hs.badgeText}>{unread > 99 ? '99+' : unread}</Text></View>}
+    </Pressable>
+  );
+}
+
+/** The new Home on a phone has no bar: the menu and bell sit in the sky. */
+export function HeroTopRow({ unread }: { unread: number }) {
+  const insets = useDeviceInsets();
+  return (
+    <View style={[hs.row, { paddingTop: insets.top + 6 }]}>
+      <Pressable onPress={openMenu} style={hs.btn} accessibilityRole="button" accessibilityLabel="Open menu" testID="hero-menu">
+        <Ionicons name="menu" size={24} color="#ffffff" />
+      </Pressable>
+      <Bell unread={unread} />
+    </View>
+  );
+}
+
+/** Once the sky has scrolled away, a frosted bar fades in with the menu,
+ *  "Home" and the bell, like an iPhone app's big title collapsing. */
+export function CompactBar({ scrollY, unread }: { scrollY: { value: number }; unread: number }) {
+  const insets = useDeviceInsets();
+  const surface = useSurface();
+  const style = useAnimatedStyle(() => {
+    const t = Math.min(1, Math.max(0, (scrollY.value - 180) / 60));
+    return { opacity: t, transform: [{ translateY: (1 - t) * -8 }] };
+  });
+  return (
+    <Animated.View pointerEvents="box-none" style={[hs.compact, { paddingTop: insets.top, backgroundColor: glassColour(surface.deep, 0.82) }, style]}
+      {...({ dataSet: { glass: '1' } } as any)}>
+      <View style={hs.compactRow}>
+        <Pressable onPress={openMenu} style={hs.btn} accessibilityRole="button" accessibilityLabel="Open menu">
+          <Ionicons name="menu" size={22} color="#ffffff" />
+        </Pressable>
+        <Text style={hs.compactTitle}>Home</Text>
+        <Bell unread={unread} />
+      </View>
+    </Animated.View>
+  );
+}
+
+/** Pitch · Planner · Bells · Quality (or COD): round buttons under the sky. */
+export function QuickRow({ items }: { items: { label: string; icon: any; route: string; testKey?: string }[] }) {
+  const c = useColors();
+  return (
+    <View style={hs.quick}>
+      {items.map((a) => (
+        <Pressable key={a.label} onPress={() => router.push(a.route as never)} style={hs.quickItem} accessibilityRole="button" testID={`home-action-${a.testKey || a.label}`}>
+          <View style={[hs.quickIcon, { backgroundColor: c.background }]}><Ionicons name={a.icon} size={22} color={c.primary} /></View>
+          <Text style={[hs.quickLabel, { color: c.text }]} numberOfLines={1}>{a.label}</Text>
+        </Pressable>
+      ))}
+    </View>
+  );
+}
+
+const hs = StyleSheet.create({
+  row: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginHorizontal: -10, zIndex: 2 },
+  btn: { width: 44, height: 44, alignItems: 'center', justifyContent: 'center' },
+  badge: { position: 'absolute', top: 4, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: '#ef4f6a',
+    alignItems: 'center', justifyContent: 'center' },
+  badgeText: { color: '#fff', fontSize: 11, fontFamily: fonts.bodySemibold },
+  compact: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 40 },
+  compactRow: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 6 },
+  compactTitle: { fontFamily: fonts.display, fontSize: 17, color: '#ffffff' },
+  quick: { flexDirection: 'row', justifyContent: 'space-between', gap: 8 },
+  quickItem: { flex: 1, alignItems: 'center', gap: 6 },
+  quickIcon: { width: 54, height: 54, borderRadius: 27, alignItems: 'center', justifyContent: 'center',
+    shadowColor: '#0c2340', shadowOpacity: 0.08, shadowRadius: 10, shadowOffset: { width: 0, height: 4 }, elevation: 2 },
+  quickLabel: { fontFamily: fonts.bodyMedium, fontSize: 13 },
+});
 
 /** The week's best day so far, as a warm strip (new look). */
 export function WinRow() {
