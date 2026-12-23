@@ -27,6 +27,8 @@ import { haptics } from '../src/utils/haptics';
 import { invalidateGoalQueries } from '../src/utils/goalSync';
 import { toast } from '../src/utils/toast';
 import { useParallaxScroll } from '../src/components/ui/Parallax';
+import { NEW_LOOK } from '../src/theme/newLook';
+import SlideDay, { useSlideDir } from '../src/components/ui/SlideDay';
 import { Entry, TIER, DAY_LONG, appWeekEndingISO } from '../src/components/bells/types';
 import { APP_LOCALE } from '../src/utils/appTime';
 import { BellsEditLockProvider } from '../src/components/bells/BellsEditLockContext';
@@ -148,6 +150,7 @@ function BellsScreen() {
   const isCurrentWeek = weekEnding === currentWeekEndingISO();
   const pieceAverage = num(officeTotals.piece_average);
   const dailyTotals: number[] = officeTotals.daily_totals || [0, 0, 0, 0, 0, 0, 0];
+  const weekDir = useSlideDir(weekEnding);
 
   return (
     <View style={styles.container}>
@@ -190,7 +193,19 @@ function BellsScreen() {
             <View style={{ flex: 1 }} />
           </View>
 
-          {/* The office's week at a glance: the navy hero card (Nov 2026 look). */}
+          {/* The full look (trial): the week's total huge, plain on the page. */}
+          {NEW_LOOK ? (
+            <View style={{ marginBottom: 14, marginTop: 4 }} testID="bells-big">
+              <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.textMuted }}>{list.data?.office_name || 'Office'} · {prettyWeekRange(weekEnding)}</Text>
+              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+                <Text style={{ fontFamily: fonts.displayBlack, fontSize: 72, lineHeight: 78, color: colors.text }}>{num(officeTotals.total_sales)}</Text>
+                <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 18, color: colors.textMuted, paddingBottom: 12 }}>sign-up{num(officeTotals.total_sales) === 1 ? '' : 's'}</Text>
+              </View>
+              <Text style={{ fontFamily: fonts.body, fontSize: 16, color: colors.text }}>
+                <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_over30)}</Text> {TIER.over30.short}   <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_under30)}</Text> {TIER.under30.short}   <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_memberships)}</Text> The Round
+              </Text>
+            </View>
+          ) : (
           <NavyCard style={{ marginBottom: 10 }}>
             <Text style={[styles.heroKicker, { color: surface.muted }]}>{(list.data?.office_name || 'Office').toUpperCase()} · {prettyWeekRange(weekEnding).toUpperCase()}</Text>
             <View style={styles.heroRow}>
@@ -203,6 +218,7 @@ function BellsScreen() {
               <Text style={[styles.heroTier, { color: surface.muted }]}><Text style={[styles.heroTierN, { color: surface.accent }]}>{num(officeTotals.total_memberships)}</Text> The Round</Text>
             </View>
           </NavyCard>
+          )}
           <View style={styles.kpis}>
             <View style={styles.kpi}>
               <Text style={styles.kpiLabel}>Piece average</Text>
@@ -287,7 +303,9 @@ function BellsScreen() {
                 : 'Bells will appear here once sign-ups come through for the week.'}
             />
           ) : (
-            <TableView entries={entries} weekEnding={weekEnding} onRefresh={onRefresh} miniGoal={list.data?.mini_team_goal ?? null} officeId={officeId} onShowWeek={setWeekEnding} />
+            <SlideDay k={weekEnding} dir={weekDir}>
+              <TableView entries={entries} weekEnding={weekEnding} onRefresh={onRefresh} miniGoal={list.data?.mini_team_goal ?? null} officeId={officeId} onShowWeek={setWeekEnding} />
+            </SlideDay>
           )}
           {/* The one weekly tool that's used (the Owner, 2 Nov 2026): the bulletin, at the bottom. */}
           {user?.role === 'admin' && (
@@ -487,7 +505,7 @@ const createStyles = (colors: any) => StyleSheet.create({
 
   // Headline tiles: three to a row on a phone, all on one line on a wide screen.
   kpis: { flexDirection: 'row', flexWrap: 'wrap', gap: 8 },
-  kpi: { flexGrow: 1, flexBasis: 150, minWidth: 104, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
+  kpi: NEW_LOOK ? { flexGrow: 1, flexBasis: 140, minWidth: 104, paddingVertical: 8 } : { flexGrow: 1, flexBasis: 150, minWidth: 104, paddingVertical: 12, paddingHorizontal: 14, borderRadius: 18, borderWidth: 1, borderColor: colors.border, backgroundColor: colors.background },
   // Navy hero card (Nov 2026 look)
   heroKicker: { fontFamily: fonts.bodyBold, fontSize: 12, letterSpacing: 0.8, color: ON_NAVY.muted },
   heroRow: { flexDirection: 'row', alignItems: 'flex-end', gap: 10 },

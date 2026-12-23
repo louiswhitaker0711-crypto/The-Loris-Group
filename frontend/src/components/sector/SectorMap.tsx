@@ -35,6 +35,7 @@ import { APP_LOCALE } from '../../utils/appTime';
 import { loadLeaflet, placePostcode, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION, esc } from '../../utils/leaflet';
 import { HOP_COLOURS, hopHex, hopLabel } from '../../utils/hopColours';
 import { setDeco, decoFor, isDeco } from '../../utils/mapDeco';
+import { NEW_LOOK } from '../../theme/newLook';
 
 const FREE_MAP_TOOLS = 'https://www.freemaptools.com/uk-postcode-map.htm';
 const MAX_POINTS = 380;
@@ -102,7 +103,8 @@ type Props = {
   endOfDay?: boolean;         // the breakdown: drawing what's done, then confirm
 };
 
-export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Props) {
+export function SectorMap({ date, leaderId, height: h0 = 400, endOfDay = false }: Props) {
+  const height = NEW_LOOK ? Math.max(h0, 480) : h0;
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
   const box = useRef<View>(null);
@@ -122,6 +124,7 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
   const placed = useRef(false);
   const [undoStack, setUndoStack] = useState<string[]>([]);
   const [snap, setSnapState] = useState<boolean>(readSnap);
+  const [mapOpts, setMapOpts] = useState(false);
   const setSnap = (v: boolean) => { setSnapState(v); try { globalThis.localStorage?.setItem(SNAP_KEY, v ? '1' : '0'); } catch { /* fine */ } };
   const [half, setHalf] = useState(false);
   const [routeTool, setRouteTool] = useState<RouteTool>('draw');
@@ -677,10 +680,17 @@ export function SectorMap({ date, leaderId, height = 400, endOfDay = false }: Pr
       )}
       {drawing && (
         <View style={s.switches}>
+          {NEW_LOOK && !mapOpts ? (
+            <Pressable onPress={() => setMapOpts(true)} style={s.switchRow} accessibilityRole="button" testID="map-options">
+              <Ionicons name="ellipsis-horizontal-circle-outline" size={20} color={c.primary} />
+              <Text style={[s.line, { color: c.primary }]}>Map options</Text>
+            </Pressable>
+          ) : (
           <Pressable onPress={() => setSnap(!snap)} style={s.switchRow} accessibilityRole="switch" accessibilityState={{ checked: snap }} testID="map-snap">
             <View style={[s.switch, snap && s.switchOn]}><View style={[s.knob, snap && s.knobOn]} /></View>
             <Text style={s.line}>Snap to streets</Text>
           </Pressable>
+          )}
           {kind === 'done' && (
             <Pressable onPress={() => setHalf(!half)} style={s.switchRow} accessibilityRole="switch" accessibilityState={{ checked: half }} testID="map-half">
               <View style={[s.switch, half && s.switchOn]}><View style={[s.knob, half && s.knobOn]} /></View>
@@ -884,7 +894,7 @@ const styles = (c: any) => StyleSheet.create({
   colours: { flexDirection: 'row', alignItems: 'center', gap: 10, flexWrap: 'wrap' },
   swatchBtn: { width: 28, height: 28, borderRadius: 14, borderWidth: 3, borderColor: 'transparent' },
   swatchOn: { borderColor: c.text },
-  mapBox: { borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
+  mapBox: NEW_LOOK ? { borderRadius: 24, overflow: 'hidden', backgroundColor: c.surface } : { borderRadius: 14, overflow: 'hidden', borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   overlay: { ...StyleSheet.absoluteFillObject, alignItems: 'center', justifyContent: 'center', padding: 16, zIndex: 900 },
   locate: { position: 'absolute', right: 10, bottom: 24, zIndex: 1000, width: 38, height: 38, borderRadius: 20, backgroundColor: c.background, borderWidth: 1, borderColor: c.border, alignItems: 'center', justifyContent: 'center' },
   legend: { flexDirection: 'row', gap: 14, flexWrap: 'wrap' },

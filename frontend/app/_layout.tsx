@@ -39,6 +39,7 @@ import { BrandedSplash } from '../src/components/BrandedSplash';
 import WebAlertModal from '../src/components/ui/WebAlertModal';
 import { RankUp } from '../src/components/ui/RankUp';
 import { UndoBar } from '../src/utils/undo';
+import { WinLayer } from '../src/utils/win';
 import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
 import { NEW_LOOK } from '../src/theme/newLook';
@@ -408,6 +409,7 @@ export default function RootLayout() {
                 <RootNavigator />
                 <Toaster />
                 <UndoBar />
+                <WinLayer />
                 <CenterNoticeHost />
                 <WebAlertModal />
                 <RankUp />

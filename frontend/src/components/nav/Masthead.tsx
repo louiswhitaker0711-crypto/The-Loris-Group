@@ -389,7 +389,7 @@ export function Masthead(props: MastheadProps) {
             adjustsFontSizeToFit
             minimumFontScale={0.75}
           >
-            {r.title}
+            {NEW_LOOK && typeof r.title === 'string' ? r.title.charAt(0).toUpperCase() + r.title.slice(1) : r.title}
           </GradientText>
         </Animated.View>
         {r.rightNode ? <View style={styles.slot}>{r.rightNode}</View> : null}

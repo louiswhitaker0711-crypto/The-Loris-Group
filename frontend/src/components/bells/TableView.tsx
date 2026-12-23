@@ -21,6 +21,9 @@ import { APP_LOCALE, APP_TZ, formatMoney } from '../../utils/appTime';
 import { centerNotice } from '../../utils/centerNotice';
 import { showAlert } from '../../utils/showAlert';
 import { APP_SHORT_NAME } from '../../theme/brand';
+import { useFlip } from '../../utils/flip';
+import { showWin } from '../../utils/win';
+import { NEW_LOOK } from '../../theme/newLook';
 import { SUPER_GREEN_WEEK_MIN, GREEN_WEEK_MIN, AMBER_WEEK_MIN, RED_WEEK_MAX, weekBandLook } from '../../utils/weekBands';
 
 // ─────────────────────────────────────────────────────────────────────
@@ -433,6 +436,7 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
   miniGoal?: number | null;
   officeId?: string;
 }) {
+  useFlip(NEW_LOOK);
   const colors = useColors();
   const styles = useMemo(() => createStyles(colors), [colors]);
   const { effective } = useTheme();
@@ -583,6 +587,11 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
     (entry as any).days = days;
     setCellEdit(null);
     bump();
+    // End on a win (full look trial): a 4+ day gets its moment.
+    {
+      const n = (nextDay.over30 || 0) + (nextDay.under30 || 0);
+      if (n >= 4) showWin(`${String(entry.user_name || '').split(' ')[0]}: ${n} sign-ups`, `${DAYS_LONG[dayIdx]}. Big day.`, { burst: true });
+    }
     setCellSaving(true);
     const putBack = () => { (entry as any).days = before; bump(); };
     try {
@@ -923,10 +932,11 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
 
       {/* Day-cell editor — tap any day cell in the table to edit it */}
       <Modal visible={!!cellEdit} transparent animationType="fade" onRequestClose={() => setCellEdit(null)}>
-        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={styles.cgBackdrop}>
+        <KeyboardAvoidingView behavior={Platform.OS === 'ios' ? 'padding' : undefined} style={[styles.cgBackdrop, NEW_LOOK && styles.sheetBackdrop]}>
           <TouchableOpacity style={StyleSheet.absoluteFill} activeOpacity={1} onPress={() => setCellEdit(null)} />
-          <View style={styles.cgCard}>
-            <Text style={styles.cgTitle}>{cellEdit?.entry.user_name} — {cellEdit ? DAYS[cellEdit.dayIdx] : ''}</Text>
+          <View style={[styles.cgCard, NEW_LOOK && styles.sheetCard]}>
+            {NEW_LOOK && <View style={styles.sheetGrab} />}
+            <Text style={[styles.cgTitle, NEW_LOOK && styles.sheetTitle]}>{cellEdit?.entry.user_name} · {cellEdit ? (NEW_LOOK ? DAYS_LONG[cellEdit.dayIdx] : DAYS[cellEdit.dayIdx]) : ''}</Text>
 
             {/* Why this AB was granted + when the owner signed it off. Shown
                 to admins and leaders alike so the sheet explains itself. */}
@@ -956,12 +966,30 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
               </Text>
             ) : (
               <>
-                <View style={styles.ceNumRow}>
+                <View style={[styles.ceNumRow, NEW_LOOK && { flexDirection: 'column', gap: 0 }]}>
                   {([
                     { label: TIER.over30.long, short: TIER.over30.short, noun: 'sign-ups', value: cellO30, set: setCellO30 },
                     { label: TIER.under30.long, short: TIER.under30.short, noun: 'sign-ups', value: cellU30, set: setCellU30 },
                     { label: TIER.memberships.long, short: TIER.memberships.short, noun: 'members', value: cellMem, set: setCellMem },
-                  ] as const).map((f) => (
+                  ] as const).map((f) => NEW_LOOK ? (
+                    <View key={f.label} style={styles.stepRow}>
+                      <Text style={styles.stepLabel}>{f.label}</Text>
+                      <TouchableOpacity style={styles.stepBtn} accessibilityRole="button" accessibilityLabel={`One fewer ${f.short}`}
+                        onPress={() => f.set(String(Math.max(0, (parseInt(f.value, 10) || 0) - 1)))}
+                        disabled={!(cellStatus === 'off' || !NO_NUMBER_STATUSES.includes(cellStatus))}>
+                        <Text style={styles.stepBtnText}>−</Text>
+                      </TouchableOpacity>
+                      <TextInput value={f.value} onChangeText={f.set} style={styles.stepInput} keyboardType="number-pad" placeholder="0"
+                        placeholderTextColor={colors.textMuted} selectTextOnFocus
+                        accessibilityLabel={`${cellEdit ? DAYS_LONG[cellEdit.dayIdx] : ''} ${f.short} ${f.noun}`}
+                        editable={cellStatus === 'off' || !NO_NUMBER_STATUSES.includes(cellStatus)} />
+                      <TouchableOpacity style={styles.stepBtn} accessibilityRole="button" accessibilityLabel={`One more ${f.short}`}
+                        onPress={() => f.set(String((parseInt(f.value, 10) || 0) + 1))}
+                        disabled={!(cellStatus === 'off' || !NO_NUMBER_STATUSES.includes(cellStatus))}>
+                        <Text style={styles.stepBtnText}>+</Text>
+                      </TouchableOpacity>
+                    </View>
+                  ) : (
                     <View key={f.label} style={{ flex: 1 }}>
                       <Text style={styles.ceNumLabel}>{f.label}</Text>
                       <TextInput
@@ -1044,12 +1072,12 @@ export default function TableView({ entries, weekEnding, onRefresh, miniGoal, of
                 )}
               </>
             )}
-            <View style={styles.cgRowBtns}>
+            <View style={[styles.cgRowBtns, NEW_LOOK && { flexDirection: 'column-reverse', alignItems: 'stretch', marginTop: 8 }]}>
               <TouchableOpacity style={[styles.cgBtn, styles.cgBtnGhost]} onPress={() => setCellEdit(null)} disabled={cellSaving}>
                 <Text style={styles.cgBtnGhostText}>Cancel</Text>
               </TouchableOpacity>
               {!(cellStatus === 'ab' && !isAdminUser) && (
-                <TouchableOpacity style={[styles.cgBtn, styles.cgBtnPrimary, cellSaving && { opacity: 0.6 }]} onPress={saveCell} disabled={cellSaving}>
+                <TouchableOpacity style={[styles.cgBtn, styles.cgBtnPrimary, NEW_LOOK && styles.sheetSave, cellSaving && { opacity: 0.6 }]} onPress={saveCell} disabled={cellSaving}>
                   <Text style={[styles.cgBtnPrimaryText, { color: colors.onPrimary }]}>{cellSaving ? 'Saving…' : 'Save'}</Text>
                 </TouchableOpacity>
               )}
@@ -1163,7 +1191,7 @@ function BodyContent({ groups, office, colors, isDark, styles, z, w, totalW, sho
                   const goalLook = e.weekly_goal != null ? weekBandLook(Number(e.weekly_goal) || 0, !!isDark) : null;
                   const lwLook = e.last_week_total != null ? weekBandLook(Number(e.last_week_total) || 0, !!isDark) : null;
                   return (
-                    <View key={e.user_id || idx} style={[styles.bodyRow, { width: totalW }]}>
+                    <View key={e.user_id || idx} style={[styles.bodyRow, { width: totalW }]} {...({ dataSet: { flip: e.user_id || '' } } as any)}>
                       {/* The frozen name cell is OPAQUE, always, or the scrolling
                           day columns show through it. */}
                       <View style={[styles.cell, styles.nameCell, stickyNameCol, { width: w.name, height: rowH, backgroundColor: colors.background }]}>
@@ -1473,7 +1501,7 @@ function PhoneSheet({ groups, office, entries, colors, isDark, styles, showMc, w
             const light = trafficLight(e);
             const tl = weekBandLook(Number(e.total_sales) || 0, !!isDark);
             return (
-              <View key={e.user_id || idx} style={styles.nRow}>
+              <View key={e.user_id || idx} style={styles.nRow} {...({ dataSet: { flip: e.user_id || '' } } as any)}>
                 <View style={styles.nNameWrap}>
                   <View style={[styles.lightDot, { backgroundColor: light ? light.color : 'transparent', marginRight: 8 }]}
                     accessibilityLabel={light?.label} />
@@ -1719,6 +1747,16 @@ const createStyles = (colors: any) => StyleSheet.create({
   slimLabel: { fontFamily: fonts.body, color: colors.textMuted, marginLeft: 14 },
   slimText: { fontFamily: fonts.body, color: colors.textMuted, fontVariant: ['tabular-nums'] as any },
   // Crew goal editor modal
+  sheetBackdrop: { justifyContent: 'flex-end', paddingHorizontal: 0 },
+  sheetCard: { maxWidth: 560, borderRadius: 0, borderTopLeftRadius: 30, borderTopRightRadius: 30, paddingTop: 10, paddingBottom: 34, backgroundColor: colors.background },
+  sheetGrab: { alignSelf: 'center', width: 40, height: 5, borderRadius: 3, backgroundColor: colors.border, marginBottom: 14 },
+  sheetTitle: { fontFamily: fonts.displayBlack, fontSize: 24, marginBottom: 10 },
+  sheetSave: { borderRadius: 999, paddingVertical: 16 },
+  stepRow: { flexDirection: 'row', alignItems: 'center', minHeight: 60, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border, gap: 8 },
+  stepLabel: { flex: 1, fontFamily: fonts.bodySemibold, fontSize: 17, color: colors.text },
+  stepBtn: { width: 42, height: 42, borderRadius: 21, backgroundColor: colors.surfaceAlt, alignItems: 'center', justifyContent: 'center' },
+  stepBtnText: { fontFamily: fonts.bodySemibold, fontSize: 22, color: colors.text, lineHeight: 24 },
+  stepInput: { width: 56, textAlign: 'center', fontFamily: fonts.displayBlack, fontSize: 26, color: colors.text, paddingVertical: 4, fontVariant: ['tabular-nums'] as any },
   cgBackdrop: { flex: 1, backgroundColor: 'rgba(0,0,0,0.55)', justifyContent: 'center', alignItems: 'center', paddingHorizontal: 24 },
   cgCard: { width: '100%', maxWidth: 380, backgroundColor: colors.surface, borderRadius: 16, padding: 22, shadowColor: '#000', shadowOpacity: 0.2, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 12 },
   cgTitle: { fontSize: 18, fontFamily: fonts.display, color: colors.text, marginBottom: 6 },
