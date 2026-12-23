@@ -15,6 +15,7 @@
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
 import Modal from '../../ui/OriginModal';
+import { ListGroup, ListRow, TINTS } from '../../ui/IOSList';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
@@ -37,7 +38,9 @@ function qualityDue(latest?: string | null): boolean {
 type Row = { key: string; icon: keyof typeof Ionicons.glyphMap; title: string; sub?: string; urgent?: boolean;
   go?: string; expand?: React.ReactNode };
 
-export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek = null, showCod = false, asPill = false }: {
+export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek = null, showCod = false, asPill = false, asList = false }: {
+  /** New look: the rows as an iOS grouped list (src/components/ui/IOSList.tsx). */
+  asList?: boolean;
   /** New look (the Owner, 23 Dec 2026): a small 'N to do' pill on the sunrise
    *  hero that opens the list as a pop-up. */
   asPill?: boolean;
@@ -98,6 +101,19 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
     title: `3 quick questions: ${q.title}`, sub: 'From the impact you read', go: q.href }));
   if (!rows.length) return null;
   const shown = all || asPill ? rows : rows.slice(0, 3);
+  if (asList) {
+    const TILE: Record<string, string> = { grade: TINTS.amber, follow: TINTS.green, week: TINTS.blue, qdue: TINTS.sky, qnew: TINTS.sky,
+      review: TINTS.purple, checks: TINTS.teal, cod: TINTS.orange };
+    return (
+      <ListGroup title="Needs you" testID="home-needs-you">
+        {rows.map((r) => (
+          <ListRow key={r.key} icon={String(r.icon).replace('-outline', '') as any} tint={TILE[r.key] || TINTS.pink}
+            title={r.title} sub={r.sub} expand={r.expand} onPress={r.go ? () => router.push(r.go as never) : undefined}
+            testID={`needs-${r.key}`} />
+        ))}
+      </ListGroup>
+    );
+  }
   if (asPill && !pillOpen) {
     return (
       <Pressable onPress={() => setPillOpen(true)} style={s.pill} accessibilityRole="button" testID="needs-pill" {...({ dataSet: { glass: '1' } } as any)}>

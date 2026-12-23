@@ -16,10 +16,12 @@ import { LinearGradient } from 'expo-linear-gradient';
 import { useQuery } from '@tanstack/react-query';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, fonts } from '../../theme/ThemeContext';
+import { useSurface } from '../../theme/teamTheme';
 import { apiService } from '../../api/client';
 import { APP_TZ } from '../../utils/appTime';
 
 type Hero = {
+  win?: { name: string; text: string; round: number } | null;
   first_name: string; week_ending: string;
   week: { sign_ups: number; goal: number };
   numbers: { doors: number; pitched: number; closed: number };
@@ -56,11 +58,15 @@ export function useHomeHero() {
 export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
   const c = useColors();
   const insets = useSafeAreaInsets();
+  const surface = useSurface();
   const s = useMemo(() => styles(c), [c]);
   const q = useHomeHero();
   const d = q.data;
   const hour = Number(new Date().toLocaleString('en-GB', { timeZone: APP_TZ, hour: 'numeric', hourCycle: 'h23' })) || 12;
-  const { colours, part } = sky(hour);
+  const sk = sky(hour);
+  const { part } = sk;
+  // The sky starts in the bar's own navy so the two read as one band.
+  const colours: [string, string, string, string] = [surface.deep, sk.colours[1], sk.colours[2], sk.colours[3]];
   const done = d?.week.sign_ups || 0;
   const goal = d?.week.goal || 0;
   const frac = goal ? Math.min(1, done / goal) : 0;
@@ -71,7 +77,7 @@ export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
   const greet = part === 'morning' ? 'Morning' : part === 'afternoon' ? 'Afternoon' : 'Evening';
 
   return (
-    <View style={[s.wrap, { paddingTop: insets.top + 14 }]} testID="sunrise-hero">
+    <View style={[s.wrap, { paddingTop: 4 }]} testID="sunrise-hero">
       <LinearGradient colors={colours} locations={[0, 0.45, 0.72, 1]} style={StyleSheet.absoluteFill} />
       <View style={s.head}>
         <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
@@ -99,6 +105,21 @@ export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
           <Text style={s.cap}>SIGN-UPS THIS WEEK</Text>
         </View>
       </View>
+    </View>
+  );
+}
+
+/** The week's best day so far, as a warm strip (new look). */
+export function WinRow() {
+  const c = useColors();
+  const w = useHomeHero().data?.win;
+  if (!w) return null;
+  return (
+    <View style={{ borderRadius: 14, overflow: 'hidden' }} testID="hero-win">
+      <LinearGradient colors={['#fff4dc', '#fdeef4']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 0 }} style={{ paddingHorizontal: 16, paddingVertical: 14 }}>
+        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: c.text }}>🔥 <Text style={{ fontFamily: fonts.bodySemibold }}>{w.name}</Text>: {w.text}</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 2 }}>Best day this week so far</Text>
+      </LinearGradient>
     </View>
   );
 }

@@ -1,4 +1,7 @@
 import { LOOK, LOOK_KEY, lk, lks, setLook, syncOfficeLook, type Look } from '../../src/theme/look';
+import { APP_SHORT_NAME } from '../../src/theme/brand';
+import { ListGroup, ListRow, TINTS } from '../../src/components/ui/IOSList';
+import { useHomeHero } from '../../src/components/home/SunriseHero';
 import { MOTION_TRIAL, setMotionTrial } from '../../src/theme/motionTrial';
 import { NEW_LOOK, setNewLook } from '../../src/theme/newLook';
 import React, { useState, useMemo } from 'react';
@@ -166,6 +169,7 @@ export default function ProfileScreen() {
     router.replace('/(tabs)');
   };
   const [showChangePassword, setShowChangePassword] = useState(false);
+  const heroQ = useHomeHero();
   const [showEditName, setShowEditName] = useState(false);
   const [editNameValue, setEditNameValue] = useState('');
   const [savingName, setSavingName] = useState(false);
@@ -391,6 +395,64 @@ export default function ProfileScreen() {
     ]);
   };
 
+  const passwordForm = (
+            <View style={styles.passwordForm}>
+              <View style={styles.passwordField}>
+                <TextInput
+                  style={styles.passwordInput}
+                  placeholder="Current Password"
+                  placeholderTextColor={colors.textMuted}
+                  value={currentPw}
+                  onChangeText={setCurrentPw}
+                  secureTextEntry={!showCurrentPw}
+                  autoCapitalize="none"
+                />
+                <TouchableOpacity style={styles.eyeBtn} onPress={() => setShowCurrentPw(!showCurrentPw)}>
+                  <Ionicons name={showCurrentPw ? 'eye-off' : 'eye'} size={20} color={colors.textMuted} />
+                </TouchableOpacity>
+              </View>
+              <View style={styles.passwordField}>
+                <TextInput
+                  style={styles.passwordInput}
+                  placeholder="New Password"
+                  placeholderTextColor={colors.textMuted}
+                  value={newPw}
+                  onChangeText={setNewPw}
+                  secureTextEntry={!showNewPw}
+                  autoCapitalize="none"
+                />
+                <TouchableOpacity style={styles.eyeBtn} onPress={() => setShowNewPw(!showNewPw)}>
+                  <Ionicons name={showNewPw ? 'eye-off' : 'eye'} size={20} color={colors.textMuted} />
+                </TouchableOpacity>
+              </View>
+              <TextInput
+                style={styles.inputField}
+                placeholder="Confirm New Password"
+                placeholderTextColor={colors.textMuted}
+                value={confirmPw}
+                onChangeText={setConfirmPw}
+                secureTextEntry={!showNewPw}
+                autoCapitalize="none"
+              />
+              <TouchableOpacity
+                style={[styles.savePasswordBtn, changePwMut.isPending && { opacity: 0.6 }]}
+                onPress={handleChangePassword}
+                disabled={changePwMut.isPending}
+              >
+                {changePwMut.isPending ? (
+                  <ActivityIndicator size="small" color={colors.onPrimary} />
+                ) : (
+                  <Text style={styles.savePasswordText}>Update Password</Text>
+                )}
+              </TouchableOpacity>
+            </View>
+  );
+  const confirmLogout = () => showAlert('Logout', 'Are you sure you want to sign out?', [
+    { text: 'Cancel', style: 'cancel' },
+    { text: 'Sign Out', style: 'destructive', onPress: logout },
+  ]);
+  const heroWeek = (heroQ.data as any)?.week as { sign_ups: number; goal: number } | undefined;
+
   return (
     <KeyboardAvoidingView
       style={[
@@ -400,6 +462,52 @@ export default function ProfileScreen() {
       behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
     >
       <ScrollView contentContainerStyle={[styles.scrollContent, { paddingBottom: tabBarClearance + 20 }]} keyboardShouldPersistTaps="handled" onScroll={onScroll} scrollEventThrottle={16}>
+        {NEW_LOOK ? (
+          <>
+            {/* New look (trial): navy band, one lifted card for you, then grouped lists. */}
+            <View style={[styles.nlCard, { backgroundColor: colors.background }]}>
+              <TouchableOpacity onPress={showImageOptions} activeOpacity={0.8} accessibilityLabel="Change photo">
+                {user?.profile_image ? (
+                  <Image source={{ uri: user.profile_image }} style={styles.nlAvatar} />
+                ) : (
+                  <LinearGradient colors={['#22d0ec', '#ff8fb8']} start={{ x: 0, y: 0 }} end={{ x: 1, y: 1 }} style={[styles.nlAvatar, { alignItems: 'center', justifyContent: 'center' }]}>
+                    <Text style={{ fontFamily: fonts.display, fontSize: 22, color: '#fff' }}>{(user?.name || '?').charAt(0).toUpperCase()}</Text>
+                  </LinearGradient>
+                )}
+              </TouchableOpacity>
+              <TouchableOpacity style={{ flex: 1, minWidth: 0 }} onPress={() => { setEditNameValue(user?.name || ''); setShowEditName(true); }} accessibilityLabel="Edit your name">
+                <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.text }} numberOfLines={1}>{user?.name || ''}</Text>
+                <Text style={{ fontFamily: fonts.body, fontSize: 13, color: colors.textMuted }} numberOfLines={1}>{roleWord(user?.role)} · {APP_SHORT_NAME}</Text>
+              </TouchableOpacity>
+              {heroWeek ? (
+                <View style={{ alignItems: 'flex-end' }}>
+                  <Text style={{ fontFamily: fonts.display, fontSize: 20, color: colors.green }}>{heroWeek.sign_ups}</Text>
+                  <Text style={{ fontFamily: fonts.body, fontSize: 11, color: colors.textMuted }}>this week</Text>
+                </View>
+              ) : null}
+            </View>
+            <View style={{ gap: 20, marginBottom: 20 }}>
+              {!(user as any)?.is_viewer && (
+                <ListGroup title="Me">
+                  <ListRow icon="trending-up" tint={TINTS.green} title="My breakeven" onPress={() => router.navigate('/earnings-plan' as any)} testID="profile-breakeven" />
+                  <ListRow icon="calculator" tint={TINTS.teal} title="Earnings calculator" onPress={() => router.navigate('/(tabs)/pay' as any)} testID="profile-earnings" />
+                  <ListRow icon="calendar" tint={TINTS.blue} title="Schedule" onPress={() => router.navigate('/(tabs)/schedule' as any)} testID="profile-schedule" />
+                  <ListRow icon="mail" tint={TINTS.sky} title="Inbox" onPress={() => router.navigate('/notifications' as never)} testID="inbox-btn" />
+                </ListGroup>
+              )}
+              {(isAdmin || user?.role === 'leader') && (
+                <ListGroup title="Team">
+                  <ListRow icon="people" tint={TINTS.purple} title="Team Planners" onPress={() => router.navigate('/monthly-planner-team')} testID="monthly-planner-team-btn" />
+                  {showPreviewCard && <ListRow icon="eye" tint={TINTS.grey} title="Preview as…" onPress={() => setShowPreviewPicker(true)} testID="preview-as-btn" />}
+                </ListGroup>
+              )}
+              <ListGroup title="Account">
+                <ListRow icon="lock-closed" tint={TINTS.grey} title="Change password" expand={passwordForm} />
+                <ListRow icon="log-out" tint={TINTS.pink} title="Sign out" danger testID="logout-btn" onPress={confirmLogout} />
+              </ListGroup>
+            </View>
+          </>
+        ) : (<>
         {/* Ink hero — the identity block. A 200px rubik cube turns at the
             top-right behind the avatar; the "Preview as…" glass card (super
             admins only) rides up over its bottom edge. When there is no card
@@ -478,7 +586,9 @@ export default function ProfileScreen() {
             </RankRibbon>
           </View>
         </EditorialHero>
+        </>)}
 
+        {!NEW_LOOK && (<>
         {/* Preview as… — super admin only. Renders the app exactly as a real
             trainee/leader in the currently-selected office would see it
             (read-only), so admin-side edits and role visibility can be
@@ -497,6 +607,8 @@ export default function ProfileScreen() {
           </DepthCard>
         )}
 
+        </>)}
+        {!NEW_LOOK && (<>
         {/* My money: breakeven and the earnings calculator moved here off Home
             (the Owner, 29 Oct 2026), and Schedule, which came off the menu.
             Viewers can't plan. */}
@@ -522,6 +634,7 @@ export default function ProfileScreen() {
           </ScrollReveal>
         )}
 
+        </>)}
         {/* Quick Access — items hidden from the bottom tab bar appear here
             so they're still one tap away. Tapping a tile navigates straight
             to that screen. The grid is hidden when nothing is hidden. */}
@@ -530,6 +643,7 @@ export default function ProfileScreen() {
         {/* Web/PWA push-notification toggle (renders only on web where it applies). */}
         <WebPushToggle />
 
+        {!NEW_LOOK && (<>
         {/* Team Planners (Admins & Leaders) — view your reports' monthly plans.
             The personal Monthly Goal Planner lives in Quick Access (MGP). */}
         {(isAdmin || user?.role === 'leader') && (
@@ -548,6 +662,7 @@ export default function ProfileScreen() {
           </ScrollReveal>
         )}
 
+        </>)}
         {/* ZIP Code Map entry removed — it lives inside Maps now. */}
 
         {/* Team Name (Leaders/Admins) — sets the team that YOU lead. Propagates to everyone
@@ -566,6 +681,7 @@ export default function ProfileScreen() {
           <NotificationsSection />
         </ScrollReveal>
 
+        {!NEW_LOOK && (<>
         {/* Inbox — the in-app history of every notification we've sent. */}
         <ScrollReveal scrollY={scrollY}>
         <DepthCard style={styles.section}>
@@ -581,12 +697,14 @@ export default function ProfileScreen() {
         </DepthCard>
         </ScrollReveal>
 
+        </>)}
         {/* Connect Claude: your own link so Claude can read and fill in your plans (the Owner, 2 Nov 2026). */}
         <ConnectClaudeRow />
 
         {/* Biometric / Face ID quick sign-in */}
         <BiometricSection />
 
+        {!NEW_LOOK && (<>
         {/* Change Password Section */}
         <ScrollReveal scrollY={scrollY}>
         <DepthCard style={styles.section}>
@@ -599,66 +717,17 @@ export default function ProfileScreen() {
             <Ionicons name={showChangePassword ? 'chevron-up' : 'chevron-forward'} size={18} color={colors.textMuted} />
           </TouchableOpacity>
 
-          {showChangePassword && (
-            <View style={styles.passwordForm}>
-              <View style={styles.passwordField}>
-                <TextInput
-                  style={styles.passwordInput}
-                  placeholder="Current Password"
-                  placeholderTextColor={colors.textMuted}
-                  value={currentPw}
-                  onChangeText={setCurrentPw}
-                  secureTextEntry={!showCurrentPw}
-                  autoCapitalize="none"
-                />
-                <TouchableOpacity style={styles.eyeBtn} onPress={() => setShowCurrentPw(!showCurrentPw)}>
-                  <Ionicons name={showCurrentPw ? 'eye-off' : 'eye'} size={20} color={colors.textMuted} />
-                </TouchableOpacity>
-              </View>
-              <View style={styles.passwordField}>
-                <TextInput
-                  style={styles.passwordInput}
-                  placeholder="New Password"
-                  placeholderTextColor={colors.textMuted}
-                  value={newPw}
-                  onChangeText={setNewPw}
-                  secureTextEntry={!showNewPw}
-                  autoCapitalize="none"
-                />
-                <TouchableOpacity style={styles.eyeBtn} onPress={() => setShowNewPw(!showNewPw)}>
-                  <Ionicons name={showNewPw ? 'eye-off' : 'eye'} size={20} color={colors.textMuted} />
-                </TouchableOpacity>
-              </View>
-              <TextInput
-                style={styles.inputField}
-                placeholder="Confirm New Password"
-                placeholderTextColor={colors.textMuted}
-                value={confirmPw}
-                onChangeText={setConfirmPw}
-                secureTextEntry={!showNewPw}
-                autoCapitalize="none"
-              />
-              <TouchableOpacity
-                style={[styles.savePasswordBtn, changePwMut.isPending && { opacity: 0.6 }]}
-                onPress={handleChangePassword}
-                disabled={changePwMut.isPending}
-              >
-                {changePwMut.isPending ? (
-                  <ActivityIndicator size="small" color={colors.onPrimary} />
-                ) : (
-                  <Text style={styles.savePasswordText}>Update Password</Text>
-                )}
-              </TouchableOpacity>
-            </View>
-          )}
+          {showChangePassword && passwordForm}
         </DepthCard>
         </ScrollReveal>
 
+        </>)}
         {/* Appearance — System / Light / Dark */}
         <ScrollReveal scrollY={scrollY}>
           <AppearanceSection isAdmin={isAdmin} officeId={user?.office_id} />
         </ScrollReveal>
 
+        {!NEW_LOOK && (<>
         {/* Logout */}
         <ScrollReveal scrollY={scrollY}>
         <DepthCard style={styles.section}>
@@ -673,6 +742,7 @@ export default function ProfileScreen() {
           </TouchableOpacity>
         </DepthCard>
         </ScrollReveal>
+        </>)}
       </ScrollView>
 
       {canPreview && (
@@ -1496,6 +1566,9 @@ const createTeamStyles = (colors: any) => StyleSheet.create({
 const createStyles3 = (colors: any) => StyleSheet.create({
   container: { flex: 1 },
   scrollContent: { padding: 16 },
+  nlCard: { flexDirection: 'row', alignItems: 'center', gap: 14, padding: 16, borderRadius: 18, marginTop: 4, marginBottom: 22,
+    shadowColor: '#0c2340', shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
+  nlAvatar: { width: 56, height: 56, borderRadius: 28 },
   // ── Ink hero ─────────────────────────────────────────────────────────
   // No card to ride the overlap (non-super-admins) → plain 16px gap instead.
   heroNoOverlap: { marginBottom: 16 },

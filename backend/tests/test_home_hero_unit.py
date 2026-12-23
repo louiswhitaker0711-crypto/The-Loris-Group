@@ -52,4 +52,5 @@ def test_hero_week_numbers_and_first_gen_teams(monkeypatch):
         teams = {t["name"]: t for t in out["office"]["teams"]}
         assert teams["Example Team"]["sales"] == 9 and teams["Example Team"]["colour"] == "#123456"
         assert teams[hh.ORG_NAME]["sales"] == 1
+        assert out["win"]["name"] == "Lead" and out["win"]["text"].startswith("4 sign-ups")
     asyncio.run(run())
