@@ -18,7 +18,8 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useDeviceInsets } from '../../nav/AppShell';
-import { skyNow } from '../../theme/newLook';
+import { skyNow, SKY_TOP } from '../../theme/newLook';
+import { ListGroup, ListRow } from '../ui/IOSList';
 import { glassColour } from '../../utils/nativeFeel';
 import Svg, { Path, Circle, Defs, LinearGradient as SvgGradient, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -310,7 +311,7 @@ export function CompactBar({ scrollY, unread }: { scrollY: { value: number }; un
     return { opacity: t, transform: [{ translateY: (1 - t) * -8 }] };
   });
   return (
-    <Animated.View pointerEvents="box-none" style={[hs.compact, { paddingTop: insets.top, backgroundColor: glassColour(surface.deep, 0.82) }, style]}
+    <Animated.View pointerEvents="box-none" style={[hs.compact, { paddingTop: insets.top, backgroundColor: glassColour(surface.team ? surface.deep : SKY_TOP, 0.9) }, style]}
       {...({ dataSet: { glass: 'bar' } } as any)}>
       <View style={hs.compactRow}>
         <Pressable onPress={openMenu} style={hs.btn} accessibilityRole="button" accessibilityLabel="Open menu">
@@ -365,16 +366,14 @@ const hs = StyleSheet.create({
   quickLabel: { fontFamily: fonts.bodyMedium, fontSize: 13 },
 });
 
-/** The week's best day so far, as a warm strip (new look). */
+/** The week's best day so far (full look): one row in a list. */
 export function WinRow() {
-  const c = useColors();
   const w = useHomeHero().data?.win;
   if (!w) return null;
   return (
-    <View testID="hero-win">
-      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 20, color: c.text, marginBottom: 6 }}>Best day this week</Text>
-      <Text style={{ fontFamily: fonts.body, fontSize: 17, color: c.text }}><Text style={{ fontFamily: fonts.bodySemibold }}>{w.name}</Text>, {w.text}</Text>
-    </View>
+    <ListGroup title="Best day this week" testID="hero-win">
+      <ListRow icon="trophy" title={w.name} sub={w.text.replace(/^\s*·\s*/, '')} />
+    </ListGroup>
   );
 }
 
@@ -473,22 +472,17 @@ const styles = (c: any) => StyleSheet.create({
   legendText: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
 });
 
-/** 200 LW in the sheet, plain (the full look): the office's week, the total
- *  big, each first-gen team in words underneath. */
+/** 200 LW in the sheet (full look): a list like the rest of Home, one row
+ *  per first-gen team in its colour, the office's total on the heading. */
 export function LwSection() {
-  const c = useColors();
   const d = useHomeHero().data;
   if (!d) return null;
-  const teams = d.office.teams.filter((t) => t.sales > 0);
+  const teams = d.office.teams.filter((t) => t.sales > 0).sort((a, b) => b.sales - a.sales);
   return (
-    <View testID="hero-200lw">
-      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 20, color: c.text, marginBottom: 4 }}>200 LW</Text>
-      <Text style={{ fontFamily: fonts.displayBlack, fontSize: 44, color: c.text }}>{d.office.sales}<Text style={{ fontFamily: fonts.bodySemibold, fontSize: 18, color: c.textMuted }}> / {d.office.goal || 200} this week</Text></Text>
-      {teams.length > 0 && (
-        <Text style={{ fontFamily: fonts.body, fontSize: 15, color: c.text, marginTop: 4 }}>
-          {teams.map((t, i) => <Text key={t.id || 'office'}>{i ? '   ' : ''}<Text style={{ fontFamily: fonts.bodyBold || fonts.bodySemibold }}>{t.sales}</Text>{'\u00a0' + t.name.replace(/ /g, '\u00a0')}</Text>)}
-        </Text>
-      )}
-    </View>
+    <ListGroup title="200 LW" right={`${d.office.sales} / ${d.office.goal || 200} this week`} testID="hero-200lw">
+      {teams.map((t) => (
+        <ListRow key={t.id || 'office'} dot={t.colour === '#0c2340' ? '#1d4f86' : t.colour} title={t.name} value={t.sales} strong />
+      ))}
+    </ListGroup>
   );
 }
