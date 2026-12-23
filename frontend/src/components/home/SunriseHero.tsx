@@ -97,22 +97,62 @@ const STARS: [number, number, number][] = [
   [0.1, 0.45, 0.8], [0.34, 0.42, 0.9], [0.66, 0.44, 0.8], [0.9, 0.46, 1], [0.5, 0.2, 0.7], [0.18, 0.2, 0.7],
 ];
 
-/** The skyline at the foot of the sky: rolling hills with a little row of
- *  houses on the milk round. */
-function Skyline() {
+/** The skyline at the foot of the sky (the Owner, 23 Dec 2026: "too clip
+ *  art"): three layers of hills, each with its own light, a glow on the
+ *  horizon, and a row of terraced houses with chimneys, a chapel and trees on
+ *  the middle hill. Lights come on in the windows once it's dark. Colours
+ *  come from the sky, so it all shifts with the time of day. */
+function Skyline({ bottom, night }: { bottom: string; night: number }) {
+  const far = mix(bottom, '#ffffff', 0.10);
+  const mid = mix(bottom, '#0c2340', 0.30);
+  const near = mix(bottom, '#0c2340', 0.50);
+  const glow = night > 0.3 ? '#ffb27a' : '#ffffff';
+  // Two little terraces either side of the middle (a phone shows x 205–595),
+  // a chapel and trees: [x, width, roof height, chimney?]. Ground line y 74.
+  const G = 74;
+  const terrace: [number, number, number, boolean][] = [
+    [212, 15, 11, true], [227, 15, 11, false], [242, 15, 11, true], [257, 15, 11, true],
+    [520, 14, 10, true], [534, 14, 10, true], [548, 14, 10, false], [570, 17, 13, true],
+  ];
+  const lit: [number, number][] = [[217, G - 7], [246, G - 6], [262, G - 7], [525, G - 6], [553, G - 6], [575, G - 8]];
   return (
-    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 120 }}>
-      <Svg width="100%" height="120" viewBox="0 0 1200 120" preserveAspectRatio="none">
-        <Path d="M0 70 C 150 30, 300 60, 450 45 S 750 20, 900 50 S 1100 40, 1200 55 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.08)" />
-        <Path d="M0 90 C 200 60, 350 85, 520 70 S 820 55, 1000 78 S 1150 70, 1200 75 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.12)" />
-        <Path d="M0 104 C 180 88, 420 100, 640 92 S 1000 86, 1200 96 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.16)" />
-      </Svg>
-      <Svg width="220" height="40" viewBox="0 0 220 40" style={{ position: 'absolute', right: '12%' as any, bottom: 34 }}>
-        {[0, 34, 62, 100, 134, 170].map((x, i) => (
-          <Path key={x} d={`M${x} 40 V${22 - (i % 2) * 4} L${x + 13} ${10 - (i % 2) * 4} L${x + 26} ${22 - (i % 2) * 4} V40 Z`} fill="rgba(255,255,255,0.18)" />
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 110 }}>
+      <Svg width="100%" height="110" viewBox="0 0 800 110" preserveAspectRatio="xMidYMax slice">
+        <Defs>
+          <RadialGradient id="horizon" cx="50%" cy="100%" r="60%">
+            <Stop offset="0" stopColor={glow} stopOpacity={night > 0.3 ? 0.26 : 0.2} />
+            <Stop offset="1" stopColor={glow} stopOpacity="0" />
+          </RadialGradient>
+          <SvgGradient id="hFar" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={far} stopOpacity="0.5" />
+            <Stop offset="1" stopColor={far} stopOpacity="0.12" />
+          </SvgGradient>
+          <SvgGradient id="hMid" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={mix(mid, '#ffffff', 0.12)} />
+            <Stop offset="1" stopColor={mid} />
+          </SvgGradient>
+          <SvgGradient id="hNear" x1="0" y1="0" x2="0" y2="1">
+            <Stop offset="0" stopColor={mix(near, '#ffffff', 0.10)} />
+            <Stop offset="1" stopColor={near} />
+          </SvgGradient>
+        </Defs>
+        <Path d="M0 0 H800 V110 H0 Z" fill="url(#horizon)" />
+        <Path d="M0 58 C 90 36, 200 52, 300 42 S 500 24, 610 44 S 740 36, 800 44 L800 110 L0 110 Z" fill="url(#hFar)" />
+        <Path d="M0 80 C 130 62, 240 76, 340 70 S 540 60, 660 72 S 760 68, 800 70 L800 110 L0 110 Z" fill="url(#hMid)" />
+        {terrace.map(([x, w, h, ch], i) => (
+          <React.Fragment key={i}>
+            <Path d={`M${x} ${G} V${G - h} L${x + w / 2} ${G - h - 6} L${x + w} ${G - h} V${G} Z`} fill={mid} />
+            {ch && <Path d={`M${x + w * 0.68} ${G - h - 3} h3 v-6 h-3 Z`} fill={mid} />}
+          </React.Fragment>
         ))}
-        <Circle cx="118" cy="26" r="2" fill="rgba(255,236,170,0.9)" />
-        <Circle cx="48" cy="30" r="2" fill="rgba(255,236,170,0.8)" />
+        <Path d={`M588 ${G} V${G - 18} L596 ${G - 26} L604 ${G - 18} V${G} Z M594 ${G - 26} V${G - 36} h4 V${G - 26} Z M596 ${G - 44} L599 ${G - 36} H593 Z`} fill={mid} />
+        <Circle cx="282" cy={G - 6} r="8" fill={mid} />
+        <Circle cx="292" cy={G - 4} r="6" fill={mid} />
+        <Circle cx="508" cy={G - 5} r="7" fill={mid} />
+        {night > 0.2 && lit.map(([x, y]) => (
+          <Path key={x} d={`M${x} ${y} h3 v3 h-3 Z`} fill="#ffd98a" opacity={Math.min(1, night + 0.15)} />
+        ))}
+        <Path d="M0 96 C 120 84, 280 94, 420 88 S 660 82, 800 90 L800 110 L0 110 Z" fill="url(#hNear)" />
       </Svg>
     </View>
   );
@@ -165,19 +205,27 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
             <Stop offset="0" stopColor={surface.accent} />
             <Stop offset="1" stopColor={arcEnd} />
           </SvgGradient>
+          <RadialGradient id="core" cx="40%" cy="35%" r="65%">
+            <Stop offset="0" stopColor="#ffffff" />
+            <Stop offset="1" stopColor={hit ? '#ffd877' : '#ffe9c4'} />
+          </RadialGradient>
           <RadialGradient id="glow" cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor="#fff3d6" stopOpacity="0.55" />
             <Stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
           </RadialGradient>
         </Defs>
         <Circle cx={sx} cy={sy} r={hit ? 92 : 64} fill="url(#glow)" />
-        <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} stroke="rgba(255,255,255,0.28)" strokeWidth={5}
-          fill="none" strokeDasharray="2 10" strokeLinecap="round" />
+        <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} stroke="rgba(255,255,255,0.16)" strokeWidth={3}
+          fill="none" strokeLinecap="round" />
         {frac > 0 && (
-          <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={6} fill="none" strokeLinecap="round" />
+          <>
+            <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={16} fill="none" strokeLinecap="round" opacity={0.18} />
+            <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={5} fill="none" strokeLinecap="round" />
+          </>
         )}
-        <Circle cx={sx} cy={sy} r={26} fill="#ffffff" opacity={0.22} />
-        <Circle cx={sx} cy={sy} r={hit ? 18 : 15} fill={hit ? '#fff3c4' : '#ffffff'} />
+        <Circle cx={sx} cy={sy} r={34} fill="#ffffff" opacity={0.08} />
+        <Circle cx={sx} cy={sy} r={24} fill="#ffffff" opacity={0.16} />
+        <Circle cx={sx} cy={sy} r={hit ? 18 : 15} fill="url(#core)" />
       </Svg>
       <View style={[s.count, wide && { bottom: 34 }]}>
         <Text style={[s.big, wide && { fontSize: 96, lineHeight: 100 }]}>{done}<Text style={s.of}>{goal ? ` / ${goal}` : ''}</Text></Text>
@@ -190,7 +238,9 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   const lwGoal = lw?.goal || 200;
   return (
     <View style={[s.wrap, { paddingTop: 4, paddingBottom: wide ? 0 : 40 }, wide && { minHeight: 380, paddingHorizontal: 48 }]} testID="sunrise-hero">
-      <LinearGradient colors={colours} style={StyleSheet.absoluteFill} />
+      <LinearGradient colors={[colours[0], mix(colours[0], colours[1], 0.55), colours[1]]} locations={[0, 0.55, 1]} style={StyleSheet.absoluteFill} />
+      {/* A fine grain over the sky so it reads as light, not a flat fill (web). */}
+      <View pointerEvents="none" style={StyleSheet.absoluteFill} {...({ dataSet: { grain: '1' } } as any)} />
       <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
         {STARS.map(([x, y, r], i) => (
           <Circle key={i} cx={x * 100} cy={y * 100} r={r * 0.18} fill="#ffffff" opacity={starAlpha * (0.5 + (i % 3) * 0.25)} />
@@ -203,7 +253,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
           : team.logo && team.clear ? <Image source={{ uri: team.logo }} style={{ width: wide ? 240 : 170, height: wide ? 240 : 170, tintColor: '#ffffff', opacity: 0.12 }} resizeMode="contain" />
           : null}
       </View>
-      <Skyline />
+      <Skyline bottom={colours[1]} night={starAlpha} />
       {wide ? (
         <View style={s.wideRow}>
           <View style={{ flex: 1, minWidth: 0, paddingTop: 28, gap: 6 }}>
@@ -396,7 +446,7 @@ export function HeroSheetTop() {
     { n: pd.sign_ups, aim: aim.sign_ups, label: 'Sign-ups' },
   ];
   return (
-    <View testID="hero-averages">
+    <View style={s.avgPanel} testID="hero-averages">
       <View style={s.avgHead}>
         <Text style={s.head2}>Your average day</Text>
         <Text style={s.avgNote}>{days ? `${days} day${days === 1 ? '' : 's'} in` : 'No breakdowns yet'}</Text>
@@ -455,6 +505,8 @@ const styles = (c: any) => StyleSheet.create({
   tileTrack: { flexDirection: 'row', height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)', marginTop: 6 },
   head2: { fontFamily: fonts.displayBlack, fontSize: 20, color: c.text },
   avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
+  avgPanel: { backgroundColor: c.background, borderRadius: 24, paddingVertical: 16, paddingHorizontal: 14,
+    shadowColor: '#0c2340', shadowOpacity: 0.08, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 3 },
   avgNote: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 1 },
   stats: { flexDirection: 'row', marginTop: 14 },

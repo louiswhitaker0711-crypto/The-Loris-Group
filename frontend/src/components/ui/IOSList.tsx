@@ -34,7 +34,7 @@ export function ListGroup({ title, right, children, testID, footer }: { title?: 
           {right != null && <Text style={[st.capRight, { color: c.textMuted }]}>{right}</Text>}
         </View>
       )}
-      <View style={[st.group, { backgroundColor: c.surface }]}>
+      <View style={[st.group, { backgroundColor: c.background }]}>
         <View style={{ marginBottom: -StyleSheet.hairlineWidth }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>{children}</View>
       </View>
       {!!footer && <Text style={[st.footer, { color: c.textMuted }]}>{footer}</Text>}
@@ -78,7 +78,11 @@ const st = StyleSheet.create({
   valueStrong: { fontFamily: fonts.displayBlack, fontSize: 20 },
   // One soft panel per list (the Owner, 23 Dec 2026: plain rows felt
   // disconnected): no border or shadow, rows joined by hairlines inside.
-  group: { overflow: 'hidden', borderRadius: 22, paddingHorizontal: 14 },
+  // Lifted a touch off the page (the Owner: "everything feels flat"): white,
+  // a soft long shadow and a hairline edge, no hard border.
+  group: { overflow: 'visible', borderRadius: 22, paddingHorizontal: 14,
+    shadowColor: '#0c2340', shadowOpacity: 0.07, shadowRadius: 18, shadowOffset: { width: 0, height: 6 }, elevation: 2,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(12,35,64,0.06)' },
   footer: { fontFamily: fonts.body, fontSize: 12, paddingTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 2, borderRadius: 10 },
   tile: { width: 28, alignItems: 'center', justifyContent: 'center', marginRight: 12 },

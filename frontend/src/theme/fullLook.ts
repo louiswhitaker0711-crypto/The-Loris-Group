@@ -18,8 +18,11 @@
 import { Ionicons } from '@expo/vector-icons';
 import { NEW_LOOK } from './newLook';
 
+// The grain on the sky: a tiny noise tile, very faint (the Owner: "too flat").
+const GRAIN = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' width='160' height='160'><filter id='n'><feTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='2' stitchTiles='stitch'/><feColorMatrix values='0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 0.55 0'/></filter><rect width='100%' height='100%' filter='url(%23n)'/></svg>\")";
 const CSS = `
 [data-glass]:not([data-glass="bar"]){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
+[data-grain]{background-image:${GRAIN};opacity:.07;mix-blend-mode:overlay}
 `;
 
 const UPPER = /text-transform:\s*uppercase/i;
