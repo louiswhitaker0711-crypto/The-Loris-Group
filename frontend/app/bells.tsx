@@ -27,7 +27,9 @@ import { haptics } from '../src/utils/haptics';
 import { invalidateGoalQueries } from '../src/utils/goalSync';
 import { toast } from '../src/utils/toast';
 import { useParallaxScroll } from '../src/components/ui/Parallax';
-import { NEW_LOOK } from '../src/theme/newLook';
+import { NEW_LOOK, SKY_TOP, SKY_BOT } from '../src/theme/newLook';
+import { LinearGradient } from 'expo-linear-gradient';
+import { useHomeHero } from '../src/components/home/SunriseHero';
 import SlideDay, { useSlideDir } from '../src/components/ui/SlideDay';
 import { Entry, TIER, DAY_LONG, appWeekEndingISO } from '../src/components/bells/types';
 import { APP_LOCALE } from '../src/utils/appTime';
@@ -151,6 +153,7 @@ function BellsScreen() {
   const pieceAverage = num(officeTotals.piece_average);
   const dailyTotals: number[] = officeTotals.daily_totals || [0, 0, 0, 0, 0, 0, 0];
   const weekDir = useSlideDir(weekEnding);
+  const heroQ = useHomeHero();
 
   return (
     <View style={styles.container}>
@@ -193,19 +196,53 @@ function BellsScreen() {
             <View style={{ flex: 1 }} />
           </View>
 
-          {/* The full look (trial): the week's total huge, plain on the page. */}
-          {NEW_LOOK ? (
-            <View style={{ marginBottom: 14, marginTop: 4 }} testID="bells-big">
-              <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 16, color: colors.textMuted }}>{list.data?.office_name || 'Office'} · {prettyWeekRange(weekEnding)}</Text>
-              <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
-                <Text style={{ fontFamily: fonts.displayBlack, fontSize: 72, lineHeight: 78, color: colors.text }}>{num(officeTotals.total_sales)}</Text>
-                <Text style={{ fontFamily: fonts.bodySemibold, fontSize: 18, color: colors.textMuted, paddingBottom: 12 }}>sign-up{num(officeTotals.total_sales) === 1 ? '' : 's'}</Text>
+          {/* The full look (trial, the Owner 23 Dec 2026: "floating numbers"):
+              the week in one sky panel, like Home's sunrise. The total against
+              200 LW, the Gold / Silver split as one bar, then the week's four
+              measures in one row with thin lines between, each against what
+              good looks like. */}
+          {NEW_LOOK ? (() => {
+            const total = num(officeTotals.total_sales);
+            const gold = num(officeTotals.total_over30);
+            const silver = num(officeTotals.total_under30);
+            const lwGoal = heroQ.data?.office?.goal || 200;
+            const pa = pieceAverage;
+            const paTone = pa >= 3 ? '#7ee0a8' : pa >= 2 ? '#ffd27a' : '#ff9aa6';
+            const stat = (label: string, value: string, note: string, tone?: string, first?: boolean) => (
+              <View key={label} style={[st.cell, !first && st.cellLine]}>
+                <Text style={st.cellN} numberOfLines={1}>{value}</Text>
+                <Text style={st.cellL} numberOfLines={1}>{label}</Text>
+                <Text style={[st.cellNote, tone ? { color: tone } : null]} numberOfLines={1}>{note}</Text>
               </View>
-              <Text style={{ fontFamily: fonts.body, fontSize: 16, color: colors.text }}>
-                <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_over30)}</Text> {TIER.over30.short}   <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_under30)}</Text> {TIER.under30.short}   <Text style={{ fontFamily: fonts.bodySemibold }}>{num(officeTotals.total_memberships)}</Text> The Round
-              </Text>
-            </View>
-          ) : (
+            );
+            return (
+              <View style={st.panel} testID="bells-big">
+                <LinearGradient colors={[SKY_TOP, SKY_BOT]} style={StyleSheet.absoluteFill} />
+                <Text style={st.kick}>{list.data?.office_name || 'Office'} · {prettyWeekRange(weekEnding)}</Text>
+                <View style={{ flexDirection: 'row', alignItems: 'flex-end', gap: 10 }}>
+                  <Text style={st.big}>{total}</Text>
+                  <Text style={st.of}>sign-up{total === 1 ? '' : 's'}{isCurrentWeek ? `  ·  ${Math.max(0, lwGoal - total)} to 200 LW` : ''}</Text>
+                </View>
+                <View style={st.split}>
+                  {gold > 0 && <View style={{ flex: gold, backgroundColor: '#f5c542' }} />}
+                  {silver > 0 && <View style={{ flex: silver, backgroundColor: '#dfe6ee' }} />}
+                  {gold + silver === 0 && <View style={{ flex: 1, backgroundColor: 'rgba(255,255,255,0.2)' }} />}
+                </View>
+                <Text style={st.splitText}>
+                  <Text style={st.strong}>{gold}</Text> Gold   <Text style={st.strong}>{silver}</Text> Silver   <Text style={st.strong}>{num(officeTotals.total_memberships)}</Text> took The Round
+                </Text>
+                <View style={st.row}>
+                  {stat('Piece avg', pa.toFixed(statDecimals(pa)), pa >= 3 ? 'good' : 'aim 3+', paTone, true)}
+                  {stat('Scoring', `${num(officeTotals.scoring_pct)}%`, 'days in')}
+                  {stat('Green', `${num(officeTotals.green_pct)}%`, 'of people')}
+                  {stat('BA fees', formatMoney(num(officeTotals.earnings)), 'so far')}
+                </View>
+                {officeTotals.mc_fees != null && (
+                  <Text style={st.mc}>MC fees {formatMoney(num(officeTotals.mc_fees))} · Admins only</Text>
+                )}
+              </View>
+            );
+          })() : (
           <NavyCard style={{ marginBottom: 10 }}>
             <Text style={[styles.heroKicker, { color: surface.muted }]}>{(list.data?.office_name || 'Office').toUpperCase()} · {prettyWeekRange(weekEnding).toUpperCase()}</Text>
             <View style={styles.heroRow}>
@@ -219,7 +256,7 @@ function BellsScreen() {
             </View>
           </NavyCard>
           )}
-          <View style={styles.kpis}>
+          {!NEW_LOOK && <View style={styles.kpis}>
             <View style={styles.kpi}>
               <Text style={styles.kpiLabel}>Piece average</Text>
               <Text style={styles.kpiValue}>{pieceAverage.toFixed(statDecimals(pieceAverage))}</Text>
@@ -247,7 +284,7 @@ function BellsScreen() {
                 <Text style={styles.kpiSub} numberOfLines={1}>{formatMoney(num(officeTotals.fee_mc_target))} {TIER.over30.short} · {formatMoney(num(officeTotals.fee_mc_standard))} {TIER.under30.short} · Admins only</Text>
               </View>
             )}
-          </View>
+          </View>}
 
           {/* My Week — your goal + your crew's goal, editable right here. */}
           <MyWeekGoals
@@ -550,3 +587,21 @@ const createStyles = (colors: any) => StyleSheet.create({
 // Fallback static styles (used if a sub-component didn't pick up the
 // useColors hook). Always light-mode — won't react to theme changes.
 const styles = createStyles(lightColors);
+
+// Full look: the week's sky panel (trial).
+const st = StyleSheet.create({
+  panel: { borderRadius: 28, overflow: 'hidden', padding: 22, marginBottom: 16, gap: 6 },
+  kick: { fontFamily: fonts.bodySemibold, fontSize: 15, color: 'rgba(255,255,255,0.85)' },
+  big: { fontFamily: fonts.displayBlack, fontSize: 72, lineHeight: 76, color: '#ffffff' },
+  of: { fontFamily: fonts.bodySemibold, fontSize: 17, color: 'rgba(255,255,255,0.85)', paddingBottom: 12, flexShrink: 1 },
+  split: { flexDirection: 'row', height: 8, borderRadius: 999, overflow: 'hidden', gap: 2, marginTop: 4 },
+  splitText: { fontFamily: fonts.body, fontSize: 15, color: 'rgba(255,255,255,0.9)' },
+  strong: { fontFamily: fonts.displayBlack, color: '#ffffff' },
+  row: { flexDirection: 'row', marginTop: 14, paddingTop: 14, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: 'rgba(255,255,255,0.3)' },
+  cell: { flex: 1, minWidth: 0, gap: 1 },
+  cellLine: { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: 'rgba(255,255,255,0.3)', paddingLeft: 10 },
+  cellN: { fontFamily: fonts.displayBlack, fontSize: 22, color: '#ffffff' },
+  cellL: { fontFamily: fonts.bodySemibold, fontSize: 13, color: '#ffffff' },
+  cellNote: { fontFamily: fonts.body, fontSize: 12, color: 'rgba(255,255,255,0.75)' },
+  mc: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.75)', marginTop: 8 },
+});

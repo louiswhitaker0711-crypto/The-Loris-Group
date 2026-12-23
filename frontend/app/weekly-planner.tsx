@@ -760,11 +760,6 @@ export default function WeeklyPlannerScreen() {
     const first = text.split('\n').map((l) => l.replace(/^[#>\-\s]+/, '').trim()).find(Boolean) || '';
     return (
       <View key={f.key} style={tl.slot} testID={`tl-${f.key}`}>
-        <View style={tl.timeCol}>
-          {canEdit ? (
-            <DayTimeInput value={draft?.times?.[String(dayIdx)]?.[f.key] || ''} onChange={(v) => setDayTime(dayIdx, f.key, v)} label={f.label} compact />
-          ) : <Text style={[tl.time, { color: now ? colors.text : colors.textMuted }]}>{time}</Text>}
-        </View>
         <View style={tl.rail}>
           <View style={[tl.dot, { backgroundColor: now ? colors.accent || colors.primary : colors.border }]} />
           {!last && <View style={[tl.line, { backgroundColor: colors.border }]} />}
@@ -774,20 +769,22 @@ export default function WeeklyPlannerScreen() {
             <Text style={[tl.title, { color: colors.text }]} numberOfLines={1}>{f.label}</Text>
             {now && <View style={[tl.now, { backgroundColor: colors.primary }]}><Text style={tl.nowText}>Now</Text></View>}
             <View style={{ flex: 1 }} />
-            {canEdit && (
-              <TouchableOpacity onPress={() => onScanInto(dayIdx, f.key)} hitSlop={8} disabled={scanningField === f.key} accessibilityLabel={`Scan notes into ${f.label}`}>
-                {scanningField === f.key ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="camera-outline" size={18} color={colors.textMuted} />}
-              </TouchableOpacity>
-            )}
             {!!text && (
               <TouchableOpacity onPress={() => setRunSheet({ text: draft?.days[String(dayIdx)]?.[f.key] || '', title: f.label })} accessibilityRole="button" testID={`tl-run-${f.key}`}>
                 <Text style={[tl.run, { color: colors.primary }]}>Run it</Text>
               </TouchableOpacity>
             )}
           </View>
-          <Pressable onPress={() => setEditorField({ where: 'day', tab: dayIdx, key: f.key, title: f.label })} accessibilityRole="button" accessibilityLabel={`Notes for ${f.label}`}>
-            <Text style={[tl.note, { color: text ? colors.textMuted : colors.textMuted }]} numberOfLines={2}>{first || 'Add notes'}</Text>
-          </Pressable>
+          <View style={{ flexDirection: 'row', alignItems: 'flex-start', gap: 10 }}>
+            <Pressable style={{ flex: 1 }} onPress={() => setEditorField({ where: 'day', tab: dayIdx, key: f.key, title: f.label })} accessibilityRole="button" accessibilityLabel={`Notes for ${f.label}`}>
+              <Text style={[tl.note, { color: colors.textMuted }]} numberOfLines={2}>{first || 'Add notes'}</Text>
+            </Pressable>
+            {canEdit && (
+              <TouchableOpacity onPress={() => onScanInto(dayIdx, f.key)} hitSlop={8} disabled={scanningField === f.key} accessibilityLabel={`Scan notes into ${f.label}`}>
+                {scanningField === f.key ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="camera-outline" size={18} color={colors.textMuted} />}
+              </TouchableOpacity>
+            )}
+          </View>
           {f.key === 'morning_bells' && isAdmin && !targetUserId && <BellsReadoutBlock week={week} dayIndex={dayIdx} />}
           {notesChip(dayIdx, f.key, f.label)}
           {f.key === 'leaders_meeting' && canEdit && (
@@ -1545,7 +1542,7 @@ export default function WeeklyPlannerScreen() {
                 </View>
                 )}
                 <View style={styles.layoutRow}>
-                  <Text style={[styles.layoutHint, { flex: 1 }]}>{NEW_LOOK ? 'Times here are for this day only.' : 'The clock on a box sets a time for this day only and puts it on your Schedule.'}</Text>
+                  <Text style={[styles.layoutHint, { flex: 1 }]}>{NEW_LOOK ? '' : 'The clock on a box sets a time for this day only and puts it on your Schedule.'}</Text>
                   <TouchableOpacity onPress={() => setEditingRows(true)} style={styles.layoutBtn} accessibilityRole="button" testID="planner-edit-rows">
                     <Ionicons name="reorder-four-outline" size={14} color={colors.primary} />
                     <Text style={styles.layoutBtnText}>Edit rows</Text>
@@ -2309,7 +2306,7 @@ const styles = createStyles(lightColors);
 
 // Full look timeline (trial).
 const tl = StyleSheet.create({
-  slot: { flexDirection: 'row', gap: 12 },
+  slot: { flexDirection: 'row', gap: 14 },
   timeCol: { width: 54, alignItems: 'flex-end', paddingTop: 1 },
   time: { fontFamily: fonts.bodySemibold, fontSize: 14 },
   rail: { alignItems: 'center', width: 12 },

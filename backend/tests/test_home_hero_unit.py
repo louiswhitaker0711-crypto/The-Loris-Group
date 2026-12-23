@@ -43,11 +43,12 @@ def test_hero_week_numbers_and_first_gen_teams(monkeypatch):
             {"office_id": "o1", "week_ending": we, "user_id": str(visitor), "days": [day(9)]},
         ])
         await database.sector_days.insert_one({"user_id": str(ba), "date": today,
-                                               "breakdown": {"doors": 100, "pitched": 20, "closed": 10}})
+                                               "breakdown": {"doors": 100, "spoken": 60, "pitched": 20, "closed": 10}})
         out = await hh.home_hero(None)
         assert out["first_name"] == "Example"
         assert out["week"] == {"sign_ups": 5, "goal": 20}
-        assert out["numbers"] == {"doors": 100, "pitched": 20, "closed": 10}
+        assert out["numbers"] == {"doors": 100, "spoken": 60, "pitched": 20, "closed": 10}
+        assert out["per_day"]["spoken"] == 60
         assert out["field_days"] == 1 and out["per_day"]["doors"] == 100 and out["per_day"]["sign_ups"] == 5
         assert out["office"]["sales"] == 10 and out["office"]["goal"] == 200
         teams = {t["name"]: t for t in out["office"]["teams"]}

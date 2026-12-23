@@ -77,7 +77,7 @@ async def home_hero(request: Request):
     mine = await db.bells_entries.find_one({"user_id": uid, "week_ending": we}, {"_id": 0}) or {}
     goal = mine.get("weekly_goal") or DEFAULT_GOAL
 
-    nums = {"doors": 0, "pitched": 0, "closed": 0}
+    nums = {"doors": 0, "spoken": 0, "pitched": 0, "closed": 0}
     field_days = 0
     async for d in db.sector_days.find({"user_id": uid, "date": {"$gte": mon, "$lte": now.date().isoformat()}}, {"breakdown": 1}):
         b = d.get("breakdown") or {}
@@ -134,5 +134,5 @@ async def home_hero(request: Request):
     return {"win": win, "first_name": (user.get("name") or "").split(" ")[0], "week_ending": we,
             "week": {"sign_ups": _week_sales(mine), "goal": int(goal)},
             "numbers": nums, "field_days": field_days, "per_day": per_day,
-            "aims": {k: DAILY[k] for k in ("sign_ups", "doors", "pitched", "closed")},
+            "aims": {k: DAILY[k] for k in ("sign_ups", "doors", "spoken", "pitched", "closed")},
             "office": {"sales": office_sales, "goal": WALL_GOAL, "teams": teams}}
