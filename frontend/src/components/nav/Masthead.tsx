@@ -62,6 +62,7 @@ import {
   type TextStyle,
   type ViewStyle,
 } from 'react-native';
+import { useWindowDimensions } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { Ionicons } from '@expo/vector-icons';
 import { NavigationContext } from '@react-navigation/native';
@@ -362,9 +363,12 @@ export function Masthead(props: MastheadProps) {
     );
   }
 
+  const winW = useWindowDimensions().width;
+  // New look on a laptop: the band runs straight into the sidebar (no curve at that corner).
+  const flushLeft = NEW_LOOK && winW >= 900;
   return (
-    <View style={[styles.root, { paddingTop: topInset, backgroundColor: background }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }]}>
-      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.bandClip]}>
+    <View style={[styles.root, { paddingTop: topInset, backgroundColor: background }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }, flushLeft && { borderBottomLeftRadius: 0 }]}>
+      <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.bandClip, flushLeft && { borderBottomLeftRadius: 0 }]}>
         <LinearGradient colors={[surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         <LinearGradient
           colors={[surface.glow, surface.glowClear]}
@@ -389,7 +393,9 @@ export function Masthead(props: MastheadProps) {
           </GradientText>
         </Animated.View>
         {r.rightNode ? <View style={styles.slot}>{r.rightNode}</View> : null}
-        {!r.compact ? (
+        {/* New look on a laptop: the sidebar carries the logo and the bell sits
+            top-right, so the band keeps that corner clear. */}
+        {!r.compact && !(NEW_LOOK && winW >= 900) ? (
           // Fixed-size slot so the title width is stable whether or not the cube is mounted.
           <Animated.View style={[styles.cubeSlot, surface.light && surface.team?.logo ? styles.cubeSlotWide : null, cubeAnim]}>
             {surface.team?.logo ? (
