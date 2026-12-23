@@ -1572,6 +1572,7 @@ export default function HomeScreen() {
         <SunriseHero />
       </View>
       <View style={[styles.newSheet, { backgroundColor: colors.page }]}>
+        <View style={styles.newCol}>
         <QuizLiveBanner />
         <BestYearBanner />
         <HeroSheetTop />
@@ -1589,6 +1590,7 @@ export default function HomeScreen() {
         <HomeAreaMap />
         <WinRow />
         <MoreSection>{moreBlock}</MoreSection>
+        </View>
       </View>
     </>
   );
@@ -1607,7 +1609,9 @@ export default function HomeScreen() {
       onScroll={onScroll}
       scrollEventThrottle={16}
     >
-      <View style={styles.shell} onLayout={(e) => setShellW(e.nativeEvent.layout.width)}>
+      {/* New look: the sunrise and sheet run the full width (joined to the sidebar
+          and bar on a laptop); the sheet's contents keep the usual column. */}
+      <View style={[styles.shell, NEW_LOOK && !academyHome && { maxWidth: undefined }]} onLayout={(e) => setShellW(e.nativeEvent.layout.width)}>
       {NEW_LOOK && !academyHome ? newHome : (<>
       {/* ── Greeting: a slim header. Who, when, and the way to your profile. ── */}
       {/* ── Navy hero (Nov 2026 restyle): greeting, avatar and My week on the
@@ -1794,7 +1798,8 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // No top padding: the ink hero starts at the status bar (EditorialHero topEdge).
   content: { paddingHorizontal: 16, paddingTop: 0 },
   shell: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
-  newSheet: { marginHorizontal: -16, marginTop: -28, paddingHorizontal: 20, paddingTop: 22, gap: 18, minHeight: 600,
+  newCol: { width: '100%', maxWidth: 1000, alignSelf: 'center', gap: 18 },
+  newSheet: { marginHorizontal: -16, marginTop: -28, paddingHorizontal: 20, paddingTop: 22, minHeight: 600,
     borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   cols: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   colMain: { flex: 1.45, minWidth: 0 },
