@@ -23,7 +23,47 @@ const GRAIN = "url(\"data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/
 const CSS = `
 [data-glass]:not([data-glass="bar"]){-webkit-backdrop-filter:none!important;backdrop-filter:none!important}
 [data-grain]{background-image:${GRAIN};opacity:.07;mix-blend-mode:overlay}
+.hub-lift{box-shadow:0 1px 2px rgba(12,35,64,.04),0 10px 28px rgba(12,35,64,.08)!important;border-color:rgba(12,35,64,.06)!important}
+.hub-lift-flat{background-color:#ffffff!important}
 `;
+
+/* Depth everywhere (the Owner, 23 Dec 2026: "give it all depth"): any card on
+   a screen (a rounded box with a thin border on a light background, not a
+   pill, not inside another lifted card) gets a soft long shadow and its
+   border fades back, so cards lift off the page instead of lying flat. Done
+   on the page as it renders, so every screen gets it without changing it. */
+const LIGHT_BG = /^rgba?\((2[3-5]\d),\s*(2[3-5]\d),\s*(2[3-5]\d)(?:,\s*(1|0?\.\d+))?\)$/;
+const seenEl = new WeakSet<Element>();
+function liftIn(root: Element) {
+  const els = root.querySelectorAll ? root.querySelectorAll('div') : [];
+  const list = [root as HTMLElement, ...Array.from(els) as HTMLElement[]];
+  for (const el of list) {
+    if (!el || el.nodeType !== 1 || seenEl.has(el)) continue;
+    seenEl.add(el);
+    if (el.offsetHeight < 44 || el.offsetWidth < 120) continue;
+    const cs = getComputedStyle(el);
+    const bw = parseFloat(cs.borderTopWidth) || 0;
+    const rad = parseFloat(cs.borderTopLeftRadius) || 0;
+    if (bw <= 0 || bw > 1.5 || rad < 10 || rad > 40) continue;
+    const m = LIGHT_BG.exec(cs.backgroundColor);
+    if (!m || (m[4] != null && Number(m[4]) < 0.6)) continue;
+    if (el.parentElement?.closest('.hub-lift')) continue;
+    if (el.closest('[data-no-lift]')) continue;
+    if (el.querySelector(':scope > input, :scope > textarea')) continue;
+    el.classList.add('hub-lift');
+  }
+}
+let liftQueue: Element[] = [];
+let liftTimer: any = null;
+function queueLift(n: Node) {
+  if (n.nodeType !== 1) return;
+  liftQueue.push(n as Element);
+  if (liftTimer) return;
+  liftTimer = setTimeout(() => {
+    const q = liftQueue; liftQueue = []; liftTimer = null;
+    for (const el of q) { if (el.isConnected) { try { liftIn(el); } catch { /* skip */ } } }
+  }, 120);
+}
 
 const UPPER = /text-transform:\s*uppercase/i;
 const FAMILY = /font-family:\s*([^;}]+)/i;
@@ -108,10 +148,11 @@ export function installFullLook() {
     window.setInterval(sweep, 400);
     const start = () => {
       fixText(document.body);
+      queueLift(document.body);
       new MutationObserver((ms) => {
         for (const m of ms) {
           if (m.type === 'characterData') fixText(m.target);
-          else m.addedNodes.forEach(fixText);
+          else m.addedNodes.forEach((n) => { fixText(n); queueLift(n); });
         }
       }).observe(document.body, { childList: true, subtree: true, characterData: true });
     };

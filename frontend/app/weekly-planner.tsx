@@ -1526,10 +1526,12 @@ export default function WeeklyPlannerScreen() {
                   if (isToday) order.forEach(({ row, time }) => { if (time && time <= hm) nowKey = row.key; });
                   return (
                     <SlideDay dir={dayDir} k={String(tab)}>
+                      <View style={[tl.panel, { backgroundColor: colors.background }]}>
                       {order.map(({ row, time }, i) => {
                         const f = ALL_DAY_FIELDS.find((x) => x.key === row.key)!;
                         return renderTimelineSlot({ ...f, label: row.label }, tab, time || '', row.key === nowKey, i === order.length - 1);
                       })}
+                      </View>
                     </SlideDay>
                   );
                 })() : (
@@ -2306,6 +2308,10 @@ const styles = createStyles(lightColors);
 
 // Full look timeline (trial).
 const tl = StyleSheet.create({
+  // The day on one lifted panel (the full look: depth everywhere).
+  panel: { borderRadius: 24, paddingTop: 18, paddingHorizontal: 16, paddingBottom: 2,
+    shadowColor: '#0c2340', shadowOpacity: 0.08, shadowRadius: 20, shadowOffset: { width: 0, height: 8 }, elevation: 3,
+    borderWidth: StyleSheet.hairlineWidth, borderColor: 'rgba(12,35,64,0.06)' },
   slot: { flexDirection: 'row', gap: 14 },
   timeCol: { width: 54, alignItems: 'flex-end', paddingTop: 1 },
   time: { fontFamily: fonts.bodySemibold, fontSize: 14 },

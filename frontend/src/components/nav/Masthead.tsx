@@ -83,6 +83,7 @@ import { VertexMark } from '../ui/VertexMark';
 import { GradientText } from '../ui/GradientText';
 import { haptics } from '../../utils/haptics';
 import { MOTION_TRIAL } from '../../theme/motionTrial';
+import Svg, { Path } from 'react-native-svg';
 
 // ── Public API ───────────────────────────────────────────────────────────────
 
@@ -367,7 +368,7 @@ export function Masthead(props: MastheadProps) {
   // New look on a laptop: the band runs straight into the sidebar (no curve at that corner).
   const flushLeft = NEW_LOOK && winW >= 900;
   return (
-    <View style={[styles.root, { paddingTop: topInset, backgroundColor: background }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }, flushLeft && { borderBottomLeftRadius: 0 }]}>
+    <View style={[styles.root, { paddingTop: topInset, backgroundColor: background }, surface.light && { borderWidth: 1, borderTopWidth: 0, borderColor: surface.edge }, flushLeft && { borderBottomLeftRadius: 0 }, NEW_LOOK && styles.lift]}>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.bandClip, flushLeft && { borderBottomLeftRadius: 0 }]}>
         <LinearGradient colors={NEW_LOOK && !surface.team ? [SKY_TOP, SKY_BOT] : [surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         {!NEW_LOOK && <LinearGradient
@@ -378,6 +379,18 @@ export function Masthead(props: MastheadProps) {
           end={{ x: 0.35, y: NEW_LOOK ? 0.1 : 1 }}
           style={StyleSheet.absoluteFill}
         />}
+        {NEW_LOOK && (
+          <>
+            {/* Depth (the full look): a glow on the horizon, the far hills
+                from Home's sky along the foot, and a fine grain. */}
+            <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.12)']} start={{ x: 0.5, y: 0.4 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
+            <Svg style={{ position: 'absolute', left: 0, right: 0, bottom: 0 }} width="100%" height={40} viewBox="0 0 800 40" preserveAspectRatio="none">
+              <Path d="M0 22 C 90 8, 200 18, 300 12 S 500 2, 610 14 S 740 8, 800 12 L800 40 L0 40 Z" fill="rgba(255,255,255,0.07)" />
+              <Path d="M0 32 C 130 20, 240 30, 340 26 S 540 18, 660 28 S 760 24, 800 26 L800 40 L0 40 Z" fill="rgba(255,255,255,0.08)" />
+            </Svg>
+            <View style={StyleSheet.absoluteFill} {...({ dataSet: { grain: '1' } } as any)} />
+          </>
+        )}
       </View>
       <Animated.View style={[styles.row, rowAnim]}>
         {left}
@@ -417,6 +430,7 @@ export function Masthead(props: MastheadProps) {
 }
 
 const styles = StyleSheet.create({
+  lift: { shadowColor: '#0c2340', shadowOpacity: 0.18, shadowRadius: 20, shadowOffset: { width: 0, height: 8 }, zIndex: 2 },
   root: {
     position: 'relative',
     borderBottomLeftRadius: 24,
