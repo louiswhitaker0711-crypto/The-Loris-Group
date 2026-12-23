@@ -34,7 +34,7 @@ export function ListGroup({ title, right, children, testID, footer }: { title?: 
           {right != null && <Text style={[st.capRight, { color: c.textMuted }]}>{right}</Text>}
         </View>
       )}
-      <View style={st.group}>
+      <View style={[st.group, { backgroundColor: c.surface }]}>
         <View style={{ marginBottom: -StyleSheet.hairlineWidth }} onLayout={(e) => setH(e.nativeEvent.layout.height)}>{children}</View>
       </View>
       {!!footer && <Text style={[st.footer, { color: c.textMuted }]}>{footer}</Text>}
@@ -71,19 +71,21 @@ export function ListRow({ icon, dot, tint = TINTS.blue, title, sub, value, stron
 }
 
 const st = StyleSheet.create({
-  caption: { fontFamily: fonts.displayBlack, fontSize: 20, paddingBottom: 4 },
+  caption: { fontFamily: fonts.displayBlack, fontSize: 18, paddingBottom: 8, paddingLeft: 4 },
   capRow: { flexDirection: 'row', alignItems: 'baseline', gap: 8 },
-  capRight: { fontFamily: fonts.bodySemibold, fontSize: 15 },
+  capRight: { fontFamily: fonts.bodySemibold, fontSize: 14, paddingRight: 4 },
   dot: { width: 12, height: 12, borderRadius: 6 },
   valueStrong: { fontFamily: fonts.displayBlack, fontSize: 20 },
-  group: { overflow: 'hidden' },
+  // One soft panel per list (the Owner, 23 Dec 2026: plain rows felt
+  // disconnected): no border or shadow, rows joined by hairlines inside.
+  group: { overflow: 'hidden', borderRadius: 22, paddingHorizontal: 14 },
   footer: { fontFamily: fonts.body, fontSize: 12, paddingTop: 6 },
   row: { flexDirection: 'row', alignItems: 'center', paddingLeft: 2, borderRadius: 10 },
   tile: { width: 28, alignItems: 'center', justifyContent: 'center', marginRight: 12 },
   body: { flex: 1, flexDirection: 'row', alignItems: 'center', gap: 8, minHeight: 52, paddingVertical: 10, paddingRight: 4,
     borderBottomWidth: StyleSheet.hairlineWidth },
-  title: { fontFamily: fonts.bodySemibold, fontSize: 17 },
-  sub: { fontFamily: fonts.body, fontSize: 13, marginTop: 1 },
+  title: { fontFamily: fonts.bodyMedium, fontSize: 16 },
+  sub: { fontFamily: fonts.body, fontSize: 13, marginTop: 2 },
   value: { fontFamily: fonts.body, fontSize: 15, maxWidth: 140 },
   fold: { paddingLeft: 42, paddingBottom: 12, borderBottomWidth: StyleSheet.hairlineWidth },
 });
