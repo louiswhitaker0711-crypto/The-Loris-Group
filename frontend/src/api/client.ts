@@ -1697,6 +1697,8 @@ export const apiService = {
     api.post(`/coaching/impacts/${impactId}/quiz/submit`, data),
   coachingImpactQuizState: () => api.get('/coaching/impacts/quiz-state'),
   // Getting the useful tools used (the Owner, 19 Dec 2026).
+  // The new Home's sunrise hero (the Owner, 23 Dec 2026).
+  homeHero: () => api.get('/home/hero'),
   impactOpened: (impactId: string) => api.post(`/coaching/impacts/${impactId}/opened`),
   engagementMe: () => api.get<{ week_ending: string; cod_seen_week: number; cod_seen: { date: string; by_name: string; module_id: string }[];
     quizzes: { kind: 'focus' | 'impact'; id: string; title: string; href: string }[] }>('/engagement/me'),

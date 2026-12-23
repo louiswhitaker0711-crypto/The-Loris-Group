@@ -14,6 +14,7 @@
  */
 import React, { useMemo, useState } from 'react';
 import { View, Text, StyleSheet, Pressable } from 'react-native';
+import Modal from '../../ui/OriginModal';
 import { Ionicons } from '@expo/vector-icons';
 import { useQuery } from '@tanstack/react-query';
 import { router } from 'expo-router';
@@ -36,7 +37,10 @@ function qualityDue(latest?: string | null): boolean {
 type Row = { key: string; icon: keyof typeof Ionicons.glyphMap; title: string; sub?: string; urgent?: boolean;
   go?: string; expand?: React.ReactNode };
 
-export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek = null, showCod = false }: {
+export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek = null, showCod = false, asPill = false }: {
+  /** New look (the Owner, 23 Dec 2026): a small 'N to do' pill on the sunrise
+   *  hero that opens the list as a pop-up. */
+  asPill?: boolean;
   toGrade?: number; reviewWindow?: boolean; baWeek?: { submitted: boolean } | null; showCod?: boolean;
 }) {
   const c = useColors();
@@ -47,6 +51,7 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
   const isBA = user?.role === 'trainee';
   const [all, setAll] = useState(false);
   const [open, setOpen] = useState<string | null>(null);
+  const [pillOpen, setPillOpen] = useState(false);
 
   const follow = useQuery({ queryKey: ['followups', 'due'], queryFn: () => apiService.followUps({ due: true }).then((r) => r.data),
     refetchInterval: 5 * 60_000, enabled: !isViewer });
@@ -92,9 +97,18 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
   quizzes.filter((q) => q.kind === 'impact').forEach((q) => rows.push({ key: `quiz-${q.id}`, icon: 'help-circle-outline',
     title: `3 quick questions: ${q.title}`, sub: 'From the impact you read', go: q.href }));
   if (!rows.length) return null;
-  const shown = all ? rows : rows.slice(0, 3);
+  const shown = all || asPill ? rows : rows.slice(0, 3);
+  if (asPill && !pillOpen) {
+    return (
+      <Pressable onPress={() => setPillOpen(true)} style={s.pill} accessibilityRole="button" testID="needs-pill" {...({ dataSet: { glass: '1' } } as any)}>
+        <View style={[s.dot, { backgroundColor: c.accent }]} />
+        <Text style={s.pillText}>{rows.length} to do</Text>
+        <Ionicons name="chevron-forward" size={14} color="#ffffff" />
+      </Pressable>
+    );
+  }
 
-  return (
+  const body = (
     <View style={s.wrap} testID="home-needs-you">
       <Text style={s.head}>Needs you</Text>
       <View style={s.card}>
@@ -121,6 +135,21 @@ export default function NeedsYouCard({ toGrade = 0, reviewWindow = false, baWeek
       )}
     </View>
   );
+  if (!asPill) return body;
+  return (
+    <>
+      <Pressable onPress={() => setPillOpen(false)} style={s.pill} accessibilityRole="button" {...({ dataSet: { glass: '1' } } as any)}>
+        <View style={[s.dot, { backgroundColor: c.accent }]} />
+        <Text style={s.pillText}>{rows.length} to do</Text>
+        <Ionicons name="chevron-forward" size={14} color="#ffffff" />
+      </Pressable>
+      <Modal visible transparent animationType="fade" onRequestClose={() => setPillOpen(false)}>
+        <Pressable style={s.backdrop} onPress={() => setPillOpen(false)} accessibilityLabel="Close">
+          <Pressable style={s.sheet} onPress={() => {}}>{body}</Pressable>
+        </Pressable>
+      </Modal>
+    </>
+  );
 }
 
 const styles = (c: any) => StyleSheet.create({
@@ -133,5 +162,10 @@ const styles = (c: any) => StyleSheet.create({
   title: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.text },
   sub: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
   more: { alignSelf: 'flex-start', paddingVertical: 6, paddingHorizontal: 2 },
+  pill: { flexDirection: 'row', alignItems: 'center', gap: 6, alignSelf: 'flex-start', paddingHorizontal: 12, height: 32, borderRadius: 999,
+    backgroundColor: 'rgba(255,255,255,0.16)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.22)' },
+  pillText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: '#ffffff' },
+  backdrop: { flex: 1, backgroundColor: 'rgba(5,15,30,0.45)', justifyContent: 'center', padding: 16 },
+  sheet: { backgroundColor: c.surface, borderRadius: 22, padding: 16, maxWidth: 520, width: '100%', alignSelf: 'center' },
   moreText: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.primary },
 });

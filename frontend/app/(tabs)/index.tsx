@@ -14,6 +14,8 @@ import { IS_BLOSSOM, IS_GREEN_LOGO, IS_NAVY, IS_TEAL, lk, lks } from '../../src/
  * new-hires, schedule, trainee/my-progress) — max three light queries per
  * role, so it stays fast on the small server.
  */
+import SunriseHero, { HeroSheetTop } from '../../src/components/home/SunriseHero';
+import { NEW_LOOK } from '../../src/theme/newLook';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, StyleSheet, ScrollView, TouchableOpacity, RefreshControl, Image, TextInput, KeyboardAvoidingView, Platform } from 'react-native';
 import { OriginModal as Modal } from '../../src/components/ui/OriginModal';
@@ -1558,6 +1560,32 @@ export default function HomeScreen() {
   // workbook, earnings and stories; from 17:30, tomorrow first.
   const pAcademy = <AcademyHome />;
 
+  // The new look (the Owner, 23 Dec 2026; trial on this device, src/theme/newLook.ts):
+  // the sunrise hero with your to-dos as a pill, then one white sheet: this
+  // week's numbers, 200 LW, Coaching today, the map, the set-up / reset prompts
+  // when they're due, then More today.
+  const newHome = (
+    <>
+      <View style={{ marginHorizontal: -16 }}>
+        <SunriseHero todo={!(user as any)?.is_viewer ? (
+          <NeedsYouCard asPill toGrade={!isTrainee ? leaderTodayQ.data?.counts?.awaiting || 0 : 0}
+            reviewWindow={!!(isAdmin && isReviewWindow)}
+            baWeek={isTrainee && baWeekQ.data && (isPlanningSunday || !baWeekQ.data.submitted_at) ? { submitted: !!baWeekQ.data.submitted_at } : null}
+            showCod={(codStage === 2 || codStage === 3) && !(isTrainee && nextPending)} />
+        ) : null} />
+      </View>
+      <View style={[styles.newSheet, { backgroundColor: colors.background }]}>
+        <QuizLiveBanner />
+        <HeroSheetTop />
+        <CoachingTodayCard />
+        <HomeAreaMap />
+        {pSectorPrompt}
+        <ResetBoardCard />
+        <MoreSection>{moreBlock}</MoreSection>
+      </View>
+    </>
+  );
+
   return (
     <>
     <View style={{ flex: 1 }}>
@@ -1573,6 +1601,7 @@ export default function HomeScreen() {
       scrollEventThrottle={16}
     >
       <View style={styles.shell} onLayout={(e) => setShellW(e.nativeEvent.layout.width)}>
+      {NEW_LOOK && !academyHome ? newHome : (<>
       {/* ── Greeting: a slim header. Who, when, and the way to your profile. ── */}
       {/* ── Navy hero (Nov 2026 restyle): greeting, avatar and My week on the
           navy band with a cyan glow in the corner. ── */}
@@ -1708,6 +1737,7 @@ export default function HomeScreen() {
           <MoreSection>{moreBlock}</MoreSection>
         </>
       )}
+      </>)}
 
       </View>
     </ScrollView>
@@ -1756,6 +1786,8 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   // No top padding: the ink hero starts at the status bar (EditorialHero topEdge).
   content: { paddingHorizontal: 16, paddingTop: 0 },
   shell: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
+  newSheet: { marginHorizontal: -16, marginTop: -28, paddingHorizontal: 20, paddingTop: 22, gap: 18, minHeight: 600,
+    borderTopLeftRadius: 28, borderTopRightRadius: 28 },
   cols: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   colMain: { flex: 1.45, minWidth: 0 },
   colSide: { flex: 1, minWidth: 0 },

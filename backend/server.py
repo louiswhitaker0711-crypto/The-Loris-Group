@@ -95,6 +95,7 @@ from routes.viewers import router as viewers_router
 from routes.team_history import router as team_history_router
 from routes.cod_focus import router as cod_focus_router
 from routes.engagement import router as engagement_router
+from routes.home_hero import router as home_hero_router
 from routes.cod_calendar import router as cod_calendar_router
 from routes.stage2 import router as stage2_router
 from routes.ai_assistant import router as ai_assistant_router
@@ -220,6 +221,7 @@ api_router.include_router(viewers_router)
 api_router.include_router(team_history_router)
 api_router.include_router(cod_focus_router)
 api_router.include_router(engagement_router)
+api_router.include_router(home_hero_router)
 api_router.include_router(cod_calendar_router)
 api_router.include_router(stage2_router)
 api_router.include_router(ai_assistant_router)
