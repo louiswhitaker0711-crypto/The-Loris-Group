@@ -23,6 +23,16 @@ const CSS = `
 `;
 
 const UPPER = /text-transform:\s*uppercase/i;
+const FAMILY = /font-family:\s*([^;}]+)/i;
+
+let SWAP: Record<string, string> = {};
+let resweep: (() => void) | null = null;
+/** Point every style rule that uses one of these font names at another
+ *  (the font trial; see app/_layout.tsx). */
+export function setFamilySwap(map: Record<string, string>) {
+  SWAP = map;
+  if (resweep) resweep();
+}
 const LEFT = /border-left-width:\s*(\d+(?:\.\d+)?)px/i;
 
 function sweepRules(extra: CSSStyleSheet, seen: WeakMap<CSSStyleSheet, number>) {
@@ -39,6 +49,12 @@ function sweepRules(extra: CSSStyleSheet, seen: WeakMap<CSSStyleSheet, number>) 
       const t = r.cssText;
       try {
         if (UPPER.test(t)) extra.insertRule(`${r.selectorText}{text-transform:none!important;letter-spacing:0!important}`, extra.cssRules.length);
+        const f = FAMILY.exec(t);
+        if (f) {
+          const first = f[1].split(',')[0].trim().replace(/^["']|["']$/g, '');
+          const to = SWAP[first];
+          if (to) extra.insertRule(`${r.selectorText}{font-family:"${to}",${f[1]}!important}`, extra.cssRules.length);
+        }
         const m = LEFT.exec(t);
         if (m && Number(m[1]) >= 3) extra.insertRule(`${r.selectorText}{border-left-width:0!important}`, extra.cssRules.length);
       } catch { /* odd selector: skip */ }
@@ -82,8 +98,9 @@ export function installFullLook() {
     style.textContent = CSS;
     document.head.appendChild(style);
     const extra = style.sheet as CSSStyleSheet;
-    const seen = new WeakMap<CSSStyleSheet, number>();
+    let seen = new WeakMap<CSSStyleSheet, number>();
     const sweep = () => sweepRules(extra, seen);
+    resweep = () => { seen = new WeakMap(); sweep(); };
     sweep();
     window.setInterval(sweep, 400);
     const start = () => {
