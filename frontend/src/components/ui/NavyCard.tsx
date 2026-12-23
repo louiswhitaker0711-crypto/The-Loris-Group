@@ -11,6 +11,7 @@ import React from 'react';
 import { StyleSheet, View, type StyleProp, type ViewStyle } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useSurface } from '../../theme/teamTheme';
+import { NEW_LOOK } from '../../theme/newLook';
 
 /** Colours for anything placed on a NavyCard (or the Home hero). */
 export const ON_NAVY = {
@@ -44,7 +45,7 @@ export function NavyCard({ children, style }: { children: React.ReactNode; style
   // Loris navy, or a team leader's own colours (src/theme/teamTheme.tsx).
   const surface = useSurface();
   return (
-    <View style={[styles.card, { backgroundColor: surface.deep }, surface.light && { borderWidth: 1, borderColor: surface.edge }, style]}>
+    <View style={[styles.card, { backgroundColor: surface.deep }, surface.light && { borderWidth: 1, borderColor: surface.edge }, NEW_LOOK && styles.lift, style]}>
       <View pointerEvents="none" style={[StyleSheet.absoluteFill, styles.clip]}>
         <LinearGradient colors={[surface.deep, surface.mid]} start={{ x: 0, y: 0 }} end={{ x: 0, y: 1 }} style={StyleSheet.absoluteFill} />
         <LinearGradient
@@ -53,6 +54,13 @@ export function NavyCard({ children, style }: { children: React.ReactNode; style
           end={{ x: 0.35, y: 1 }}
           style={StyleSheet.absoluteFill}
         />
+        {NEW_LOOK && (
+          <>
+            {/* Depth (the full look): light pooling at the foot and a fine grain. */}
+            <LinearGradient colors={['rgba(255,255,255,0)', 'rgba(255,255,255,0.10)']} start={{ x: 0.5, y: 0.45 }} end={{ x: 0.5, y: 1 }} style={StyleSheet.absoluteFill} />
+            <View style={StyleSheet.absoluteFill} {...({ dataSet: { grain: '1' } } as any)} />
+          </>
+        )}
       </View>
       {children}
     </View>
@@ -62,6 +70,7 @@ export function NavyCard({ children, style }: { children: React.ReactNode; style
 const styles = StyleSheet.create({
   card: { borderRadius: 24, padding: 16, gap: 12, backgroundColor: NAVY_TOP },
   clip: { borderRadius: 24, overflow: 'hidden' },
+  lift: { shadowColor: '#0c2340', shadowOpacity: 0.22, shadowRadius: 22, shadowOffset: { width: 0, height: 10 }, elevation: 6 },
 });
 
 export default NavyCard;
