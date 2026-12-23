@@ -403,12 +403,25 @@ export function HeroSheetTop() {
       </View>
       <View style={s.stats}>
         {stats.map((x, i) => {
+          // Each step of the day, centred, with a small ring that fills
+          // towards its Law of Averages aim (green once it's hit).
           const hit = days > 0 && x.n >= x.aim;
+          const pct = days && x.aim ? Math.min(1, x.n / x.aim) : 0;
+          const last = i === stats.length - 1;
+          const tone = hit ? c.green : pct >= 0.6 ? c.yellow : c.primary;
+          const R = 25; const C = 2 * Math.PI * R;
           return (
             <View key={x.label} style={s.stat}>
-              <Text style={[s.statN, hit && { color: c.green }]}>{days ? x.n : '–'}</Text>
-              <Text style={s.statL}>{x.label}</Text>
-              <Text style={s.statAim}>{hit ? '✓ ' : ''}aim {x.aim}</Text>
+              <View style={s.ring}>
+                <Svg width={58} height={58} viewBox="0 0 58 58" style={StyleSheet.absoluteFill as any}>
+                  <Circle cx={29} cy={29} r={R} stroke={c.border} strokeWidth={4} fill={last ? c.surfaceAlt : 'none'} />
+                  {pct > 0 && <Circle cx={29} cy={29} r={R} stroke={tone} strokeWidth={4} fill="none" strokeLinecap="round"
+                    strokeDasharray={`${C * pct} ${C}`} transform="rotate(-90 29 29)" />}
+                </Svg>
+                <Text style={[s.statN, last && { color: c.text }]} numberOfLines={1} adjustsFontSizeToFit>{days ? x.n : '–'}</Text>
+              </View>
+              <Text style={s.statL} numberOfLines={1}>{x.label}</Text>
+              <Text style={[s.statAim, hit && { color: c.green }]} numberOfLines={1}>{hit ? '✓ ' : 'of '}{x.aim}</Text>
             </View>
           );
         })}
@@ -453,10 +466,11 @@ const styles = (c: any) => StyleSheet.create({
   head2: { fontFamily: fonts.displayBlack, fontSize: 20, color: c.text },
   avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   avgNote: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
-  statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 1 },
-  stats: { flexDirection: 'row', marginTop: 10, gap: 6 },
-  stat: { flex: 1 },
-  statN: { fontFamily: fonts.displayBlack, fontSize: 26, color: c.text },
+  statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 0 },
+  stats: { flexDirection: 'row', marginTop: 14, gap: 4 },
+  stat: { flex: 1, alignItems: 'center', minWidth: 0 },
+  ring: { width: 58, height: 58, alignItems: 'center', justifyContent: 'center', marginBottom: 6 },
+  statN: { fontFamily: fonts.displayBlack, fontSize: 18, color: c.text, maxWidth: 46, textAlign: 'center' },
   statL: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
   lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },
