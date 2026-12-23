@@ -1805,7 +1805,9 @@ const createStyles = (colors: any, isDark: boolean, surface: Surface) => {
   shell: { width: '100%', maxWidth: 1240, alignSelf: 'center' },
   newCol: { width: '100%', maxWidth: 1000, alignSelf: 'center', gap: 18 },
   newSheet: { marginHorizontal: -16, marginTop: -28, paddingHorizontal: 20, paddingTop: 22, minHeight: 600,
-    borderTopLeftRadius: 28, borderTopRightRadius: 28 },
+    borderTopLeftRadius: 28, borderTopRightRadius: 28,
+    // The sheet lifts off the sky (the Owner: "everything feels flat").
+    shadowColor: '#000000', shadowOpacity: 0.28, shadowRadius: 24, shadowOffset: { width: 0, height: -6 }, elevation: 8 },
   cols: { flexDirection: 'row', alignItems: 'flex-start', gap: 14 },
   colMain: { flex: 1.45, minWidth: 0 },
   colSide: { flex: 1, minWidth: 0 },
