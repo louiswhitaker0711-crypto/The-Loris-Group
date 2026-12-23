@@ -10,7 +10,10 @@
  * Data: GET /home/hero.
  */
 import React, { useMemo } from 'react';
-import { View, Text, StyleSheet, Platform, Pressable } from 'react-native';
+import { View, Text, StyleSheet, Platform, Pressable, Image } from 'react-native';
+import { VertexMark } from '../ui/VertexMark';
+import { APP_SHORT_NAME, ORG_NAME } from '../../theme/brand';
+import { IS_BLOSSOM } from '../../theme/look';
 import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
@@ -47,6 +50,12 @@ function voice(left: number, done: number, goal: number): string {
   if (done === 0) return `${goal} to find this week. First one starts it.`;
   if (done / goal >= 0.5) return `Over halfway up. ${left} more and the sun's out.`;
   return `${left} more to your week. Keep climbing.`;
+}
+
+function mix(a: string, b: string, t: number): string {
+  const h = (x: string) => { const m = /^#?([0-9a-f]{6})$/i.exec(x || ''); const n = m ? parseInt(m[1], 16) : 0; return [n >> 16, (n >> 8) & 255, n & 255]; };
+  const [p, q] = [h(a), h(b)];
+  return '#' + p.map((v, i) => Math.round(v + (q[i] - v) * t).toString(16).padStart(2, '0')).join('');
 }
 
 const W = 360;
@@ -100,8 +109,16 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   const hour = Number(new Date().toLocaleString('en-GB', { timeZone: APP_TZ, hour: 'numeric', hourCycle: 'h23' })) || 12;
   const sk = sky(hour);
   const { part } = sk;
-  // The sky starts in the bar's own navy so the two read as one band.
-  const colours: [string, string, string, string] = [surface.deep, sk.colours[1], sk.colours[2], sk.colours[3]];
+  // The sky starts in the bar's own navy so the two read as one band. A team
+  // leader's look paints the sky in their team's colours instead (their dark,
+  // their mid, then their accent towards the horizon); the Loris look keeps
+  // the sky of the time of day.
+  const team = surface.team;
+  const base = surface.light ? surface.bar : surface.deep;
+  const colours: [string, string, string, string] = team
+    ? [base, surface.light ? surface.bar : surface.mid, mix(surface.light ? surface.bar : surface.mid, surface.accent, 0.5), mix(surface.accent, '#ffffff', 0.2)]
+    : [base, sk.colours[1], sk.colours[2], sk.colours[3]];
+  const arcEnd = team ? '#ffffff' : '#ff8fb8';
   const starAlpha = hour >= 20 || hour < 6 ? 0.9 : hour < 11 ? 0.45 : hour >= 17 ? 0.5 : 0.18;
   const done = d?.week.sign_ups || 0;
   const goal = d?.week.goal || 0;
@@ -119,8 +136,8 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
       <Svg width={arcW || '100%'} height={arcH} viewBox={`0 0 ${W} ${H}`}>
         <Defs>
           <SvgGradient id="sun" x1="0" y1="0" x2="1" y2="0">
-            <Stop offset="0" stopColor="#22d0ec" />
-            <Stop offset="1" stopColor="#ff8fb8" />
+            <Stop offset="0" stopColor={surface.accent} />
+            <Stop offset="1" stopColor={arcEnd} />
           </SvgGradient>
           <RadialGradient id="glow" cx="50%" cy="50%" r="50%">
             <Stop offset="0" stopColor="#fff3d6" stopOpacity="0.55" />
@@ -153,10 +170,18 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
           <Circle key={i} cx={x * 100} cy={y * 100} r={r * 0.18} fill="#ffffff" opacity={starAlpha * (0.5 + (i % 3) * 0.25)} />
         ))}
       </Svg>
+      {/* The mark, big and faded in the sky's corner: the TLG sunrise, or a
+          team's cut-out logo in white. */}
+      <View pointerEvents="none" style={[hs.mark, wide && { right: 40, top: 10 }]}>
+        {!team ? <VertexMark size={wide ? 260 : 190} gradient sunrise opacity={0.14} />
+          : team.logo && team.clear ? <Image source={{ uri: team.logo }} style={{ width: wide ? 240 : 170, height: wide ? 240 : 170, tintColor: '#ffffff', opacity: 0.12 }} resizeMode="contain" />
+          : null}
+      </View>
       <Skyline />
       {wide ? (
         <View style={s.wideRow}>
           <View style={{ flex: 1, minWidth: 0, paddingTop: 28, gap: 6 }}>
+            <HeroBrand />
             <Text style={[s.hello, { fontSize: 36 }]} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
             <Text style={[s.line, { fontSize: 16 }]}>{d ? voice(goal - done, done, goal) : ' '}</Text>
             {todo ? <View style={{ marginTop: 6 }}>{todo}</View> : null}
@@ -194,11 +219,29 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
           <View style={s.head}>
             <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
             <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
+            {team ? <Text style={hs.powered}>Powered by {ORG_NAME}</Text> : null}
             {todo ? <View style={{ marginTop: 10 }}>{todo}</View> : null}
           </View>
           {arc}
         </>
       )}
+    </View>
+  );
+}
+
+/** The office's mark on the sky: a team leader's own logo and team name, or
+ *  the TLG logo and the office's name (the Owner, 23 Dec 2026). */
+export function HeroBrand({ compact = false }: { compact?: boolean }) {
+  const surface = useSurface();
+  const team = surface.team;
+  return (
+    <View style={hs.brand} testID="hero-brand">
+      {team?.logo ? (
+        <View style={hs.brandTile}><Image source={{ uri: team.logo }} style={{ width: '100%', height: '100%' }} resizeMode="contain" /></View>
+      ) : !team ? (
+        IS_BLOSSOM ? <VertexMark size={30} gradient tile /> : <VertexMark size={30} gradient />
+      ) : null}
+      {!compact && <Text style={hs.brandName} numberOfLines={1}>{(team?.name || APP_SHORT_NAME).toUpperCase()}</Text>}
     </View>
   );
 }
@@ -225,6 +268,7 @@ export function HeroTopRow({ unread }: { unread: number }) {
       <Pressable onPress={openMenu} style={hs.btn} accessibilityRole="button" accessibilityLabel="Open menu" testID="hero-menu">
         <Ionicons name="menu" size={24} color="#ffffff" />
       </Pressable>
+      <HeroBrand />
       <Bell unread={unread} />
     </View>
   );
@@ -274,6 +318,11 @@ const hs = StyleSheet.create({
   badge: { position: 'absolute', top: 4, right: 2, minWidth: 18, height: 18, borderRadius: 9, paddingHorizontal: 4, backgroundColor: '#ef4f6a',
     alignItems: 'center', justifyContent: 'center' },
   badgeText: { color: '#fff', fontSize: 11, fontFamily: fonts.bodySemibold },
+  mark: { position: 'absolute', right: -30, top: 40 },
+  brand: { flexDirection: 'row', alignItems: 'center', gap: 8, flexShrink: 1 },
+  brandTile: { width: 30, height: 30, borderRadius: 9, backgroundColor: '#ffffff', padding: 4 },
+  brandName: { flexShrink: 1, fontFamily: fonts.displayBlack, fontSize: 13, letterSpacing: 1.6, color: '#ffffff' },
+  powered: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.3, color: 'rgba(255,255,255,0.75)', marginTop: 6 },
   compact: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 40 },
   compactRow: { height: 48, flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', paddingHorizontal: 6 },
   compactTitle: { fontFamily: fonts.display, fontSize: 17, color: '#ffffff' },
@@ -305,37 +354,35 @@ export function HeroSheetTop() {
   const s = useMemo(() => styles(c), [c]);
   const d = useHomeHero().data;
   if (!d) return null;
-  const pills = [
-    { label: `${d.numbers.doors} doors`, bg: '#fdeef4', fg: '#b83a6e' },
-    { label: `${d.numbers.pitched} pitched`, bg: '#e6f8fb', fg: '#0b7b90' },
-    { label: `${d.numbers.closed} closed`, bg: '#eef2f7', fg: '#41556f' },
+  // Plain numbers, like the lists (the Owner, 23 Dec 2026: no tags, no bar).
+  const stats = [
+    { n: d.numbers.doors, label: 'Doors' },
+    { n: d.numbers.pitched, label: 'Pitched' },
+    { n: d.numbers.closed, label: 'Closed' },
   ];
   const goal = d.office.goal || 200;
+  const teams = d.office.teams.filter((t) => t.sales > 0);
   return (
-    <View style={{ gap: 16 }}>
+    <View style={{ gap: 18 }}>
       <View>
         <Text style={s.head2}>THIS WEEK</Text>
-        <View style={s.pills}>
-          {pills.map((p) => (
-            <View key={p.label} style={[s.pill, { backgroundColor: p.bg }]}><Text style={[s.pillText, { color: p.fg }]}>{p.label}</Text></View>
+        <View style={s.stats}>
+          {stats.map((x, i) => (
+            <View key={x.label} style={[s.stat, i > 0 && { borderLeftWidth: StyleSheet.hairlineWidth, borderLeftColor: c.border, paddingLeft: 16 }]}>
+              <Text style={s.statN}>{x.n}</Text>
+              <Text style={s.statL}>{x.label}</Text>
+            </View>
           ))}
         </View>
       </View>
-      <View testID="hero-200lw">
-        <View style={s.lwRow}>
+      <View testID="hero-200lw" style={s.lwBlock}>
+        <View style={{ flex: 1, minWidth: 0 }}>
           <Text style={s.head2}>🐒 200 LW</Text>
-          <Text style={s.lwNum}>{d.office.sales} / {goal}</Text>
+          <Text style={s.lwTeams}>
+            {teams.map((t, i) => `${i ? ' · ' : ''}${t.name} ${t.sales}`).join('')}
+          </Text>
         </View>
-        <View style={s.track}>
-          {d.office.teams.filter((t) => t.sales > 0).map((t) => (
-            <View key={t.id || 'office'} style={{ width: `${Math.min(100, (t.sales / goal) * 100)}%` as any, backgroundColor: t.colour }} />
-          ))}
-        </View>
-        <View style={s.legend}>
-          {d.office.teams.map((t) => (
-            <Text key={t.id || 'office'} style={s.legendText}><Text style={{ color: t.colour }}>● </Text>{t.name} {t.sales}</Text>
-          ))}
-        </View>
+        <Text style={s.lwBig}>{d.office.sales}<Text style={s.lwOf}> / {goal}</Text></Text>
       </View>
     </View>
   );
@@ -361,6 +408,14 @@ const styles = (c: any) => StyleSheet.create({
   tileSub: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.85)' },
   tileTrack: { flexDirection: 'row', height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)', marginTop: 6 },
   head2: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.8, color: c.textMuted },
+  stats: { flexDirection: 'row', marginTop: 8 },
+  stat: { flex: 1 },
+  statN: { fontFamily: fonts.display, fontSize: 28, color: c.text },
+  statL: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
+  lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
+  lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },
+  lwBig: { fontFamily: fonts.display, fontSize: 28, color: c.text },
+  lwOf: { fontFamily: fonts.body, fontSize: 15, color: c.textMuted },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   pill: { paddingHorizontal: 12, height: 30, borderRadius: 999, justifyContent: 'center' },
   pillText: { fontFamily: fonts.bodySemibold, fontSize: 13 },
