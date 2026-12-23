@@ -402,22 +402,16 @@ export function HeroSheetTop() {
         <Text style={s.avgNote}>{days ? `${days} day${days === 1 ? '' : 's'} in` : 'No breakdowns yet'}</Text>
       </View>
       <View style={s.stats}>
-        {stats.map((x, i) => {
-          // Each step of the day as a slim bar filling towards its Law of
-          // Averages aim (the Owner, 23 Dec 2026: no discs). Blue, amber from
-          // 60%, green with a tick once hit. Sign-ups, the last step, is bolder.
+        {stats.map((x) => {
+          // Just the numbers in one row (the Owner, 23 Dec 2026: no discs, no
+          // bars): each step centred, its aim underneath, green with a tick
+          // once it's hit.
           const hit = days > 0 && x.n >= x.aim;
-          const pct = days && x.aim ? Math.min(1, x.n / x.aim) : 0;
-          const last = i === stats.length - 1;
-          const tone = hit ? c.green : pct >= 0.6 ? c.yellow : c.primary;
           return (
-            <View key={x.label} style={[s.stat, last && s.statLast]}>
-              <Text style={[s.statL, last && s.statLBold]} numberOfLines={1}>{x.label}</Text>
-              <View style={[s.barTrack, { backgroundColor: c.surfaceAlt }]}>
-                <View style={[s.fill, { width: `${Math.max(pct > 0 ? 4 : 0, Math.round(pct * 100))}%` as any, backgroundColor: tone }]} />
-              </View>
-              <Text style={[s.statN, last && s.statNBig]} numberOfLines={1}>{days ? x.n : '–'}</Text>
-              <Text style={[s.statAim, hit && { color: c.green }]} numberOfLines={1}>{hit ? '✓' : `/ ${x.aim}`}</Text>
+            <View key={x.label} style={s.stat}>
+              <Text style={[s.statN, hit && { color: c.green }]} numberOfLines={1}>{days ? x.n : '–'}</Text>
+              <Text style={s.statL} numberOfLines={1}>{x.label}</Text>
+              <Text style={[s.statAim, hit && { color: c.green }]} numberOfLines={1}>{hit ? `✓ ${x.aim}` : `of ${x.aim}`}</Text>
             </View>
           );
         })}
@@ -462,16 +456,11 @@ const styles = (c: any) => StyleSheet.create({
   head2: { fontFamily: fonts.displayBlack, fontSize: 20, color: c.text },
   avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   avgNote: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
-  statAim: { width: 40, fontFamily: fonts.body, fontSize: 13, color: c.textMuted },
-  stats: { marginTop: 12, gap: 10 },
-  stat: { flexDirection: 'row', alignItems: 'center', gap: 12 },
-  statLast: { marginTop: 4 },
-  barTrack: { flex: 1, height: 8, borderRadius: 999, overflow: 'hidden' },
-  fill: { height: '100%', borderRadius: 999 },
-  statN: { width: 40, textAlign: 'right', fontFamily: fonts.displayBlack, fontSize: 18, color: c.text },
-  statNBig: { fontSize: 22 },
-  statL: { width: 70, fontFamily: fonts.body, fontSize: 15, color: c.text },
-  statLBold: { fontFamily: fonts.bodySemibold },
+  statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 1 },
+  stats: { flexDirection: 'row', marginTop: 14 },
+  stat: { flex: 1, alignItems: 'center', minWidth: 0 },
+  statN: { fontFamily: fonts.displayBlack, fontSize: 28, color: c.text },
+  statL: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text, marginTop: 2 },
   lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
   lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },
   lwBig: { fontFamily: fonts.display, fontSize: 28, color: c.text },
