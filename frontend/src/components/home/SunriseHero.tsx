@@ -18,6 +18,7 @@ import { Ionicons } from '@expo/vector-icons';
 import { router } from 'expo-router';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import { useDeviceInsets } from '../../nav/AppShell';
+import { skyNow } from '../../theme/newLook';
 import { glassColour } from '../../utils/nativeFeel';
 import Svg, { Path, Circle, Defs, LinearGradient as SvgGradient, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
@@ -29,8 +30,8 @@ import { APP_TZ } from '../../utils/appTime';
 
 type Hero = {
   field_days?: number;
-  per_day?: { sign_ups: number; doors: number; pitched: number; closed: number };
-  aims?: { sign_ups: number; doors: number; pitched: number; closed: number };
+  per_day?: { sign_ups: number; doors: number; spoken?: number; pitched: number; closed: number };
+  aims?: { sign_ups: number; doors: number; spoken?: number; pitched: number; closed: number };
   win?: { name: string; text: string; round: number } | null;
   first_name: string; week_ending: string;
   week: { sign_ups: number; goal: number };
@@ -45,15 +46,6 @@ function sky(hour: number): { colours: [string, string, string, string]; part: s
   if (hour < 17) return { colours: ['#0c2340', '#1a5fa0', '#4fa3d9', '#bfe6f5'], part: 'afternoon' };
   if (hour < 20) return { colours: ['#0c2340', '#27467e', '#c46f9b', '#ffb88a'], part: 'afternoon' };
   return { colours: ['#071428', '#15284e', '#5a3f78', '#d9789f'], part: 'evening' };
-}
-
-/** The full look's softer sky: two colours, still following the time of day. */
-function sky2(hour: number): [string, string] {
-  if (hour < 5 || hour >= 22) return ['#0c2340', '#2a3f6b'];
-  if (hour < 11) return ['#1d4f86', '#d993b8'];
-  if (hour < 17) return ['#2a6fb0', '#7cc4e4'];
-  if (hour < 20) return ['#27467e', '#e3a07f'];
-  return ['#15284e', '#8f5a8c'];
 }
 
 /** The sun climbs to where the week is, once, when Home opens. */
@@ -144,12 +136,13 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   // the sky of the time of day.
   const team = surface.team;
   const base = surface.light ? surface.bar : surface.deep;
-  const s2 = sky2(hour);
+  const live = skyNow();
+  const s2: [string, string] = [live.top, live.bottom];
   const colours: [string, string] = team
     ? [base, mix(surface.light ? surface.bar : surface.mid, surface.accent, 0.45)]
     : s2;
   const arcEnd = team ? '#ffffff' : '#ff8fb8';
-  const starAlpha = hour >= 21 || hour < 6 ? 0.8 : 0;
+  const starAlpha = live.stars;
   const done = d?.week.sign_ups || 0;
   const goal = d?.week.goal || 0;
   const target = goal ? Math.min(1, done / goal) : 0;
@@ -159,7 +152,7 @@ export default function SunriseHero({ todo, wide = false, top }: { todo?: React.
   const a = Math.PI * (1 - frac);
   const sx = CX + R * Math.cos(a);
   const sy = CY - R * Math.sin(a);
-  const greet = part === 'morning' ? 'Morning' : part === 'afternoon' ? 'Afternoon' : 'Evening';
+  const greet = hour < 12 ? 'Morning' : live.phase === 'night' || (live.phase === 'twilight' && live.stars >= 0.5) || hour >= 18 ? 'Evening' : 'Afternoon';
   const arcW = wide ? 470 : undefined;
   const arcH = wide ? Math.round(H * (470 / W)) : H;
 
@@ -393,14 +386,15 @@ export function HeroSheetTop() {
   if (!d) return null;
   // Right under the sunrise: your average day this week against the Law of
   // Averages (the Owner, 23 Dec 2026: averages, clearly "a day").
-  const pd = d.per_day || { sign_ups: 0, doors: 0, pitched: 0, closed: 0 };
-  const aim = d.aims || { sign_ups: 4, doors: 120, pitched: 25, closed: 15 };
+  const pd = d.per_day || { sign_ups: 0, doors: 0, spoken: 0, pitched: 0, closed: 0 };
+  const aim = d.aims || { sign_ups: 4, doors: 120, spoken: 70, pitched: 25, closed: 15 };
   const days = d.field_days || 0;
   const stats = [
-    { n: pd.sign_ups, aim: aim.sign_ups, label: 'Sign-ups' },
     { n: pd.doors, aim: aim.doors, label: 'Doors' },
+    { n: (pd as any).spoken ?? 0, aim: (aim as any).spoken ?? 70, label: 'Spoken' },
     { n: pd.pitched, aim: aim.pitched, label: 'Pitched' },
     { n: pd.closed, aim: aim.closed, label: 'Closed' },
+    { n: pd.sign_ups, aim: aim.sign_ups, label: 'Sign-ups' },
   ];
   return (
     <View testID="hero-averages">
@@ -461,10 +455,10 @@ const styles = (c: any) => StyleSheet.create({
   avgHead: { flexDirection: 'row', alignItems: 'baseline', justifyContent: 'space-between' },
   avgNote: { fontFamily: fonts.body, fontSize: 14, color: c.textMuted },
   statAim: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted, marginTop: 1 },
-  stats: { flexDirection: 'row', marginTop: 10, gap: 10 },
+  stats: { flexDirection: 'row', marginTop: 10, gap: 6 },
   stat: { flex: 1 },
-  statN: { fontFamily: fonts.displayBlack, fontSize: 30, color: c.text },
-  statL: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
+  statN: { fontFamily: fonts.displayBlack, fontSize: 26, color: c.text },
+  statL: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text },
   lwBlock: { flexDirection: 'row', alignItems: 'flex-end', gap: 12, paddingTop: 16, borderTopWidth: StyleSheet.hairlineWidth, borderTopColor: c.border },
   lwTeams: { fontFamily: fonts.body, fontSize: 13, color: c.textMuted, marginTop: 4 },
   lwBig: { fontFamily: fonts.display, fontSize: 28, color: c.text },
