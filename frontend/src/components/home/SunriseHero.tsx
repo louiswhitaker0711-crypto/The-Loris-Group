@@ -11,10 +11,9 @@
  */
 import React, { useMemo } from 'react';
 import { View, Text, StyleSheet, Platform } from 'react-native';
-import Svg, { Path, Circle, Defs, LinearGradient as SvgGradient, Stop } from 'react-native-svg';
+import Svg, { Path, Circle, Defs, LinearGradient as SvgGradient, RadialGradient, Stop } from 'react-native-svg';
 import { LinearGradient } from 'expo-linear-gradient';
 import { useQuery } from '@tanstack/react-query';
-import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { useColors, fonts } from '../../theme/ThemeContext';
 import { useSurface } from '../../theme/teamTheme';
 import { apiService } from '../../api/client';
@@ -55,9 +54,40 @@ export function useHomeHero() {
   return useQuery({ queryKey: ['home-hero'], queryFn: () => apiService.homeHero().then((r) => r.data as Hero), staleTime: 60_000 });
 }
 
-export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
+// Faint stars, fixed places (x, y as fractions of the sky, size).
+const STARS: [number, number, number][] = [
+  [0.06, 0.12, 1.4], [0.14, 0.32, 1], [0.22, 0.08, 1.8], [0.3, 0.22, 1.1], [0.38, 0.05, 1.3], [0.45, 0.3, 0.9],
+  [0.55, 0.1, 1.5], [0.62, 0.26, 1], [0.7, 0.06, 1.2], [0.78, 0.18, 1.7], [0.86, 0.08, 1], [0.93, 0.28, 1.3],
+  [0.1, 0.45, 0.8], [0.34, 0.42, 0.9], [0.66, 0.44, 0.8], [0.9, 0.46, 1], [0.5, 0.2, 0.7], [0.18, 0.2, 0.7],
+];
+
+/** The skyline at the foot of the sky: rolling hills with a little row of
+ *  houses on the milk round. */
+function Skyline() {
+  return (
+    <View pointerEvents="none" style={{ position: 'absolute', left: 0, right: 0, bottom: 0, height: 120 }}>
+      <Svg width="100%" height="120" viewBox="0 0 1200 120" preserveAspectRatio="none">
+        <Path d="M0 70 C 150 30, 300 60, 450 45 S 750 20, 900 50 S 1100 40, 1200 55 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.08)" />
+        <Path d="M0 90 C 200 60, 350 85, 520 70 S 820 55, 1000 78 S 1150 70, 1200 75 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.12)" />
+        <Path d="M0 104 C 180 88, 420 100, 640 92 S 1000 86, 1200 96 L1200 120 L0 120 Z" fill="rgba(255,255,255,0.16)" />
+      </Svg>
+      <Svg width="220" height="40" viewBox="0 0 220 40" style={{ position: 'absolute', right: '12%' as any, bottom: 34 }}>
+        {[0, 34, 62, 100, 134, 170].map((x, i) => (
+          <Path key={x} d={`M${x} 40 V${22 - (i % 2) * 4} L${x + 13} ${10 - (i % 2) * 4} L${x + 26} ${22 - (i % 2) * 4} V40 Z`} fill="rgba(255,255,255,0.18)" />
+        ))}
+        <Circle cx="118" cy="26" r="2" fill="rgba(255,236,170,0.9)" />
+        <Circle cx="48" cy="30" r="2" fill="rgba(255,236,170,0.8)" />
+      </Svg>
+    </View>
+  );
+}
+
+function Glass({ children, s }: { children: React.ReactNode; s: any }) {
+  return <View style={s.glass} {...({ dataSet: { glass: '1' } } as any)}>{children}</View>;
+}
+
+export default function SunriseHero({ todo, wide = false }: { todo?: React.ReactNode; wide?: boolean }) {
   const c = useColors();
-  const insets = useSafeAreaInsets();
   const surface = useSurface();
   const s = useMemo(() => styles(c), [c]);
   const q = useHomeHero();
@@ -67,6 +97,7 @@ export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
   const { part } = sk;
   // The sky starts in the bar's own navy so the two read as one band.
   const colours: [string, string, string, string] = [surface.deep, sk.colours[1], sk.colours[2], sk.colours[3]];
+  const starAlpha = hour >= 20 || hour < 6 ? 0.9 : hour < 11 ? 0.45 : hour >= 17 ? 0.5 : 0.18;
   const done = d?.week.sign_ups || 0;
   const goal = d?.week.goal || 0;
   const frac = goal ? Math.min(1, done / goal) : 0;
@@ -75,36 +106,93 @@ export default function SunriseHero({ todo }: { todo?: React.ReactNode }) {
   const sx = CX + R * Math.cos(a);
   const sy = CY - R * Math.sin(a);
   const greet = part === 'morning' ? 'Morning' : part === 'afternoon' ? 'Afternoon' : 'Evening';
+  const arcW = wide ? 470 : undefined;
+  const arcH = wide ? Math.round(H * (470 / W)) : H;
 
+  const arc = (
+    <View style={[s.arcBox, wide && { marginTop: 0, marginHorizontal: 0, width: arcW, height: arcH }]} pointerEvents="none">
+      <Svg width={arcW || '100%'} height={arcH} viewBox={`0 0 ${W} ${H}`}>
+        <Defs>
+          <SvgGradient id="sun" x1="0" y1="0" x2="1" y2="0">
+            <Stop offset="0" stopColor="#22d0ec" />
+            <Stop offset="1" stopColor="#ff8fb8" />
+          </SvgGradient>
+          <RadialGradient id="glow" cx="50%" cy="50%" r="50%">
+            <Stop offset="0" stopColor="#fff3d6" stopOpacity="0.55" />
+            <Stop offset="1" stopColor="#fff3d6" stopOpacity="0" />
+          </RadialGradient>
+        </Defs>
+        <Circle cx={sx} cy={sy} r={64} fill="url(#glow)" />
+        <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} stroke="rgba(255,255,255,0.28)" strokeWidth={5}
+          fill="none" strokeDasharray="2 10" strokeLinecap="round" />
+        {frac > 0 && (
+          <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={6} fill="none" strokeLinecap="round" />
+        )}
+        <Circle cx={sx} cy={sy} r={26} fill="#ffffff" opacity={0.22} />
+        <Circle cx={sx} cy={sy} r={15} fill="#ffffff" />
+      </Svg>
+      <View style={[s.count, wide && { bottom: 34 }]}>
+        <Text style={[s.big, wide && { fontSize: 64, lineHeight: 68 }]}>{done}<Text style={s.of}>{goal ? ` / ${goal}` : ''}</Text></Text>
+        <Text style={s.cap}>SIGN-UPS THIS WEEK</Text>
+      </View>
+    </View>
+  );
+
+  const lw = d?.office;
+  const lwGoal = lw?.goal || 200;
   return (
-    <View style={[s.wrap, { paddingTop: 4 }]} testID="sunrise-hero">
-      <LinearGradient colors={colours} locations={[0, 0.45, 0.72, 1]} style={StyleSheet.absoluteFill} />
-      <View style={s.head}>
-        <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
-        <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
-        {todo ? <View style={{ marginTop: 10 }}>{todo}</View> : null}
-      </View>
-      <View style={s.arcBox} pointerEvents="none">
-        <Svg width="100%" height={H} viewBox={`0 0 ${W} ${H}`}>
-          <Defs>
-            <SvgGradient id="sun" x1="0" y1="0" x2="1" y2="0">
-              <Stop offset="0" stopColor="#22d0ec" />
-              <Stop offset="1" stopColor="#ff8fb8" />
-            </SvgGradient>
-          </Defs>
-          <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${CX + R} ${CY}`} stroke="rgba(255,255,255,0.28)" strokeWidth={5}
-            fill="none" strokeDasharray="2 10" strokeLinecap="round" />
-          {frac > 0 && (
-            <Path d={`M ${CX - R} ${CY} A ${R} ${R} 0 0 1 ${sx} ${sy}`} stroke="url(#sun)" strokeWidth={6} fill="none" strokeLinecap="round" />
-          )}
-          <Circle cx={sx} cy={sy} r={26} fill="#ffffff" opacity={0.22} />
-          <Circle cx={sx} cy={sy} r={15} fill="#ffffff" />
-        </Svg>
-        <View style={s.count}>
-          <Text style={s.big}>{done}<Text style={s.of}>{goal ? ` / ${goal}` : ''}</Text></Text>
-          <Text style={s.cap}>SIGN-UPS THIS WEEK</Text>
+    <View style={[s.wrap, { paddingTop: 4 }, wide && { minHeight: 380, paddingHorizontal: 48 }]} testID="sunrise-hero">
+      <LinearGradient colors={colours} locations={[0, 0.4, 0.75, 1]} style={StyleSheet.absoluteFill} />
+      <Svg pointerEvents="none" style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none">
+        {STARS.map(([x, y, r], i) => (
+          <Circle key={i} cx={x * 100} cy={y * 100} r={r * 0.18} fill="#ffffff" opacity={starAlpha * (0.5 + (i % 3) * 0.25)} />
+        ))}
+      </Svg>
+      <Skyline />
+      {wide ? (
+        <View style={s.wideRow}>
+          <View style={{ flex: 1, minWidth: 0, paddingTop: 28, gap: 6 }}>
+            <Text style={[s.hello, { fontSize: 36 }]} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
+            <Text style={[s.line, { fontSize: 16 }]}>{d ? voice(goal - done, done, goal) : ' '}</Text>
+            {todo ? <View style={{ marginTop: 6 }}>{todo}</View> : null}
+            {d && (
+              <View style={s.tiles}>
+                <Glass s={s}>
+                  <Text style={s.tileCap}>🐒 200 LW</Text>
+                  <Text style={s.tileBig}>{lw?.sales || 0}<Text style={s.tileOf}> / {lwGoal}</Text></Text>
+                  <View style={s.tileTrack}>
+                    {(lw?.teams || []).filter((t) => t.sales > 0).map((t) => (
+                      <View key={t.id || 'office'} style={{ width: `${Math.min(100, (t.sales / lwGoal) * 100)}%` as any, backgroundColor: t.colour === '#0c2340' ? '#ffffff' : t.colour }} />
+                    ))}
+                  </View>
+                </Glass>
+                <Glass s={s}>
+                  <Text style={s.tileCap}>THIS WEEK</Text>
+                  <Text style={s.tileBig}>{d.numbers.doors}<Text style={s.tileOf}> doors</Text></Text>
+                  <Text style={s.tileSub}>{d.numbers.pitched} pitched · {d.numbers.closed} closed</Text>
+                </Glass>
+                {d.win ? (
+                  <Glass s={s}>
+                    <Text style={s.tileCap}>🔥 BEST DAY</Text>
+                    <Text style={s.tileBig} numberOfLines={1}>{d.win.name}</Text>
+                    <Text style={s.tileSub} numberOfLines={1}>{d.win.text}</Text>
+                  </Glass>
+                ) : null}
+              </View>
+            )}
+          </View>
+          {arc}
         </View>
-      </View>
+      ) : (
+        <>
+          <View style={s.head}>
+            <Text style={s.hello} numberOfLines={1}>{greet}{d?.first_name ? `, ${d.first_name}` : ''}</Text>
+            <Text style={s.line}>{d ? voice(goal - done, done, goal) : ' '}</Text>
+            {todo ? <View style={{ marginTop: 10 }}>{todo}</View> : null}
+          </View>
+          {arc}
+        </>
+      )}
     </View>
   );
 }
@@ -176,6 +264,15 @@ const styles = (c: any) => StyleSheet.create({
   big: { fontFamily: fonts.display, fontSize: 52, color: '#ffffff', lineHeight: Platform.OS === 'web' ? 56 : undefined },
   of: { fontFamily: fonts.body, fontSize: 18, color: 'rgba(255,255,255,0.85)' },
   cap: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 1, color: 'rgba(255,255,255,0.85)' },
+  wideRow: { flexDirection: 'row', alignItems: 'flex-start', gap: 32, width: '100%', maxWidth: 1100, alignSelf: 'center' },
+  tiles: { flexDirection: 'row', flexWrap: 'wrap', gap: 12, marginTop: 18 },
+  glass: { minWidth: 150, flexGrow: 1, flexBasis: 150, maxWidth: 240, padding: 14, borderRadius: 18, gap: 4,
+    backgroundColor: 'rgba(255,255,255,0.12)', borderWidth: 1, borderColor: 'rgba(255,255,255,0.18)' },
+  tileCap: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.8, color: 'rgba(255,255,255,0.8)' },
+  tileBig: { fontFamily: fonts.display, fontSize: 24, color: '#ffffff' },
+  tileOf: { fontFamily: fonts.body, fontSize: 14, color: 'rgba(255,255,255,0.8)' },
+  tileSub: { fontFamily: fonts.body, fontSize: 13, color: 'rgba(255,255,255,0.85)' },
+  tileTrack: { flexDirection: 'row', height: 6, borderRadius: 999, overflow: 'hidden', backgroundColor: 'rgba(255,255,255,0.18)', marginTop: 6 },
   head2: { fontFamily: fonts.bodySemibold, fontSize: 12, letterSpacing: 0.8, color: c.textMuted },
   pills: { flexDirection: 'row', flexWrap: 'wrap', gap: 8, marginTop: 8 },
   pill: { paddingHorizontal: 12, height: 30, borderRadius: 999, justifyContent: 'center' },

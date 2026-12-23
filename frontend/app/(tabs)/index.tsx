@@ -1569,13 +1569,15 @@ export default function HomeScreen() {
   const newHome = (
     <>
       <View style={{ marginHorizontal: -16 }}>
-        <SunriseHero />
+        <SunriseHero wide={wide} />
       </View>
       <View style={[styles.newSheet, { backgroundColor: colors.page }]}>
         <View style={styles.newCol}>
         <QuizLiveBanner />
-        <BestYearBanner />
-        <HeroSheetTop />
+        {!wide && <HeroSheetTop />}
+        <ListGroup title="Today" testID="home-today">
+          <BestYearBanner asRow />
+        </ListGroup>
         {!(user as any)?.is_viewer && (
           <NeedsYouCard asList toGrade={!isTrainee ? leaderTodayQ.data?.counts?.awaiting || 0 : 0}
             reviewWindow={!!(isAdmin && isReviewWindow)}
@@ -1588,7 +1590,7 @@ export default function HomeScreen() {
           <CoachingTodayCard asRow />
         </ListGroup>
         <HomeAreaMap />
-        <WinRow />
+        {!wide && <WinRow />}
         <MoreSection>{moreBlock}</MoreSection>
         </View>
       </View>
