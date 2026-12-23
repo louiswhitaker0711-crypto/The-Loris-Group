@@ -43,7 +43,7 @@ import { WinLayer } from '../src/utils/win';
 import { CelebrationWatcher } from '../src/components/CelebrationWatcher';
 import { PreviewBanner } from '../src/components/ui/PreviewBanner';
 import { NEW_LOOK, FONT_CHOICE } from '../src/theme/newLook';
-import { installFullLook } from '../src/theme/fullLook';
+import { installFullLook, setFamilySwap } from '../src/theme/fullLook';
 
 installFullLook();
 
@@ -88,23 +88,25 @@ const FIGTREE_FONTS: Record<string, any> = FONT_CHOICE === 'bricolage' ? HEADING
   'PlusJakartaSans-Bold': pick.x, 'PlusJakartaSans-ExtraBold': pick.x,
 };
 
-// The web build bakes the old @font-face rules into the page, so loading the
-// trial font under the same names through useFonts is skipped as "already
-// loaded". Instead, add our own @font-face rules after them: for the same
-// family the last rule wins.
+// The web build bakes the old @font-face rules into the page, and Safari keeps
+// the first font it loaded for a name, so re-declaring the old names doesn't
+// work on an iPhone. Instead the trial font gets names of its own
+// ("HubTrial-…"), and `setFamilySwap` (src/theme/fullLook.ts) points every
+// style rule that uses an old name at the new one.
 if (NEW_LOOK && FONT_CHOICE !== 'original' && typeof document !== 'undefined') {
   try {
+    const swap: Record<string, string> = {};
     const css = Object.entries(FIGTREE_FONTS)
-      .map(([fam, mod]) => `@font-face{font-family:"${fam}";src:url("${Asset.fromModule(mod).uri}");font-display:swap}`)
+      .map(([fam, mod]) => {
+        swap[fam] = `HubTrial-${fam}`;
+        return `@font-face{font-family:"HubTrial-${fam}";src:url("${Asset.fromModule(mod).uri}");font-display:swap}`;
+      })
       .join('\n');
     const tag = document.createElement('style');
     tag.setAttribute('data-hub', 'trial-font');
     tag.textContent = css;
-    const put = () => document.head.appendChild(tag);
-    put();
-    // Keep ours last if anything adds font rules after start-up.
-    window.addEventListener('load', put);
-    setTimeout(put, 1500);
+    document.head.appendChild(tag);
+    setFamilySwap(swap);
   } catch { /* the old fonts stay */ }
 }
 
