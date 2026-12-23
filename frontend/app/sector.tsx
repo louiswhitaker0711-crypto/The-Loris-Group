@@ -25,6 +25,9 @@ import { SectorPicker } from '../src/components/sector/SectorPicker';
 import { SectorMap } from '../src/components/sector/SectorMap';
 import BreakdownPrimetime from '../src/components/sector/BreakdownPrimetime';
 import AiFocusSuggest from '../src/components/ai/AiFocusSuggest';
+import { NEW_LOOK } from '../src/theme/newLook';
+import { showWin } from '../src/utils/win';
+import { Collapse } from '../src/components/ui/Collapse';
 
 type Setup = { goal: number | null; kpi_metric: string | null; kpi_target: number | null; kpi_ratio?: number | null; focus: string; positive?: string; cod_module_id?: string | null; watching?: string;
   teacher_id?: string | null; example_module_id?: string | null; example_text?: string };
@@ -901,6 +904,9 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
   const [proud2, setProud2] = useState(cur.proud2 || '');
   const [proud3, setProud3] = useState(cur.proud3 || '');
   const [extraProud, setExtraProud] = useState((cur.proud3 ? 2 : cur.proud2 ? 1 : 0));
+  // Full look trial: the gap is picked for them (tap Change), the extra questions fold away.
+  const [gapOpen, setGapOpen] = useState(!NEW_LOOK);
+  const [moreQ, setMoreQ] = useState(!NEW_LOOK || !!(cur.why || cur.primetime));
   const [gap, setGap] = useState<string>(cur.gap || '');
   const [gapTarget, setGapTarget] = useState(cur.gap_target != null ? String(cur.gap_target) : '');
   const [why, setWhy] = useState(cur.why || '');
@@ -980,7 +986,13 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
         gap: gapNow, gap_target: numGap ? num(aimNow) : null, why, primetime: pt, know_metric: ratioGap ? ratioGap.key : knowIsNum ? know : null,
         know_target: !ratioGap && knowIsNum ? num(knowTarget) : null, know_ratio: ratioGap ? ratioNum(ratioAim) : null,
         noticed: p.shadow ? noticed : '', watch_tally: p.shadow ? num(tally) : null } });
-      toast.success('Saved'); onSaved(); onToggle();
+      if (NEW_LOOK) {
+        // End on a win (the Owner, 23 Dec 2026): the day finishes on a moment.
+        const n = signups ?? 0; const g = num(goal);
+        const hitGoal = g != null && g > 0 && n >= g;
+        showWin(p.shadow ? 'Shadow day done' : 'Day done', p.shadow ? 'Thanks for watching and learning.' : `${n} sign-up${n === 1 ? '' : 's'}${hitGoal ? ', goal hit' : n >= 4 ? ', aim hit' : ''}. Tomorrow is a new day.`, { burst: !p.shadow && (n >= 4 || hitGoal) });
+      } else toast.success('Saved');
+      onSaved(); onToggle();
     } catch (e) { showAlert('Could not save', errText(e, 'Try again.')); }
     finally { setBusy(false); }
   };
@@ -1073,6 +1085,13 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
             </View>
           )}
           {aiQ.isFetching && !gap && <Text style={s.muted}>The AI is finding the biggest gap…</Text>}
+          {NEW_LOOK && (
+            <Pressable onPress={() => setGapOpen(!gapOpen)} style={{ alignSelf: 'flex-start' }} accessibilityRole="button" testID="bd-gap-change">
+              <Text style={[s.ghostText, { fontSize: 15 }]}>{gapOpen ? 'Done' : 'Change the gap'}</Text>
+            </Pressable>
+          )}
+          <Collapse open={gapOpen}>
+          <View style={{ gap: 8 }}>
           <Text style={s.tiny}>RATIOS</Text>
           <View style={s.chips}>
             {gaps.filter((g) => g.kind !== 'number').map((g) => (
@@ -1089,6 +1108,8 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
               </Pressable>
             ))}
           </View>
+          </View>
+          </Collapse>
           {!!numGap && (
             <View style={{ flexDirection: 'row', alignItems: 'center', gap: 8 }}>
               <Text style={s.gapLine}>Aim for</Text>
@@ -1108,13 +1129,22 @@ function BreakdownCard({ p, date, opts, canMarkCod, open, onToggle, onSaved, s, 
               </View>
             </View>
           )}
-          <Text style={s.label}>What got in the way?</Text>
-          <TextInput value={why} onChangeText={setWhy} placeholder="e.g. kept stopping after the short story" placeholderTextColor={c.textMuted} style={s.input} testID="bd-why" />
           <Text style={s.label}>What will you do differently in the first hour tomorrow?</Text>
           <Chips items={opts?.change || []} value={change} onPick={setChange} s={s} c={c} />
           <TextInput value={change} onChangeText={setChange} placeholder="An action, e.g. close on every pitch" placeholderTextColor={c.textMuted} style={s.input} />
+          {NEW_LOOK && (
+            <Pressable onPress={() => setMoreQ(!moreQ)} style={{ alignSelf: 'flex-start' }} accessibilityRole="button" testID="bd-more-q">
+              <Text style={[s.ghostText, { fontSize: 15 }]}>{moreQ ? 'Fewer questions' : 'More: what got in the way, Primetime'}</Text>
+            </Pressable>
+          )}
+          <Collapse open={moreQ}>
+          <View style={{ gap: 8 }}>
+          <Text style={s.label}>What got in the way?</Text>
+          <TextInput value={why} onChangeText={setWhy} placeholder="e.g. kept stopping after the short story" placeholderTextColor={c.textMuted} style={s.input} testID="bd-why" />
           <Text style={s.label}>Primetime: what's the one skill that would close that gap?</Text>
           <TextInput value={pt} onChangeText={setPt} placeholder="What you'll work on in Primetime" placeholderTextColor={c.textMuted} style={s.input} testID="bd-primetime" />
+          </View>
+          </Collapse>
           {!!ratioGap && (
             <>
               <Text style={s.label}>What will I see on your numbers tomorrow? (tomorrow's KPI)</Text>
@@ -1158,7 +1188,7 @@ const styles = (c: any) => StyleSheet.create({
   cardHead: { flexDirection: 'row', alignItems: 'center', gap: 10 },
   name: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
   h: { fontFamily: fonts.bodyBold, fontSize: 15, color: c.text },
-  label: { fontFamily: fonts.bodySemibold, fontSize: 14, color: c.text },
+  label: { fontFamily: NEW_LOOK ? fonts.displayBlack : fonts.bodySemibold, fontSize: NEW_LOOK ? 17 : 14, color: c.text },
   tiny: { fontFamily: fonts.body, fontSize: 12, color: c.textMuted },
   input: { borderWidth: 1, borderColor: c.border, borderRadius: 10, paddingHorizontal: 12, paddingVertical: 10, fontFamily: fonts.body, fontSize: 15, color: c.text, backgroundColor: c.surface },
   small: { width: 110 },
@@ -1167,12 +1197,12 @@ const styles = (c: any) => StyleSheet.create({
   gapKind: { fontFamily: fonts.bodySemibold, fontSize: 11, letterSpacing: 0.8, color: c.primary },
   gapTitle: { fontFamily: fonts.bodySemibold, fontSize: 16, color: c.text },
   numRow: { flexDirection: 'row', gap: 8, flexWrap: 'wrap' },
-  numBox: { gap: 4, width: 72 },
+  numBox: NEW_LOOK ? { gap: 4, flexBasis: '46%', flexGrow: 1 } : { gap: 4, width: 72 },
   // One main button, same spot (the Owner, 19 Dec 2026): Save stays in reach at the bottom while you scroll the form.
   stickySave: Platform.OS === 'web' ? ({ position: 'sticky', bottom: 12, zIndex: 5, shadowColor: '#000', shadowOpacity: 0.12, shadowRadius: 12, shadowOffset: { width: 0, height: 4 } } as any) : {},
   hintBox: { flexDirection: 'row', gap: 8, alignItems: 'flex-start', backgroundColor: c.yellowBg, borderRadius: 10, padding: 10 },
   hintText: { flex: 1, fontFamily: fonts.body, fontSize: 14, lineHeight: 20, color: c.text },
-  numInput: { textAlign: 'center', paddingHorizontal: 6 },
+  numInput: NEW_LOOK ? { textAlign: 'left', paddingHorizontal: 14, fontFamily: fonts.displayBlack, fontSize: 26, borderRadius: 18 } : { textAlign: 'center', paddingHorizontal: 6 },
   chips: { flexDirection: 'row', flexWrap: 'wrap', gap: 6 },
   chip: { paddingHorizontal: 10, paddingVertical: 6, borderRadius: 999, borderWidth: 1, borderColor: c.border, backgroundColor: c.surface },
   chipOn: { backgroundColor: c.primary, borderColor: c.primary },

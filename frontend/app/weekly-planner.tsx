@@ -40,7 +40,9 @@ import { goalVsBreakeven } from '../src/utils/breakeven';
 import SlotNotesEditor, { SlotNote } from '../src/components/planner/SlotNotesEditor';
 import { readBackup, writeBackup, clearBackup, onLeave } from '../src/utils/draftBackup';
 import { SetFollowUpButton, FollowUpsForDay } from '../src/components/planner/FollowUps';
-import { APP_LOCALE, formatMoney } from '../src/utils/appTime';
+import { APP_LOCALE, formatMoney, APP_TZ } from '../src/utils/appTime';
+import { NEW_LOOK } from '../src/theme/newLook';
+import SlideDay, { useSlideDir } from '../src/components/ui/SlideDay';
 
 // ──────────────────────────────────────────────────────────────────────────
 // Leaders' Weekly Planner — the printed weekly-planner book + the WhatsApp
@@ -391,6 +393,7 @@ export default function WeeklyPlannerScreen() {
     if (targetUserId) return 'week';
     return planTarget.dayIndex;
   });
+  const dayDir = useSlideDir(typeof tab === 'number' ? tab : -1);
   // Step-by-step "Plan the week" wizard — null = classic list view,
   // 0..4 = the active step. Same data & autosave, just guided.
   const [wizard, setWizard] = useState<number | null>(null);
@@ -748,6 +751,56 @@ export default function WeeklyPlannerScreen() {
       )}
     </Card>
   );
+
+  // The full look (the Owner, 23 Dec 2026, trial): the day as a timeline, a
+  // time on the left, a dot and line, the box's name, Run it and a one-line
+  // note, instead of a card each. Tap the note to write in it.
+  const renderTimelineSlot = (f: { key: string; label: string; icon: any }, dayIdx: number, time: string, now: boolean, last: boolean) => {
+    const text = (draft?.days[String(dayIdx)]?.[f.key] || '').trim();
+    const first = text.split('\n').map((l) => l.replace(/^[#>\-\s]+/, '').trim()).find(Boolean) || '';
+    return (
+      <View key={f.key} style={tl.slot} testID={`tl-${f.key}`}>
+        <View style={tl.timeCol}>
+          {canEdit ? (
+            <DayTimeInput value={draft?.times?.[String(dayIdx)]?.[f.key] || ''} onChange={(v) => setDayTime(dayIdx, f.key, v)} label={f.label} compact />
+          ) : <Text style={[tl.time, { color: now ? colors.text : colors.textMuted }]}>{time}</Text>}
+        </View>
+        <View style={tl.rail}>
+          <View style={[tl.dot, { backgroundColor: now ? colors.accent || colors.primary : colors.border }]} />
+          {!last && <View style={[tl.line, { backgroundColor: colors.border }]} />}
+        </View>
+        <View style={tl.body}>
+          <View style={tl.titleRow}>
+            <Text style={[tl.title, { color: colors.text }]} numberOfLines={1}>{f.label}</Text>
+            {now && <View style={[tl.now, { backgroundColor: colors.primary }]}><Text style={tl.nowText}>Now</Text></View>}
+            <View style={{ flex: 1 }} />
+            {canEdit && (
+              <TouchableOpacity onPress={() => onScanInto(dayIdx, f.key)} hitSlop={8} disabled={scanningField === f.key} accessibilityLabel={`Scan notes into ${f.label}`}>
+                {scanningField === f.key ? <ActivityIndicator size="small" color={colors.primary} /> : <Ionicons name="camera-outline" size={18} color={colors.textMuted} />}
+              </TouchableOpacity>
+            )}
+            {!!text && (
+              <TouchableOpacity onPress={() => setRunSheet({ text: draft?.days[String(dayIdx)]?.[f.key] || '', title: f.label })} accessibilityRole="button" testID={`tl-run-${f.key}`}>
+                <Text style={[tl.run, { color: colors.primary }]}>Run it</Text>
+              </TouchableOpacity>
+            )}
+          </View>
+          <Pressable onPress={() => setEditorField({ where: 'day', tab: dayIdx, key: f.key, title: f.label })} accessibilityRole="button" accessibilityLabel={`Notes for ${f.label}`}>
+            <Text style={[tl.note, { color: text ? colors.textMuted : colors.textMuted }]} numberOfLines={2}>{first || 'Add notes'}</Text>
+          </Pressable>
+          {f.key === 'morning_bells' && isAdmin && !targetUserId && <BellsReadoutBlock week={week} dayIndex={dayIdx} />}
+          {notesChip(dayIdx, f.key, f.label)}
+          {f.key === 'leaders_meeting' && canEdit && (
+            <FolderTag value={draft?.folder?.[`${dayIdx}:${f.key}`]}
+              defaultHead={draft?.days[String(dayIdx)]?.[`${f.key}_cod`] ? `cod:${draft?.days[String(dayIdx)]?.[`${f.key}_cod`]}` : 'pitch:other'}
+              defaultTitle={f.label} isAdmin={isAdmin}
+              onChange={(v) => update((cur) => ({ ...cur, folder: { ...(cur.folder || {}), [`${dayIdx}:${f.key}`]: v } }))} />
+          )}
+          {f.key === 'primetime' && showWeekTab && <PrimetimeDayBlock week={week} dayIndex={dayIdx} canEdit={canEdit} />}
+        </View>
+      </View>
+    );
+  };
 
   // The goals card describes the PLAN OWNER's goal, so its wording follows
   // their role — an admin opening a team leader's plan must see "Team sales",
@@ -1467,7 +1520,22 @@ export default function WeeklyPlannerScreen() {
 
             {showWeekTab && layoutRows.length > 0 ? (
               <>
-                <Kicker style={styles.kicker}>Your day</Kicker>
+                {!NEW_LOOK && <Kicker style={styles.kicker}>Your day</Kicker>}
+                {NEW_LOOK ? (() => {
+                  const order = dayOrder(layoutRows, draft.times?.[String(tab)] || {}).filter(({ row }) => ALL_DAY_FIELDS.some((x) => x.key === row.key));
+                  const isToday = dayDate(week, tab) === new Date().toLocaleDateString('en-CA', { timeZone: APP_TZ });
+                  const hm = new Date().toLocaleTimeString('en-GB', { timeZone: APP_TZ, hour: '2-digit', minute: '2-digit', hourCycle: 'h23' });
+                  let nowKey = '';
+                  if (isToday) order.forEach(({ row, time }) => { if (time && time <= hm) nowKey = row.key; });
+                  return (
+                    <SlideDay dir={dayDir} k={String(tab)}>
+                      {order.map(({ row, time }, i) => {
+                        const f = ALL_DAY_FIELDS.find((x) => x.key === row.key)!;
+                        return renderTimelineSlot({ ...f, label: row.label }, tab, time || '', row.key === nowKey, i === order.length - 1);
+                      })}
+                    </SlideDay>
+                  );
+                })() : (
                 <View style={styles.cardGrid}>
                   {dayOrder(layoutRows, draft.times?.[String(tab)] || {}).map(({ row, time }) => {
                     const f = ALL_DAY_FIELDS.find((x) => x.key === row.key);
@@ -1475,8 +1543,9 @@ export default function WeeklyPlannerScreen() {
                     return renderDayCard({ ...f, label: time ? `${time} · ${row.label}` : row.label }, tab);
                   })}
                 </View>
+                )}
                 <View style={styles.layoutRow}>
-                  <Text style={[styles.layoutHint, { flex: 1 }]}>The clock on a box sets a time for this day only and puts it on your Schedule.</Text>
+                  <Text style={[styles.layoutHint, { flex: 1 }]}>{NEW_LOOK ? 'Times here are for this day only.' : 'The clock on a box sets a time for this day only and puts it on your Schedule.'}</Text>
                   <TouchableOpacity onPress={() => setEditingRows(true)} style={styles.layoutBtn} accessibilityRole="button" testID="planner-edit-rows">
                     <Ionicons name="reorder-four-outline" size={14} color={colors.primary} />
                     <Text style={styles.layoutBtnText}>Edit rows</Text>
@@ -2237,3 +2306,20 @@ const createStyles = (colors: any) => StyleSheet.create({
 // Always light-mode — won't react to theme changes.
 const colors = lightColors;
 const styles = createStyles(lightColors);
+
+// Full look timeline (trial).
+const tl = StyleSheet.create({
+  slot: { flexDirection: 'row', gap: 12 },
+  timeCol: { width: 54, alignItems: 'flex-end', paddingTop: 1 },
+  time: { fontFamily: fonts.bodySemibold, fontSize: 14 },
+  rail: { alignItems: 'center', width: 12 },
+  dot: { width: 12, height: 12, borderRadius: 6, marginTop: 5 },
+  line: { flex: 1, width: 2, marginVertical: 4 },
+  body: { flex: 1, minWidth: 0, paddingBottom: 22, gap: 4 },
+  titleRow: { flexDirection: 'row', alignItems: 'center', gap: 10 },
+  title: { fontFamily: fonts.displayBlack, fontSize: 18, flexShrink: 1 },
+  now: { borderRadius: 999, paddingHorizontal: 9, paddingVertical: 2 },
+  nowText: { fontFamily: fonts.bodySemibold, fontSize: 12, color: '#ffffff' },
+  run: { fontFamily: fonts.bodySemibold, fontSize: 15 },
+  note: { fontFamily: fonts.body, fontSize: 15, lineHeight: 21 },
+});

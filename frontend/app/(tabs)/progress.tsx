@@ -41,6 +41,7 @@ import LeadershipScreen from '../leadership';
 import WeeklyCodFocus from '../../src/components/cod/WeeklyCodFocus';
 import CodCalendarCard from '../../src/components/cod/CodCalendarCard';
 import CodSeenLine from '../../src/components/cod/CodSeenLine';
+import { NEW_LOOK } from '../../src/theme/newLook';
 
 // ── Stage hero ───────────────────────────────────────────────────────────────
 // The "Ink & Cube" stage header (spec §4 COD): a paper EditorialHero with a
@@ -93,6 +94,29 @@ function StageHero({ kicker, done, total, complete, completeTitle, objective, li
   const anchorY = useSharedValue(0);
   const localScroll = useDerivedValue(() =>
     Math.min(PARALLAX_MAX, Math.max(0, (scrollY.value - anchorY.value) * PARALLAX_RATE)));
+  if (NEW_LOOK) {
+    // Full look (trial): the stage huge, one line, one progress line. No card.
+    const [stageName, stageSub] = kicker.split(/\s+—\s+/);
+    const title = stageName.charAt(0) + stageName.slice(1).toLowerCase();
+    const sub = stageSub ? stageSub.charAt(0) + stageSub.slice(1).toLowerCase() : '';
+    return (
+      <View style={{ marginBottom: 18 }} testID="cod-stage-big">
+        <Text style={{ fontFamily: fonts.displayBlack, fontSize: 56, lineHeight: 60, color: colors.text }}>{complete ? completeTitle : title}</Text>
+        <Text style={{ fontFamily: fonts.body, fontSize: 17, color: colors.textMuted, marginTop: 4 }}>{sub ? `${sub}. ` : ''}{done} of {total} done.</Text>
+        <View style={{ height: 8, borderRadius: 999, backgroundColor: colors.surfaceAlt, marginTop: 14, overflow: 'hidden' }}>
+          <View style={{ width: `${Math.round(pct * 100)}%` as any, height: '100%', borderRadius: 999, backgroundColor: colors.primary }} />
+        </View>
+        {!!objective && <Text style={{ fontFamily: fonts.body, fontSize: 15, color: colors.text, marginTop: 12 }}>{objective}</Text>}
+        {links?.map((l) => (
+          <TouchableOpacity key={l.label} onPress={l.onPress} style={{ flexDirection: 'row', alignItems: 'center', gap: 10, minHeight: 50, borderBottomWidth: StyleSheet.hairlineWidth, borderBottomColor: colors.border }} activeOpacity={0.75}>
+            <Ionicons name={l.icon} size={19} color={colors.primary} />
+            <Text style={{ flex: 1, fontFamily: fonts.bodySemibold, fontSize: 17, color: colors.text }}>{l.label}</Text>
+            <Ionicons name="chevron-forward" size={18} color={colors.textMuted} />
+          </TouchableOpacity>
+        ))}
+      </View>
+    );
+  }
   return (
     <View onLayout={(e) => { anchorY.value = e.nativeEvent.layout.y; }}>
       <EditorialHero
