@@ -15,7 +15,7 @@ import { loadLeaflet, OSM_TILES, OSM_TILE_OPTS, OSM_ATTRIBUTION } from '../../ut
 import { hopHex, hopLabel } from '../../utils/hopColours';
 import { setDeco, decoFor, isDeco } from '../../utils/mapDeco';
 
-export default function HomeAreaMap() {
+export default function HomeAreaMap({ bare = false }: { bare?: boolean } = {}) {
   const c = useColors();
   const s = useMemo(() => styles(c), [c]);
   const today = todayISO();
@@ -108,6 +108,34 @@ export default function HomeAreaMap() {
 
   if (!show) return null;
   const done = marks.filter((m) => !m.other && m.status === 'draft' && (!mine || m.colour === mine)).length;
+  const goSector = () => router.push((d?.sector?.leader_id ? `/sector-day?date=${today}&leader=${d.sector.leader_id}` : '/my-sector') as never);
+  if (bare) {
+    // New look: the map itself, bigger and rounded, with the area on a glass
+    // label and Go to sector on the map (no card round it).
+    return (
+      <View style={s.bare} testID="home-area-map-bare">
+        <Pressable onPress={() => router.push('/sector-orient' as never)} style={StyleSheet.absoluteFill} accessibilityRole="button" accessibilityLabel="Your area today, open the map" testID="home-area-map">
+          <View style={StyleSheet.absoluteFill} pointerEvents="none">
+            <View ref={box} style={StyleSheet.absoluteFill} />
+            {failed && <View style={s.overlay}><Text style={s.muted}>The map couldn't load. Tap to try again.</Text></View>}
+          </View>
+        </Pressable>
+        <View style={s.chip} pointerEvents="none" {...({ dataSet: { glass: '1' } } as any)}>
+          {mine ? <View style={[s.dot, { backgroundColor: hopHex(mine) }]} /> : <Ionicons name="map" size={14} color={c.primary} />}
+          <Text style={s.chipText} numberOfLines={1}>{mine ? `Your area · ${hopLabel(mine)}` : 'Your sector'}{d?.sector?.postcode ? ` · ${d.sector.postcode}` : ''}</Text>
+        </View>
+        <View style={s.bareFoot} pointerEvents="box-none">
+          <View style={s.chip} pointerEvents="none" {...({ dataSet: { glass: '1' } } as any)}>
+            <Text style={s.chipSmall}>{done ? `${done} line${done === 1 ? '' : 's'} marked off` : 'Tap the map to face your way'}</Text>
+          </View>
+          <Pressable onPress={goSector} style={s.goPill} accessibilityRole="button" testID="home-go-to-sector">
+            <Text style={s.goText}>Sector</Text>
+            <Ionicons name="arrow-forward" size={15} color={c.onPrimary} />
+          </Pressable>
+        </View>
+      </View>
+    );
+  }
   return (
     <View style={s.card}>
     <Pressable onPress={() => router.push('/sector-orient' as never)} style={s.mapTap} accessibilityRole="button"
@@ -139,6 +167,14 @@ export default function HomeAreaMap() {
 const styles = (c: any) => StyleSheet.create({
   card: { backgroundColor: c.background, borderRadius: 16, borderWidth: 1, borderColor: c.border, padding: 10, gap: 8, marginBottom: 12 },
   mapTap: { gap: 8 },
+  bare: { height: 260, borderRadius: 22, overflow: 'hidden', backgroundColor: c.surface,
+    shadowColor: '#0c2340', shadowOpacity: 0.12, shadowRadius: 18, shadowOffset: { width: 0, height: 8 }, elevation: 4 },
+  chip: { position: 'absolute', top: 12, left: 12, flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 10, height: 30,
+    borderRadius: 999, backgroundColor: 'rgba(255,255,255,0.88)', maxWidth: '80%' as any },
+  chipText: { fontFamily: fonts.bodySemibold, fontSize: 13, color: c.text, flexShrink: 1 },
+  chipSmall: { fontFamily: fonts.body, fontSize: 12, color: c.text },
+  bareFoot: { position: 'absolute', left: 12, right: 12, bottom: 12, height: 34, flexDirection: 'row', alignItems: 'center', justifyContent: 'flex-end' },
+  goPill: { flexDirection: 'row', alignItems: 'center', gap: 6, paddingHorizontal: 14, height: 34, borderRadius: 999, backgroundColor: c.primary },
   go: { flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 8, minHeight: 46, borderRadius: 12, backgroundColor: c.primary },
   goText: { fontFamily: fonts.bodySemibold, fontSize: 15, color: c.onPrimary },
   head: { flexDirection: 'row', alignItems: 'center', gap: 8, paddingHorizontal: 4, paddingTop: 2 },
